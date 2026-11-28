@@ -7,196 +7,196 @@
    "id": "s1",
    "title": "Hook (frame 0)",
    "lead": 0.15,
-   "hold": 0.3,
+   "hold": 0.35,
    "segments": [
     {
-     "text": "Interview question: what are the assumptions of linear regression?",
-     "caption": "Interview question: what are the assumptions of linear regression?",
-     "pause": 0.22
+     "text": "Interviewer asks: what are the assumptions of linear regression?",
+     "caption": "Interviewer asks: what are the assumptions of linear regression?",
+     "pause": 0.25
     },
     {
-     "text": "Most people say: the data must be normal. Wrong. It's the errors, not the data.",
-     "caption": "Most people say: the data must be normal. Wrong. It's the errors, not the data.",
-     "pause": 0.22
+     "text": "And most people say: the data should be normal. That's the classic mistake. It's not the data. It's the errors.",
+     "caption": "And most people say: the data should be normal. That's the classic mistake. It's not the data. It's the errors.",
+     "pause": 0.25
     },
     {
-     "text": "There are five assumptions. For each one, I'll tell you why it matters, and how to check it. Save this.",
-     "caption": "There are 5 assumptions. For each one, I'll tell you why it matters, and how to check it. Save this.",
-     "pause": 0.22
+     "text": "Let me show you all five, with how to check each one. Save this.",
+     "caption": "Let me show you all five, with how to check each one. Save this.",
+     "pause": 0.25
     }
    ]
   },
   {
    "id": "s2",
-   "title": "Residuals + LINE",
-   "lead": 0.25,
-   "hold": 0.3,
+   "title": "Riya's error + LINE",
+   "lead": 0.3,
+   "hold": 0.35,
    "segments": [
     {
-     "text": "First, the residual: the gap between the actual value and the line's prediction. Almost every assumption is about these residuals.",
-     "caption": "First, the residual: the gap between the actual value and the line's prediction. Almost every assumption is about these residuals.",
-     "pause": 0.22
+     "text": "Say you predict salary from experience. Your line says five years means ten lakh. Riya, with five years, earns twelve. That two lakh gap is the error, or residual.",
+     "caption": "Say you predict salary from experience. Your line says 5 years means 10 lakh. Riya, with 5 years, earns 12. That 2 lakh gap is the error, or residual.",
+     "pause": 0.25
     },
     {
-     "text": "Remember them with one word, LINE, plus one more.",
-     "caption": "Remember them with one word, LINE, plus one more.",
-     "pause": 0.22
+     "text": "Linear regression makes five promises about these errors. Remember the word LINE, plus one.",
+     "caption": "Linear regression makes 5 promises about these errors. Remember the word LINE, plus one.",
+     "pause": 0.25
     }
    ]
   },
   {
    "id": "s3",
-   "title": "1 Linearity",
-   "lead": 0.25,
-   "hold": 0.3,
+   "title": "L Linearity",
+   "lead": 0.3,
+   "hold": 0.35,
    "segments": [
     {
-     "text": "Assumption one: linearity.",
-     "caption": "Assumption 1: linearity.",
-     "pause": 0.22
+     "text": "First, L: linearity.",
+     "caption": "First, L: linearity.",
+     "pause": 0.25
     },
     {
-     "text": "The relationship between X and Y is a straight line. Why? The model can only draw straight lines. Fit one to a curve, and every prediction is biased.",
-     "caption": "The relationship between X and Y is a straight line. Why? The model can only draw straight lines. Fit one to a curve, and every prediction is biased.",
-     "pause": 0.22
+     "text": "Your line assumes every extra year adds the same raise. But what if salaries jump fast early, and then flatten? A straight line will miss in the same direction, again and again.",
+     "caption": "Your line assumes every extra year adds the same raise. But what if salaries jump fast early, and then flatten? A straight line will miss in the same direction, again and again.",
+     "pause": 0.25
     },
     {
-     "text": "How to check: plot the residuals against the predictions. You want a random cloud. A U shape means it's curved. Fix: add a squared term, or transform X.",
-     "caption": "How to check: plot the residuals against the predictions. You want a random cloud. A U shape means it's curved. Fix: add a squared term, or transform X.",
-     "pause": 0.22
+     "text": "So, plot the errors. Random scatter? You're fine. A smile shaped curve? Your data is bending. Add a squared term.",
+     "caption": "So, plot the errors. Random scatter? You're fine. A smile shaped curve? Your data is bending. Add a squared term.",
+     "pause": 0.25
     }
    ]
   },
   {
    "id": "s4",
-   "title": "2 Independence",
-   "lead": 0.25,
-   "hold": 0.3,
+   "title": "I Independence",
+   "lead": 0.3,
+   "hold": 0.35,
    "segments": [
     {
-     "text": "Assumption two: independence.",
-     "caption": "Assumption 2: independence.",
-     "pause": 0.22
+     "text": "Next, I: independence.",
+     "caption": "Next, I: independence.",
+     "pause": 0.25
     },
     {
-     "text": "Each error is unrelated to the next. Why? Linked errors make the model look more certain than it is, so your p values lie. It's common in time data, like daily sales.",
-     "caption": "Each error is unrelated to the next. Why? Linked errors make the model look more certain than it is, so your p values lie. It's common in time data, like daily sales.",
-     "pause": 0.22
+     "text": "One person's error shouldn't tell you anything about the next person's. This breaks with time data. If sales were high yesterday, they're probably high today, so the errors move together. And your model feels more confident than it should.",
+     "caption": "One person's error shouldn't tell you anything about the next person's. This breaks with time data. If sales were high yesterday, they're probably high today, so the errors move together. And your model feels more confident than it should.",
+     "pause": 0.25
     },
     {
-     "text": "How to check: the Durbin Watson test. Close to two is good. Fix: add lag features, or use a time series model.",
-     "caption": "How to check: the Durbin Watson test. Close to two is good. Fix: add lag features, or use a time series model.",
-     "pause": 0.22
+     "text": "The check is the Durbin Watson test. Around two means you're safe. If not, add lag features, or use a time series model.",
+     "caption": "The check is the Durbin-Watson test. Around 2 means you're safe. If not, add lag features, or use a time series model.",
+     "pause": 0.25
     }
    ]
   },
   {
    "id": "s5",
-   "title": "3 Normality",
-   "lead": 0.25,
-   "hold": 0.3,
+   "title": "N Normality",
+   "lead": 0.3,
+   "hold": 0.35,
    "segments": [
     {
-     "text": "Assumption three: normality, of the residuals, not the data.",
-     "caption": "Assumption 3: normality, of the residuals, not the data.",
-     "pause": 0.22
+     "text": "N: normality. And here's the trap.",
+     "caption": "N: normality. And here's the trap.",
+     "pause": 0.25
     },
     {
-     "text": "Why? Confidence intervals and p values assume it.",
-     "caption": "Why? Confidence intervals and p values assume it.",
-     "pause": 0.22
+     "text": "Not the salaries. The errors. Most errors should be small, and a few big, in a bell shape. Why care? Your p values and confidence intervals are built on it.",
+     "caption": "Not the salaries. The errors. Most errors should be small, and a few big, in a bell shape. Why care? Your p values and confidence intervals are built on it.",
+     "pause": 0.25
     },
     {
-     "text": "How to check: a Q Q plot. Points on the line means normal. A curve means skewed. Fix: transform Y, like a log. With large samples, this matters less.",
-     "caption": "How to check: a Q Q plot. Points on the line means normal. A curve means skewed. Fix: transform Y, like a log. With large samples, this matters less.",
-     "pause": 0.22
+     "text": "Check with a Q Q plot. If the dots hug the line, you're good. If they curve away, try predicting the log of salary.",
+     "caption": "Check with a Q-Q plot. If the dots hug the line, you're good. If they curve away, try predicting the log of salary.",
+     "pause": 0.25
     }
    ]
   },
   {
    "id": "s6",
-   "title": "4 Equal variance",
-   "lead": 0.25,
-   "hold": 0.3,
+   "title": "E Equal variance",
+   "lead": 0.3,
+   "hold": 0.35,
    "segments": [
     {
-     "text": "Assumption four: equal variance, called homoscedasticity.",
-     "caption": "Assumption 4: equal variance, called homoscedasticity.",
-     "pause": 0.22
+     "text": "E: equal variance. The fancy name is homoscedasticity.",
+     "caption": "E: equal variance. The fancy name is homoscedasticity.",
+     "pause": 0.25
     },
     {
-     "text": "The errors have the same spread everywhere. Why? Predicting salaries, big salaries often have big errors. Then the standard errors are wrong.",
-     "caption": "The errors have the same spread everywhere. Why? Predicting salaries, big salaries often have big errors. Then the standard errors are wrong.",
-     "pause": 0.22
+     "text": "Think about it. For freshers, your guesses are off by maybe fifty thousand. For seniors, off by ten lakh. The errors fan out like a funnel, and your standard errors start lying.",
+     "caption": "Think about it. For freshers, your guesses are off by maybe 50 thousand. For seniors, off by 10 lakh. The errors fan out like a funnel, and your standard errors start lying.",
+     "pause": 0.25
     },
     {
-     "text": "How to check: the residual plot again. A funnel shape is the warning sign. Or run the Breusch Pagan test. Fix: log Y, or weighted least squares.",
-     "caption": "How to check: the residual plot again. A funnel shape is the warning sign. Or run the Breusch Pagan test. Fix: log Y, or weighted least squares.",
-     "pause": 0.22
+     "text": "Spot the funnel in the residual plot, or run the Breusch Pagan test. Fix it by predicting log of salary instead.",
+     "caption": "Spot the funnel in the residual plot, or run the Breusch-Pagan test. Fix it by predicting log of salary instead.",
+     "pause": 0.25
     }
    ]
   },
   {
    "id": "s7",
-   "title": "5 No multicollinearity",
-   "lead": 0.25,
-   "hold": 0.3,
+   "title": "+ No multicollinearity",
+   "lead": 0.3,
+   "hold": 0.35,
    "segments": [
     {
-     "text": "Assumption five: no multicollinearity.",
-     "caption": "Assumption 5: no multicollinearity.",
-     "pause": 0.22
+     "text": "And the plus one: no multicollinearity.",
+     "caption": "And the plus one: no multicollinearity.",
+     "pause": 0.25
     },
     {
-     "text": "The inputs shouldn't copy each other, like area in square feet and area in square metres. Why? The model can't tell which one matters, so the coefficients swing wildly.",
-     "caption": "The inputs shouldn't copy each other, like area in square feet and area in square metres. Why? The model can't tell which one matters, so the coefficients swing wildly.",
-     "pause": 0.22
+     "text": "Suppose you use both years of experience and months of experience. Same information, twice. The model can't decide who gets the credit, so the coefficients go crazy.",
+     "caption": "Suppose you use both years of experience and months of experience. Same information, twice. The model can't decide who gets the credit, so the coefficients go crazy.",
+     "pause": 0.25
     },
     {
-     "text": "How to check: the variance inflation factor, V I F. Above five to ten is a red flag. Fix: drop one, or combine them.",
-     "caption": "How to check: the variance inflation factor, VIF. Above 5 to 10 is a red flag. Fix: drop one, or combine them.",
-     "pause": 0.22
+     "text": "Check the V I F score. Above ten? Drop one of them.",
+     "caption": "Check the VIF score. Above 10? Drop one of them.",
+     "pause": 0.25
     }
    ]
   },
   {
    "id": "s8",
    "title": "The perfect answer",
-   "lead": 0.25,
-   "hold": 0.3,
+   "lead": 0.3,
+   "hold": 0.35,
    "segments": [
     {
-     "text": "So here's the perfect answer. LINE, plus no multicollinearity.",
-     "caption": "So here's the perfect answer. LINE, plus no multicollinearity.",
-     "pause": 0.22
+     "text": "So in the interview, say this.",
+     "caption": "So in the interview, say this.",
+     "pause": 0.25
     },
     {
-     "text": "Linearity: residual plot. Independence: Durbin Watson. Normality: Q Q plot. Equal variance: the funnel check. Multicollinearity: V I F.",
-     "caption": "Linearity: residual plot. Independence: Durbin-Watson. Normality: Q-Q plot. Equal variance: the funnel check. Multicollinearity: VIF.",
-     "pause": 0.22
+     "text": "Linearity, independence, normality of errors, equal variance, and no multicollinearity. Then add how you'd check each one.",
+     "caption": "Linearity, independence, normality of errors, equal variance, and no multicollinearity. Then add how you'd check each one.",
+     "pause": 0.25
     },
     {
-     "text": "Save this for your next interview.",
-     "caption": "Save this for your next interview.",
-     "pause": 0.22
+     "text": "That's what separates you from everyone else. Save this.",
+     "caption": "That's what separates you from everyone else. Save this.",
+     "pause": 0.25
     }
    ]
   },
   {
    "id": "s9",
    "title": "Quiz + CTA",
-   "lead": 0.25,
+   "lead": 0.3,
    "hold": 0.6,
    "segments": [
     {
-     "text": "Quick question! Your residual plot looks like a funnel, getting wider and wider. Which assumption is broken? Vote in the caption poll!",
-     "caption": "Quick question! Your residual plot looks like a funnel, getting wider and wider. Which assumption is broken? Vote in the caption poll!",
-     "pause": 0.22
+     "text": "Quick question! Your errors spread wider as salary goes up, like a funnel. Which assumption broke? Vote in the caption poll!",
+     "caption": "Quick question! Your errors spread wider as salary goes up, like a funnel. Which assumption broke? Vote in the caption poll!",
+     "pause": 0.25
     },
     {
      "text": "Follow for data science made simple!",
      "caption": "Follow for data science made simple!",
-     "pause": 0.22
+     "pause": 0.25
     }
    ]
   }

@@ -4,7 +4,7 @@
 
 ML Interview Question #2: What are the assumptions of linear regression? 📈
 
-Most people say "the data must be normal." ❌ Wrong. It's the ERRORS (residuals), not the data.
+Most people say "the data should be normal." ❌ Wrong. It's the ERRORS (residuals), not the data.
 
 Remember LINE + 1, with why it matters and how to check each:
 
@@ -18,7 +18,7 @@ Remember LINE + 1, with why it matters and how to check each:
 
 ## Poll (add the Instagram poll sticker)
 
-Your residual plot looks like a funnel, getting wider and wider. Which assumption is broken?
+Your errors spread wider as salary goes up, like a funnel. Which assumption broke?
 A) Linearity  B) Independence  C) Equal variance  D) Normality
 
 ## Pinned comment

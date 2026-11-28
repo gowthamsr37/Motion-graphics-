@@ -41,28 +41,30 @@ const useHits = (): Hit[] => {
   { // S1 hook
     const s = T("s1"), h = at("s1");
     h(2, "impact.wav", 0.3);
-    h(s.cueS(1, "Wrong.") - 3, "stamp.wav", 0.42);
-    h(s.cueS(1, "errors,") - 4, "pop.wav", 0.24);
-    ["5", "matters,", "check"].forEach((w) => h(s.cueS(2, w) - 4, "tap.wav", 0.2));
+    h(s.cueS(1, "mistake.") - 3, "stamp.wav", 0.42);
+    h(s.cueS(1, "errors.") - 4, "pop.wav", 0.24);
+    ["five,", "check"].forEach((w) => h(s.cueS(2, w) - 4, "tap.wav", 0.2));
     h(s.cueS(2, "Save") - 4, "sparkle.wav", 0.2);
   }
   { // S2 residuals + LINE
     const s = T("s2"), h = at("s2");
-    for (let i = 0; i < 12; i += 3) h(s.cueS(0, "gap") + i * 2, "tap.wav", 0.12);
+    h(s.cueS(0, "Riya,") - 4, "pop.wav", 0.22);
+    h(s.cueS(0, "gap") - 4, "sparkle.wav", 0.18);
+    for (let i = 0; i < 10; i += 3) h(s.cueS(0, "residual.") + i * 2, "tap.wav", 0.12);
     for (let i = 0; i < 4; i++) h(s.cueS(1, "LINE,") + 4 + i * 6, `step${(i % 3) + 1}.wav`, 0.2);
-    h(s.cueS(1, "more.") - 4, "pop.wav", 0.24);
+    h(s.cueS(1, "one.") - 4, "pop.wav", 0.24);
   }
   (["s3", "s4", "s5", "s6", "s7"] as SceneId[]).forEach((id, k) => {
     const s = T(id), h = at(id);
     h(2, "stamp.wav", 0.22);
-    h(s.cueS(1, "Why?") - 4, "pop.wav", 0.2);
-    h(s.cueS(2, "check:") - 4, "whoosh.wav", 0.16);
-    h(s.cueS(2, ["U", "Close", "curve", "funnel", "Above"][k]) - 4, "glitch.wav", 0.14);
-    h(s.cueS(2, "Fix:") - 4, "sparkle.wav", 0.16);
+    h(s.sent(1).from + 2, "pop.wav", 0.2);
+    h(s.cueS(2, ["plot", "check", "Check", "Spot", "Check"][k]) - 4, "whoosh.wav", 0.16);
+    h(s.cueS(2, ["smile", "Around", "curve", "funnel", "Above"][k]) - 4, "glitch.wav", 0.14);
+    h(s.cueS(2, ["Add", "add", "log", "Fix", "Drop"][k]) - 4, "sparkle.wav", 0.16);
   });
   { // S8 answer
     const s = T("s8"), h = at("s8");
-    ["Linearity:", "Independence:", "Normality:", "Equal", "Multicollinearity:"].forEach((w) => h(s.cueS(1, w) - 2, "tap.wav", 0.22));
+    ["Linearity,", "independence,", "normality", "equal", "multicollinearity."].forEach((w) => h(s.cueS(1, w) - 2, "tap.wav", 0.22));
     h(s.cueS(2, "Save") - 4, "sparkle.wav", 0.2);
   }
   { // S9 quiz + end card
