@@ -81,7 +81,7 @@ export const S2: React.FC = () => {
       </Pop>
       <div style={{ position: "absolute", left: 0, right: 0, top: 360, display: "flex", justifyContent: "center", gap: 30 }}>
         {votes.map((v, i) => {
-          const vo = ease(frame, [s.cueS(0, "votes,") + i * 3, s.cueS(0, "votes,") + i * 3 + 6], [0, 1]);
+          const vo = ease(frame, [s.cueS(0, "vote,") + i * 3, s.cueS(0, "vote,") + i * 3 + 6], [0, 1]);
           const lab = same ? "NO" : v;
           const col = same ? C.red : v === "YES" ? C.green : C.orange;
           return (
@@ -97,10 +97,10 @@ export const S2: React.FC = () => {
       </Pop>
       <Pop x={540} y={760} at={SAME - 2}>
         <Panel w={960} h={170} color={C.red}>
-          <Txt size={40}>same data → <span style={{ color: C.red }}>the same mistake</span>, 5 times</Txt>
+          <Txt size={40}>same data → <span style={{ color: C.red }}>the same mistake</span> → voting can't help</Txt>
         </Panel>
       </Pop>
-      <Pop x={540} y={960} at={s.cueS(1, "different,") - 4}>
+      <Pop x={540} y={960} at={s.cueS(2, "different,") - 4}>
         <Pill color={C.yellow} size={42} solid>SO: MAKE THE TREES DIFFERENT</Pill>
       </Pop>
     </AbsoluteFill>
@@ -112,9 +112,9 @@ const BAGS = [[1, 3, 3, 5, 6, 6, 7, 8], [1, 2, 2, 4, 4, 5, 7, 7], [2, 3, 4, 5, 5
 export const S3: React.FC = () => {
   const frame = useCurrentFrame();
   const s = useScene("s3");
-  const DRAW = s.cueS(1, "sample");
-  const DUP = s.cueS(1, "twice,");
-  const MISS = s.cueS(1, "all.");
+  const STARTS = [s.cueS(1, "pick"), s.cueS(2, "different"), s.cueS(2, "another")];
+  const DUP = s.cueS(2, "twice,");
+  const MISS = s.cueS(2, "all.");
   return (
     <AbsoluteFill>
       <Pop x={540} y={230} at={0}>
@@ -129,17 +129,17 @@ export const S3: React.FC = () => {
       {BAGS.map((bag, b) => {
         const missing = [1, 2, 3, 4, 5, 6, 7, 8].filter((n) => !bag.includes(n));
         return (
-          <Pop key={b} x={540} y={540 + b * 200} at={DRAW - 6 + b * 8}>
+          <Pop key={b} x={540} y={540 + b * 200} at={STARTS[b] - 6}>
             <Panel w={1000} h={170} color={C.green} style={{ flexDirection: "row", gap: 16, justifyContent: "flex-start", padding: "0 24px" }}>
               <TreeIcon s={0.9} />
               <div style={{ display: "flex", gap: 8 }}>
                 {bag.map((n, i) => {
-                  const p = ease(frame, [DRAW + b * 8 + i * 2, DRAW + b * 8 + i * 2 + 4], [0, 1]);
-                  const dup = frame >= DUP - 2 && bag.filter((x) => x === n).length > 1;
+                  const p = ease(frame, [STARTS[b] + i * 4, STARTS[b] + i * 4 + 5], [0, 1]);
+                  const dup = frame >= Math.max(DUP - 2, STARTS[b] + 34) && bag.filter((x) => x === n).length > 1;
                   return <div key={i} style={{ opacity: p, transform: `translateY(${(1 - p) * -20}px)` }}><RowChip n={n} dup={dup} size={60} /></div>;
                 })}
               </div>
-              <div style={{ opacity: ease(frame, [MISS - 4, MISS + 4], [0, 1]), display: "flex", alignItems: "center", gap: 6 }}>
+              <div style={{ opacity: ease(frame, [Math.max(MISS - 4, STARTS[b] + 34), Math.max(MISS + 4, STARTS[b] + 42)], [0, 1]), display: "flex", alignItems: "center", gap: 6 }}>
                 <Txt size={22} font="body" color={C.dim}>never saw</Txt>
                 {missing.map((n) => <RowChip key={n} n={n} dim size={40} />)}
               </div>
@@ -147,10 +147,13 @@ export const S3: React.FC = () => {
           </Pop>
         );
       })}
-      <Pop x={540} y={1150} at={s.cueS(1, "bootstrapping,") - 4}>
+      <Pop x={540} y={425} at={s.cueS(1, "back,") - 4} out={STARTS[1] - 10}>
+        <Pill color={C.yellow} size={28}>↩ put it back: it can be picked again</Pill>
+      </Pop>
+      <Pop x={540} y={1150} at={s.cueS(3, "bootstrapping.") - 4}>
         <div style={{ display: "flex", alignItems: "center", gap: 14, padding: "10px 26px", borderRadius: 999, background: alpha(C.cyan, 0.16), border: `3px solid ${C.cyan}` }}>
           <span style={{ fontFamily: theme.fonts.body, fontWeight: 800, fontSize: 22, letterSpacing: "0.16em", color: C.dim }}>THE TERM</span>
-          <span style={{ fontFamily: theme.fonts.display, fontWeight: 800, fontSize: 38, color: C.text, whiteSpace: "nowrap" }}>BOOTSTRAPPING (BAGGING)</span>
+          <span style={{ fontFamily: theme.fonts.display, fontWeight: 800, fontSize: 38, color: C.text, whiteSpace: "nowrap" }}>BOOTSTRAPPING{frame >= s.cueS(3, "bagging.") - 4 ? " → BAGGING" : ""}</span>
         </div>
       </Pop>
     </AbsoluteFill>
@@ -165,7 +168,7 @@ export const S4: React.FC = () => {
       <Pop x={540} y={240} at={0}>
         <Pill color={C.yellow} size={34}>BONUS POINT IN THE INTERVIEW</Pill>
       </Pop>
-      <Pop x={540} y={500} at={s.cueS(0, "never") - 4}>
+      <Pop x={540} y={500} at={s.cueS(1, "never") - 4}>
         <Panel w={980} h={300} color={C.green} style={{ flexDirection: "row", gap: 30 }}>
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 8 }}>
             <TreeIcon s={1.2} />
@@ -181,17 +184,17 @@ export const S4: React.FC = () => {
           </div>
         </Panel>
       </Pop>
-      <Pop x={540} y={760} at={s.cueS(0, "third,") - 4}>
+      <Pop x={540} y={760} at={s.cueS(1, "third") - 4}>
         <Txt size={44}>about <span style={{ color: C.yellow }}>1 in 3 rows</span> are left out (≈ 37%)</Txt>
       </Pop>
-      <Pop x={540} y={920} at={s.sent(1).from - 4}>
+      <Pop x={540} y={920} at={s.cueS(2, "called") - 4}>
         <div style={{ display: "flex", alignItems: "center", gap: 14, padding: "10px 26px", borderRadius: 999, background: alpha(C.yellow, 0.16), border: `3px solid ${C.yellow}` }}>
           <span style={{ fontFamily: theme.fonts.body, fontWeight: 800, fontSize: 22, letterSpacing: "0.16em", color: C.dim }}>THE TERM</span>
           <span style={{ fontFamily: theme.fonts.display, fontWeight: 800, fontSize: 38, color: C.text, whiteSpace: "nowrap" }}>OUT-OF-BAG (OOB) SCORE</span>
         </div>
       </Pop>
-      <Pop x={540} y={1050} at={s.cueS(1, "separate") - 4}>
-        <Txt size={38} font="body">no separate validation set needed</Txt>
+      <Pop x={540} y={1050} at={s.cueS(2, "separate") - 4}>
+        <Txt size={38} font="body">left <span style={{ color: C.yellow }}>out of the bag</span> → a free validation score</Txt>
       </Pop>
     </AbsoluteFill>
   );
@@ -204,8 +207,9 @@ export const S5: React.FC = () => {
   const frame = useCurrentFrame();
   const s = useScene("s5");
   const SPLIT = s.cueS(1, "split,");
-  const k = frame < SPLIT - 2 ? -1 : Math.floor((frame - SPLIT + 2) / 40) % SETS.length;
-  const STRONG = s.sent(2).from;
+  const NEXT = s.cueS(2, "next");
+  const STRONG = s.sent(3).from;
+  const k = frame < SPLIT - 2 ? -1 : frame < NEXT - 2 ? 0 : frame < STRONG ? 1 : 2 + (Math.floor((frame - STRONG) / 45) % 2);
   return (
     <AbsoluteFill>
       <Pop x={540} y={230} at={0}>
@@ -234,54 +238,58 @@ export const S5: React.FC = () => {
           <Txt size={72} font="mono" color={C.yellow} glow>√9 = 3</Txt>
         </Panel>
       </Pop>
-      <Pop x={540} y={1100} at={STRONG + 10}>
-        <Pill color={C.yellow} size={34}>★ the strongest column can't dominate every tree</Pill>
+      <Pop x={540} y={1100} at={s.cueS(3, "explore") - 4}>
+        <Pill color={C.yellow} size={34}>★ the strongest column can't take over every tree</Pill>
       </Pop>
     </AbsoluteFill>
   );
 };
 
-// SCENE 6 — THE JAR: one guess is far off; 100 guesses scatter; their average lands close to the truth
-const GUESS = (() => { let a = 99; const r = () => { a = (a * 16807) % 2147483647; return a / 2147483647; }; return Array.from({ length: 40 }, () => 500 + (r() + r() + r() - 1.5) * 420); })();
+// SCENE 6 — THE CLASS TEST: 5 students × 10 questions, each wrong on different questions (8/10 each); the majority answer
+// per question gets 10/10 → different mistakes cancel out, like different trees.
+const WRONG = [[1, 6], [3, 8], [0, 5], [2, 9], [4, 7]];
 export const S6: React.FC = () => {
   const frame = useCurrentFrame();
   const s = useScene("s6");
-  const ONE = s.cueS(1, "One");
-  const AVG = s.cueS(1, "average");
-  const X = (v: number) => 90 + ((v - 150) / 700) * 820;
-  const avg = GUESS.reduce((a, b) => a + b, 0) / GUESS.length;
+  const MIS = s.sent(1).from;
+  const MAJ = s.cueS(2, "majority");
+  const cell = 68;
   return (
     <AbsoluteFill>
       <Pop x={540} y={250} at={0}>
-        <Txt size={54}>guess the <span style={{ color: C.orange }}>sweets in the jar</span></Txt>
+        <Txt size={46}>5 students · <span style={{ color: C.orange }}>the same 10-question test</span></Txt>
       </Pop>
-      <Pop x={540} y={500} at={4}>
-        <svg width={240} height={300} viewBox="0 0 240 300">
-          <rect x={70} y={10} width={100} height={30} rx={8} fill="#9CA3AF" />
-          <path d="M40 50 H200 Q220 50 220 80 V270 Q220 290 200 290 H40 Q20 290 20 270 V80 Q20 50 40 50 Z" fill="rgba(255,255,255,0.08)" stroke={alpha(C.text, 0.6)} strokeWidth={5} />
-          {Array.from({ length: 60 }, (_, i) => <circle key={i} cx={40 + (i % 9) * 20 + ((i / 9) % 2) * 6} cy={275 - Math.floor(i / 9) * 22} r={9} fill={ROWC[i % 8]} />)}
-        </svg>
-      </Pop>
-      <Pop x={540} y={890} at={ONE - 6}>
-        <Panel w={1000} h={300} color={C.orange}>
-          <svg width={940} height={220} viewBox="0 0 1000 220">
-            <line x1={90} y1={120} x2={910} y2={120} stroke={alpha(C.text, 0.5)} strokeWidth={3} />
-            {[200, 350, 500, 650, 800].map((v) => <text key={v} x={X(v)} y={170} textAnchor="middle" fontFamily={theme.fonts.body} fontWeight={700} fontSize={26} fill={C.dim}>{v}</text>)}
-            {GUESS.map((g, i) => {
-              const at = i === 0 ? ONE : AVG - 30 + i;
-              return <circle key={i} cx={X(i === 0 ? 260 : g)} cy={120} r={i === 0 ? 14 : 9} fill={i === 0 ? C.red : C.cyan} opacity={ease(frame, [at - 2, at + 3], [0, 1]) * (i === 0 ? 1 : 0.8)} />;
+      <Pop x={540} y={720} at={s.cueS(0, "students") - 4}>
+        <Panel w={1010} h={720} color={C.orange} style={{ gap: 8 }}>
+          <div style={{ display: "flex", gap: 6, marginLeft: 150 }}>
+            {Array.from({ length: 10 }, (_, q) => <div key={q} style={{ width: cell, textAlign: "center", fontFamily: theme.fonts.body, fontWeight: 800, fontSize: 22, color: C.dim }}>Q{q + 1}</div>)}
+          </div>
+          {WRONG.map((w, st) => {
+            const rowAt = s.cueS(0, "students") + st * 6;
+            return (
+              <div key={st} style={{ display: "flex", alignItems: "center", gap: 6, opacity: ease(frame, [rowAt, rowAt + 6], [0, 1]) }}>
+                <div style={{ width: 144, fontFamily: theme.fonts.display, fontWeight: 800, fontSize: 28, color: C.text }}>student {st + 1}</div>
+                {Array.from({ length: 10 }, (_, q) => {
+                  const bad = w.includes(q);
+                  const show = !bad || frame >= MIS + st * 8;
+                  return <div key={q} style={{ width: cell, height: 62, borderRadius: 10, background: bad && show ? alpha(C.red, 0.3) : alpha(C.green, 0.18), border: `3px solid ${bad && show ? C.red : alpha(C.green, 0.6)}`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: theme.fonts.display, fontWeight: 800, fontSize: 32, color: bad && show ? C.red : C.green }}>{bad && show ? "✗" : "✓"}</div>;
+                })}
+                <div style={{ width: 70, marginLeft: 8, fontFamily: theme.fonts.display, fontWeight: 800, fontSize: 26, color: C.dim, opacity: ease(frame, [MIS + 40, MIS + 50], [0, 1]) }}>8/10</div>
+              </div>
+            );
+          })}
+          <div style={{ width: 900, height: 3, background: alpha(C.yellow, 0.6), margin: "6px 0", opacity: ease(frame, [MAJ - 4, MAJ + 4], [0, 1]) }} />
+          <div style={{ display: "flex", alignItems: "center", gap: 6, opacity: ease(frame, [MAJ - 4, MAJ + 4], [0, 1]) }}>
+            <div style={{ width: 144, fontFamily: theme.fonts.display, fontWeight: 800, fontSize: 25, color: C.yellow }}>MAJORITY</div>
+            {Array.from({ length: 10 }, (_, q) => {
+              const p = ease(frame, [MAJ + q * 3, MAJ + q * 3 + 5], [0, 1]);
+              return <div key={q} style={{ width: cell, height: 62, borderRadius: 10, background: C.green, opacity: p, transform: `scale(${0.6 + 0.4 * p})`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: theme.fonts.display, fontWeight: 800, fontSize: 32, color: C.ink }}>✓</div>;
             })}
-            <g opacity={ease(frame, [ONE, ONE + 6], [0, 1])}>
-              <text x={X(260)} y={80} textAnchor="middle" fontFamily={theme.fonts.display} fontWeight={800} fontSize={28} fill={C.red}>one guess: 260</text>
-            </g>
-            <g opacity={ease(frame, [AVG + 14, AVG + 22], [0, 1])}>
-              <line x1={X(avg)} y1={40} x2={X(avg)} y2={140} stroke={C.yellow} strokeWidth={6} />
-              <text x={X(avg)} y={30} textAnchor="middle" fontFamily={theme.fonts.display} fontWeight={800} fontSize={30} fill={C.yellow}>average: {Math.round(avg)} · truth: 500</text>
-            </g>
-          </svg>
+            <div style={{ width: 70, marginLeft: 8, fontFamily: theme.fonts.display, fontWeight: 800, fontSize: 26, color: C.yellow, opacity: ease(frame, [MAJ + 34, MAJ + 42], [0, 1]) }}>10/10</div>
+          </div>
         </Panel>
       </Pop>
-      <Pop x={540} y={1110} at={s.cueS(1, "cancel") - 4}>
+      <Pop x={540} y={1150} at={s.cueS(2, "cancel") - 4}>
         <Pill color={C.green} size={36}>different mistakes cancel out = different trees</Pill>
       </Pop>
     </AbsoluteFill>
@@ -313,7 +321,7 @@ export const S7: React.FC = () => {
         </Pop>
       ))}
       <Pop x={540} y={930} at={s.cueS(1, "Together,") - 4}>
-        <Txt size={42}>→ different trees → <span style={{ color: C.green }}>errors cancel out</span></Txt>
+        <Txt size={42}>→ different trees → <span style={{ color: C.green }}>mistakes cancel out</span></Txt>
       </Pop>
       <div style={{ position: "absolute", left: 0, right: 0, top: 1040, display: "flex", justifyContent: "center", opacity: ease(frame, [s.cueS(2, "Save") - 4, s.cueS(2, "Save") + 4], [0, 1]) }}>
         <Pill color={C.green} size={36}>

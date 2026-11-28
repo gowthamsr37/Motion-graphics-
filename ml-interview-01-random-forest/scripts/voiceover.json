@@ -7,158 +7,188 @@
    "id": "s1",
    "title": "Hook (frame 0)",
    "lead": 0.15,
-   "hold": 0.3,
+   "hold": 0.5,
    "segments": [
     {
      "text": "Interview question: what is random in random forest?",
      "caption": "Interview question: what is random in random forest?",
-     "pause": 0.22
+     "pause": 0.45
     },
     {
      "text": "Most people say: the trees are random. Wrong.",
      "caption": "Most people say: the trees are random. Wrong.",
-     "pause": 0.22
+     "pause": 0.45
     },
     {
      "text": "There are exactly two random things, and most candidates miss the second one. Save this.",
      "caption": "There are exactly 2 random things, and most candidates miss the second one. Save this.",
-     "pause": 0.22
+     "pause": 0.45
     }
    ]
   },
   {
    "id": "s2",
    "title": "What a random forest is",
-   "lead": 0.25,
-   "hold": 0.3,
+   "lead": 0.4,
+   "hold": 0.5,
    "segments": [
     {
-     "text": "First, a random forest is hundreds of decision trees. Each one votes, and the majority wins.",
-     "caption": "First, a random forest is hundreds of decision trees. Each one votes, and the majority wins.",
-     "pause": 0.22
+     "text": "First, what is a random forest? It's a group of decision trees. Each tree makes a prediction, they all vote, and the majority wins.",
+     "caption": "First, what is a random forest? It's a group of decision trees. Each tree makes a prediction, they all vote, and the majority wins.",
+     "pause": 0.45
     },
     {
-     "text": "But if every tree saw the same data, they'd all make the same mistakes. So we make them different, with two kinds of randomness.",
-     "caption": "But if every tree saw the same data, they'd all make the same mistakes. So we make them different, with 2 kinds of randomness.",
-     "pause": 0.22
+     "text": "But here's the problem. If every tree saw the exact same data, they would all make the exact same mistakes. Voting wouldn't help at all.",
+     "caption": "But here's the problem. If every tree saw the exact same data, they would all make the exact same mistakes. Voting wouldn't help at all.",
+     "pause": 0.45
+    },
+    {
+     "text": "So we make the trees different, on purpose, with two kinds of randomness.",
+     "caption": "So we make the trees different, on purpose, with 2 kinds of randomness.",
+     "pause": 0.45
     }
    ]
   },
   {
    "id": "s3",
    "title": "Random #1: rows (bootstrapping)",
-   "lead": 0.25,
-   "hold": 0.3,
+   "lead": 0.4,
+   "hold": 0.5,
    "segments": [
     {
      "text": "Random thing number one: random rows.",
      "caption": "Random thing number 1: random rows.",
-     "pause": 0.22
+     "pause": 0.45
     },
     {
-     "text": "Each tree gets its own sample of the data, drawn with replacement. Some rows appear twice, some don't appear at all. This is called bootstrapping, or bagging.",
-     "caption": "Each tree gets its own sample of the data, drawn with replacement. Some rows appear twice, some don't appear at all. This is called bootstrapping, or bagging.",
-     "pause": 0.22
+     "text": "Say our data has eight rows. To train tree one, we pick eight rows at random, with replacement. That means after we pick a row, we put it back, so it can be picked again.",
+     "caption": "Say our data has 8 rows. To train tree 1, we pick 8 rows at random, with replacement. That means after we pick a row, we put it back, so it can be picked again.",
+     "pause": 0.45
+    },
+    {
+     "text": "So row three might appear twice, and row two might not appear at all. Tree two gets a different random pick. And tree three gets another one.",
+     "caption": "So row 3 might appear twice, and row 2 might not appear at all. Tree 2 gets a different random pick. And tree 3 gets another one.",
+     "pause": 0.45
+    },
+    {
+     "text": "This sampling is called bootstrapping. And training many trees this way is called bagging.",
+     "caption": "This sampling is called bootstrapping. And training many trees this way is called bagging.",
+     "pause": 0.45
     }
    ]
   },
   {
    "id": "s4",
    "title": "Bonus: out-of-bag score",
-   "lead": 0.25,
-   "hold": 0.3,
+   "lead": 0.4,
+   "hold": 0.5,
    "segments": [
     {
-     "text": "Bonus point in the interview: the rows a tree never saw, about one third, become a free test set.",
-     "caption": "Bonus point in the interview: the rows a tree never saw, about one third, become a free test set.",
-     "pause": 0.22
+     "text": "Now here's a bonus point that impresses interviewers.",
+     "caption": "Now here's a bonus point that impresses interviewers.",
+     "pause": 0.45
     },
     {
-     "text": "That's called the out of bag score. No separate validation set needed.",
-     "caption": "That's called the out of bag score. No separate validation set needed.",
-     "pause": 0.22
+     "text": "Look at tree one. It never saw rows two and four. On average, about one third of the rows are left out like this. So we can test each tree on the rows it never saw, for free.",
+     "caption": "Look at tree 1. It never saw rows 2 and 4. On average, about one third of the rows are left out like this. So we can test each tree on the rows it never saw, for free.",
+     "pause": 0.45
+    },
+    {
+     "text": "This is called the out, of, bag score. Out of bag, because these rows were left out of the tree's bag. You get a validation score, without keeping a separate test set.",
+     "caption": "This is called the out-of-bag score. Out of bag, because these rows were left out of the tree's bag. You get a validation score, without keeping a separate test set.",
+     "pause": 0.45
     }
    ]
   },
   {
    "id": "s5",
    "title": "Random #2: features at each split",
-   "lead": 0.25,
-   "hold": 0.3,
+   "lead": 0.4,
+   "hold": 0.5,
    "segments": [
     {
      "text": "Random thing number two: random features.",
      "caption": "Random thing number 2: random features.",
-     "pause": 0.22
+     "pause": 0.45
     },
     {
-     "text": "At every split, a tree may only look at a random handful of columns. For classification, usually the square root of the total. With nine columns, that's just three.",
-     "caption": "At every split, a tree may only look at a random handful of columns. For classification, usually the square root of the total. With 9 columns, that's just 3.",
-     "pause": 0.22
+     "text": "Our data has nine columns. But at every split, the tree may only look at a small random group of them. For classification, the usual number is the square root of the total. The square root of nine is three.",
+     "caption": "Our data has 9 columns. But at every split, the tree may only look at a small random group of them. For classification, the usual number is the square root of the total. The square root of 9 is 3.",
+     "pause": 0.45
     },
     {
-     "text": "So one super strong column can't dominate every single tree.",
-     "caption": "So one super strong column can't dominate every single tree.",
-     "pause": 0.22
+     "text": "So at this split, the tree can only choose from these three. At the next split, it gets a different three.",
+     "caption": "So at this split, the tree can only choose from these 3. At the next split, it gets a different 3.",
+     "pause": 0.45
+    },
+    {
+     "text": "Why? Imagine credit score is a super strong column. Without this rule, every tree would split on it first, and all the trees would look the same. Random features force each tree to explore other columns too.",
+     "caption": "Why? Imagine credit score is a super strong column. Without this rule, every tree would split on it first, and all the trees would look the same. Random features force each tree to explore other columns too.",
+     "pause": 0.45
     }
    ]
   },
   {
    "id": "s6",
-   "title": "Why it works: the jar of sweets",
-   "lead": 0.25,
-   "hold": 0.3,
+   "title": "Why it works: the class test",
+   "lead": 0.4,
+   "hold": 0.5,
    "segments": [
     {
-     "text": "Why does this work? Think of guessing the sweets in a jar.",
-     "caption": "Why does this work? Think of guessing the sweets in a jar.",
-     "pause": 0.22
+     "text": "Why does this make the forest so accurate? Think of five students taking the same ten question test.",
+     "caption": "Why does this make the forest so accurate? Think of 5 students taking the same 10 question test.",
+     "pause": 0.45
     },
     {
-     "text": "One person is often way off. But the average of a hundred independent guesses lands surprisingly close. Different mistakes cancel out. That's exactly what different trees do.",
-     "caption": "One person is often way off. But the average of 100 independent guesses lands surprisingly close. Different mistakes cancel out. That's exactly what different trees do.",
-     "pause": 0.22
+     "text": "Each student makes a few mistakes, but on different questions.",
+     "caption": "Each student makes a few mistakes, but on different questions.",
+     "pause": 0.45
+    },
+    {
+     "text": "Now, for every question, take the majority answer. The mistakes cancel out, and the majority gets every question right. That's exactly what a forest of different trees does.",
+     "caption": "Now, for every question, take the majority answer. The mistakes cancel out, and the majority gets every question right. That's exactly what a forest of different trees does.",
+     "pause": 0.45
     }
    ]
   },
   {
    "id": "s7",
    "title": "The perfect interview answer",
-   "lead": 0.25,
-   "hold": 0.3,
+   "lead": 0.4,
+   "hold": 0.5,
    "segments": [
     {
      "text": "So here's the perfect interview answer.",
      "caption": "So here's the perfect interview answer.",
-     "pause": 0.22
+     "pause": 0.45
     },
     {
-     "text": "One: random rows for each tree, through bootstrapping. Two: random features at each split. Together, they make the trees different, so their errors cancel out.",
-     "caption": "1: random rows for each tree, through bootstrapping. 2: random features at each split. Together, they make the trees different, so their errors cancel out.",
-     "pause": 0.22
+     "text": "One: random rows for each tree, through bootstrapping. Two: random features at each split. Together, they make the trees different, so their mistakes cancel out when they vote.",
+     "caption": "1: random rows for each tree, through bootstrapping. 2: random features at each split. Together, they make the trees different, so their mistakes cancel out when they vote.",
+     "pause": 0.45
     },
     {
      "text": "Save this for your next interview.",
      "caption": "Save this for your next interview.",
-     "pause": 0.22
+     "pause": 0.45
     }
    ]
   },
   {
    "id": "s8",
    "title": "Quiz + CTA",
-   "lead": 0.25,
-   "hold": 0.6,
+   "lead": 0.4,
+   "hold": 0.7,
    "segments": [
     {
      "text": "Quick question! A random forest classifier has sixteen features. How many does each split usually look at? Vote in the caption poll!",
      "caption": "Quick question! A random forest classifier has 16 features. How many does each split usually look at? Vote in the caption poll!",
-     "pause": 0.22
+     "pause": 0.45
     },
     {
      "text": "Follow for data science made simple!",
      "caption": "Follow for data science made simple!",
-     "pause": 0.22
+     "pause": 0.45
     }
    ]
   }

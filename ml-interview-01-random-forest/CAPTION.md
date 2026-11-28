@@ -11,7 +11,7 @@ Most people say "the trees are random." ❌ Wrong. There are exactly 2 random th
 
 2️⃣ Random FEATURES: at every split, a tree only looks at a random subset of columns (√p for classification), so one strong column can't dominate every tree.
 
-🧠 Why it works: like guessing the sweets in a jar, many independent guesses average out close to the truth. Different trees → different mistakes → errors cancel.
+🧠 Why it works: 5 students take the same test, each gets 8/10 but wrong on DIFFERENT questions. Take the majority answer per question → 10/10. Different trees → different mistakes → they cancel out.
 
 💾 Save this for your next interview. One ML interview question at a time, follow @curious_datascientist so you don't miss the next.
 

@@ -47,32 +47,34 @@ const useHits = (): Hit[] => {
   }
   { // S2 forest
     const s = T("s2"), h = at("s2");
-    for (let i = 0; i < 5; i++) h(s.cueS(0, "votes,") + i * 3, "tap.wav", 0.16);
+    for (let i = 0; i < 5; i++) h(s.cueS(0, "vote,") + i * 3, "tap.wav", 0.16);
     h(s.cueS(1, "same") - 2, "glitch.wav", 0.18);
-    h(s.cueS(1, "different,") - 4, "pop.wav", 0.24);
+    h(s.cueS(2, "different,") - 4, "pop.wav", 0.24);
   }
   { // S3 rows
     const s = T("s3"), h = at("s3");
     h(2, "stamp.wav", 0.24);
-    for (let b = 0; b < 3; b++) for (let i = 0; i < 8; i += 2) h(s.cueS(1, "sample") + b * 8 + i * 2, "tap.wav", 0.1);
-    h(s.cueS(1, "twice,") - 2, "sparkle.wav", 0.16);
-    h(s.cueS(1, "bootstrapping,") - 4, "pop.wav", 0.22);
+    [s.cueS(1, "pick"), s.cueS(2, "different"), s.cueS(2, "another")].forEach((st) => { for (let i = 0; i < 8; i += 2) h(st + i * 4, "tap.wav", 0.1); });
+    h(s.cueS(1, "back,") - 4, "pop.wav", 0.16);
+    h(s.cueS(2, "twice,") - 2, "sparkle.wav", 0.16);
+    h(s.cueS(3, "bootstrapping.") - 4, "pop.wav", 0.22);
   }
   { // S4 OOB
     const s = T("s4"), h = at("s4");
-    h(s.cueS(0, "never") - 4, "whoosh.wav", 0.18);
-    h(s.sent(1).from - 4, "pop.wav", 0.22);
+    h(s.cueS(1, "never") - 4, "whoosh.wav", 0.18);
+    h(s.cueS(2, "called") - 4, "pop.wav", 0.22);
   }
   { // S5 features
     const s = T("s5"), h = at("s5");
     h(2, "stamp.wav", 0.24);
-    for (let k = 0; k < 4; k++) h(s.cueS(1, "split,") - 2 + k * 40, "tap.wav", 0.16);
+    h(s.cueS(1, "split,") - 2, "tap.wav", 0.18);
+    h(s.cueS(2, "next") - 2, "tap.wav", 0.18);
     h(s.cueS(1, "square") - 4, "pop.wav", 0.24);
   }
   { // S6 jar
     const s = T("s6"), h = at("s6");
-    h(s.cueS(1, "One") - 2, "pop.wav", 0.2);
-    h(s.cueS(1, "average") + 14, "sparkle.wav", 0.22);
+    for (let i = 0; i < 5; i++) h(s.sent(1).from + i * 8, "glitch.wav", 0.06);
+    h(s.cueS(2, "majority") - 2, "sparkle.wav", 0.22);
   }
   { // S7 answer
     const s = T("s7"), h = at("s7");
