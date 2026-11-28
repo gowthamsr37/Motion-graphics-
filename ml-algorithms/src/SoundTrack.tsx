@@ -48,23 +48,23 @@ const useHits = (): Hit[] => {
   }
   { // S2 three questions
     const s = T("s2"), h = at("s2");
-    ["1:", "2:", "3:"].forEach((w, i) => h(s.cueS(1, w) - 4, `step${i + 1}.wav`, 0.22));
+    ["1:", "2:", "both."].forEach((w, i) => h(s.cueS(1, w) - 4, `step${i + 1}.wav`, 0.22));
   }
-  (["s3", "s4", "s5", "s6", "s7", "s8", "s9", "s10", "s11", "s12", "s13", "s14"] as SceneId[]).forEach((id) => {
+  (["s3", "s4", "s5", "s6", "s7", "s8", "s9", "s10", "s11", "s12"] as SceneId[]).forEach((id) => {
     const s = T(id), h = at(id);
     h(2, "whoosh.wav", 0.16);
     h(s.sent(0).from - 2, "stamp.wav", 0.2);
     h(s.sent(1).from + 4, "pop.wav", 0.12);
   });
-  { // S15 which one
-    const s = T("s15"), h = at("s15");
-    ["number?", "category?", "Text?", "labels?", "columns?", "Images?"].forEach((t) => h(s.cueS(0, t) - 2, "tap.wav", 0.22));
+  { // S13 interview cheat sheet
+    const s = T("s13"), h = at("s13");
+    ["number?", "category?", "labels?"].forEach((t) => h(s.cueS(0, t) - 2, "tap.wav", 0.22));
     h(s.cueS(1, "Save") - 4, "sparkle.wav", 0.2);
   }
-  { // S16 quiz + end card
-    const s = T("s16"), h = at("s16");
+  { // S14 quiz + end card
+    const s = T("s14"), h = at("s14");
     h(s.sent(0).from - 6, "stamp.wav", 0.35);
-    for (let i = 0; i < 4; i++) h(s.cueS(0, "algorithm") + 4 + i * 4, "tap.wav", 0.18);
+    for (let i = 0; i < 4; i++) h(s.cueS(0, "both") + 4 + i * 4, "tap.wav", 0.18);
     h(s.cueS(0, "Vote") - 6, "pop.wav", 0.28);
     h(s.cueS(0, "Vote") + 6, "sparkle.wav", 0.18);
     const FOLW = s.cueS(1, "Follow"), SIMPLE = s.cueS(1, "simple!");

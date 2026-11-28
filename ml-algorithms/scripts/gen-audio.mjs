@@ -31,11 +31,11 @@ const cueS = (id, i, tok) => {
 const ev = {
   allData: 0.05, // the title card lands at frame 0
   sameType: sent("s1", 1),
-  quiz: sent("s16", 0), // the poll prompt
-  follow: sent("s16", 1),
+  quiz: sent("s14", 0), // the poll prompt
+  follow: sent("s14", 1),
   acc1: cueS("s1", 1, "guess."), // the hook lands
   acc2: sent("s2", 1), // the title
-  acc3: sent("s15", 1), // save this
+  acc3: sent("s13", 1), // save this
 };
 
 // ---------- dsp utils ----------
@@ -204,8 +204,8 @@ const sections = [
   // [from, to, style]
   [0, S("s2"), "drop"], // the title card: lifted chord from frame 0
   [S("s2"), S("s3"), "flow"],
-  [S("s3"), S("s15"), "grooveA"],
-  [S("s15"), ev.quiz, "build"], // the real checklist + save
+  [S("s3"), S("s13"), "grooveA"],
+  [S("s13"), ev.quiz, "build"], // the real checklist + save
   [ev.quiz, DUR - 0.6, "finale"], // your turn, teaser, CTA
 ];
 const styleAt = (t) => (sections.find(([a, b]) => t >= a && t < b) || [0, 0, "none"])[2];
@@ -279,7 +279,7 @@ lead(ML, MR, ev.acc3 - 0.1, note("A4"), note("C5"), 1.0, 0.4);
 // the rule: crash on entry
 crash(ML, MR, S("s3"), 0.7);
 crash(ML, MR, S("s11"), 0.5);
-crash(ML, MR, S("s13"), 0.5);
+crash(ML, MR, S("s6"), 0.5);
 // poll prompt: a bright stinger instead of the quiz countdown
 impact(ML, MR, ev.quiz - 0.05, 0.45);
 [0, 0.09, 0.18].forEach((d, i) => bell(ML, MR, ev.quiz + d, [note("C5"), note("F5"), note("A5")][i], 0.8, (i - 1) * 0.4, 1.4));

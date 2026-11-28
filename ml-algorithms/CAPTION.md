@@ -4,31 +4,26 @@
 
 "XGBoost, SVM, KNN, logistic regression… which one would you use, and why?" 🎯 The interview question most people answer by guessing.
 
-It comes down to 3 questions:
+It comes down to 2 questions:
 1️⃣ Do you have labels?
-2️⃣ Predicting a number, or a category?
-3️⃣ Images, audio or text?
+2️⃣ A number (regression) or a category (classification)?
 
-📌 What to say in the interview:
-🔢 A number → Linear Regression, then Gradient Boosting (XGBoost)
-✅ A category → Logistic Regression, then Random Forest
-✉️ Text → Naive Bayes
-🧩 No labels → K-Means
-📉 Too many columns → PCA
-🖼 Images → Neural Networks
-Plus Decision Tree (explainable), SVM (small data), KNN (simplest) and Reinforcement Learning (trial + reward).
+🔢 Regression only → Linear Regression
+✅ Classification only → Logistic Regression, Naive Bayes (text)
+🔁 BOTH regression + classification → Decision Tree, Random Forest, Gradient Boosting (XGBoost), KNN, SVM (SVR)
+🧩 No labels (clustering) → K-Means (you pick K), DBSCAN (any shape + finds noise)
 
 💾 Save this, and send it to a friend preparing for interviews.
 👉 Follow @curious_datascientist for data science made simple.
 
 ## Poll (add the Instagram poll sticker)
 
-Netflix groups viewers with similar taste, without any labels. Which algorithm fits best?
-A) Linear Regression  B) K-Means Clustering  C) Logistic Regression  D) Decision Tree
+Which of these can do BOTH regression and classification?
+A) Linear Regression  B) Logistic Regression  C) Random Forest  D) Naive Bayes
 
 ## Pinned comment
 
-✅ Answer: B) K-Means Clustering. No labels means unsupervised learning, and grouping similar viewers is clustering. Linear and logistic regression and decision trees all need labelled answers to learn from. Which algorithm should I explain in depth next? 👇
+✅ Answer: C) Random Forest. For classification its trees vote; for regression they average their numbers. Linear regression only predicts numbers, while logistic regression and naive Bayes only classify. Which algorithm should I explain in depth next? 👇
 
 ## Hashtags
 

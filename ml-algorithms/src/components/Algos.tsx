@@ -92,6 +92,7 @@ const Logi: React.FC<{ t: number; T: number[] }> = ({ t, T }) => {
 // 3 decision tree: questions branch on their words
 const Tree: React.FC<{ t: number; T: number[] }> = ({ t, T }) => {
   const o = [e(t, T[0] - 4, T[0] + 6), e(t, T[1] - 4, T[1] + 6), e(t, T[2] - 4, T[2] + 6)];
+  const reg = t >= T[3] - 2;
   const edge = (x1: number, y1: number, x2: number, y2: number, l: string, op: number) => (
     <g opacity={op}>
       <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={alpha(C.text, 0.6)} strokeWidth={4} />
@@ -106,9 +107,10 @@ const Tree: React.FC<{ t: number; T: number[] }> = ({ t, T }) => {
       {edge(250, 264, 380, 366, "yes", o[2])}
       <Box x={450} y={60} w={360} t="salary > 50,000?" c={C.cyan} o={o[0]} />
       <Box x={250} y={230} w={300} t="existing loans?" c={C.cyan} o={o[1]} />
-      <Box x={660} y={230} w={200} t="REJECT" c={C.red} o={o[1]} solid />
-      <Box x={130} y={400} w={210} t="APPROVE" c={C.green} o={o[2]} solid />
-      <Box x={390} y={400} w={200} t="REJECT" c={C.red} o={o[2]} solid />
+      <Box x={660} y={230} w={220} t={reg ? "Rs 0" : "REJECT"} c={reg ? C.yellow : C.red} o={o[1]} solid />
+      <Box x={130} y={400} w={220} t={reg ? "Rs 8 L" : "APPROVE"} c={reg ? C.yellow : C.green} o={o[2]} solid />
+      <Box x={390} y={400} w={220} t={reg ? "Rs 2 L" : "REJECT"} c={reg ? C.yellow : C.red} o={o[2]} solid />
+      <Label x={700} y={330} s={24} c={reg ? C.yellow : C.green} o={o[2]}>{reg ? "REGRESSION: a number" : "CLASSIFICATION: a class"}</Label>
     </g>
   );
 };
@@ -124,6 +126,8 @@ const TreeIcon: React.FC<{ x: number; y: number; s: number; c: string; o?: numbe
 // 4 random forest: 5 trees pop in, each votes, the majority wins
 const Forest: React.FC<{ t: number; T: number[] }> = ({ t, T }) => {
   const votes = [true, true, false, true, true];
+  const nums = ["52 L", "48 L", "55 L", "50 L", "50 L"];
+  const reg = t >= T[2] - 2;
   return (
     <g>
       {votes.map((v, i) => {
@@ -134,15 +138,15 @@ const Forest: React.FC<{ t: number; T: number[] }> = ({ t, T }) => {
           <g key={i}>
             <TreeIcon x={x} y={150} s={1.5} c={C.green} o={o} />
             <g opacity={vo}>
-              <rect x={x - 70} y={262} width={140} height={56} rx={14} fill={v ? alpha(C.red, 0.25) : alpha(C.green, 0.2)} stroke={v ? C.red : C.green} strokeWidth={3} />
-              <Label x={x} y={291} s={26}>{v ? "FRAUD" : "OK"}</Label>
+              <rect x={x - 70} y={262} width={140} height={56} rx={14} fill={reg ? alpha(C.yellow, 0.2) : v ? alpha(C.red, 0.25) : alpha(C.green, 0.2)} stroke={reg ? C.yellow : v ? C.red : C.green} strokeWidth={3} />
+              <Label x={x} y={291} s={26}>{reg ? nums[i] : v ? "FRAUD" : "OK"}</Label>
             </g>
           </g>
         );
       })}
       <g opacity={e(t, T[1] + 24, T[1] + 32)}>
-        <rect x={250} y={360} width={400} height={80} rx={20} fill={C.red} />
-        <Label x={450} y={401} s={38} c={C.ink}>FRAUD · 4 votes to 1</Label>
+        <rect x={110} y={360} width={680} height={80} rx={20} fill={reg ? C.yellow : C.red} />
+        <Label x={450} y={401} s={34} c={C.ink}>{reg ? "REGRESSION: average Rs 51 L" : "CLASSIFICATION: vote → FRAUD"}</Label>
       </g>
     </g>
   );
@@ -189,7 +193,7 @@ const Knn: React.FC<{ t: number; T: number[] }> = ({ t, T }) => {
       <circle cx={NEW.x} cy={NEW.y} r={rad * g} fill={alpha(C.yellow, 0.08)} stroke={C.yellow} strokeWidth={3} strokeDasharray="10 8" />
       {near.map((n, i) => <line key={i} x1={NEW.x} y1={NEW.y} x2={n.x} y2={n.y} stroke={C.yellow} strokeWidth={4} opacity={g} />)}
       <circle cx={NEW.x} cy={NEW.y} r={20} fill={decide > 0.5 ? maj : "#9CA3AF"} stroke="#FFFFFF" strokeWidth={4} />
-      <Label x={NEW.x} y={NEW.y - 48} s={28} c={C.text}>{decide > 0.5 ? "→ majority" : "new ?"}</Label>
+      <Label x={450} y={455} s={30} c={t >= T[2] - 2 ? C.yellow : C.text}>{t >= T[2] - 2 ? "REGRESSION: rents 22k · 25k · 25k → ≈ 24k" : decide > 0.5 ? "CLASSIFICATION: copy the majority" : "a new point: which group?"}</Label>
     </g>
   );
 };
@@ -233,6 +237,7 @@ const push = (arr: { x: number; y: number }[], sign: number) => {
 const SAx = push(pts(31, 10, 300, 130, 300, 120), -1);
 const SBx = push(pts(32, 10, 600, 360, 300, 120), 1);
 const SA = SAx.pts;
+const SVR = (() => { const r = mul(77); return Array.from({ length: 16 }, (_, i) => { const x = 70 + i * 50; return { x, y: 380 - (x - 40) * (240 / 820) + (r() - 0.5) * 80 }; }); })();
 const SB = SBx.pts;
 const Svm: React.FC<{ t: number; T: number[] }> = ({ t, T }) => {
   const w = 70 * e(t, T[0] - 4, T[0] + 20);
@@ -245,8 +250,18 @@ const Svm: React.FC<{ t: number; T: number[] }> = ({ t, T }) => {
   };
   const m = L(0), u = L(-w), d = L(w);
   const sv = [SA[0], SB[0]].map((p, i) => ({ ...p, c: i ? B : A }));
+  const r = e(t, T[2] - 6, T[2] + 6);
   return (
     <g>
+    <g opacity={r}>
+      <polygon points="40,330 860,90 860,190 40,430" fill={alpha(C.yellow, 0.12)} />
+      <line x1={40} y1={330} x2={860} y2={90} stroke={C.yellow} strokeWidth={3} strokeDasharray="12 8" />
+      <line x1={40} y1={430} x2={860} y2={190} stroke={C.yellow} strokeWidth={3} strokeDasharray="12 8" />
+      <line x1={40} y1={380} x2={860} y2={140} stroke={C.yellow} strokeWidth={6} />
+      {SVR.map((p, i) => <Dot key={i} x={p.x} y={p.y} c={C.cyan} r={11} />)}
+      <Label x={450} y={455} s={28} c={C.yellow}>REGRESSION (SVR): a street around the data</Label>
+    </g>
+    <g opacity={1 - r}>
       <svg x={0} y={0} width={900} height={480} overflow="hidden">
         <polygon points={`${u.x1},${u.y1} ${u.x2},${u.y2} ${d.x2},${d.y2} ${d.x1},${d.y1}`} fill={alpha(C.yellow, 0.12)} />
         <line {...u} stroke={C.yellow} strokeWidth={3} strokeDasharray="12 8" />
@@ -260,6 +275,7 @@ const Svm: React.FC<{ t: number; T: number[] }> = ({ t, T }) => {
         <circle cx={SBx.sv.x} cy={SBx.sv.y} r={24} fill="none" stroke="#FFFFFF" strokeWidth={4} />
         <Label x={760} y={60} s={28} c={C.text}>support vectors</Label>
       </g>
+    </g>
       {sv.length ? null : null}
     </g>
   );
@@ -357,8 +373,31 @@ const Rl: React.FC<{ t: number; T: number[] }> = ({ t, T }) => {
   );
 };
 
-export type VizKind = "lin" | "log" | "tree" | "forest" | "boost" | "knn" | "bayes" | "svm" | "kmeans" | "pca" | "nn" | "rl";
-const VIZ: Record<VizKind, React.FC<{ t: number; T: number[] }>> = { lin: Lin, log: Logi, tree: Tree, forest: Forest, boost: Boost, knn: Knn, bayes: Bayes, svm: Svm, kmeans: Kmeans, pca: Pca, nn: Nn, rl: Rl };
+// DBSCAN: two crescent-shaped clusters + lonely noise points; clusters grow outward from a dense seed, noise stays grey
+const MOON = (seed: number, cx: number, cy: number, flip: number) => { const r = mul(seed); return Array.from({ length: 22 }, (_, i) => { const a = Math.PI * (i / 21); return { x: cx + Math.cos(a) * 170 + (r() - 0.5) * 30, y: cy - flip * Math.sin(a) * 120 + (r() - 0.5) * 30, k: Math.abs(i - 10) }; }); };
+const M1 = MOON(61, 330, 250, 1);
+const M2 = MOON(62, 560, 230, -1);
+const NOISE = [{ x: 90, y: 70 }, { x: 820, y: 60 }, { x: 830, y: 420 }, { x: 110, y: 420 }, { x: 450, y: 60 }];
+const Dbscan: React.FC<{ t: number; T: number[] }> = ({ t, T }) => {
+  const g = e(t, T[0] - 4, T[0] + 40) * 11;
+  const nz = e(t, T[1] - 6, T[1] + 4);
+  return (
+    <g>
+      {M1.map((p, i) => <Dot key={`a${i}`} x={p.x} y={p.y} c={p.k <= g ? C.cyan : "#9CA3AF"} r={12} />)}
+      {M2.map((p, i) => <Dot key={`b${i}`} x={p.x} y={p.y} c={p.k <= g ? C.orange : "#9CA3AF"} r={12} />)}
+      {NOISE.map((p, i) => (
+        <g key={`n${i}`}>
+          <Dot x={p.x} y={p.y} c="#9CA3AF" r={12} />
+          <path d={`M${p.x - 18} ${p.y - 18} L${p.x + 18} ${p.y + 18} M${p.x + 18} ${p.y - 18} L${p.x - 18} ${p.y + 18}`} stroke={C.red} strokeWidth={5} strokeLinecap="round" opacity={nz} />
+        </g>
+      ))}
+      <Label x={450} y={455} s={28} c={C.text} o={nz}>any shape · <tspan fill={C.red}>✕ = noise</tspan> · no K needed</Label>
+    </g>
+  );
+};
+
+export type VizKind = "lin" | "log" | "tree" | "forest" | "boost" | "knn" | "bayes" | "svm" | "kmeans" | "pca" | "nn" | "rl" | "dbscan";
+const VIZ: Record<VizKind, React.FC<{ t: number; T: number[] }>> = { lin: Lin, log: Logi, tree: Tree, forest: Forest, boost: Boost, knn: Knn, bayes: Bayes, svm: Svm, kmeans: Kmeans, pca: Pca, nn: Nn, rl: Rl, dbscan: Dbscan };
 export const Viz: React.FC<{ kind: VizKind; t: number; T: number[]; w?: number }> = ({ kind, t, T, w = 900 }) => {
   const V = VIZ[kind];
   return (
@@ -369,7 +408,7 @@ export const Viz: React.FC<{ kind: VizKind; t: number; T: number[]; w?: number }
 };
 
 // the algorithm scene: #n/12 + family pill, the name, the animation, the one-line takeaway, "used in" chips
-export const AlgoScene: React.FC<{ id: string; n: number; name: string; fam: string; c: string; kind: VizKind; cues: string[]; take: React.ReactNode; takeW: string; uses: string[] }> = ({ id, n, name, fam, c, kind, cues, take, takeW, uses }) => {
+export const AlgoScene: React.FC<{ total?: number; id: string; n: number; name: string; fam: string; c: string; kind: VizKind; cues: string[]; take: React.ReactNode; takeW: string; uses: string[] }> = ({ total = 10, id, n, name, fam, c, kind, cues, take, takeW, uses }) => {
   const frame = useCurrentFrame();
   const s = useScene(id as never);
   const S = s.sent(1).from;
@@ -378,7 +417,7 @@ export const AlgoScene: React.FC<{ id: string; n: number; name: string; fam: str
   return (
     <AbsoluteFill>
       <div style={{ position: "absolute", left: 0, right: 0, top: 205, display: "flex", justifyContent: "center", gap: 14 }}>
-        <Pill color={C.yellow} size={30} solid>#{n} / 12</Pill>
+        <Pill color={C.yellow} size={30} solid>#{n} / {total}</Pill>
         <Pill color={c} size={30}>{fam}</Pill>
       </div>
       <Pop x={540} y={345} at={0}>

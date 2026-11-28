@@ -23,115 +23,61 @@
   },
   {
    "id": "s2",
-   "title": "Three questions",
+   "title": "Two questions",
    "lead": 0.2,
    "hold": 0.25,
    "segments": [
     {
-     "text": "Choosing an algorithm comes down to three questions.",
-     "caption": "Choosing an algorithm comes down to 3 questions.",
+     "text": "Choosing an algorithm comes down to two questions.",
+     "caption": "Choosing an algorithm comes down to 2 questions.",
      "pause": 0.22
     },
     {
-     "text": "One: do you have the answers, the labels? Two: are you predicting a number, or a category? Three: is it images, audio or text?",
-     "caption": "1: do you have the answers, the labels? 2: are you predicting a number, or a category? 3: is it images, audio or text?",
+     "text": "One: do you have the answers, the labels? Two: are you predicting a number, that's regression, or a category, that's classification? And some algorithms do both.",
+     "caption": "1: do you have the answers, the labels? 2: are you predicting a number, that's regression, or a category, that's classification? And some algorithms do both.",
      "pause": 0.22
     }
    ]
   },
   {
    "id": "s3",
-   "title": "Number: linear regression",
+   "title": "Linear regression",
    "lead": 0.2,
    "hold": 0.25,
    "segments": [
     {
-     "text": "Predicting a number? Start with linear regression.",
-     "caption": "Predicting a number? Start with linear regression.",
+     "text": "Predicting a number only? Linear regression.",
+     "caption": "Predicting a number only? Linear regression.",
      "pause": 0.22
     },
     {
-     "text": "It draws the line that best fits your data. Bigger flat, higher rent.",
-     "caption": "It draws the line that best fits your data. Bigger flat, higher rent.",
+     "text": "It draws the line that best fits your data. Bigger flat, higher rent. Regression only.",
+     "caption": "It draws the line that best fits your data. Bigger flat, higher rent. Regression only.",
      "pause": 0.22
     }
    ]
   },
   {
    "id": "s4",
-   "title": "Number: gradient boosting",
+   "title": "Logistic regression",
    "lead": 0.2,
    "hold": 0.25,
    "segments": [
     {
-     "text": "Need more accuracy on table data? Gradient boosting, like XGBoost.",
-     "caption": "Need more accuracy on table data? Gradient boosting, like XGBoost.",
+     "text": "A yes or no answer? Logistic regression.",
+     "caption": "A yes or no answer? Logistic regression.",
      "pause": 0.22
     },
     {
-     "text": "Trees are built one after another, and each new tree fixes the mistakes of the last one. It wins most competitions on table data.",
-     "caption": "Trees are built one after another, and each new tree fixes the mistakes of the last one. It wins most competitions on table data.",
+     "text": "Despite the name, it's for classification. It turns everything into a probability between zero and one. Will this customer buy? Eighty percent, yes.",
+     "caption": "Despite the name, it's for classification. It turns everything into a probability between 0 and 1. Will this customer buy? 80%, yes.",
      "pause": 0.22
     }
    ]
   },
   {
    "id": "s5",
-   "title": "Category: logistic regression",
-   "lead": 0.2,
-   "hold": 0.25,
-   "segments": [
-    {
-     "text": "Predicting a category, like yes or no? Start with logistic regression.",
-     "caption": "Predicting a category, like yes or no? Start with logistic regression.",
-     "pause": 0.22
-    },
-    {
-     "text": "It squeezes everything into a probability between zero and one. Will this customer buy? Eighty percent, yes.",
-     "caption": "It squeezes everything into a probability between 0 and 1. Will this customer buy? 80%, yes.",
-     "pause": 0.22
-    }
-   ]
-  },
-  {
-   "id": "s6",
-   "title": "Category: decision tree",
-   "lead": 0.2,
-   "hold": 0.25,
-   "segments": [
-    {
-     "text": "Need to explain every decision? A decision tree.",
-     "caption": "Need to explain every decision? A decision tree.",
-     "pause": 0.22
-    },
-    {
-     "text": "A flowchart of yes or no questions. Salary above fifty thousand? Any existing loans? Approve, or reject.",
-     "caption": "A flowchart of yes or no questions. Salary above 50,000? Any existing loans? Approve, or reject.",
-     "pause": 0.22
-    }
-   ]
-  },
-  {
-   "id": "s7",
-   "title": "Category: random forest",
-   "lead": 0.2,
-   "hold": 0.25,
-   "segments": [
-    {
-     "text": "Want a stronger, safer choice? Random forest.",
-     "caption": "Want a stronger, safer choice? Random forest.",
-     "pause": 0.22
-    },
-    {
-     "text": "Build hundreds of trees, each on a different slice of the data, and let them vote. Banks use it to catch fraud.",
-     "caption": "Build hundreds of trees, each on a different slice of the data, and let them vote. Banks use it to catch fraud.",
-     "pause": 0.22
-    }
-   ]
-  },
-  {
-   "id": "s8",
-   "title": "Category: naive Bayes",
+   "title": "Naive Bayes",
    "lead": 0.2,
    "hold": 0.25,
    "segments": [
@@ -141,129 +87,147 @@
      "pause": 0.22
     },
     {
-     "text": "It counts how often words appear in spam versus normal mail. Free, winner, urgent? Probably spam.",
-     "caption": "It counts how often words appear in spam versus normal mail. Free, winner, urgent? Probably spam.",
+     "text": "It counts how often words appear in spam versus normal mail. Free, winner, urgent? Probably spam. Classification only.",
+     "caption": "It counts how often words appear in spam versus normal mail. Free, winner, urgent? Probably spam. Classification only.",
+     "pause": 0.22
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Decision tree (both)",
+   "lead": 0.2,
+   "hold": 0.25,
+   "segments": [
+    {
+     "text": "Now the ones that do both. Decision tree.",
+     "caption": "Now the ones that do both. Decision tree.",
+     "pause": 0.22
+    },
+    {
+     "text": "A flowchart of yes or no questions. Salary above fifty thousand? Any existing loans? For classification, a leaf gives a class: approve or reject. For regression, it gives a number: the average of that leaf, like a loan amount.",
+     "caption": "A flowchart of yes or no questions. Salary above 50,000? Any existing loans? For classification, a leaf gives a class: approve or reject. For regression, it gives a number: the average of that leaf, like a loan amount.",
+     "pause": 0.22
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "Random forest (both)",
+   "lead": 0.2,
+   "hold": 0.25,
+   "segments": [
+    {
+     "text": "Random forest.",
+     "caption": "Random forest.",
+     "pause": 0.22
+    },
+    {
+     "text": "Hundreds of trees, each on a different slice of the data. For classification, they vote: fraud or not. For regression, they average their numbers, like predicting a house price.",
+     "caption": "Hundreds of trees, each on a different slice of the data. For classification, they vote: fraud or not. For regression, they average their numbers, like predicting a house price.",
+     "pause": 0.22
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "Gradient boosting (both)",
+   "lead": 0.2,
+   "hold": 0.25,
+   "segments": [
+    {
+     "text": "Gradient boosting, like XGBoost.",
+     "caption": "Gradient boosting, like XGBoost.",
+     "pause": 0.22
+    },
+    {
+     "text": "Trees are built one after another, each fixing the last one's mistakes. It predicts prices for regression, and clicks or fraud for classification. It wins most competitions on table data.",
+     "caption": "Trees are built one after another, each fixing the last one's mistakes. It predicts prices for regression, and clicks or fraud for classification. It wins most competitions on table data.",
      "pause": 0.22
     }
    ]
   },
   {
    "id": "s9",
-   "title": "Category: SVM",
+   "title": "KNN (both)",
    "lead": 0.2,
    "hold": 0.25,
    "segments": [
     {
-     "text": "Small dataset, two clear classes? A support vector machine.",
-     "caption": "Small dataset, two clear classes? A support vector machine.",
+     "text": "K nearest neighbours.",
+     "caption": "K nearest neighbours.",
      "pause": 0.22
     },
     {
-     "text": "It draws the widest possible street between the classes. The points on the edge are the support vectors.",
-     "caption": "It draws the widest possible street between the classes. The points on the edge are the support vectors.",
+     "text": "Look at the closest neighbours of a new point. For classification, copy the majority label. For regression, average their values, like the rent of the three nearest flats.",
+     "caption": "Look at the closest neighbours of a new point. For classification, copy the majority label. For regression, average their values, like the rent of the 3 nearest flats.",
      "pause": 0.22
     }
    ]
   },
   {
    "id": "s10",
-   "title": "Category: KNN",
+   "title": "SVM (both)",
    "lead": 0.2,
    "hold": 0.25,
    "segments": [
     {
-     "text": "The simplest idea of all? K nearest neighbours.",
-     "caption": "The simplest idea of all? K nearest neighbours.",
+     "text": "Support vector machine.",
+     "caption": "Support vector machine.",
      "pause": 0.22
     },
     {
-     "text": "To label a new point, look at its closest neighbours, and copy the majority.",
-     "caption": "To label a new point, look at its closest neighbours, and copy the majority.",
+     "text": "It draws the widest possible street between the classes. The points on the edge are the support vectors. Its regression version fits a street around the data instead, and predicts along its middle.",
+     "caption": "It draws the widest possible street between the classes. The points on the edge are the support vectors. Its regression version fits a street around the data instead, and predicts along its middle.",
      "pause": 0.22
     }
    ]
   },
   {
    "id": "s11",
-   "title": "No labels: K-means",
+   "title": "K-means",
    "lead": 0.2,
    "hold": 0.25,
    "segments": [
     {
-     "text": "No labels at all, and you want groups? K means clustering.",
-     "caption": "No labels at all, and you want groups? K means clustering.",
+     "text": "No labels at all? Then it's clustering. K means.",
+     "caption": "No labels at all? Then it's clustering. K means.",
      "pause": 0.22
     },
     {
-     "text": "It drops K centres, gives each point to the nearest one, and moves the centres until the groups settle. Perfect for customer segments.",
-     "caption": "It drops K centres, gives each point to the nearest one, and moves the centres until the groups settle. Perfect for customer segments.",
+     "text": "You choose K. It drops K centres, gives each point to the nearest one, and moves the centres until the groups settle. Great for customer segments, but it expects round blobs.",
+     "caption": "You choose K. It drops K centres, gives each point to the nearest one, and moves the centres until the groups settle. Great for customer segments, but it expects round blobs.",
      "pause": 0.22
     }
    ]
   },
   {
    "id": "s12",
-   "title": "Too many columns: PCA",
+   "title": "DBSCAN",
    "lead": 0.2,
    "hold": 0.25,
    "segments": [
     {
-     "text": "Too many columns? PCA.",
-     "caption": "Too many columns? PCA.",
+     "text": "D B scan.",
+     "caption": "DBSCAN.",
      "pause": 0.22
     },
     {
-     "text": "It squeezes a hundred columns into a few that keep most of the information. Faster models, easier plots.",
-     "caption": "It squeezes 100 columns into a few that keep most of the information. Faster models, easier plots.",
+     "text": "No need to choose K. It grows clusters wherever points are packed densely, handles any shape, and marks lonely points as noise. Perfect for spotting fraud and odd locations.",
+     "caption": "No need to choose K. It grows clusters wherever points are packed densely, handles any shape, and marks lonely points as noise. Perfect for spotting fraud and odd locations.",
      "pause": 0.22
     }
    ]
   },
   {
    "id": "s13",
-   "title": "Images, audio, text: neural networks",
-   "lead": 0.2,
-   "hold": 0.25,
-   "segments": [
-    {
-     "text": "Images, audio or text at scale? Neural networks.",
-     "caption": "Images, audio or text at scale? Neural networks.",
-     "pause": 0.22
-    },
-    {
-     "text": "Layers of tiny calculators passing signals forward. Stack enough, and you get deep learning: face unlock, ChatGPT.",
-     "caption": "Layers of tiny calculators passing signals forward. Stack enough, and you get deep learning: face unlock, ChatGPT.",
-     "pause": 0.22
-    }
-   ]
-  },
-  {
-   "id": "s14",
-   "title": "Trial and reward: reinforcement learning",
-   "lead": 0.2,
-   "hold": 0.25,
-   "segments": [
-    {
-     "text": "Learning by trial and reward, like a game? Reinforcement learning.",
-     "caption": "Learning by trial and reward, like a game? Reinforcement learning.",
-     "pause": 0.22
-    },
-    {
-     "text": "An agent tries moves, gets rewards or penalties, and learns the best strategy. That's how AI mastered chess.",
-     "caption": "An agent tries moves, gets rewards or penalties, and learns the best strategy. That's how AI mastered chess.",
-     "pause": 0.22
-    }
-   ]
-  },
-  {
-   "id": "s15",
    "title": "What to say in the interview",
    "lead": 0.2,
    "hold": 0.25,
    "segments": [
     {
-     "text": "So in the interview, say this. A number? Linear regression, then boosting. A category? Logistic regression, then random forest. Text? Naive Bayes. No labels? K means. Too many columns? PCA. Images? Neural networks.",
-     "caption": "So in the interview, say this. A number? Linear regression, then boosting. A category? Logistic regression, then random forest. Text? Naive Bayes. No labels? K means. Too many columns? PCA. Images? Neural networks.",
+     "text": "So in the interview, say this. A number? Linear regression, or a random forest or boosting. A category? Logistic regression, naive Bayes for text, or a random forest. Groups with no labels? K means, or D B scan for odd shapes and noise.",
+     "caption": "So in the interview, say this. A number? Linear regression, or a random forest or boosting. A category? Logistic regression, naive Bayes for text, or a random forest. Groups with no labels? K means, or DBSCAN for odd shapes and noise.",
      "pause": 0.22
     },
     {
@@ -274,14 +238,14 @@
    ]
   },
   {
-   "id": "s16",
+   "id": "s14",
    "title": "Quiz + CTA",
    "lead": 0.2,
    "hold": 0.5,
    "segments": [
     {
-     "text": "Interview question! Netflix wants to group viewers with similar taste, without any labels. Which algorithm would you use? Vote in the caption poll!",
-     "caption": "Interview question! Netflix wants to group viewers with similar taste, without any labels. Which algorithm would you use? Vote in the caption poll!",
+     "text": "Interview question! Which of these can do both regression and classification? Vote in the caption poll!",
+     "caption": "Interview question! Which of these can do both regression and classification? Vote in the caption poll!",
      "pause": 0.22
     },
     {

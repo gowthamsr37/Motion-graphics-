@@ -2,7 +2,7 @@
 // S16 quiz + end card (no next-reel teaser: standalone reel).
 import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
-import { AlgoScene, REI, SUP, UNS } from "../components/Algos";
+import { AlgoScene, SUP, UNS } from "../components/Algos";
 import { Bookmark } from "../components/Guide";
 import { Cta } from "../components/Cta";
 import { PollHint } from "../components/Quiz";
@@ -12,8 +12,6 @@ import { alpha, glowText, theme } from "../theme";
 import { useScene } from "../timing";
 
 const C = theme.colors;
-export const NAMES = ["Linear Regression", "Logistic Regression", "Decision Tree", "Random Forest", "Gradient Boosting", "KNN", "Naive Bayes", "SVM", "K-Means", "PCA", "Neural Networks", "Reinforcement"];
-const FAMC = [SUP, SUP, SUP, SUP, SUP, SUP, SUP, SUP, UNS, UNS, C.green, REI];
 
 // SCENE 1 — HOOK (frame 0): INTERVIEW QUESTION card; XGBoost, SVM, KNN, logistic regression slam in on their words;
 // "which one would you use, and why?"; GUESSING? stamp; SAVE IT.
@@ -55,76 +53,79 @@ export const S1: React.FC = () => {
   );
 };
 
-// SCENE 2 — THE 3 QUESTIONS
+// SCENE 2 — THE 2 QUESTIONS (+ some do both)
 export const S2: React.FC = () => {
   const s = useScene("s2");
-  const Q = [
-    { n: "1", t: "do you have the answers (labels)?", w: "1:", c: UNS },
-    { n: "2", t: "a number, or a category?", w: "2:", c: SUP },
-    { n: "3", t: "images, audio or text?", w: "3:", c: C.green },
-  ];
   return (
     <AbsoluteFill>
       <Pop x={540} y={260} at={s.sent(0).from - 4}>
-        <Txt size={58}>it comes down to <span style={{ color: C.yellow }}>3 questions</span></Txt>
+        <Txt size={58}>it comes down to <span style={{ color: C.yellow }}>2 questions</span></Txt>
       </Pop>
-      {Q.map((q, i) => (
-        <Pop key={q.n} x={540} y={480 + i * 230} at={s.cueS(1, q.w) - 4}>
-          <Panel w={980} h={190} color={q.c} style={{ flexDirection: "row", justifyContent: "flex-start", gap: 30, padding: "0 36px" }}>
-            <div style={{ width: 90, height: 90, borderRadius: 45, background: q.c, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: theme.fonts.display, fontWeight: 800, fontSize: 52, color: C.ink }}>{q.n}</div>
-            <Txt size={44}>{q.t}</Txt>
-          </Panel>
-        </Pop>
-      ))}
+      <Pop x={540} y={470} at={s.cueS(1, "1:") - 4}>
+        <Panel w={980} h={190} color={UNS} style={{ flexDirection: "row", justifyContent: "flex-start", gap: 30, padding: "0 36px" }}>
+          <div style={{ width: 90, height: 90, borderRadius: 45, background: UNS, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: theme.fonts.display, fontWeight: 800, fontSize: 52, color: C.ink }}>1</div>
+          <Txt size={44}>do you have the answers (labels)?</Txt>
+        </Panel>
+      </Pop>
+      <Pop x={540} y={740} at={s.cueS(1, "2:") - 4}>
+        <Panel w={980} h={260} color={SUP} style={{ gap: 18 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
+            <div style={{ width: 90, height: 90, borderRadius: 45, background: SUP, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: theme.fonts.display, fontWeight: 800, fontSize: 52, color: C.ink }}>2</div>
+            <Txt size={44}>a number, or a category?</Txt>
+          </div>
+          <div style={{ display: "flex", gap: 16 }}>
+            <Pill color={C.yellow} size={30}>number = REGRESSION</Pill>
+            <Pill color={C.green} size={30}>category = CLASSIFICATION</Pill>
+          </div>
+        </Panel>
+      </Pop>
+      <Pop x={540} y={1000} at={s.cueS(1, "both.") - 4}>
+        <Pill color={C.violet} size={38} solid>SOME ALGORITHMS DO BOTH</Pill>
+      </Pop>
     </AbsoluteFill>
   );
 };
 
 const y = (c: string) => <span style={{ color: C.yellow }}>{c}</span>;
-export const A1: React.FC = () => <AlgoScene id="s3" n={1} name="Linear Regression" fam="A NUMBER?" c={SUP} kind="lin" cues={["line", "rent."]} takeW="Bigger" take={<>use it when: {y("predicting a number")}</>} uses={["rent", "sales forecast"]} />;
-export const A2: React.FC = () => <AlgoScene id="s4" n={2} name="Gradient Boosting" fam="A NUMBER? · MORE ACCURACY" c={SUP} kind="boost" cues={["after", "fixes"]} takeW="competitions" take={<>use it when: {y("accuracy matters most")}</>} uses={["Kaggle", "ad clicks"]} />;
-export const A3: React.FC = () => <AlgoScene id="s5" n={3} name="Logistic Regression" fam="A CATEGORY?" c={SUP} kind="log" cues={["squeezes", "80%,"]} takeW="probability" take={<>use it when: {y("yes or no")}</>} uses={["will they buy?", "churn"]} />;
-export const A4: React.FC = () => <AlgoScene id="s6" n={4} name="Decision Tree" fam="A CATEGORY? · EXPLAINABLE" c={SUP} kind="tree" cues={["Salary", "loans?", "Approve,"]} takeW="Approve," take={<>use it when: {y("you must explain why")}</>} uses={["loan approval", "diagnosis"]} />;
-export const A5: React.FC = () => <AlgoScene id="s7" n={5} name="Random Forest" fam="A CATEGORY? · SAFE BET" c={SUP} kind="forest" cues={["hundreds", "vote."]} takeW="Banks" take={<>use it when: {y("you want a strong default")}</>} uses={["fraud detection", "credit risk"]} />;
-export const A6: React.FC = () => <AlgoScene id="s8" n={6} name="Naive Bayes" fam="A CATEGORY? · TEXT" c={SUP} kind="bayes" cues={["Free,", "winner,", "urgent?"]} takeW="Probably" take={<>use it when: {y("classifying text")}</>} uses={["spam filter", "sentiment"]} />;
-export const A7: React.FC = () => <AlgoScene id="s9" n={7} name="Support Vector Machine" fam="A CATEGORY? · SMALL DATA" c={SUP} kind="svm" cues={["widest", "support"]} takeW="edge" take={<>use it when: {y("small data, clear classes")}</>} uses={["text classification", "face detection"]} />;
-export const A8: React.FC = () => <AlgoScene id="s10" n={8} name="K Nearest Neighbours" fam="A CATEGORY? · SIMPLEST" c={SUP} kind="knn" cues={["closest", "majority."]} takeW="copy" take={<>use it when: {y("similar = same label")}</>} uses={["recommendations", "similar items"]} />;
-export const A9: React.FC = () => <AlgoScene id="s11" n={9} name="K-Means Clustering" fam="NO LABELS? · GROUPS" c={UNS} kind="kmeans" cues={["drops", "moves"]} takeW="Perfect" take={<>use it when: {y("no labels, find groups")}</>} uses={["customer segments", "playlists"]} />;
-export const A10: React.FC = () => <AlgoScene id="s12" n={10} name="PCA" fam="TOO MANY COLUMNS?" c={UNS} kind="pca" cues={["squeezes", "plots."]} takeW="Faster" take={<>use it when: {y("too many columns")}</>} uses={["compression", "visualisation"]} />;
-export const A11: React.FC = () => <AlgoScene id="s13" n={11} name="Neural Networks" fam="IMAGES · AUDIO · TEXT?" c={C.green} kind="nn" cues={["calculators", "deep"]} takeW="deep" take={<>use it when: {y("images, audio, text at scale")}</>} uses={["face unlock", "ChatGPT"]} />;
-export const A12: React.FC = () => <AlgoScene id="s14" n={12} name="Reinforcement Learning" fam="TRIAL + REWARD?" c={REI} kind="rl" cues={["tries", "learns"]} takeW="mastered" take={<>use it when: {y("learning by trial and reward")}</>} uses={["chess", "robots"]} />;
+export const A1: React.FC = () => <AlgoScene id="s3" n={1} name="Linear Regression" fam="REGRESSION ONLY" c={C.yellow} kind="lin" cues={["line", "rent."]} takeW="Regression" take={<>predicts {y("a number")} · regression only</>} uses={["rent", "sales forecast"]} />;
+export const A2: React.FC = () => <AlgoScene id="s4" n={2} name="Logistic Regression" fam="CLASSIFICATION" c={C.green} kind="log" cues={["turns", "80%,"]} takeW="classification." take={<>despite the name: {y("classification")}</>} uses={["will they buy?", "churn"]} />;
+export const A3: React.FC = () => <AlgoScene id="s5" n={3} name="Naive Bayes" fam="CLASSIFICATION · TEXT" c={C.green} kind="bayes" cues={["Free,", "winner,", "urgent?"]} takeW="Classification" take={<>word probabilities → {y("spam or not")}</>} uses={["spam filter", "sentiment"]} />;
+export const A4: React.FC = () => <AlgoScene id="s6" n={4} name="Decision Tree" fam="REGRESSION + CLASSIFICATION" c={C.violet} kind="tree" cues={["Salary", "loans?", "classification,", "regression,"]} takeW="regression," take={<>leaf = {y("a class")} or {y("a number")}</>} uses={["loan approval", "loan amount"]} />;
+export const A5: React.FC = () => <AlgoScene id="s7" n={5} name="Random Forest" fam="REGRESSION + CLASSIFICATION" c={C.violet} kind="forest" cues={["Hundreds", "vote:", "regression,"]} takeW="regression," take={<>trees {y("vote")} (class) or {y("average")} (number)</>} uses={["fraud", "house price"]} />;
+export const A6: React.FC = () => <AlgoScene id="s8" n={6} name="Gradient Boosting" fam="REGRESSION + CLASSIFICATION" c={C.violet} kind="boost" cues={["after", "fixing"]} takeW="prices" take={<>{y("prices")} (regression) · {y("fraud")} (classification)</>} uses={["Kaggle", "ad clicks"]} />;
+export const A7: React.FC = () => <AlgoScene id="s9" n={7} name="K Nearest Neighbours" fam="REGRESSION + CLASSIFICATION" c={C.violet} kind="knn" cues={["closest", "majority", "regression,"]} takeW="regression," take={<>neighbours' {y("majority")} or {y("average")}</>} uses={["recommendations", "rent estimate"]} />;
+export const A8: React.FC = () => <AlgoScene id="s10" n={8} name="Support Vector Machine" fam="REGRESSION + CLASSIFICATION" c={C.violet} kind="svm" cues={["widest", "support", "regression"]} takeW="regression" take={<>a street {y("between")} classes, or {y("around")} the data</>} uses={["text classification", "SVR forecasts"]} />;
+export const A9: React.FC = () => <AlgoScene id="s11" n={9} name="K-Means Clustering" fam="CLUSTERING · NO LABELS" c={UNS} kind="kmeans" cues={["drops", "moves"]} takeW="Great" take={<>you pick K · {y("round groups")}</>} uses={["customer segments", "playlists"]} />;
+export const A10: React.FC = () => <AlgoScene id="s12" n={10} name="DBSCAN" fam="CLUSTERING · NO LABELS" c={UNS} kind="dbscan" cues={["grows", "noise."]} takeW="Perfect" take={<>no K · {y("any shape")} · finds {y("noise")}</>} uses={["fraud spotting", "odd GPS points"]} />;
 
-// SCENE 15 — WHICH ONE TO USE (save moment)
+// SCENE 13 — WHAT TO SAY IN THE INTERVIEW (save moment)
 const ROWS = [
-  { q: "a number?", a: "Linear Regression → Boosting", w: "number?", c: SUP },
-  { q: "a category?", a: "Logistic Regression → Random Forest", w: "category?", c: SUP },
-  { q: "text?", a: "Naive Bayes", w: "Text?", c: SUP },
-  { q: "no labels?", a: "K-Means", w: "labels?", c: UNS },
-  { q: "too many columns?", a: "PCA", w: "columns?", c: UNS },
-  { q: "images?", a: "Neural Networks", w: "Images?", c: C.green },
+  { q: "a number?", a: "Linear Reg · Random Forest · Boosting", w: "number?", c: C.yellow },
+  { q: "a category?", a: "Logistic · Naive Bayes · Random Forest", w: "category?", c: C.green },
+  { q: "no labels?", a: "K-Means · DBSCAN", w: "labels?", c: UNS },
 ];
-export const S15: React.FC = () => {
+export const S13: React.FC = () => {
   const frame = useCurrentFrame();
-  const s = useScene("s15");
+  const s = useScene("s13");
   return (
     <AbsoluteFill>
       <Pop x={540} y={260} at={s.sent(0).from - 4}>
         <Txt size={58} color={C.yellow} glow>SAY THIS IN THE INTERVIEW</Txt>
       </Pop>
       <Pop x={540} y={690} at={s.sent(0).from + 10}>
-        <Panel w={1000} h={680} color={C.cyan} style={{ gap: 4 }}>
+        <Panel w={1000} h={480} color={C.cyan} style={{ gap: 4 }}>
           {ROWS.map((r, i) => {
             const p = ease(frame, [s.cueS(0, r.w) - 2, s.cueS(0, r.w) + 6], [0, 1]);
             return (
               <div key={r.q} style={{ width: 920, display: "flex", alignItems: "center", gap: 18, padding: "16px 0", borderTop: i ? `2px solid ${alpha(C.text, 0.08)}` : undefined, opacity: 0.3 + 0.7 * p }}>
-                <div style={{ width: 330, fontFamily: theme.fonts.body, fontWeight: 800, fontSize: 32, color: C.text, whiteSpace: "nowrap" }}>{r.q}</div>
+                <div style={{ width: 240, fontFamily: theme.fonts.body, fontWeight: 800, fontSize: 32, color: C.text, whiteSpace: "nowrap" }}>{r.q}</div>
                 <div style={{ fontFamily: theme.fonts.display, fontWeight: 800, fontSize: 30, color: C.text, padding: "8px 18px", borderRadius: 14, background: alpha(r.c, 0.18), border: `3px solid ${r.c}`, whiteSpace: "nowrap" }}>{r.a}</div>
               </div>
             );
           })}
         </Panel>
       </Pop>
-      <Pop x={540} y={1110} at={s.cueS(1, "Save") - 4}>
+      <Pop x={540} y={1030} at={s.cueS(1, "Save") - 4}>
         <Pill color={C.green} size={36}>
           <Bookmark size={36} color={C.green} />
           SAVE + SEND TO A FRIEND
@@ -134,13 +135,13 @@ export const S15: React.FC = () => {
   );
 };
 
-// SCENE 16 — QUIZ + END CARD: Netflix groups viewers with similar taste, no labels: which algorithm? (answer B, K-Means)
-const OPTS = [{ l: "Linear Regression", c: C.cyan }, { l: "K-Means Clustering", c: C.orange }, { l: "Logistic Regression", c: C.green }, { l: "Decision Tree", c: C.violet }];
-export const S16: React.FC = () => {
+// SCENE 14 — QUIZ + END CARD: Netflix groups viewers with similar taste, no labels: which algorithm? (answer B, K-Means)
+const OPTS = [{ l: "Linear Regression", c: C.cyan }, { l: "Logistic Regression", c: C.orange }, { l: "Random Forest", c: C.green }, { l: "Naive Bayes", c: C.violet }];
+export const S14: React.FC = () => {
   const frame = useCurrentFrame();
-  const s = useScene("s16");
+  const s = useScene("s14");
   const P0 = s.sent(0).from;
-  const W = s.cueS(0, "algorithm");
+  const W = s.cueS(0, "both");
   const VOTE = s.cueS(0, "Vote");
   const FOL = s.sent(1).from;
   const clear = ease(frame, [FOL - 10, FOL], [0, 1]);
@@ -151,14 +152,11 @@ export const S16: React.FC = () => {
           <Pop x={540} y={260} at={P0 - 6}>
             <Pill color={C.yellow} size={44}>INTERVIEW QUESTION!</Pill>
           </Pop>
-          <Pop x={540} y={430} at={P0 + 4}>
-            <Txt size={36}>Netflix wants to group viewers with <span style={{ color: C.orange }}>similar taste</span></Txt>
-          </Pop>
-          <Pop x={540} y={500} at={s.cueS(0, "labels.") - 4}>
-            <Txt size={40} font="body">without any labels</Txt>
+          <Pop x={540} y={470} at={P0 + 4}>
+            <Txt size={44}>which can do <span style={{ color: C.violet }}>BOTH</span>?</Txt>
           </Pop>
           <Pop x={540} y={660} at={W - 8}>
-            <Txt size={50} color={C.yellow} glow>Which algorithm would you use?</Txt>
+            <Txt size={48} color={C.yellow} glow>regression + classification</Txt>
           </Pop>
           {OPTS.map((o, i) => (
             <Pop key={o.l} x={540} y={790 + i * 110} at={W + 4 + i * 4}>
@@ -175,7 +173,7 @@ export const S16: React.FC = () => {
       ) : null}
       {frame >= FOL - 6 ? (
         <Cta FOL={FOL} FOLW={s.cueS(1, "Follow")} DATAW={s.cueS(1, "data")} SIMPLE={s.cueS(1, "simple!")}
-          chips={[{ l: "Supervised", c: SUP }, { l: "Unsupervised", c: UNS }, { l: "Deep learning", c: C.green }, { l: "Reinforcement", c: REI }]} />
+          chips={[{ l: "Regression", c: C.yellow }, { l: "Classification", c: C.green }, { l: "Both", c: C.violet }, { l: "Clustering", c: UNS }]} />
       ) : null}
     </AbsoluteFill>
   );
