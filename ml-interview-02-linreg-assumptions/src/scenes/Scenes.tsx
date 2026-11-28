@@ -371,7 +371,7 @@ export const S9: React.FC = () => {
         </AbsoluteFill>
       ) : null}
       {frame >= FOL - 6 ? (
-        <Cta FOL={FOL} FOLW={s.cueS(1, "Follow")} DATAW={s.cueS(1, "data")} SIMPLE={s.cueS(1, "simple!")}
+        <Cta FOL={FOL} FOLW={s.cueS(1, "follow")} DATAW={s.cueS(1, "more")} SIMPLE={s.cueS(1, "questions!")} line1="share it & follow for more" line2="INTERVIEW Qs!"
           chips={[{ l: "Linearity", c: C.cyan }, { l: "Independence", c: C.orange }, { l: "Normality", c: C.green }, { l: "Equal variance", c: C.violet }]} />
       ) : null}
     </AbsoluteFill>

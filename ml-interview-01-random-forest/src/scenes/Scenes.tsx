@@ -370,7 +370,7 @@ export const S8: React.FC = () => {
         </AbsoluteFill>
       ) : null}
       {frame >= FOL - 6 ? (
-        <Cta FOL={FOL} FOLW={s.cueS(1, "Follow")} DATAW={s.cueS(1, "data")} SIMPLE={s.cueS(1, "simple!")}
+        <Cta FOL={FOL} FOLW={s.cueS(1, "follow")} DATAW={s.cueS(1, "more")} SIMPLE={s.cueS(1, "questions!")} line1="share it & follow for more" line2="INTERVIEW Qs!"
           chips={[{ l: "Random rows", c: C.cyan }, { l: "Random features", c: C.violet }, { l: "Out-of-bag", c: C.yellow }, { l: "Errors cancel", c: C.green }]} />
       ) : null}
     </AbsoluteFill>

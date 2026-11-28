@@ -178,7 +178,7 @@
    "id": "s8",
    "title": "Quiz + CTA",
    "lead": 0.4,
-   "hold": 0.7,
+   "hold": 0.8,
    "segments": [
     {
      "text": "Quick question! A random forest classifier has sixteen features. How many does each split usually look at? Vote in the caption poll!",
@@ -186,8 +186,8 @@
      "pause": 0.45
     },
     {
-     "text": "Follow for data science made simple!",
-     "caption": "Follow for data science made simple!",
+     "text": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "caption": "Share this with a friend preparing for interviews, and follow for more interview questions!",
      "pause": 0.45
     }
    ]

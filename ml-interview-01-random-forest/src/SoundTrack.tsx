@@ -87,7 +87,7 @@ const useHits = (): Hit[] => {
     for (let i = 0; i < 4; i++) h(s.cueS(0, "split") + 4 + i * 4, "tap.wav", 0.18);
     h(s.cueS(0, "Vote") - 6, "pop.wav", 0.28);
     h(s.cueS(0, "Vote") + 6, "sparkle.wav", 0.18);
-    const FOLW = s.cueS(1, "Follow"), SIMPLE = s.cueS(1, "simple!");
+    const FOLW = s.cueS(1, "follow"), SIMPLE = s.cueS(1, "questions!");
     h(s.sent(1).from - 4, "scribble-short.wav", 0.16);
     h(FOLW - 4, "pop.wav", 0.3);
     h(FOLW + 10, "click.wav", 0.3);

@@ -10,7 +10,7 @@ const C = theme.colors;
 
 export type CtaChip = { l: string; c: string };
 // next: the topic teased on the end card ("NEXT: …"); chips: the video's key terms
-export const Cta: React.FC<{ FOL: number; FOLW: number; DATAW: number; SIMPLE: number; next?: string; chips: CtaChip[] }> = ({ FOL, FOLW, DATAW, SIMPLE, next, chips }) => {
+export const Cta: React.FC<{ FOL: number; FOLW: number; DATAW: number; SIMPLE: number; next?: string; chips: CtaChip[]; line1?: string; line2?: string }> = ({ FOL, FOLW, DATAW, SIMPLE, next, chips, line1 = "for data science", line2 = "MADE SIMPLE." }) => {
   const frame = useCurrentFrame();
   const spr = useSpr();
   const logo = spr(FOL - 6, theme.spring.bouncy);
@@ -97,7 +97,7 @@ export const Cta: React.FC<{ FOL: number; FOLW: number; DATAW: number; SIMPLE: n
       </Pop>
       {/* for data science made simple */}
       <Pop at={DATAW - 6} x={540} y={1098} from="up" dist={30}>
-        <div style={{ fontFamily: theme.fonts.display, fontWeight: 700, fontSize: 56, color: C.text, whiteSpace: "nowrap" }}>for data science</div>
+        <div style={{ fontFamily: theme.fonts.display, fontWeight: 700, fontSize: 56, color: C.text, whiteSpace: "nowrap" }}>{line1}</div>
       </Pop>
       <Pop at={SIMPLE - 8} x={540} y={1184} from="scale" scaleFrom={0.5} cfg={theme.spring.pop}>
         <div
@@ -114,7 +114,7 @@ export const Cta: React.FC<{ FOL: number; FOLW: number; DATAW: number; SIMPLE: n
             whiteSpace: "nowrap",
           }}
         >
-          MADE SIMPLE.
+          {line2}
         </div>
       </Pop>
       {/* recap chips */}
