@@ -62,12 +62,16 @@ const Rule: React.FC<{ y: number; w: number; c?: string }> = ({ y, w, c = "#FFFF
 
 export const MLCover2: React.FC<{
   day: number;
+  banner?: string;
+  badge?: string;
+  bannerBg?: string;
+  bannerInk?: string;
   lines: string[]; // topic lines: the first white, the rest yellow
   sub: string[]; // 1–2 subtitle lines on the yellow brush
   left: Tbl;
   right: Tbl;
   bar: { t: string[]; i: IconName }[];
-}> = ({ day, lines, sub, left, right, bar }) => {
+}> = ({ day, lines, sub, left, right, bar, banner = "100 DAYS OF ML", badge = "DAY", bannerBg = Y, bannerInk = INK }) => {
   const size = (s: string) => Math.min(140, Math.floor(820 / (s.length * 0.8)));
   let ty = 560;
   const topic = lines.map((l, k) => {
@@ -91,11 +95,11 @@ export const MLCover2: React.FC<{
         <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 380, backgroundImage: "radial-gradient(rgba(125,211,252,0.45) 1.6px, transparent 2px)", backgroundSize: "16px 16px", WebkitMaskImage: "radial-gradient(ellipse 60% 70% at 10% 100%, black, transparent), radial-gradient(ellipse 60% 70% at 90% 100%, black, transparent)" }} />
       </div>
       {/* 1. series banner */}
-      <Rule y={344} w={80} />
-      <div style={{ position: "absolute", left: 220, right: 220, top: 296, height: 96, borderRadius: 22, background: Y, boxShadow: `0 0 40px ${Y}66`, display: "flex", alignItems: "center", justifyContent: "center", ...it, fontSize: 70, letterSpacing: "-0.03em", color: INK }}>100 DAYS OF ML</div>
+      {banner.length > 14 ? null : <Rule y={344} w={80} />}
+      <div style={{ position: "absolute", left: banner.length > 14 ? 150 : 220, right: banner.length > 14 ? 150 : 220, top: 296, height: 96, borderRadius: 22, background: bannerBg, boxShadow: `0 0 40px ${bannerBg}66`, display: "flex", alignItems: "center", justifyContent: "center", ...it, fontSize: banner.length > 14 ? 56 : 70, letterSpacing: "-0.03em", color: bannerInk, whiteSpace: "nowrap" }}>{banner}</div>
       {/* 2. day badge */}
       <div style={{ position: "absolute", left: 330, right: 330, top: 418, height: 106, borderRadius: 22, background: "#071A3A", border: `5px solid ${CY}`, boxShadow: `0 0 26px ${CY}, inset 0 0 14px ${CY}66`, transform: "skewX(-6deg)", display: "flex", alignItems: "center", justifyContent: "center", gap: 22, ...it, fontSize: 92 }}>
-        <span style={{ color: "#FFFFFF" }}>DAY</span>
+        <span style={{ color: "#FFFFFF" }}>{badge}</span>
         <span style={{ color: Y }}>{String(day).padStart(2, "0")}</span>
       </div>
       {/* 3. topic + swoosh */}
