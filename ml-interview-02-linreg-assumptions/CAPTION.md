@@ -4,9 +4,7 @@
 
 ML Interview Question #2: What are the assumptions of linear regression? 📈
 
-Most people say "the data should be normal." ❌ Wrong. It's the ERRORS (residuals), not the data.
-
-Remember LINE + 1, with why it matters and how to check each:
+There are 5, and most of them are promises about the ERRORS (residuals), not the data:
 
 🅻 Linearity: the model only draws straight lines → check: residuals vs predicted (random cloud ✅, U shape ❌) → fix: add x² / transform
 🅸 Independence: linked errors make p-values lie → check: Durbin-Watson (≈ 2 ✅) → fix: lag features / time-series model

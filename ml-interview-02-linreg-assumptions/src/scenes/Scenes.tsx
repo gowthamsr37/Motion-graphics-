@@ -106,7 +106,7 @@ export const AssumpScene: React.FC<{ id: string; n: number; name: string; term?:
     <AbsoluteFill>
       <div style={{ position: "absolute", left: 0, right: 0, top: 195, display: "flex", justifyContent: "center", gap: 10 }}>
         {LETTERS.map((k, i) => (
-          <div key={k.l} style={{ width: i === n - 1 ? 74 : 54, height: i === n - 1 ? 74 : 54, borderRadius: 16, background: i === n - 1 ? k.c : i < n - 1 ? alpha(C.green, 0.25) : "rgba(255,255,255,0.05)", border: `3px solid ${i === n - 1 ? k.c : i < n - 1 ? C.green : alpha(C.text, 0.25)}`, boxShadow: i === n - 1 ? `0 0 20px ${k.c}` : undefined, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: theme.fonts.display, fontWeight: 800, fontSize: i === n - 1 ? 42 : 28, color: i === n - 1 ? C.ink : C.text }}>{k.l}</div>
+          <div key={k.l} style={{ width: i === n - 1 ? 74 : 54, height: i === n - 1 ? 74 : 54, borderRadius: 16, background: i === n - 1 ? k.c : i < n - 1 ? alpha(C.green, 0.25) : "rgba(255,255,255,0.05)", border: `3px solid ${i === n - 1 ? k.c : i < n - 1 ? C.green : alpha(C.text, 0.25)}`, boxShadow: i === n - 1 ? `0 0 20px ${k.c}` : undefined, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: theme.fonts.display, fontWeight: 800, fontSize: i === n - 1 ? 42 : 28, color: i === n - 1 ? C.ink : C.text }}>{i + 1}</div>
         ))}
       </div>
       <Pop x={540} y={330} at={0}>
@@ -146,42 +146,63 @@ export const AssumpScene: React.FC<{ id: string; n: number; name: string; term?:
   );
 };
 
-// SCENE 1 — HOOK
+// SCENE 1 — HOOK: the question
 export const S1: React.FC = () => {
   const s = useScene("s1");
   return (
     <AbsoluteFill>
-      <Pop x={540} y={250} at={0}>
+      <Pop x={540} y={260} at={0}>
         <Pill color={C.red} size={32} solid>ML INTERVIEW QUESTION #2</Pill>
       </Pop>
-      <Pop x={540} y={430} at={0}>
+      <Pop x={540} y={520} at={0}>
         <div style={{ textAlign: "center", fontFamily: theme.fonts.display, fontWeight: 800, lineHeight: 1.04, color: C.text, whiteSpace: "nowrap" }}>
-          <div style={{ fontSize: 46, color: C.dim }}>the interviewer asks:</div>
-          <div style={{ fontSize: 76 }}>the assumptions of</div>
-          <div style={{ fontSize: 84, color: C.cyan, textShadow: glowText(C.cyan, 0.5) }}>LINEAR REGRESSION?</div>
+          <div style={{ fontSize: 50, color: C.dim }}>the interviewer asks:</div>
+          <div style={{ fontSize: 88 }}>What are the</div>
+          <div style={{ fontSize: 88, color: C.yellow, textShadow: glowText(C.yellow, 0.5) }}>assumptions of</div>
+          <div style={{ fontSize: 76, color: C.cyan, textShadow: glowText(C.cyan, 0.5) }}>LINEAR REGRESSION?</div>
         </div>
       </Pop>
-      <Pop x={540} y={690} at={s.cueS(1, "normal.") - 8}>
-        <Panel w={860} h={130} color={C.dim}>
-          <Txt size={46} font="body">most say: “the data should be normal”</Txt>
-        </Panel>
+      <Pop x={540} y={860} at={s.cueS(1, "almost") - 4}>
+        <Txt size={40} font="body">asked in <span style={{ color: C.yellow }}>almost every</span> data science interview</Txt>
       </Pop>
-      <Stamp at={s.cueS(1, "mistake.")} text="WRONG" y={710} />
-      <Pop x={540} y={890} at={s.cueS(1, "errors.") - 4}>
-        <Pill color={C.yellow} size={42} solid>IT'S THE ERRORS (RESIDUALS)</Pill>
-      </Pop>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 1000, display: "flex", justifyContent: "center", gap: 14 }}>
-        {[{ t: "ALL 5 ASSUMPTIONS", w: "five,", c: C.cyan }, { t: "HOW TO CHECK EACH", w: "check", c: C.green }].map((k) => (
-          <Pop key={k.t} x={0} y={0} at={s.cueS(2, k.w) - 4} anchor="left" style={{ position: "relative", transform: "none" }}>
-            <Pill color={k.c} size={34}>{k.t}</Pill>
-          </Pop>
-        ))}
-      </div>
-      <Pop x={540} y={1140} at={s.cueS(2, "Save") - 4}>
-        <Pill color={C.green} size={32}>
-          <Bookmark size={32} color={C.green} />
-          SAVE THIS FOR YOUR INTERVIEW
+      <Pop x={540} y={980} at={s.cueS(1, "save") - 4}>
+        <Pill color={C.green} size={34}>
+          <Bookmark size={34} color={C.green} />
+          SAVE THIS
         </Pill>
+      </Pop>
+    </AbsoluteFill>
+  );
+};
+
+// SCENE 2 — ALL 5 ASSUMPTIONS, listed on their words; then "let's look at each in detail"
+const LIST = [
+  { t: "Linearity", w: "1:" },
+  { t: "Independence of errors", w: "2:" },
+  { t: "Normality of errors", w: "3:" },
+  { t: "Equal variance", sub: "homoscedasticity", w: "4:" },
+  { t: "No multicollinearity", w: "5:" },
+];
+export const S2: React.FC = () => {
+  const s = useScene("s2");
+  return (
+    <AbsoluteFill>
+      <Pop x={540} y={250} at={s.sent(0).from - 4}>
+        <Txt size={60}>there are <span style={{ color: C.yellow }}>5 assumptions</span></Txt>
+      </Pop>
+      {LIST.map((k, i) => (
+        <Pop key={k.t} x={540} y={420 + i * 150} at={s.cueS(1, k.w) - 4}>
+          <div style={{ width: 920, height: 126, boxSizing: "border-box", borderRadius: 24, display: "flex", alignItems: "center", gap: 28, padding: "0 30px", background: `linear-gradient(90deg, ${alpha(LETTERS[i].c, 0.2)}, rgba(14,24,64,0.92))`, border: `3px solid ${LETTERS[i].c}`, boxShadow: `0 0 22px ${alpha(LETTERS[i].c, 0.3)}` }}>
+            <div style={{ width: 80, height: 80, borderRadius: 40, background: LETTERS[i].c, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: theme.fonts.display, fontWeight: 800, fontSize: 44, color: C.ink }}>{i + 1}</div>
+            <div style={{ display: "flex", flexDirection: "column" }}>
+              <Txt size={48}>{k.t}</Txt>
+              {k.sub ? <Txt size={26} font="body" color={C.dim}>({k.sub})</Txt> : null}
+            </div>
+          </div>
+        </Pop>
+      ))}
+      <Pop x={540} y={1190} at={s.sent(2).from - 4}>
+        <Pill color={C.yellow} size={36} solid>LET'S LOOK AT EACH IN DETAIL ↓</Pill>
       </Pop>
     </AbsoluteFill>
   );
@@ -190,13 +211,13 @@ export const S1: React.FC = () => {
 // SCENE 2 — RIYA'S ERROR: salary vs experience, the line says 5 years → Rs 10 L, Riya earns Rs 12 L, the 2 L gap = the
 // error (residual); the other errors light up; then LINE + 1.
 const SC = (() => { const r = mul(5); return Array.from({ length: 10 }, (_, i) => { const yrs = 1 + i; return { yrs, sal: 2 + 1.6 * yrs + gauss(r) * 2.2 }; }).map((p) => (p.yrs === 5 ? { yrs: 5, sal: 12 } : p)); })();
-export const S2: React.FC = () => {
+export const SRiya: React.FC = () => {
   const frame = useCurrentFrame();
-  const s = useScene("s2");
+  const s = useScene("s3");
   const RIYA = s.cueS(0, "Riya,");
   const GAP = s.cueS(0, "gap");
   const RES = s.cueS(0, "residual.");
-  const LINE = s.cueS(1, "LINE,");
+  const LINE = 999999;
   const top = 1 - ease(frame, [LINE - 8, LINE], [0, 1]);
   const X = (yrs: number) => 90 + (yrs - 0) * 80;
   const Y = (sal: number) => 420 - sal * 18;
@@ -205,7 +226,7 @@ export const S2: React.FC = () => {
     <AbsoluteFill>
       <div style={{ position: "absolute", inset: 0, opacity: top }}>
         <Pop x={540} y={260} at={0}>
-          <Txt size={52}>predict <span style={{ color: C.cyan }}>salary</span> from <span style={{ color: C.cyan }}>experience</span></Txt>
+          <Txt size={50}>key idea: <span style={{ color: C.yellow }}>the error</span></Txt>
         </Pop>
         <Pop x={540} y={640} at={4}>
           <Panel w={1000} h={540} color={C.cyan}>
@@ -235,7 +256,7 @@ export const S2: React.FC = () => {
           <Txt size={44}><span style={{ color: C.yellow }}>error (residual)</span> = actual − predicted</Txt>
         </Pop>
         <Pop x={540} y={1090} at={s.sent(1).from - 4}>
-          <Txt size={38} font="body">linear regression makes <span style={{ color: C.yellow }}>5 promises</span> about these</Txt>
+          <Txt size={38} font="body">every assumption is a <span style={{ color: C.yellow }}>promise about these errors</span></Txt>
         </Pop>
       </div>
       {frame >= LINE - 8 ? (
@@ -258,11 +279,11 @@ export const S2: React.FC = () => {
 };
 
 const y = (t: string) => <span style={{ color: C.yellow }}>{t}</span>;
-export const S3: React.FC = () => <AssumpScene id="s3" n={1} name="Linearity" kind="resid" tool="plot the errors" why={<>every extra year = the same raise? salaries {y("jump early, then flatten")} → the line misses the same way, again and again</>} checkW="plot" badW="smile" fixW="Add" good="random scatter" bad="smile = bending" fix={<>add a squared term (experience²)</>} />;
-export const S4: React.FC = () => <AssumpScene id="s4" n={2} name="Independence" kind="time" tool="Durbin-Watson test" why={<>high sales yesterday → high today: errors {y("move together")}, and the model feels {y("more confident than it should")}</>} checkW="check" badW="Around" fixW="add" good="DW ≈ 2: safe" bad="DW ≈ 0.6: linked" fix={<>add lag features, or a time-series model</>} />;
-export const S5: React.FC = () => <AssumpScene id="s5" n={3} name="Normality" term="of the ERRORS, not the salaries" termW="trap." kind="qq" tool="Q-Q plot" why={<>errors: {y("mostly small, a few big")} (a bell) → your {y("p-values")} and {y("confidence intervals")} are built on it</>} checkW="Check" badW="curve" fixW="log" good="dots hug the line" bad="curving away" fix={<>predict log(salary)</>} />;
-export const S6: React.FC = () => <AssumpScene id="s6" n={4} name="Equal Variance" term="HOMOSCEDASTICITY" termW="homoscedasticity." kind="funnel" tool="residual plot / Breusch-Pagan" why={<>freshers: off by {y("Rs 50k")} · seniors: off by {y("Rs 10 L")} → a funnel → {y("standard errors lie")}</>} checkW="Spot" badW="funnel" fixW="Fix" good="same spread" bad="funnel" fix={<>predict log(salary)</>} />;
-export const S7: React.FC = () => <AssumpScene id="s7" n={5} name="No Multicollinearity" kind="vif" tool="VIF score" why={<>years {y("and")} months of experience = the same info twice → the model can't split the credit → {y("coefficients go crazy")}</>} checkW="Check" badW="Above" fixW="Drop" good="VIF < 5" bad="VIF > 10" fix={<>drop one of them</>} />;
+export const S3: React.FC = () => <AssumpScene id="s4" n={1} name="Linearity" kind="resid" tool="plot the errors" why={<>every extra year = the same raise? salaries {y("jump early, then flatten")} → the line misses the same way, again and again</>} checkW="plot" badW="smile" fixW="Add" good="random scatter" bad="smile = bending" fix={<>add a squared term (experience²)</>} />;
+export const S4: React.FC = () => <AssumpScene id="s5" n={2} name="Independence" kind="time" tool="Durbin-Watson test" why={<>high sales yesterday → high today: errors {y("move together")}, and the model feels {y("more confident than it should")}</>} checkW="check" badW="Around" fixW="add" good="DW ≈ 2: safe" bad="DW ≈ 0.6: linked" fix={<>add lag features, or a time-series model</>} />;
+export const S5: React.FC = () => <AssumpScene id="s6" n={3} name="Normality" term="of the ERRORS, not the salaries" termW="trap." kind="qq" tool="Q-Q plot" why={<>errors: {y("mostly small, a few big")} (a bell) → your {y("p-values")} and {y("confidence intervals")} are built on it</>} checkW="Check" badW="curve" fixW="log" good="dots hug the line" bad="curving away" fix={<>predict log(salary)</>} />;
+export const S6: React.FC = () => <AssumpScene id="s7" n={4} name="Equal Variance" term="HOMOSCEDASTICITY" termW="homoscedasticity." kind="funnel" tool="residual plot / Breusch-Pagan" why={<>freshers: off by {y("Rs 50k")} · seniors: off by {y("Rs 10 L")} → a funnel → {y("standard errors lie")}</>} checkW="Spot" badW="funnel" fixW="Fix" good="same spread" bad="funnel" fix={<>predict log(salary)</>} />;
+export const S7: React.FC = () => <AssumpScene id="s8" n={5} name="No Multicollinearity" kind="vif" tool="VIF score" why={<>years {y("and")} months of experience = the same info twice → the model can't split the credit → {y("coefficients go crazy")}</>} checkW="Check" badW="Above" fixW="Drop" good="VIF < 5" bad="VIF > 10" fix={<>drop one of them</>} />;
 
 // SCENE 8 — THE PERFECT ANSWER (save)
 const ANS = [
@@ -274,7 +295,7 @@ const ANS = [
 ];
 export const S8: React.FC = () => {
   const frame = useCurrentFrame();
-  const s = useScene("s8");
+  const s = useScene("s9");
   return (
     <AbsoluteFill>
       <Pop x={540} y={250} at={s.sent(0).from - 4}>
@@ -292,7 +313,7 @@ export const S8: React.FC = () => {
             return (
               <div key={r.a} style={{ width: 900, display: "flex", alignItems: "center", padding: "14px 0", borderTop: `2px solid ${alpha(C.text, 0.08)}`, opacity: 0.3 + 0.7 * p }}>
                 <div style={{ width: 520, display: "flex", alignItems: "center", gap: 18 }}>
-                  <div style={{ width: 56, height: 56, borderRadius: 14, background: LETTERS[i].c, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: theme.fonts.display, fontWeight: 800, fontSize: 32, color: C.ink }}>{LETTERS[i].l}</div>
+                  <div style={{ width: 56, height: 56, borderRadius: 14, background: LETTERS[i].c, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: theme.fonts.display, fontWeight: 800, fontSize: 32, color: C.ink }}>{i + 1}</div>
                   <Txt size={38}>{r.a}</Txt>
                 </div>
                 <div style={{ opacity: chk }}><Pill color={LETTERS[i].c} size={30}>{r.t}</Pill></div>
@@ -315,7 +336,7 @@ export const S8: React.FC = () => {
 const OPTS = [{ l: "Linearity", c: C.cyan }, { l: "Independence", c: C.orange }, { l: "Equal variance", c: C.green }, { l: "Normality", c: C.violet }];
 export const S9: React.FC = () => {
   const frame = useCurrentFrame();
-  const s = useScene("s9");
+  const s = useScene("s10");
   const P0 = s.sent(0).from;
   const Wd = s.cueS(0, "assumption");
   const VOTE = s.cueS(0, "Vote");

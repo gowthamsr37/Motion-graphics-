@@ -41,20 +41,21 @@ const useHits = (): Hit[] => {
   { // S1 hook
     const s = T("s1"), h = at("s1");
     h(2, "impact.wav", 0.3);
-    h(s.cueS(1, "mistake.") - 3, "stamp.wav", 0.42);
-    h(s.cueS(1, "errors.") - 4, "pop.wav", 0.24);
-    ["five,", "check"].forEach((w) => h(s.cueS(2, w) - 4, "tap.wav", 0.2));
-    h(s.cueS(2, "Save") - 4, "sparkle.wav", 0.2);
+    h(s.cueS(1, "almost") - 4, "pop.wav", 0.2);
+    h(s.cueS(1, "save") - 4, "sparkle.wav", 0.2);
   }
-  { // S2 residuals + LINE
+  { // S2 the list
     const s = T("s2"), h = at("s2");
+    ["1:", "2:", "3:", "4:", "5:"].forEach((w, i) => h(s.cueS(1, w) - 4, `step${(i % 3) + 1}.wav`, 0.22));
+    h(s.sent(2).from - 4, "whoosh.wav", 0.2);
+  }
+  { // S3 Riya
+    const s = T("s3"), h = at("s3");
     h(s.cueS(0, "Riya,") - 4, "pop.wav", 0.22);
     h(s.cueS(0, "gap") - 4, "sparkle.wav", 0.18);
     for (let i = 0; i < 10; i += 3) h(s.cueS(0, "residual.") + i * 2, "tap.wav", 0.12);
-    for (let i = 0; i < 4; i++) h(s.cueS(1, "LINE,") + 4 + i * 6, `step${(i % 3) + 1}.wav`, 0.2);
-    h(s.cueS(1, "one.") - 4, "pop.wav", 0.24);
   }
-  (["s3", "s4", "s5", "s6", "s7"] as SceneId[]).forEach((id, k) => {
+  (["s4", "s5", "s6", "s7", "s8"] as SceneId[]).forEach((id, k) => {
     const s = T(id), h = at(id);
     h(2, "stamp.wav", 0.22);
     h(s.sent(1).from + 2, "pop.wav", 0.2);
@@ -62,13 +63,13 @@ const useHits = (): Hit[] => {
     h(s.cueS(2, ["smile", "Around", "curve", "funnel", "Above"][k]) - 4, "glitch.wav", 0.14);
     h(s.cueS(2, ["Add", "add", "log", "Fix", "Drop"][k]) - 4, "sparkle.wav", 0.16);
   });
-  { // S8 answer
-    const s = T("s8"), h = at("s8");
+  { // S9 answer
+    const s = T("s9"), h = at("s9");
     ["Linearity,", "independence,", "normality", "equal", "multicollinearity."].forEach((w) => h(s.cueS(1, w) - 2, "tap.wav", 0.22));
     h(s.cueS(2, "Save") - 4, "sparkle.wav", 0.2);
   }
-  { // S9 quiz + end card
-    const s = T("s9"), h = at("s9");
+  { // S10 quiz + end card
+    const s = T("s10"), h = at("s10");
     h(s.sent(0).from - 6, "stamp.wav", 0.35);
     for (let i = 0; i < 4; i++) h(s.cueS(0, "assumption") + 4 + i * 4, "tap.wav", 0.18);
     h(s.cueS(0, "Vote") - 6, "pop.wav", 0.28);
