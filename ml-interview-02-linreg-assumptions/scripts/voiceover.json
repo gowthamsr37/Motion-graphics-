@@ -1,0 +1,204 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 1.05,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "Hook (frame 0)",
+   "lead": 0.15,
+   "hold": 0.3,
+   "segments": [
+    {
+     "text": "Interview question: what are the assumptions of linear regression?",
+     "caption": "Interview question: what are the assumptions of linear regression?",
+     "pause": 0.22
+    },
+    {
+     "text": "Most people say: the data must be normal. Wrong. It's the errors, not the data.",
+     "caption": "Most people say: the data must be normal. Wrong. It's the errors, not the data.",
+     "pause": 0.22
+    },
+    {
+     "text": "There are five assumptions. For each one, I'll tell you why it matters, and how to check it. Save this.",
+     "caption": "There are 5 assumptions. For each one, I'll tell you why it matters, and how to check it. Save this.",
+     "pause": 0.22
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Residuals + LINE",
+   "lead": 0.25,
+   "hold": 0.3,
+   "segments": [
+    {
+     "text": "First, the residual: the gap between the actual value and the line's prediction. Almost every assumption is about these residuals.",
+     "caption": "First, the residual: the gap between the actual value and the line's prediction. Almost every assumption is about these residuals.",
+     "pause": 0.22
+    },
+    {
+     "text": "Remember them with one word, LINE, plus one more.",
+     "caption": "Remember them with one word, LINE, plus one more.",
+     "pause": 0.22
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "1 Linearity",
+   "lead": 0.25,
+   "hold": 0.3,
+   "segments": [
+    {
+     "text": "Assumption one: linearity.",
+     "caption": "Assumption 1: linearity.",
+     "pause": 0.22
+    },
+    {
+     "text": "The relationship between X and Y is a straight line. Why? The model can only draw straight lines. Fit one to a curve, and every prediction is biased.",
+     "caption": "The relationship between X and Y is a straight line. Why? The model can only draw straight lines. Fit one to a curve, and every prediction is biased.",
+     "pause": 0.22
+    },
+    {
+     "text": "How to check: plot the residuals against the predictions. You want a random cloud. A U shape means it's curved. Fix: add a squared term, or transform X.",
+     "caption": "How to check: plot the residuals against the predictions. You want a random cloud. A U shape means it's curved. Fix: add a squared term, or transform X.",
+     "pause": 0.22
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "2 Independence",
+   "lead": 0.25,
+   "hold": 0.3,
+   "segments": [
+    {
+     "text": "Assumption two: independence.",
+     "caption": "Assumption 2: independence.",
+     "pause": 0.22
+    },
+    {
+     "text": "Each error is unrelated to the next. Why? Linked errors make the model look more certain than it is, so your p values lie. It's common in time data, like daily sales.",
+     "caption": "Each error is unrelated to the next. Why? Linked errors make the model look more certain than it is, so your p values lie. It's common in time data, like daily sales.",
+     "pause": 0.22
+    },
+    {
+     "text": "How to check: the Durbin Watson test. Close to two is good. Fix: add lag features, or use a time series model.",
+     "caption": "How to check: the Durbin Watson test. Close to two is good. Fix: add lag features, or use a time series model.",
+     "pause": 0.22
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "3 Normality",
+   "lead": 0.25,
+   "hold": 0.3,
+   "segments": [
+    {
+     "text": "Assumption three: normality, of the residuals, not the data.",
+     "caption": "Assumption 3: normality, of the residuals, not the data.",
+     "pause": 0.22
+    },
+    {
+     "text": "Why? Confidence intervals and p values assume it.",
+     "caption": "Why? Confidence intervals and p values assume it.",
+     "pause": 0.22
+    },
+    {
+     "text": "How to check: a Q Q plot. Points on the line means normal. A curve means skewed. Fix: transform Y, like a log. With large samples, this matters less.",
+     "caption": "How to check: a Q Q plot. Points on the line means normal. A curve means skewed. Fix: transform Y, like a log. With large samples, this matters less.",
+     "pause": 0.22
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "4 Equal variance",
+   "lead": 0.25,
+   "hold": 0.3,
+   "segments": [
+    {
+     "text": "Assumption four: equal variance, called homoscedasticity.",
+     "caption": "Assumption 4: equal variance, called homoscedasticity.",
+     "pause": 0.22
+    },
+    {
+     "text": "The errors have the same spread everywhere. Why? Predicting salaries, big salaries often have big errors. Then the standard errors are wrong.",
+     "caption": "The errors have the same spread everywhere. Why? Predicting salaries, big salaries often have big errors. Then the standard errors are wrong.",
+     "pause": 0.22
+    },
+    {
+     "text": "How to check: the residual plot again. A funnel shape is the warning sign. Or run the Breusch Pagan test. Fix: log Y, or weighted least squares.",
+     "caption": "How to check: the residual plot again. A funnel shape is the warning sign. Or run the Breusch Pagan test. Fix: log Y, or weighted least squares.",
+     "pause": 0.22
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "5 No multicollinearity",
+   "lead": 0.25,
+   "hold": 0.3,
+   "segments": [
+    {
+     "text": "Assumption five: no multicollinearity.",
+     "caption": "Assumption 5: no multicollinearity.",
+     "pause": 0.22
+    },
+    {
+     "text": "The inputs shouldn't copy each other, like area in square feet and area in square metres. Why? The model can't tell which one matters, so the coefficients swing wildly.",
+     "caption": "The inputs shouldn't copy each other, like area in square feet and area in square metres. Why? The model can't tell which one matters, so the coefficients swing wildly.",
+     "pause": 0.22
+    },
+    {
+     "text": "How to check: the variance inflation factor, V I F. Above five to ten is a red flag. Fix: drop one, or combine them.",
+     "caption": "How to check: the variance inflation factor, VIF. Above 5 to 10 is a red flag. Fix: drop one, or combine them.",
+     "pause": 0.22
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "The perfect answer",
+   "lead": 0.25,
+   "hold": 0.3,
+   "segments": [
+    {
+     "text": "So here's the perfect answer. LINE, plus no multicollinearity.",
+     "caption": "So here's the perfect answer. LINE, plus no multicollinearity.",
+     "pause": 0.22
+    },
+    {
+     "text": "Linearity: residual plot. Independence: Durbin Watson. Normality: Q Q plot. Equal variance: the funnel check. Multicollinearity: V I F.",
+     "caption": "Linearity: residual plot. Independence: Durbin-Watson. Normality: Q-Q plot. Equal variance: the funnel check. Multicollinearity: VIF.",
+     "pause": 0.22
+    },
+    {
+     "text": "Save this for your next interview.",
+     "caption": "Save this for your next interview.",
+     "pause": 0.22
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "Quiz + CTA",
+   "lead": 0.25,
+   "hold": 0.6,
+   "segments": [
+    {
+     "text": "Quick question! Your residual plot looks like a funnel, getting wider and wider. Which assumption is broken? Vote in the caption poll!",
+     "caption": "Quick question! Your residual plot looks like a funnel, getting wider and wider. Which assumption is broken? Vote in the caption poll!",
+     "pause": 0.22
+    },
+    {
+     "text": "Follow for data science made simple!",
+     "caption": "Follow for data science made simple!",
+     "pause": 0.22
+    }
+   ]
+  }
+ ]
+}
