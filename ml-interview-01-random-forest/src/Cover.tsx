@@ -1,57 +1,76 @@
-// ML Interview Questions cover. Variant via input prop `v`: "A" (the user's template, yellow banner), "B" (same, red
-// banner), "C" (bold dark: speech bubble question + WRONG stamp). Default = A.
+// ML Interview Series Q#1 cover on the series template (src/components/InterviewCover.tsx).
 import React from "react";
-import { AbsoluteFill, getInputProps } from "remotion";
-import { Backdrop, Grade, Grain, Vignette } from "./components/Backdrop";
-import { MLCover2 } from "./components/MLCover2";
-import { TreeIcon } from "./scenes/Scenes";
-import { alpha, glowText, HANDLE, theme } from "./theme";
+import { DBox, Hi, IC, InterviewCover, MiniTree } from "./components/InterviewCover";
+import { theme } from "./theme";
 
-const C = theme.colors;
+const F = theme.fonts.display;
+const T: React.CSSProperties = { fontFamily: F, fontWeight: 800, fontSize: 31, lineHeight: 1.12, color: IC.ink };
+const P: React.CSSProperties = { fontWeight: 600, fontSize: 25, lineHeight: 1.22, color: IC.ink };
+const arrow = (d: string) => <path d={d} fill="none" stroke="#A5B4FC" strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" />;
 
-const Template: React.FC<{ red?: boolean }> = ({ red }) => (
-  <MLCover2
-    day={1}
-    banner="ML INTERVIEW QUESTIONS"
-    badge="Q"
-    bannerBg={red ? "#EF4444" : undefined}
-    bannerInk={red ? "#FFFFFF" : undefined}
-    lines={["WHAT IS", "RANDOM IN", "RANDOM FOREST?"]}
-    sub={["2 Answers · Most", "Candidates Miss #2"]}
-    left={{ head: "Rows", good: true, hc: "#2563EB", rows: [["1", "3", "3"], ["5", "6", "6"], ["7", "8", "8"]] }}
-    right={{ head: "Features", good: true, rows: [["salary ✓"], ["age"], ["city ✓"]] }}
-    bar={[{ t: ["Bootstrap"], i: "layers" }, { t: ["Feature", "Subset"], i: "grid" }, { t: ["OOB", "Score"], i: "target" }, { t: ["Majority", "Vote"], i: "bars" }]}
+const Diagram: React.FC = () => (
+  <>
+    <svg style={{ position: "absolute", inset: 0 }} width={860} height={760} viewBox="0 0 860 760">
+      {arrow("M300 60 H210 V118 M196 104 L210 120 L224 104")}
+      {arrow("M560 60 H650 V118 M636 104 L650 120 L664 104")}
+      {arrow("M210 480 V500 H650 V480 M430 500 V520 M416 506 L430 522 L444 506")}
+      {arrow("M180 676 V740 H260 M680 676 V740 H600")}
+    </svg>
+    <DBox c={IC.cyan} style={{ left: 280, top: 0, width: 300, height: 104, justifyContent: "center" }}>
+      <div style={{ ...T, fontSize: 36 }}>Training Data</div>
+      <div style={{ ...P, fontSize: 24, opacity: 0.85 }}>(Rows × Features)</div>
+    </DBox>
+    <DBox c={IC.cyan} style={{ left: 0, top: 128, width: 410, height: 350, padding: "16px 18px", gap: 8 }}>
+      <div style={T}>1. Random Sampling<br />of Rows <span style={{ color: IC.yellow }}>(Bagging)</span></div>
+      <svg width={130} height={96} viewBox="0 0 150 110">
+        {[16, 44, 72].map((y) => <ellipse key={y} cx={62} cy={y} rx={50} ry={14} fill="none" stroke={IC.cyan} strokeWidth={6} />)}
+        <path d="M12 16 V72 M112 16 V72" stroke={IC.cyan} strokeWidth={6} />
+        <circle cx={118} cy={78} r={26} fill="#1E1B4B" stroke={IC.violet} strokeWidth={5} />
+        <path d="M104 70 H112 L124 86 H132 M104 86 H112 L124 70 H132 M128 64 L134 70 L128 76 M128 80 L134 86 L128 92" stroke={IC.violet} strokeWidth={4} fill="none" strokeLinecap="round" />
+      </svg>
+      <div style={P}>Each tree trains on a <Hi>random sample</Hi> of rows (with replacement).</div>
+    </DBox>
+    <DBox c={IC.violet} style={{ left: 450, top: 128, width: 410, height: 350, padding: "16px 18px", gap: 8 }}>
+      <div style={T}>2. Random Selection<br />of Features</div>
+      <div style={{ width: 250, borderRadius: 14, border: "3px solid #E5E7EB", padding: "6px 14px", display: "flex", flexDirection: "column", gap: 4 }}>
+        {[["Age", true], ["Salary", true], ["Experience", false]].map(([t, on]) => (
+          <div key={t as string} style={{ display: "flex", alignItems: "center", gap: 12, fontWeight: 700, fontSize: 26 }}>
+            <div style={{ width: 26, height: 26, borderRadius: 6, border: `3px solid ${on ? IC.cyan : "#E5E7EB"}`, background: on ? "rgba(34,211,238,0.3)" : "transparent", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 20, color: IC.cyan }}>{on ? "✓" : ""}</div>
+            {t as string}
+          </div>
+        ))}
+      </div>
+      <div style={P}>At each split, only a <Hi>random subset</Hi> of features.</div>
+    </DBox>
+    <DBox c="#6366F1" style={{ left: 40, top: 528, width: 780, height: 148, flexDirection: "row", justifyContent: "space-around", alignItems: "center", borderWidth: 3, boxShadow: "none" }}>
+      {[IC.cyan, IC.violet, IC.yellow].map((c, i) => (
+        <React.Fragment key={c}>
+          {i === 2 ? <div style={{ fontSize: 40, fontWeight: 800 }}>···</div> : null}
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
+            <MiniTree c={c} s={0.62} />
+            <div style={{ fontWeight: 800, fontSize: 26 }}>Tree {i === 2 ? "N" : i + 1}</div>
+          </div>
+        </React.Fragment>
+      ))}
+    </DBox>
+    <DBox c={IC.cyan} style={{ left: 260, top: 694, width: 340, height: 100, justifyContent: "center" }}>
+      <div style={{ ...T, fontSize: 34 }}>Final Prediction</div>
+      <div style={{ ...P, fontSize: 22, opacity: 0.85 }}>(Majority Vote / Average)</div>
+    </DBox>
+  </>
+);
+
+export const Cover: React.FC = () => (
+  <InterviewCover
+    q={1}
+    lines={["WHAT IS", <>RANDOM <span style={{ color: IC.ink }}>IN</span></>, "RANDOM FOREST?"]}
+    sizes={[112, 112, 96]}
+    sub={<>Randomness lives in <Hi>two places</Hi> while building trees.</>}
+    diagram={<Diagram />}
+    benefits={[
+      { a: "Creates", b: "Diverse Trees", i: "target", c: IC.cyan },
+      { a: "Reduces", b: "Overfitting", i: "bars", c: IC.violet },
+      { a: "Improves", b: "Generalization", i: "shield", c: IC.cyan },
+    ]}
   />
 );
-
-const Bold: React.FC = () => (
-  <AbsoluteFill style={{ background: C.bg }}>
-    <Backdrop a={C.red} b={C.green} />
-    <div style={{ position: "absolute", left: 540, top: 300, transform: "translate(-50%, -50%)", padding: "14px 34px", borderRadius: 999, background: C.red, boxShadow: `0 0 40px ${alpha(C.red, 0.6)}`, fontFamily: theme.fonts.display, fontWeight: 800, fontSize: 40, color: "#FFFFFF", whiteSpace: "nowrap" }}>ML INTERVIEW QUESTION #1</div>
-    {/* the question in a speech bubble */}
-    <div style={{ position: "absolute", left: 70, right: 70, top: 380, height: 420, borderRadius: 48, background: "#F8FAFC", boxShadow: "0 20px 60px rgba(0,0,0,0.5)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", fontFamily: theme.fonts.display, fontWeight: 800, lineHeight: 1.0, color: "#0A1A3A", letterSpacing: "-0.03em" }}>
-      <div style={{ fontSize: 96 }}>What is</div>
-      <div style={{ fontSize: 150, color: "#DC2626" }}>RANDOM</div>
-      <div style={{ fontSize: 84 }}>in Random Forest?</div>
-    </div>
-    <svg style={{ position: "absolute", left: 220, top: 795 }} width={120} height={90} viewBox="0 0 120 90"><path d="M0 0 H110 L20 90 Z" fill="#F8FAFC" /></svg>
-    <div style={{ position: "absolute", left: 0, right: 0, top: 930, display: "flex", justifyContent: "center", gap: 6 }}>
-      {[0, 1, 2, 3, 4].map((i) => <TreeIcon key={i} s={i === 2 ? 2.4 : 1.8} />)}
-    </div>
-    <div style={{ position: "absolute", left: 300, top: 1000, transform: "translate(-50%, -50%) rotate(-8deg)", padding: "8px 26px", border: `7px solid ${C.red}`, borderRadius: 16, background: "rgba(10,14,40,0.9)", fontFamily: theme.fonts.display, fontWeight: 800, fontSize: 46, color: C.red, whiteSpace: "nowrap" }}>"the trees" ✗</div>
-    <div style={{ position: "absolute", left: 540, top: 1290, transform: "translate(-50%, -50%)", padding: "14px 40px", borderRadius: 22, background: C.yellow, boxShadow: `0 0 40px ${alpha(C.yellow, 0.5)}`, fontFamily: theme.fonts.display, fontWeight: 800, fontSize: 62, color: C.ink, whiteSpace: "nowrap" }}>2 RANDOM THINGS</div>
-    <div style={{ position: "absolute", left: 0, right: 0, top: 1380, textAlign: "center", fontFamily: theme.fonts.display, fontWeight: 800, fontSize: 44, color: C.text }}>most candidates <span style={{ color: C.red, textShadow: glowText(C.red, 0.5) }}>miss #2</span></div>
-    <div style={{ position: "absolute", left: 0, right: 0, top: 1490, textAlign: "center", fontFamily: theme.fonts.display, fontWeight: 700, fontSize: 40, color: C.text }}>
-      <span style={{ color: C.cyan }}>@</span>
-      {HANDLE.slice(1)}
-    </div>
-    <Grade />
-    <Grain />
-    <Vignette />
-  </AbsoluteFill>
-);
-
-export const Cover: React.FC = () => {
-  const v = (getInputProps() as { v?: string }).v ?? "A";
-  return v === "C" ? <Bold /> : <Template red={v === "B"} />;
-};
