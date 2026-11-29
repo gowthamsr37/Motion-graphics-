@@ -86,19 +86,13 @@ const useHits = (): Hit[] => {
     h(s.cueS(1, "0.53.") - 6, "pop.wav", 0.22);
     h(s.cueS(2, "F1") - 4, "glitch.wav", 0.18);
   }
-  { // S10 ROC
+  { // S10 answer
     const s = T("s10"), h = at("s10");
-    h(2, "stamp.wav", 0.22);
-    h(s.cueS(1, "all,") + 36, "sparkle.wav", 0.2);
-    h(s.cueS(2, "coin") - 4, "pop.wav", 0.18);
-  }
-  { // S11 answer
-    const s = T("s11"), h = at("s11");
-    ["Balanced", "precision.", "recall.", "both:", "Comparing"].forEach((w) => h(s.cueS(1, w) - 2, "tap.wav", 0.22));
+    ["Balanced", "precision.", "recall.", "both:"].forEach((w) => h(s.cueS(1, w) - 2, "tap.wav", 0.22));
     h(s.cueS(2, "Save") - 4, "sparkle.wav", 0.2);
   }
-  { // S12 quiz + end card
-    const s = T("s12"), h = at("s12");
+  { // S11 quiz + end card
+    const s = T("s11"), h = at("s11");
     h(s.sent(0).from - 6, "stamp.wav", 0.35);
     for (let i = 0; i < 4; i++) h(s.cueS(0, "metric") + 4 + i * 4, "tap.wav", 0.18);
     h(s.cueS(0, "Vote") - 6, "pop.wav", 0.28);

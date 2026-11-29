@@ -14,10 +14,9 @@ Interview trap: your fraud model is 99% accurate. Good model? ❌ It could be co
 
 📌 The cheat sheet:
 ✅ Accuracy → balanced classes
-🎯 Precision = TP / (TP + FP) → when false alarms are costly (spam filter: a job offer in spam = disaster)
-🔍 Recall = TP / (TP + FN) → when misses are costly (cancer screening, fraud)
+🎯 Precision = TP / (TP + FP) → when false alarms are costly (spam hiding a job offer, a bank blocking genuine payments)
+🔍 Recall = TP / (TP + FN) → when misses are costly (cancer screening, every missed fraud = money lost)
 ⚖️ F1 score → when both matter (it punishes the weak side: P 100% + R 10% → F1 just 18%)
-📈 ROC-AUC → compare models across every threshold (0.5 = coin flip, 1 = perfect)
 
 💾 Save this for your next interview. Share it with a friend preparing for interviews, and follow @curious_datascientist for more interview questions.
 

@@ -350,8 +350,8 @@ const MetricScene: React.FC<{ id: string; name: string; c: string; q: React.Reac
   );
 };
 const y = (t: string, c: string = C.yellow) => <span style={{ color: c }}>{t}</span>;
-export const S4: React.FC = () => <MetricScene id="s6" name="PRECISION" c={C.orange} q={<>when the model <span style={{ color: C.orange }}>shouts fraud</span>, how often is it right?</>} hi={["tp", "fp"]} formula={<>TP / (TP + FP) = 8 / 20 =</>} value="40%" valueW="20." ex={{ icon: "✉", w: "spam", t: <>matters when {y("false alarms hurt")}. Spam filter: a job offer lost in spam is a {y("disaster", C.red)}.</> }} />;
-export const S5: React.FC = () => <MetricScene id="s7" name="RECALL" c={C.green} q={<>of all the <span style={{ color: C.green }}>fraud out there</span>, how much did we catch?</>} hi={["tp", "fn"]} formula={<>TP / (TP + FN) = 8 / 10 =</>} value="80%" valueW="10." ex={{ icon: "✚", w: "cancer", t: <>matters when {y("misses hurt")}. Cancer screening: a false alarm = one more test, a {y("miss can cost a life", C.red)}.</> }} />;
+export const S4: React.FC = () => <MetricScene id="s6" name="PRECISION" c={C.orange} q={<>when the model <span style={{ color: C.orange }}>shouts fraud</span>, how often is it right?</>} hi={["tp", "fp"]} formula={<>TP / (TP + FP) = 8 / 20 =</>} value="40%" valueW="20." ex={{ icon: "✉", w: "spam", t: <>matters when {y("false alarms hurt")}: a job offer hidden in spam, or a bank blocking {y("genuine payments", C.red)}.</> }} />;
+export const S5: React.FC = () => <MetricScene id="s7" name="RECALL" c={C.green} q={<>of all the <span style={{ color: C.green }}>fraud out there</span>, how much did we catch?</>} hi={["tp", "fn"]} formula={<>TP / (TP + FN) = 8 / 10 =</>} value="80%" valueW="10." ex={{ icon: "✚", w: "cancer", t: <>matters when {y("misses hurt")}: in cancer screening a {y("miss can cost a life", C.red)}; in fraud, a miss = money lost.</> }} />;
 
 // SCENE 6 — THE TRADE-OFF: a threshold slider; lower → recall up, precision down; raise → the opposite
 const Pp = (t: number) => 0.15 + 0.8 * t;
@@ -408,7 +408,7 @@ export const S7: React.FC = () => {
         <Term t="F1 SCORE" c={C.violet} />
       </Pop>
       <Pop x={540} y={335} at={s.cueS(0, "both") - 4}>
-        <Txt size={40} font="body">use it when <span style={{ color: C.violet }}>both</span> matter</Txt>
+        <Txt size={40} font="body">if <span style={{ color: C.violet }}>both</span> matter, report F1</Txt>
       </Pop>
       <Pop x={540} y={560} at={s.sent(1).from - 4}>
         <Panel w={980} h={300} color={C.violet} style={{ gap: 14 }}>
@@ -491,20 +491,19 @@ export const S8: React.FC = () => {
 const ANS = [
   { k: "balanced classes", m: "Accuracy", w: "Balanced" },
   { k: "false alarms expensive (spam)", m: "Precision", w: "precision." },
-  { k: "misses expensive (cancer, fraud)", m: "Recall", w: "recall." },
+  { k: "misses expensive (cancer)", m: "Recall", w: "recall." },
   { k: "need both", m: "F1 score", w: "both:" },
-  { k: "comparing models", m: "ROC-AUC", w: "Comparing" },
 ];
 export const S9: React.FC = () => {
   const frame = useCurrentFrame();
-  const s = useScene("s11");
+  const s = useScene("s10");
   return (
     <AbsoluteFill>
       <Pop x={540} y={250} at={s.sent(0).from - 4}>
         <Txt size={54} color={C.yellow} glow>IN THE INTERVIEW, SAY THIS</Txt>
       </Pop>
       <Pop x={540} y={660} at={s.sent(0).from + 8}>
-        <Panel w={1000} h={620} color={C.cyan} style={{ gap: 4 }}>
+        <Panel w={1000} h={520} color={C.cyan} style={{ gap: 4 }}>
           <div style={{ width: 900, display: "flex", fontFamily: theme.fonts.body, fontWeight: 800, fontSize: 22, letterSpacing: "0.16em", color: C.dim, paddingBottom: 6 }}>
             <div style={{ width: 560 }}>IF…</div>
             <div>USE</div>
@@ -534,7 +533,7 @@ export const S9: React.FC = () => {
 const OPTS = [{ l: "Accuracy", c: C.cyan }, { l: "Precision", c: C.orange }, { l: "Recall", c: C.green }, { l: "Specificity", c: C.violet }];
 export const S10: React.FC = () => {
   const frame = useCurrentFrame();
-  const s = useScene("s12");
+  const s = useScene("s11");
   const P0 = s.sent(0).from;
   const Wd = s.cueS(0, "metric");
   const VOTE = s.cueS(0, "Vote");
@@ -571,7 +570,7 @@ export const S10: React.FC = () => {
       ) : null}
       {frame >= FOL - 6 ? (
         <Cta FOL={FOL} FOLW={s.cueS(1, "follow")} DATAW={s.cueS(1, "more")} SIMPLE={s.cueS(1, "questions!")} line1="share it & follow for more" line2="INTERVIEW Qs!"
-          chips={[{ l: "Precision", c: C.orange }, { l: "Recall", c: C.green }, { l: "F1", c: C.violet }, { l: "ROC-AUC", c: C.yellow }]} />
+          chips={[{ l: "Confusion matrix", c: C.yellow }, { l: "Precision", c: C.orange }, { l: "Recall", c: C.green }, { l: "F1", c: C.violet }]} />
       ) : null}
     </AbsoluteFill>
   );

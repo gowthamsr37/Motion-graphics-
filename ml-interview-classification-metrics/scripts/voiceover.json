@@ -12,12 +12,12 @@
     {
      "text": "Precision, recall, F1. If these confuse you, it's because nobody explained this one box first: the confusion matrix.",
      "caption": "Precision, recall, F1. If these confuse you, it's because nobody explained this one box first: the confusion matrix.",
-     "pause": 0.34
+     "pause": 0.4
     },
     {
      "text": "Give me one minute, and every metric will click. Interviewers ask this all the time, so save it.",
      "caption": "Give me one minute, and every metric will click. Interviewers ask this all the time, so save it.",
-     "pause": 0.34
+     "pause": 0.4
     }
    ]
   },
@@ -30,12 +30,12 @@
     {
      "text": "Say we build a model to catch fraud. Fraud is what we're looking for, so we call it positive. Normal is negative.",
      "caption": "Say we build a model to catch fraud. Fraud is what we're looking for, so we call it positive. Normal is negative.",
-     "pause": 0.34
+     "pause": 0.4
     },
     {
      "text": "Positive doesn't mean good. It just means the thing we're hunting.",
      "caption": "Positive doesn't mean good. It just means the thing we're hunting.",
-     "pause": 0.34
+     "pause": 0.4
     }
    ]
   },
@@ -48,12 +48,12 @@
     {
      "text": "Now, true or false. True means the model was right. False means the model was wrong.",
      "caption": "Now, true or false. True means the model was right. False means the model was wrong.",
-     "pause": 0.34
+     "pause": 0.4
     },
     {
      "text": "So every prediction gets two words: was it right, and what did it say?",
      "caption": "So every prediction gets two words: was it right, and what did it say?",
-     "pause": 0.34
+     "pause": 0.4
     }
    ]
   },
@@ -66,22 +66,22 @@
     {
      "text": "True positive: it said fraud, and it was fraud. Caught it.",
      "caption": "True positive: it said fraud, and it was fraud. Caught it.",
-     "pause": 0.34
+     "pause": 0.4
     },
     {
      "text": "True negative: it said normal, and it was normal.",
      "caption": "True negative: it said normal, and it was normal.",
-     "pause": 0.34
+     "pause": 0.4
     },
     {
      "text": "False positive: it said fraud, but it was normal. A false alarm. We blocked an innocent customer.",
      "caption": "False positive: it said fraud, but it was normal. A false alarm. We blocked an innocent customer.",
-     "pause": 0.34
+     "pause": 0.4
     },
     {
      "text": "False negative: it said normal, but it was fraud. The dangerous one. We missed it.",
      "caption": "False negative: it said normal, but it was fraud. The dangerous one. We missed it.",
-     "pause": 0.34
+     "pause": 0.4
     }
    ]
   },
@@ -94,12 +94,12 @@
     {
      "text": "Now the interview question. Your fraud model is ninety nine percent accurate. Good model?",
      "caption": "Now the interview question. Your fraud model is 99% accurate. Good model?",
-     "pause": 0.34
+     "pause": 0.4
     },
     {
      "text": "Look at the boxes. Nine hundred and ninety true negatives, zero true positives. It never catches fraud. It just says normal every time. That's why accuracy alone can fool you.",
      "caption": "Look at the boxes. 990 true negatives, 0 true positives. It never catches fraud. It just says normal every time. That's why accuracy alone can fool you.",
-     "pause": 0.34
+     "pause": 0.4
     }
    ]
   },
@@ -112,17 +112,17 @@
     {
      "text": "Now a better model: eight caught, twelve false alarms, two missed. Metric one: precision.",
      "caption": "Now a better model: 8 caught, 12 false alarms, 2 missed. Metric 1: precision.",
-     "pause": 0.34
+     "pause": 0.4
     },
     {
      "text": "Precision asks: when the model shouts fraud, how often is it right? Eight out of twenty. Forty percent.",
      "caption": "Precision asks: when the model shouts fraud, how often is it right? 8 out of 20. 40%.",
-     "pause": 0.34
+     "pause": 0.4
     },
     {
-     "text": "It matters when false alarms hurt, like a spam filter. A job offer lost in spam is a disaster.",
-     "caption": "It matters when false alarms hurt, like a spam filter. A job offer lost in spam is a disaster.",
-     "pause": 0.34
+     "text": "It matters when false alarms hurt. A spam filter that hides a job offer is a disaster. And a bank that blocks too many genuine payments makes customers angry.",
+     "caption": "It matters when false alarms hurt. A spam filter that hides a job offer is a disaster. And a bank that blocks too many genuine payments makes customers angry.",
+     "pause": 0.4
     }
    ]
   },
@@ -135,17 +135,17 @@
     {
      "text": "Metric two: recall.",
      "caption": "Metric 2: recall.",
-     "pause": 0.34
+     "pause": 0.4
     },
     {
      "text": "Recall asks: of all the fraud out there, how much did we catch? Eight out of ten. Eighty percent.",
      "caption": "Recall asks: of all the fraud out there, how much did we catch? 8 out of 10. 80%.",
-     "pause": 0.34
+     "pause": 0.4
     },
     {
-     "text": "It matters when misses hurt, like cancer screening. A false alarm means one more test. A miss can cost a life.",
-     "caption": "It matters when misses hurt, like cancer screening. A false alarm means one more test. A miss can cost a life.",
-     "pause": 0.34
+     "text": "It matters when misses hurt. In cancer screening, a false alarm means one more test, but a miss can cost a life. And for a fraud team, every missed fraud is money lost.",
+     "caption": "It matters when misses hurt. In cancer screening, a false alarm means one more test, but a miss can cost a life. And for a fraud team, every missed fraud is money lost.",
+     "pause": 0.4
     }
    ]
   },
@@ -158,12 +158,12 @@
     {
      "text": "But you can't max out both.",
      "caption": "But you can't max out both.",
-     "pause": 0.34
+     "pause": 0.4
     },
     {
-     "text": "Lower the threshold, and you flag more. Recall goes up, precision falls. Raise it, and the opposite happens. It's always a trade-off.",
-     "caption": "Lower the threshold, and you flag more. Recall goes up, precision falls. Raise it, and the opposite happens. It's always a trade-off.",
-     "pause": 0.34
+     "text": "Lower the threshold, and the model flags more. Recall goes up, but precision falls, because more innocent people get flagged. Raise it, and the opposite happens. So every team decides how strict to be. It's always a trade-off.",
+     "caption": "Lower the threshold, and the model flags more. Recall goes up, but precision falls, because more innocent people get flagged. Raise it, and the opposite happens. So every team decides how strict to be. It's always a trade-off.",
+     "pause": 0.4
     }
    ]
   },
@@ -174,47 +174,24 @@
    "hold": 0.4,
    "segments": [
     {
-     "text": "Need both? Use the F1 score.",
-     "caption": "Need both? Use the F1 score.",
-     "pause": 0.34
+     "text": "So which one do you report? If both matter, use the F1 score.",
+     "caption": "So which one do you report? If both matter, use the F1 score.",
+     "pause": 0.4
     },
     {
      "text": "It combines precision and recall, and it's only high when both are high. Here, about zero point five three.",
      "caption": "It combines precision and recall, and it's only high when both are high. Here, about 0.53.",
-     "pause": 0.34
+     "pause": 0.4
     },
     {
      "text": "Precision one hundred percent, recall ten percent? A simple average says fifty five. F1 says eighteen. It punishes the weak side.",
      "caption": "Precision 100%, recall 10%? A simple average says 55. F1 says 18. It punishes the weak side.",
-     "pause": 0.34
+     "pause": 0.4
     }
    ]
   },
   {
    "id": "s10",
-   "title": "ROC-AUC",
-   "lead": 0.28,
-   "hold": 0.4,
-   "segments": [
-    {
-     "text": "And finally, R O C, A U C.",
-     "caption": "And finally, ROC-AUC.",
-     "pause": 0.34
-    },
-    {
-     "text": "Instead of one threshold, it tests them all, and asks: how often does the model score a real fraud higher than a normal one?",
-     "caption": "Instead of one threshold, it tests them all, and asks: how often does the model score a real fraud higher than a normal one?",
-     "pause": 0.34
-    },
-    {
-     "text": "Zero point five is a coin flip. One is perfect. Use it to compare models.",
-     "caption": "0.5 is a coin flip. 1 is perfect. Use it to compare models.",
-     "pause": 0.34
-    }
-   ]
-  },
-  {
-   "id": "s11",
    "title": "The interview answer",
    "lead": 0.28,
    "hold": 0.4,
@@ -222,22 +199,22 @@
     {
      "text": "So in the interview, say this.",
      "caption": "So in the interview, say this.",
-     "pause": 0.34
+     "pause": 0.4
     },
     {
-     "text": "Balanced classes: accuracy is fine. False alarms are expensive: precision. Misses are expensive: recall. Need both: F1. Comparing models: R O C, A U C.",
-     "caption": "Balanced classes: accuracy is fine. False alarms are expensive: precision. Misses are expensive: recall. Need both: F1. Comparing models: ROC-AUC.",
-     "pause": 0.34
+     "text": "Balanced classes: accuracy is fine. False alarms are expensive: precision. Misses are expensive: recall. Need both: F1.",
+     "caption": "Balanced classes: accuracy is fine. False alarms are expensive: precision. Misses are expensive: recall. Need both: F1.",
+     "pause": 0.4
     },
     {
      "text": "Save this.",
      "caption": "Save this.",
-     "pause": 0.34
+     "pause": 0.4
     }
    ]
   },
   {
-   "id": "s12",
+   "id": "s11",
    "title": "Quiz + CTA",
    "lead": 0.28,
    "hold": 0.25,
@@ -245,12 +222,12 @@
     {
      "text": "Quick question! An airport scanner must never miss a weapon. Which metric matters most? Vote in the caption poll!",
      "caption": "Quick question! An airport scanner must never miss a weapon. Which metric matters most? Vote in the caption poll!",
-     "pause": 0.34
+     "pause": 0.4
     },
     {
      "text": "Share this with a friend preparing for interviews, and follow for more interview questions!",
      "caption": "Share this with a friend preparing for interviews, and follow for more interview questions!",
-     "pause": 0.34
+     "pause": 0.4
     }
    ]
   }

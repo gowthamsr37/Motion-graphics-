@@ -14,7 +14,7 @@ const METS = [
   { m: "Precision", w: "spam filter", c: "#FB923C" },
   { m: "Recall", w: "cancer, fraud", c: "#4ADE80" },
   { m: "F1 score", w: "need both", c: IC.violet },
-  { m: "ROC-AUC", w: "compare models", c: IC.yellow },
+  { m: "Accuracy", w: "balanced only", c: IC.yellow },
 ];
 
 const Diagram: React.FC = () => (
