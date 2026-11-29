@@ -43,7 +43,7 @@ const CELLS: Record<Cell, { n: number; t: string; d: string; c: string }> = {
   fp: { n: 12, t: "FALSE POSITIVE", d: "false alarm", c: C.orange },
   tn: { n: 978, t: "TRUE NEGATIVE", d: "normal, passed", c: C.cyan },
 };
-export const Matrix: React.FC<{ show?: Partial<Record<Cell, number>>; hi?: Cell[]; w?: number; small?: boolean }> = ({ show, hi, w = 960, small }) => {
+export const Matrix: React.FC<{ show?: Partial<Record<Cell, number>>; hi?: Cell[]; w?: number; small?: boolean; vals?: Partial<Record<Cell, number>>; alarm?: Cell }> = ({ show, hi, w = 960, small, vals, alarm }) => {
   const frame = useCurrentFrame();
   const cw = (w - 170) / 2;
   const ch = small ? 150 : 210;
@@ -51,9 +51,11 @@ export const Matrix: React.FC<{ show?: Partial<Record<Cell, number>>; hi?: Cell[
     const c = CELLS[k];
     const o = show && show[k] !== undefined ? ease(frame, [show[k]! - 4, show[k]! + 4], [0, 1]) : 1;
     const dim = hi && !hi.includes(k);
+    const n = vals && vals[k] !== undefined ? vals[k]! : c.n;
+    const al = alarm === k;
     return (
-      <div key={k} style={{ width: cw, height: ch, boxSizing: "border-box", borderRadius: 18, background: alpha(c.c, dim ? 0.05 : 0.2), border: `4px solid ${dim ? alpha(c.c, 0.25) : c.c}`, boxShadow: hi && !dim ? `0 0 24px ${alpha(c.c, 0.6)}` : undefined, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 4, opacity: o * (dim ? 0.45 : 1), transform: `scale(${0.85 + 0.15 * o})` }}>
-        <div style={{ fontFamily: theme.fonts.display, fontWeight: 800, fontSize: small ? 54 : 70, color: c.c, lineHeight: 1 }}>{c.n}</div>
+      <div key={k} style={{ width: cw, height: ch, boxSizing: "border-box", borderRadius: 18, background: alpha(c.c, dim ? 0.05 : 0.2), border: `4px solid ${dim ? alpha(c.c, 0.25) : c.c}`, boxShadow: al ? `0 0 34px ${C.red}` : hi && !dim ? `0 0 24px ${alpha(c.c, 0.6)}` : undefined, outline: al ? `5px solid ${C.red}` : undefined, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 4, opacity: o * (dim ? 0.45 : 1), transform: `scale(${0.85 + 0.15 * o})` }}>
+        <div style={{ fontFamily: theme.fonts.display, fontWeight: 800, fontSize: small ? 54 : 70, color: al ? C.red : c.c, lineHeight: 1 }}>{n}</div>
         <div style={{ fontFamily: theme.fonts.body, fontWeight: 800, fontSize: small ? 20 : 24, letterSpacing: "0.08em", color: C.text }}>{c.t}</div>
         {small ? null : <div style={{ fontFamily: theme.fonts.body, fontWeight: 700, fontSize: 24, color: C.dim }}>{c.d}</div>}
       </div>
@@ -76,30 +78,35 @@ export const Matrix: React.FC<{ show?: Partial<Record<Cell, number>>; hi?: Cell[
   );
 };
 
-// SCENE 1 — HOOK + CHEAT SHEET FLASH
+// SCENE 1 — HOOK + CHEAT SHEET FLASH: from frame 0, "99% accurate" over the lazy model's confusion matrix
+// (TP 0 · FN 10 / FP 0 · TN 990); good model? → WRONG → the TP box flashes red "0 fraud caught"; then the cheat sheet.
 export const S1: React.FC = () => {
   const frame = useCurrentFrame();
   const s = useScene("s1");
   const SHEET = s.sent(2).from;
+  const ZERO = s.cueS(1, "zero");
   const top = 1 - ease(frame, [SHEET - 8, SHEET], [0, 1]);
   return (
     <AbsoluteFill>
-      <Pop x={540} y={230} at={0}>
-        <Pill color={C.red} size={32} solid>ML INTERVIEW QUESTION</Pill>
+      <Pop x={540} y={215} at={0}>
+        <Pill color={C.red} size={30} solid>ML INTERVIEW QUESTION</Pill>
       </Pop>
       <div style={{ position: "absolute", inset: 0, opacity: top }}>
-        <Pop x={540} y={480} at={0}>
-          <Panel w={960} h={330} color={C.cyan} style={{ gap: 6 }}>
-            <Txt size={40} font="body" color={C.dim}>your fraud model is</Txt>
-            <div style={{ fontFamily: theme.fonts.display, fontWeight: 800, fontSize: 130, lineHeight: 1, color: C.green, textShadow: glowText(C.green, 0.6) }}>99% accurate</div>
-          </Panel>
+        <Pop x={540} y={360} at={0}>
+          <div style={{ textAlign: "center", fontFamily: theme.fonts.display, fontWeight: 800, lineHeight: 1.05, whiteSpace: "nowrap" }}>
+            <div style={{ fontSize: 42, color: C.dim }}>your fraud model is</div>
+            <div style={{ fontSize: 104, color: C.green, textShadow: glowText(C.green, 0.6) }}>99% accurate</div>
+          </div>
         </Pop>
-        <Pop x={540} y={760} at={s.cueS(0, "good") - 4}>
-          <Txt size={72}>good model<span style={{ color: C.yellow }}>?</span></Txt>
+        <Pop x={540} y={720} at={0}>
+          <Matrix small w={900} vals={{ tp: 0, fn: 10, fp: 0, tn: 990 }} alarm={frame >= ZERO - 4 ? "tp" : undefined} />
         </Pop>
-        <Stamp at={s.cueS(1, "Wrong.")} text="WRONG" y={760} />
-        <Pop x={540} y={940} at={s.cueS(1, "useless.") - 6}>
-          <Txt size={50} color={C.red} glow>it could be completely useless</Txt>
+        <Pop x={540} y={980} at={s.cueS(0, "good") - 4} out={s.cueS(1, "Wrong.") - 6}>
+          <Txt size={68}>good model<span style={{ color: C.yellow }}>?</span></Txt>
+        </Pop>
+        <Stamp at={s.cueS(1, "Wrong.")} text="WRONG" y={990} size={84} />
+        <Pop x={540} y={1130} at={ZERO - 4}>
+          <Pill color={C.red} size={40} solid>IT CAUGHT 0 FRAUD</Pill>
         </Pop>
       </div>
       {frame >= SHEET - 8 ? (

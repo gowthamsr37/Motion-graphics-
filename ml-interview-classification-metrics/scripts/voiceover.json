@@ -15,12 +15,12 @@
      "pause": 0.34
     },
     {
-     "text": "Most people say yes. Wrong. It could be completely useless.",
-     "caption": "Most people say yes. Wrong. It could be completely useless.",
+     "text": "Most people say yes. Wrong. Look at the confusion matrix. It caught zero fraud.",
+     "caption": "Most people say yes. Wrong. Look at the confusion matrix. It caught zero fraud.",
      "pause": 0.34
     },
     {
-     "text": "Here's the cheat sheet: accuracy, precision, recall, F1, and ROC AUC, and exactly when to use each. Save this, and let's go through them.",
+     "text": "Here's the cheat sheet: accuracy, precision, recall, F1, and R O C, A U C, and exactly when to use each. Save this, and let's go through them.",
      "caption": "Here's the cheat sheet: accuracy, precision, recall, F1, and ROC-AUC, and exactly when to use each. Save this, and let's go through them.",
      "pause": 0.34
     }
@@ -166,7 +166,7 @@
    "hold": 0.45,
    "segments": [
     {
-     "text": "Metric four: ROC AUC.",
+     "text": "Metric four: R O C, A U C.",
      "caption": "Metric 4: ROC-AUC.",
      "pause": 0.34
     },
@@ -194,7 +194,7 @@
      "pause": 0.34
     },
     {
-     "text": "Balanced classes: accuracy is fine. False alarms are expensive, like spam: precision. Misses are expensive, like cancer or fraud: recall. Need both: F1. Comparing models: ROC AUC.",
+     "text": "Balanced classes: accuracy is fine. False alarms are expensive, like spam: precision. Misses are expensive, like cancer or fraud: recall. Need both: F1. Comparing models: R O C, A U C.",
      "caption": "Balanced classes: accuracy is fine. False alarms are expensive, like spam: precision. Misses are expensive, like cancer or fraud: recall. Need both: F1. Comparing models: ROC-AUC.",
      "pause": 0.34
     },

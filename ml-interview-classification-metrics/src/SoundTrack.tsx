@@ -42,6 +42,7 @@ const useHits = (): Hit[] => {
     const s = T("s1"), h = at("s1");
     h(2, "impact.wav", 0.3);
     h(s.cueS(1, "Wrong.") - 3, "stamp.wav", 0.42);
+    h(s.cueS(1, "zero") - 4, "glitch.wav", 0.24);
     h(s.sent(2).from, "whoosh.wav", 0.22);
     for (let i = 0; i < 5; i++) h(s.sent(2).from + 6 + i * 5, "tap.wav", 0.16);
     h(s.cueS(2, "Save") - 4, "sparkle.wav", 0.2);
