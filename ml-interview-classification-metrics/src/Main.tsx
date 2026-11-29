@@ -6,24 +6,26 @@ import { AbsoluteFill, interpolateColors, Sequence, useCurrentFrame, useVideoCon
 import { Backdrop, Grade, Grain, Vignette } from "./components/Backdrop";
 import { Captions } from "./components/Captions";
 import { ease } from "./components/Motion";
-import { S1, S2, S3, S4, S5, S6, S7, S8, S9, S10 } from "./scenes/Scenes";
+import { S1, S2b, S3b, SBoxes, STrap, S4, S5, S6, S7, S8, S9, S10 } from "./scenes/Scenes";
 import { SoundTrack } from "./SoundTrack";
 import { theme } from "./theme";
 import { SCENE_IDS, sceneRange, totalFrames } from "./timing";
 
 const C = theme.colors;
-const SCENES: Record<string, React.FC> = { s1: S1, s2: S2, s3: S3, s4: S4, s5: S5, s6: S6, s7: S7, s8: S8, s9: S9, s10: S10 };
+const SCENES: Record<string, React.FC> = { s1: S1, s2: S2b, s3: S3b, s4: SBoxes, s5: STrap, s6: S4, s7: S5, s8: S6, s9: S7, s10: S8, s11: S9, s12: S10 };
 const LOOK: Record<string, { a: string; b: string; accent: string }> = {
-  s1: { a: C.red, b: C.green, accent: C.red },
-  s2: { a: C.cyan, b: C.red, accent: C.cyan },
-  s3: { a: C.yellow, b: C.cyan, accent: C.yellow },
-  s4: { a: C.orange, b: C.cyan, accent: C.orange },
-  s5: { a: C.green, b: C.cyan, accent: C.green },
-  s6: { a: C.violet, b: C.orange, accent: C.violet },
-  s7: { a: C.violet, b: C.red, accent: C.violet },
-  s8: { a: C.yellow, b: C.violet, accent: C.yellow },
-  s9: { a: C.cyan, b: C.violet, accent: C.yellow },
-  s10: { a: C.green, b: C.violet, accent: C.yellow },
+  s1: { a: C.yellow, b: C.red, accent: C.yellow },
+  s2: { a: C.red, b: C.cyan, accent: C.red },
+  s3: { a: C.green, b: C.red, accent: C.green },
+  s4: { a: C.yellow, b: C.cyan, accent: C.yellow },
+  s5: { a: C.red, b: C.green, accent: C.red },
+  s6: { a: C.orange, b: C.cyan, accent: C.orange },
+  s7: { a: C.green, b: C.cyan, accent: C.green },
+  s8: { a: C.violet, b: C.orange, accent: C.violet },
+  s9: { a: C.violet, b: C.red, accent: C.violet },
+  s10: { a: C.yellow, b: C.violet, accent: C.yellow },
+  s11: { a: C.cyan, b: C.violet, accent: C.yellow },
+  s12: { a: C.green, b: C.violet, accent: C.yellow },
 };
 
 const useLook = () => {

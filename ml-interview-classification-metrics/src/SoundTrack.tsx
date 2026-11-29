@@ -38,57 +38,67 @@ const useHits = (): Hit[] => {
   // page turns
   SCENE_IDS.slice(1).forEach((id) => at(id)(2, "page.wav", 0.32));
 
-  { // S1 hook + cheat sheet
+  { // S1 hook
     const s = T("s1"), h = at("s1");
     h(2, "impact.wav", 0.3);
-    h(s.cueS(1, "Wrong.") - 3, "stamp.wav", 0.42);
-    h(s.cueS(1, "zero") - 4, "glitch.wav", 0.24);
-    h(s.sent(2).from, "whoosh.wav", 0.22);
-    for (let i = 0; i < 5; i++) h(s.sent(2).from + 6 + i * 5, "tap.wav", 0.16);
-    h(s.cueS(2, "Save") - 4, "sparkle.wav", 0.2);
+    for (let i = 0; i < 3; i++) h(i * 8, "pop.wav", 0.16);
+    h(s.cueS(0, "matrix.") - 6, "stamp.wav", 0.36);
+    h(s.cueS(1, "save") - 4, "sparkle.wav", 0.2);
   }
-  { // S2 accuracy trap
+  { // S2 positive / negative
     const s = T("s2"), h = at("s2");
-    h(s.cueS(1, "lazy") - 4, "pop.wav", 0.2);
-    h(s.cueS(1, "99%") - 4, "sparkle.wav", 0.18);
-    h(s.cueS(1, "zero") - 4, "glitch.wav", 0.2);
-    h(s.sent(2).from - 4, "stamp.wav", 0.3);
+    h(s.cueS(0, "positive.") - 6, "step1.wav", 0.22);
+    h(s.cueS(0, "negative.") - 6, "step2.wav", 0.22);
+    h(s.sent(1).from - 4, "pop.wav", 0.2);
   }
-  { // S3 matrix
+  { // S3 true / false
     const s = T("s3"), h = at("s3");
-    ["caught", "alarm,", "missed.", "pass."].forEach((w, i) => h(s.cueS(1, w) - 4, `step${(i % 3) + 1}.wav`, 0.22));
+    h(s.cueS(0, "right.") - 8, "sparkle.wav", 0.18);
+    h(s.cueS(0, "wrong.") - 8, "glitch.wav", 0.16);
+    h(s.sent(1).from - 4, "pop.wav", 0.2);
   }
-  (["s4", "s5"] as SceneId[]).forEach((id, k) => {
+  { // S4 four boxes
+    const s = T("s4"), h = at("s4");
+    for (let k = 0; k < 4; k++) h(s.sent(k).from - 4, `step${(k % 3) + 1}.wav`, 0.22);
+    h(s.cueS(3, "dangerous") - 4, "stamp.wav", 0.24);
+  }
+  { // S5 trap
+    const s = T("s5"), h = at("s5");
+    h(s.sent(0).from, "whoosh.wav", 0.2);
+    h(s.cueS(1, "0") - 4, "glitch.wav", 0.22);
+    h(s.cueS(1, "never") - 3, "stamp.wav", 0.4);
+  }
+  (["s6", "s7"] as SceneId[]).forEach((id, k) => {
     const s = T(id), h = at(id);
-    h(2, "stamp.wav", 0.22);
+    h(s.sent(0).from, "stamp.wav", 0.2);
     h(s.cueS(1, ["20.", "10."][k]) - 6, "pop.wav", 0.24);
     h(s.cueS(2, ["spam", "cancer"][k]) - 4, "whoosh.wav", 0.16);
   });
-  { // S6 trade-off
-    const s = T("s6"), h = at("s6");
+  { // S8 trade-off
+    const s = T("s8"), h = at("s8");
     h(s.cueS(1, "Lower") - 6, "whoosh.wav", 0.18);
     h(s.cueS(1, "Raise") - 6, "whoosh.wav", 0.18);
     h(s.cueS(1, "trade-off.") - 6, "stamp.wav", 0.24);
   }
-  { // S7 F1
-    const s = T("s7"), h = at("s7");
+  { // S9 F1
+    const s = T("s9"), h = at("s9");
     h(2, "stamp.wav", 0.22);
     h(s.cueS(1, "0.53.") - 6, "pop.wav", 0.22);
     h(s.cueS(2, "F1") - 4, "glitch.wav", 0.18);
   }
-  { // S8 ROC
-    const s = T("s8"), h = at("s8");
+  { // S10 ROC
+    const s = T("s10"), h = at("s10");
     h(2, "stamp.wav", 0.22);
-    h(s.cueS(1, "every") + 36, "sparkle.wav", 0.2);
+    h(s.cueS(1, "all,") + 36, "sparkle.wav", 0.2);
     h(s.cueS(2, "coin") - 4, "pop.wav", 0.18);
   }
-  { // S9 answer
-    const s = T("s9"), h = at("s9");
+  { // S11 answer
+    const s = T("s11"), h = at("s11");
     ["Balanced", "precision.", "recall.", "both:", "Comparing"].forEach((w) => h(s.cueS(1, w) - 2, "tap.wav", 0.22));
     h(s.cueS(2, "Save") - 4, "sparkle.wav", 0.2);
   }
-  { // S10 quiz + end card
-    const s = T("s10"), h = at("s10");
+  { // S12 quiz + end card
+    const s = T("s12"), h = at("s12");
     h(s.sent(0).from - 6, "stamp.wav", 0.35);
     for (let i = 0; i < 4; i++) h(s.cueS(0, "metric") + 4 + i * 4, "tap.wav", 0.18);
     h(s.cueS(0, "Vote") - 6, "pop.wav", 0.28);

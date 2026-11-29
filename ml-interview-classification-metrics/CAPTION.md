@@ -2,8 +2,13 @@
 
 ## Caption
 
-Interview question: your fraud model is 99% accurate. Good model? 🤔
-❌ Most people say yes. It could be completely useless.
+Precision, recall, F1… confusing? It's because nobody explained the confusion matrix first. 🧩
+
+➕ Positive = the thing we're hunting (fraud), not "good"
+✅ True = the model was right, ❌ False = it was wrong
+So: TP caught it · TN passed normal · FP false alarm · FN missed it (the dangerous one)
+
+Interview trap: your fraud model is 99% accurate. Good model? ❌ It could be completely useless.
 
 1,000 transactions, only 10 fraud. A lazy model that says "not fraud" every time → 99% accuracy, 0 fraud caught. Accuracy lies when one class is rare.
 

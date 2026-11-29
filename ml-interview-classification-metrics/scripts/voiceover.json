@@ -5,101 +5,132 @@
  "scenes": [
   {
    "id": "s1",
-   "title": "Hook + cheat sheet (frame 0)",
+   "title": "Hook (frame 0)",
    "lead": 0.15,
-   "hold": 0.45,
+   "hold": 0.4,
    "segments": [
     {
-     "text": "Interview question: your fraud detection model is ninety nine percent accurate. Is it a good model?",
-     "caption": "Interview question: your fraud detection model is 99% accurate. Is it a good model?",
+     "text": "Precision, recall, F1. If these confuse you, it's because nobody explained this one box first: the confusion matrix.",
+     "caption": "Precision, recall, F1. If these confuse you, it's because nobody explained this one box first: the confusion matrix.",
      "pause": 0.34
     },
     {
-     "text": "Most people say yes. Wrong. Look at the confusion matrix. It caught zero fraud.",
-     "caption": "Most people say yes. Wrong. Look at the confusion matrix. It caught zero fraud.",
-     "pause": 0.34
-    },
-    {
-     "text": "Here's the cheat sheet: accuracy, precision, recall, F1, and R O C, A U C, and exactly when to use each. Save this, and let's go through them.",
-     "caption": "Here's the cheat sheet: accuracy, precision, recall, F1, and ROC-AUC, and exactly when to use each. Save this, and let's go through them.",
+     "text": "Give me one minute, and every metric will click. Interviewers ask this all the time, so save it.",
+     "caption": "Give me one minute, and every metric will click. Interviewers ask this all the time, so save it.",
      "pause": 0.34
     }
    ]
   },
   {
    "id": "s2",
-   "title": "The accuracy trap",
-   "lead": 0.3,
-   "hold": 0.45,
+   "title": "Basics: positive vs negative",
+   "lead": 0.28,
+   "hold": 0.4,
    "segments": [
     {
-     "text": "Here's why. Out of one thousand transactions, only ten are fraud.",
-     "caption": "Here's why. Out of 1,000 transactions, only 10 are fraud.",
+     "text": "Say we build a model to catch fraud. Fraud is what we're looking for, so we call it positive. Normal is negative.",
+     "caption": "Say we build a model to catch fraud. Fraud is what we're looking for, so we call it positive. Normal is negative.",
      "pause": 0.34
     },
     {
-     "text": "A lazy model says not fraud for every single one. It's right nine hundred and ninety times. Ninety nine percent accuracy, and it catches zero fraud.",
-     "caption": "A lazy model says not fraud for every single one. It's right 990 times. 99% accuracy, and it catches zero fraud.",
-     "pause": 0.34
-    },
-    {
-     "text": "So accuracy lies when one class is rare.",
-     "caption": "So accuracy lies when one class is rare.",
+     "text": "Positive doesn't mean good. It just means the thing we're hunting.",
+     "caption": "Positive doesn't mean good. It just means the thing we're hunting.",
      "pause": 0.34
     }
    ]
   },
   {
    "id": "s3",
-   "title": "The confusion matrix",
-   "lead": 0.3,
-   "hold": 0.45,
+   "title": "Basics: true vs false",
+   "lead": 0.28,
+   "hold": 0.4,
    "segments": [
     {
-     "text": "To see what really happened, use the confusion matrix. Four boxes.",
-     "caption": "To see what really happened, use the confusion matrix. Four boxes.",
+     "text": "Now, true or false. True means the model was right. False means the model was wrong.",
+     "caption": "Now, true or false. True means the model was right. False means the model was wrong.",
      "pause": 0.34
     },
     {
-     "text": "True positive: fraud, and we caught it. False positive: a false alarm, we blocked an innocent customer. False negative: fraud we missed. True negative: normal, and we let it pass.",
-     "caption": "True positive: fraud, and we caught it. False positive: a false alarm, we blocked an innocent customer. False negative: fraud we missed. True negative: normal, and we let it pass.",
-     "pause": 0.34
-    },
-    {
-     "text": "Every classification metric is built from these four boxes.",
-     "caption": "Every classification metric is built from these four boxes.",
+     "text": "So every prediction gets two words: was it right, and what did it say?",
+     "caption": "So every prediction gets two words: was it right, and what did it say?",
      "pause": 0.34
     }
    ]
   },
   {
    "id": "s4",
-   "title": "Precision",
-   "lead": 0.3,
-   "hold": 0.45,
+   "title": "The four boxes",
+   "lead": 0.28,
+   "hold": 0.4,
    "segments": [
     {
-     "text": "Metric one: precision.",
-     "caption": "Metric 1: precision.",
+     "text": "True positive: it said fraud, and it was fraud. Caught it.",
+     "caption": "True positive: it said fraud, and it was fraud. Caught it.",
      "pause": 0.34
     },
     {
-     "text": "Out of everything we flagged as fraud, how many really were fraud? Eight out of twenty. Forty percent.",
-     "caption": "Out of everything we flagged as fraud, how many really were fraud? 8 out of 20. 40%.",
+     "text": "True negative: it said normal, and it was normal.",
+     "caption": "True negative: it said normal, and it was normal.",
      "pause": 0.34
     },
     {
-     "text": "Use precision when false alarms are costly. Think of a spam filter. If a job offer lands in spam, that's a disaster. So spam filters care about precision.",
-     "caption": "Use precision when false alarms are costly. Think of a spam filter. If a job offer lands in spam, that's a disaster. So spam filters care about precision.",
+     "text": "False positive: it said fraud, but it was normal. A false alarm. We blocked an innocent customer.",
+     "caption": "False positive: it said fraud, but it was normal. A false alarm. We blocked an innocent customer.",
+     "pause": 0.34
+    },
+    {
+     "text": "False negative: it said normal, but it was fraud. The dangerous one. We missed it.",
+     "caption": "False negative: it said normal, but it was fraud. The dangerous one. We missed it.",
      "pause": 0.34
     }
    ]
   },
   {
    "id": "s5",
+   "title": "The interview trap",
+   "lead": 0.28,
+   "hold": 0.4,
+   "segments": [
+    {
+     "text": "Now the interview question. Your fraud model is ninety nine percent accurate. Good model?",
+     "caption": "Now the interview question. Your fraud model is 99% accurate. Good model?",
+     "pause": 0.34
+    },
+    {
+     "text": "Look at the boxes. Nine hundred and ninety true negatives, zero true positives. It never catches fraud. It just says normal every time. That's why accuracy alone can fool you.",
+     "caption": "Look at the boxes. 990 true negatives, 0 true positives. It never catches fraud. It just says normal every time. That's why accuracy alone can fool you.",
+     "pause": 0.34
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Precision",
+   "lead": 0.28,
+   "hold": 0.4,
+   "segments": [
+    {
+     "text": "Now a better model: eight caught, twelve false alarms, two missed. Metric one: precision.",
+     "caption": "Now a better model: 8 caught, 12 false alarms, 2 missed. Metric 1: precision.",
+     "pause": 0.34
+    },
+    {
+     "text": "Precision asks: when the model shouts fraud, how often is it right? Eight out of twenty. Forty percent.",
+     "caption": "Precision asks: when the model shouts fraud, how often is it right? 8 out of 20. 40%.",
+     "pause": 0.34
+    },
+    {
+     "text": "It matters when false alarms hurt, like a spam filter. A job offer lost in spam is a disaster.",
+     "caption": "It matters when false alarms hurt, like a spam filter. A job offer lost in spam is a disaster.",
+     "pause": 0.34
+    }
+   ]
+  },
+  {
+   "id": "s7",
    "title": "Recall",
-   "lead": 0.3,
-   "hold": 0.45,
+   "lead": 0.28,
+   "hold": 0.4,
    "segments": [
     {
      "text": "Metric two: recall.",
@@ -107,86 +138,86 @@
      "pause": 0.34
     },
     {
-     "text": "Out of all the real fraud, how many did we catch? Eight out of ten. Eighty percent.",
-     "caption": "Out of all the real fraud, how many did we catch? 8 out of 10. 80%.",
+     "text": "Recall asks: of all the fraud out there, how much did we catch? Eight out of ten. Eighty percent.",
+     "caption": "Recall asks: of all the fraud out there, how much did we catch? 8 out of 10. 80%.",
      "pause": 0.34
     },
     {
-     "text": "Use recall when missing a case is costly. Think of cancer screening. A false alarm means one more test. But a miss can cost a life. So screening cares about recall.",
-     "caption": "Use recall when missing a case is costly. Think of cancer screening. A false alarm means one more test. But a miss can cost a life. So screening cares about recall.",
-     "pause": 0.34
-    }
-   ]
-  },
-  {
-   "id": "s6",
-   "title": "The trade-off",
-   "lead": 0.3,
-   "hold": 0.45,
-   "segments": [
-    {
-     "text": "But here's the catch. You can't max out both.",
-     "caption": "But here's the catch. You can't max out both.",
-     "pause": 0.34
-    },
-    {
-     "text": "Lower the threshold, and you flag more. Recall goes up, but precision falls. Raise the threshold, and precision goes up, but recall falls. It's always a trade-off.",
-     "caption": "Lower the threshold, and you flag more. Recall goes up, but precision falls. Raise the threshold, and precision goes up, but recall falls. It's always a trade-off.",
-     "pause": 0.34
-    }
-   ]
-  },
-  {
-   "id": "s7",
-   "title": "F1 score",
-   "lead": 0.3,
-   "hold": 0.45,
-   "segments": [
-    {
-     "text": "Metric three: the F1 score. Use it when both matter.",
-     "caption": "Metric 3: the F1 score. Use it when both matter.",
-     "pause": 0.34
-    },
-    {
-     "text": "It's the harmonic mean of precision and recall, so it's only high when both are high. Here, it's about zero point five three.",
-     "caption": "It's the harmonic mean of precision and recall, so it's only high when both are high. Here, it's about 0.53.",
-     "pause": 0.34
-    },
-    {
-     "text": "Watch this. Precision one hundred percent, recall ten percent. A simple average says fifty five. F1 says just eighteen. It punishes the weak side.",
-     "caption": "Watch this. Precision 100%, recall 10%. A simple average says 55. F1 says just 18. It punishes the weak side.",
+     "text": "It matters when misses hurt, like cancer screening. A false alarm means one more test. A miss can cost a life.",
+     "caption": "It matters when misses hurt, like cancer screening. A false alarm means one more test. A miss can cost a life.",
      "pause": 0.34
     }
    ]
   },
   {
    "id": "s8",
-   "title": "ROC-AUC",
-   "lead": 0.3,
-   "hold": 0.45,
+   "title": "The trade-off",
+   "lead": 0.28,
+   "hold": 0.4,
    "segments": [
     {
-     "text": "Metric four: R O C, A U C.",
-     "caption": "Metric 4: ROC-AUC.",
+     "text": "But you can't max out both.",
+     "caption": "But you can't max out both.",
      "pause": 0.34
     },
     {
-     "text": "Instead of one threshold, it checks every threshold. It answers: pick one fraud and one normal transaction at random. How often does the model score the fraud higher?",
-     "caption": "Instead of one threshold, it checks every threshold. It answers: pick one fraud and one normal transaction at random. How often does the model score the fraud higher?",
-     "pause": 0.34
-    },
-    {
-     "text": "Zero point five is a coin flip. One is perfect. Use it to compare models, before you choose a threshold.",
-     "caption": "0.5 is a coin flip. 1 is perfect. Use it to compare models, before you choose a threshold.",
+     "text": "Lower the threshold, and you flag more. Recall goes up, precision falls. Raise it, and the opposite happens. It's always a trade-off.",
+     "caption": "Lower the threshold, and you flag more. Recall goes up, precision falls. Raise it, and the opposite happens. It's always a trade-off.",
      "pause": 0.34
     }
    ]
   },
   {
    "id": "s9",
+   "title": "F1 score",
+   "lead": 0.28,
+   "hold": 0.4,
+   "segments": [
+    {
+     "text": "Need both? Use the F1 score.",
+     "caption": "Need both? Use the F1 score.",
+     "pause": 0.34
+    },
+    {
+     "text": "It combines precision and recall, and it's only high when both are high. Here, about zero point five three.",
+     "caption": "It combines precision and recall, and it's only high when both are high. Here, about 0.53.",
+     "pause": 0.34
+    },
+    {
+     "text": "Precision one hundred percent, recall ten percent? A simple average says fifty five. F1 says eighteen. It punishes the weak side.",
+     "caption": "Precision 100%, recall 10%? A simple average says 55. F1 says 18. It punishes the weak side.",
+     "pause": 0.34
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "title": "ROC-AUC",
+   "lead": 0.28,
+   "hold": 0.4,
+   "segments": [
+    {
+     "text": "And finally, R O C, A U C.",
+     "caption": "And finally, ROC-AUC.",
+     "pause": 0.34
+    },
+    {
+     "text": "Instead of one threshold, it tests them all, and asks: how often does the model score a real fraud higher than a normal one?",
+     "caption": "Instead of one threshold, it tests them all, and asks: how often does the model score a real fraud higher than a normal one?",
+     "pause": 0.34
+    },
+    {
+     "text": "Zero point five is a coin flip. One is perfect. Use it to compare models.",
+     "caption": "0.5 is a coin flip. 1 is perfect. Use it to compare models.",
+     "pause": 0.34
+    }
+   ]
+  },
+  {
+   "id": "s11",
    "title": "The interview answer",
-   "lead": 0.3,
-   "hold": 0.45,
+   "lead": 0.28,
+   "hold": 0.4,
    "segments": [
     {
      "text": "So in the interview, say this.",
@@ -194,8 +225,8 @@
      "pause": 0.34
     },
     {
-     "text": "Balanced classes: accuracy is fine. False alarms are expensive, like spam: precision. Misses are expensive, like cancer or fraud: recall. Need both: F1. Comparing models: R O C, A U C.",
-     "caption": "Balanced classes: accuracy is fine. False alarms are expensive, like spam: precision. Misses are expensive, like cancer or fraud: recall. Need both: F1. Comparing models: ROC-AUC.",
+     "text": "Balanced classes: accuracy is fine. False alarms are expensive: precision. Misses are expensive: recall. Need both: F1. Comparing models: R O C, A U C.",
+     "caption": "Balanced classes: accuracy is fine. False alarms are expensive: precision. Misses are expensive: recall. Need both: F1. Comparing models: ROC-AUC.",
      "pause": 0.34
     },
     {
@@ -206,10 +237,10 @@
    ]
   },
   {
-   "id": "s10",
+   "id": "s12",
    "title": "Quiz + CTA",
-   "lead": 0.3,
-   "hold": 0.3,
+   "lead": 0.28,
+   "hold": 0.25,
    "segments": [
     {
      "text": "Quick question! An airport scanner must never miss a weapon. Which metric matters most? Vote in the caption poll!",

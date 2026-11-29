@@ -38,12 +38,12 @@ const Term: React.FC<{ t: string; c: string }> = ({ t, c }) => (
 // ---------- the confusion matrix (TP 8 · FN 2 / FP 12 · TN 978) ----------
 type Cell = "tp" | "fn" | "fp" | "tn";
 const CELLS: Record<Cell, { n: number; t: string; d: string; c: string }> = {
-  tp: { n: 8, t: "TRUE POSITIVE", d: "fraud, caught", c: C.green },
-  fn: { n: 2, t: "FALSE NEGATIVE", d: "fraud, missed", c: C.red },
-  fp: { n: 12, t: "FALSE POSITIVE", d: "false alarm", c: C.orange },
-  tn: { n: 978, t: "TRUE NEGATIVE", d: "normal, passed", c: C.cyan },
+  tp: { n: 8, t: "TRUE POSITIVE", d: "said fraud · was fraud ✓", c: C.green },
+  fn: { n: 2, t: "FALSE NEGATIVE", d: "said normal · was fraud ✗", c: C.red },
+  fp: { n: 12, t: "FALSE POSITIVE", d: "said fraud · was normal ✗", c: C.orange },
+  tn: { n: 978, t: "TRUE NEGATIVE", d: "said normal · was normal ✓", c: C.cyan },
 };
-export const Matrix: React.FC<{ show?: Partial<Record<Cell, number>>; hi?: Cell[]; w?: number; small?: boolean; vals?: Partial<Record<Cell, number>>; alarm?: Cell }> = ({ show, hi, w = 960, small, vals, alarm }) => {
+export const Matrix: React.FC<{ show?: Partial<Record<Cell, number>>; hi?: Cell[]; w?: number; small?: boolean; vals?: Partial<Record<Cell, number>>; alarm?: Cell; hideN?: boolean; blank?: boolean }> = ({ show, hi, w = 960, small, vals, alarm, hideN, blank }) => {
   const frame = useCurrentFrame();
   const cw = (w - 170) / 2;
   const ch = small ? 150 : 210;
@@ -55,9 +55,9 @@ export const Matrix: React.FC<{ show?: Partial<Record<Cell, number>>; hi?: Cell[
     const al = alarm === k;
     return (
       <div key={k} style={{ width: cw, height: ch, boxSizing: "border-box", borderRadius: 18, background: alpha(c.c, dim ? 0.05 : 0.2), border: `4px solid ${dim ? alpha(c.c, 0.25) : c.c}`, boxShadow: al ? `0 0 34px ${C.red}` : hi && !dim ? `0 0 24px ${alpha(c.c, 0.6)}` : undefined, outline: al ? `5px solid ${C.red}` : undefined, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 4, opacity: o * (dim ? 0.45 : 1), transform: `scale(${0.85 + 0.15 * o})` }}>
-        <div style={{ fontFamily: theme.fonts.display, fontWeight: 800, fontSize: small ? 54 : 70, color: al ? C.red : c.c, lineHeight: 1 }}>{n}</div>
-        <div style={{ fontFamily: theme.fonts.body, fontWeight: 800, fontSize: small ? 20 : 24, letterSpacing: "0.08em", color: C.text }}>{c.t}</div>
-        {small ? null : <div style={{ fontFamily: theme.fonts.body, fontWeight: 700, fontSize: 24, color: C.dim }}>{c.d}</div>}
+        {blank ? <div style={{ fontFamily: theme.fonts.display, fontWeight: 800, fontSize: 90, color: alpha(c.c, 0.8), lineHeight: 1 }}>?</div> : hideN ? null : <div style={{ fontFamily: theme.fonts.display, fontWeight: 800, fontSize: small ? 54 : 70, color: al ? C.red : c.c, lineHeight: 1 }}>{n}</div>}
+        {blank ? null : <div style={{ fontFamily: theme.fonts.body, fontWeight: 800, fontSize: hideN ? 30 : small ? 20 : 24, letterSpacing: "0.08em", color: C.text }}>{c.t}</div>}
+        {small || blank ? null : <div style={{ fontFamily: theme.fonts.body, fontWeight: 700, fontSize: hideN ? 26 : 24, color: hideN ? c.c : C.dim }}>{c.d}</div>}
       </div>
     );
   };
@@ -78,35 +78,35 @@ export const Matrix: React.FC<{ show?: Partial<Record<Cell, number>>; hi?: Cell[
   );
 };
 
-// SCENE 1 — HOOK + CHEAT SHEET FLASH: from frame 0, "99% accurate" over the lazy model's confusion matrix
+// SCENE 5 — THE TRAP: "99% accurate" over the lazy model's confusion matrix
 // (TP 0 · FN 10 / FP 0 · TN 990); good model? → WRONG → the TP box flashes red "0 fraud caught"; then the cheat sheet.
-export const S1: React.FC = () => {
+export const STrap: React.FC = () => {
   const frame = useCurrentFrame();
-  const s = useScene("s1");
-  const SHEET = s.sent(2).from;
-  const ZERO = s.cueS(1, "zero");
+  const s = useScene("s5");
+  const SHEET = 999999;
+  const ZERO = s.cueS(1, "0");
   const top = 1 - ease(frame, [SHEET - 8, SHEET], [0, 1]);
   return (
     <AbsoluteFill>
       <Pop x={540} y={215} at={0}>
-        <Pill color={C.red} size={30} solid>ML INTERVIEW QUESTION</Pill>
+        <Pill color={C.red} size={30} solid>THE INTERVIEW QUESTION</Pill>
       </Pop>
       <div style={{ position: "absolute", inset: 0, opacity: top }}>
-        <Pop x={540} y={360} at={0}>
+        <Pop x={540} y={360} at={s.cueS(0, "fraud") - 4}>
           <div style={{ textAlign: "center", fontFamily: theme.fonts.display, fontWeight: 800, lineHeight: 1.05, whiteSpace: "nowrap" }}>
             <div style={{ fontSize: 42, color: C.dim }}>your fraud model is</div>
             <div style={{ fontSize: 104, color: C.green, textShadow: glowText(C.green, 0.6) }}>99% accurate</div>
           </div>
         </Pop>
-        <Pop x={540} y={720} at={0}>
+        <Pop x={540} y={720} at={s.sent(1).from - 4}>
           <Matrix small w={900} vals={{ tp: 0, fn: 10, fp: 0, tn: 990 }} alarm={frame >= ZERO - 4 ? "tp" : undefined} />
         </Pop>
-        <Pop x={540} y={980} at={s.cueS(0, "good") - 4} out={s.cueS(1, "Wrong.") - 6}>
+        <Pop x={540} y={980} at={s.cueS(0, "Good") - 4} out={s.sent(1).from - 4}>
           <Txt size={68}>good model<span style={{ color: C.yellow }}>?</span></Txt>
         </Pop>
-        <Stamp at={s.cueS(1, "Wrong.")} text="WRONG" y={990} size={84} />
-        <Pop x={540} y={1130} at={ZERO - 4}>
-          <Pill color={C.red} size={40} solid>IT CAUGHT 0 FRAUD</Pill>
+        <Stamp at={s.cueS(1, "never")} text="USELESS" y={990} size={84} />
+        <Pop x={540} y={1130} at={s.cueS(1, "fool") - 6}>
+          <Pill color={C.red} size={36} solid>ACCURACY ALONE CAN FOOL YOU</Pill>
         </Pop>
       </div>
       {frame >= SHEET - 8 ? (
@@ -136,6 +136,117 @@ export const S1: React.FC = () => {
   );
 };
 
+// SCENE 1 — HOOK (frame 0): an empty CONFUSION MATRIX (? in every box); Precision · Recall · F1 chips "confuse you";
+// "give me one minute, every metric will click"; save.
+export const S1: React.FC = () => {
+  const frame = useCurrentFrame();
+  const s = useScene("s1");
+  const CHIPS = [{ t: "Precision", c: C.orange }, { t: "Recall", c: C.green }, { t: "F1", c: C.violet }];
+  return (
+    <AbsoluteFill>
+      <Pop x={540} y={215} at={0}>
+        <Pill color={C.red} size={30} solid>ML INTERVIEW QUESTION</Pill>
+      </Pop>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 290, display: "flex", justifyContent: "center", gap: 16 }}>
+        {CHIPS.map((k, i) => (
+          <div key={k.t} style={{ opacity: ease(frame, [i * 8, i * 8 + 6], [0, 1]), transform: `rotate(${(i - 1) * 4}deg)` }}>
+            <Pill color={k.c} size={40}>{k.t}?</Pill>
+          </div>
+        ))}
+      </div>
+      <Pop x={540} y={430} at={s.cueS(0, "confuse") - 4}>
+        <Txt size={46}>confused? <span style={{ color: C.yellow }}>start with this box</span> ↓</Txt>
+      </Pop>
+      <Pop x={540} y={720} at={0}>
+        <div style={{ position: "relative" }}>
+          <Matrix small blank w={900} />
+          <div style={{ position: "absolute", left: 160, right: 0, top: "52%", transform: "translateY(-50%) rotate(-4deg)", display: "flex", justifyContent: "center", opacity: ease(frame, [s.cueS(0, "matrix.") - 6, s.cueS(0, "matrix.") + 2], [0, 1]) }}>
+            <div style={{ padding: "12px 34px", borderRadius: 18, background: C.yellow, boxShadow: `0 0 40px ${alpha(C.yellow, 0.6)}`, fontFamily: theme.fonts.display, fontWeight: 800, fontSize: 70, color: C.ink, whiteSpace: "nowrap" }}>CONFUSION MATRIX</div>
+          </div>
+        </div>
+      </Pop>
+      <Pop x={540} y={1000} at={s.cueS(1, "minute,") - 4}>
+        <Txt size={46}>1 minute → <span style={{ color: C.green }}>every metric clicks</span></Txt>
+      </Pop>
+      <Pop x={540} y={1110} at={s.cueS(1, "save") - 4}>
+        <Pill color={C.green} size={34}>
+          <Bookmark size={34} color={C.green} />
+          ASKED IN EVERY ML INTERVIEW · SAVE IT
+        </Pill>
+      </Pop>
+    </AbsoluteFill>
+  );
+};
+
+// SCENE 2 — BASICS: POSITIVE = the thing we're hunting (fraud), NEGATIVE = normal; positive ≠ good
+export const S2b: React.FC = () => {
+  const s = useScene("s2");
+  return (
+    <AbsoluteFill>
+      <Pop x={540} y={250} at={0}>
+        <Txt size={52}>a model to <span style={{ color: C.red }}>catch fraud</span></Txt>
+      </Pop>
+      <Pop x={540} y={520} at={s.cueS(0, "positive.") - 6}>
+        <Panel w={940} h={240} color={C.red} style={{ flexDirection: "row", gap: 34 }}>
+          <div style={{ fontFamily: theme.fonts.display, fontWeight: 800, fontSize: 110, color: C.red, lineHeight: 1 }}>+</div>
+          <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+            <Txt size={58}>FRAUD = <span style={{ color: C.red }}>POSITIVE</span></Txt>
+            <Txt size={32} font="body" color={C.dim}>the thing we're looking for</Txt>
+          </div>
+        </Panel>
+      </Pop>
+      <Pop x={540} y={800} at={s.cueS(0, "negative.") - 6}>
+        <Panel w={940} h={240} color={C.cyan} style={{ flexDirection: "row", gap: 34 }}>
+          <div style={{ fontFamily: theme.fonts.display, fontWeight: 800, fontSize: 110, color: C.cyan, lineHeight: 1 }}>−</div>
+          <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+            <Txt size={58}>NORMAL = <span style={{ color: C.cyan }}>NEGATIVE</span></Txt>
+            <Txt size={32} font="body" color={C.dim}>everything else</Txt>
+          </div>
+        </Panel>
+      </Pop>
+      <Pop x={540} y={1060} at={s.sent(1).from - 4}>
+        <Pill color={C.yellow} size={36} solid>POSITIVE ≠ GOOD · it's what we're hunting</Pill>
+      </Pop>
+    </AbsoluteFill>
+  );
+};
+
+// SCENE 3 — BASICS: TRUE = the model was right, FALSE = wrong; every prediction = 2 words
+export const S3b: React.FC = () => {
+  const frame = useCurrentFrame();
+  const s = useScene("s3");
+  const TWO = s.sent(1).from;
+  return (
+    <AbsoluteFill>
+      <Pop x={540} y={250} at={0}>
+        <Txt size={52}>now: <span style={{ color: C.green }}>true</span> or <span style={{ color: C.red }}>false</span></Txt>
+      </Pop>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 360, display: "flex", justifyContent: "center", gap: 30 }}>
+        {[{ t: "TRUE", d: "the model was RIGHT", c: C.green, i: "✓", w: "right." }, { t: "FALSE", d: "the model was WRONG", c: C.red, i: "✗", w: "wrong." }].map((k) => (
+          <div key={k.t} style={{ opacity: ease(frame, [s.cueS(0, k.w) - 8, s.cueS(0, k.w)], [0, 1]) }}>
+            <Panel w={460} h={300} color={k.c} style={{ gap: 8 }}>
+              <div style={{ fontFamily: theme.fonts.display, fontWeight: 800, fontSize: 96, color: k.c, lineHeight: 1 }}>{k.i}</div>
+              <Txt size={58} color={k.c}>{k.t}</Txt>
+              <Txt size={30} font="body">{k.d}</Txt>
+            </Panel>
+          </div>
+        ))}
+      </div>
+      <Pop x={540} y={850} at={TWO - 4}>
+        <Panel w={980} h={300} color={C.yellow} style={{ gap: 14 }}>
+          <Txt size={38}>every prediction = <span style={{ color: C.yellow }}>2 words</span></Txt>
+          <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
+            <Pill color={C.green} size={40}>TRUE / FALSE</Pill>
+            <Txt size={44}>+</Txt>
+            <Pill color={C.red} size={40}>POSITIVE / NEGATIVE</Pill>
+          </div>
+          <Txt size={28} font="body" color={C.dim}>was it right? · what did it say?</Txt>
+        </Panel>
+      </Pop>
+    </AbsoluteFill>
+  );
+};
+
 // SCENE 2 — THE ACCURACY TRAP: 1,000 dots, 10 red (fraud); the lazy model says "not fraud" for all → 99% · caught 0
 const FRAUD = new Set([37, 118, 205, 296, 412, 503, 611, 702, 846, 953]);
 export const S2: React.FC = () => {
@@ -143,7 +254,7 @@ export const S2: React.FC = () => {
   const s = useScene("s2");
   const LAZY = s.cueS(1, "lazy");
   const ACC = s.cueS(1, "99%");
-  const ZERO = s.cueS(1, "zero");
+  const ZERO = s.cueS(1, "0");
   return (
     <AbsoluteFill>
       <Pop x={540} y={240} at={0}>
@@ -186,21 +297,21 @@ export const S2: React.FC = () => {
 };
 
 // SCENE 3 — THE CONFUSION MATRIX (a better model): the 4 boxes on their words
-export const S3: React.FC = () => {
-  const s = useScene("s3");
+export const SBoxes: React.FC = () => {
+  const s = useScene("s4");
   return (
     <AbsoluteFill>
       <Pop x={540} y={240} at={0}>
         <Txt size={56}>the <span style={{ color: C.yellow }}>confusion matrix</span></Txt>
       </Pop>
-      <Pop x={540} y={330} at={s.cueS(0, "Four") - 4}>
-        <Txt size={34} font="body" color={C.dim}>a better fraud model · 1,000 transactions</Txt>
+      <Pop x={540} y={700} at={0}>
+        <Matrix hideN show={{ tp: s.sent(0).from, tn: s.sent(1).from, fp: s.sent(2).from, fn: s.sent(3).from }} />
       </Pop>
-      <Pop x={540} y={700} at={s.sent(1).from - 6}>
-        <Matrix show={{ tp: s.cueS(1, "caught"), fp: s.cueS(1, "alarm,"), fn: s.cueS(1, "missed."), tn: s.cueS(1, "pass.") }} />
+      <Pop x={540} y={1060} at={s.cueS(2, "alarm.") - 4} out={s.sent(3).from - 4}>
+        <Pill color={C.orange} size={34}>FALSE ALARM: an innocent customer blocked</Pill>
       </Pop>
-      <Pop x={540} y={1100} at={s.sent(2).from - 4}>
-        <Pill color={C.yellow} size={34}>every metric = built from these 4 boxes</Pill>
+      <Pop x={540} y={1060} at={s.cueS(3, "dangerous") - 4}>
+        <Pill color={C.red} size={34} solid>THE DANGEROUS ONE: WE MISSED IT</Pill>
       </Pop>
     </AbsoluteFill>
   );
@@ -239,15 +350,15 @@ const MetricScene: React.FC<{ id: string; name: string; c: string; q: React.Reac
   );
 };
 const y = (t: string, c: string = C.yellow) => <span style={{ color: c }}>{t}</span>;
-export const S4: React.FC = () => <MetricScene id="s4" name="PRECISION" c={C.orange} q={<>of everything we <span style={{ color: C.orange }}>flagged</span>, how many were really fraud?</>} hi={["tp", "fp"]} formula={<>TP / (TP + FP) = 8 / 20 =</>} value="40%" valueW="20." ex={{ icon: "✉", w: "spam", t: <>Use it when {y("false alarms are costly")}. Spam filter: a job offer in spam is a {y("disaster", C.red)}.</> }} />;
-export const S5: React.FC = () => <MetricScene id="s5" name="RECALL" c={C.green} q={<>of all the <span style={{ color: C.green }}>real fraud</span>, how many did we catch?</>} hi={["tp", "fn"]} formula={<>TP / (TP + FN) = 8 / 10 =</>} value="80%" valueW="10." ex={{ icon: "✚", w: "cancer", t: <>Use it when {y("missing a case is costly")}. Cancer screening: a false alarm = one more test, a {y("miss can cost a life", C.red)}.</> }} />;
+export const S4: React.FC = () => <MetricScene id="s6" name="PRECISION" c={C.orange} q={<>when the model <span style={{ color: C.orange }}>shouts fraud</span>, how often is it right?</>} hi={["tp", "fp"]} formula={<>TP / (TP + FP) = 8 / 20 =</>} value="40%" valueW="20." ex={{ icon: "✉", w: "spam", t: <>matters when {y("false alarms hurt")}. Spam filter: a job offer lost in spam is a {y("disaster", C.red)}.</> }} />;
+export const S5: React.FC = () => <MetricScene id="s7" name="RECALL" c={C.green} q={<>of all the <span style={{ color: C.green }}>fraud out there</span>, how much did we catch?</>} hi={["tp", "fn"]} formula={<>TP / (TP + FN) = 8 / 10 =</>} value="80%" valueW="10." ex={{ icon: "✚", w: "cancer", t: <>matters when {y("misses hurt")}. Cancer screening: a false alarm = one more test, a {y("miss can cost a life", C.red)}.</> }} />;
 
 // SCENE 6 — THE TRADE-OFF: a threshold slider; lower → recall up, precision down; raise → the opposite
 const Pp = (t: number) => 0.15 + 0.8 * t;
 const Rr = (t: number) => 1 - 0.85 * Math.pow(t, 1.4);
 export const S6: React.FC = () => {
   const frame = useCurrentFrame();
-  const s = useScene("s6");
+  const s = useScene("s8");
   const LO = s.cueS(1, "Lower");
   const HI = s.cueS(1, "Raise");
   const t = frame < LO - 6 ? 0.5 : frame < HI - 6 ? 0.5 + (0.12 - 0.5) * ease(frame, [LO - 6, LO + 20], [0, 1]) : 0.12 + (0.88 - 0.12) * ease(frame, [HI - 6, HI + 20], [0, 1]);
@@ -289,7 +400,7 @@ export const S6: React.FC = () => {
 // SCENE 7 — F1: the formula, ≈ 0.53; then the punish-the-weak-side example (P 100%, R 10% → average 55 vs F1 18)
 export const S7: React.FC = () => {
   const frame = useCurrentFrame();
-  const s = useScene("s7");
+  const s = useScene("s9");
   const W = s.sent(2).from;
   return (
     <AbsoluteFill>
@@ -301,7 +412,7 @@ export const S7: React.FC = () => {
       </Pop>
       <Pop x={540} y={560} at={s.sent(1).from - 4}>
         <Panel w={980} h={300} color={C.violet} style={{ gap: 14 }}>
-          <Txt size={30} font="body" color={C.dim}>the harmonic mean of precision and recall</Txt>
+          <Txt size={30} font="body" color={C.dim}>combines precision + recall (harmonic mean)</Txt>
           <Txt size={52} font="mono">F1 = 2·P·R / (P + R)</Txt>
           <div style={{ opacity: ease(frame, [s.cueS(1, "0.53.") - 6, s.cueS(1, "0.53.") + 4], [0, 1]) }}>
             <Txt size={44} font="mono">= 2·0.4·0.8 / 1.2 ≈ <span style={{ color: C.violet }}>0.53</span></Txt>
@@ -333,8 +444,8 @@ export const S7: React.FC = () => {
 // SCENE 8 — ROC-AUC: the curve draws across every threshold, area fills, diagonal = coin flip
 export const S8: React.FC = () => {
   const frame = useCurrentFrame();
-  const s = useScene("s8");
-  const D = s.cueS(1, "every");
+  const s = useScene("s10");
+  const D = s.cueS(1, "all,");
   const p = ease(frame, [D - 4, D + 40], [0, 1]);
   const X = (v: number) => 80 + v * 520, Y = (v: number) => 560 - v * 520;
   const roc = (f: number) => 1 - Math.pow(1 - f, 4.2);
@@ -348,7 +459,7 @@ export const S8: React.FC = () => {
         <Term t="ROC-AUC" c={C.yellow} />
       </Pop>
       <Pop x={540} y={330} at={s.sent(1).from - 4}>
-        <Txt size={40} font="body">checks <span style={{ color: C.yellow }}>every threshold</span>, not just one</Txt>
+        <Txt size={40} font="body">tests <span style={{ color: C.yellow }}>every threshold</span>, not just one</Txt>
       </Pop>
       <Pop x={540} y={720} at={s.sent(1).from}>
         <Panel w={760} h={680} color={C.yellow}>
@@ -370,7 +481,7 @@ export const S8: React.FC = () => {
         </Panel>
       </Pop>
       <Pop x={540} y={1150} at={s.cueS(2, "compare") - 4}>
-        <Pill color={C.yellow} size={34}>compare models · before picking a threshold</Pill>
+        <Pill color={C.yellow} size={34}>use it to compare models</Pill>
       </Pop>
     </AbsoluteFill>
   );
@@ -379,14 +490,14 @@ export const S8: React.FC = () => {
 // SCENE 9 — THE INTERVIEW ANSWER (save)
 const ANS = [
   { k: "balanced classes", m: "Accuracy", w: "Balanced" },
-  { k: "false alarms costly (spam)", m: "Precision", w: "precision." },
-  { k: "misses costly (cancer, fraud)", m: "Recall", w: "recall." },
+  { k: "false alarms expensive (spam)", m: "Precision", w: "precision." },
+  { k: "misses expensive (cancer, fraud)", m: "Recall", w: "recall." },
   { k: "need both", m: "F1 score", w: "both:" },
   { k: "comparing models", m: "ROC-AUC", w: "Comparing" },
 ];
 export const S9: React.FC = () => {
   const frame = useCurrentFrame();
-  const s = useScene("s9");
+  const s = useScene("s11");
   return (
     <AbsoluteFill>
       <Pop x={540} y={250} at={s.sent(0).from - 4}>
@@ -423,7 +534,7 @@ export const S9: React.FC = () => {
 const OPTS = [{ l: "Accuracy", c: C.cyan }, { l: "Precision", c: C.orange }, { l: "Recall", c: C.green }, { l: "Specificity", c: C.violet }];
 export const S10: React.FC = () => {
   const frame = useCurrentFrame();
-  const s = useScene("s10");
+  const s = useScene("s12");
   const P0 = s.sent(0).from;
   const Wd = s.cueS(0, "metric");
   const VOTE = s.cueS(0, "Vote");
