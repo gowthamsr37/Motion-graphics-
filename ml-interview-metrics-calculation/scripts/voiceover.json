@@ -10,13 +10,13 @@
    "hold": 0.45,
    "segments": [
     {
-     "text": "Is the confusion matrix confusing you?",
-     "caption": "Is the confusion matrix confusing you?",
+     "text": "Can you calculate precision from this confusion matrix in ten seconds?",
+     "caption": "Can you calculate precision from this confusion matrix in 10 seconds?",
      "pause": 0.4
     },
     {
-     "text": "Not any more. In the next minute, you'll calculate accuracy, precision, recall and F1, with real numbers.",
-     "caption": "Not any more. In the next minute, you'll calculate accuracy, precision, recall and F1, with real numbers.",
+     "text": "Most people can't. By the end of this video, you'll calculate accuracy, precision, recall and F1, in seconds.",
+     "caption": "Most people can't. By the end of this video, you'll calculate accuracy, precision, recall and F1, in seconds.",
      "pause": 0.4
     },
     {

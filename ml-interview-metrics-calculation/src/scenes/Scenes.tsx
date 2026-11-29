@@ -87,13 +87,15 @@ const Steps: React.FC<{ c: string; lines: { t: React.ReactNode; at: number }[]; 
   );
 };
 
-// SCENE 1 — HOOK (same as the metrics reel): "Is the CONFUSION MATRIX confusing you?" over the big TP · FN / FP · TN
-// matrix (spin in, wobble, snap + sparks on "Not any more")
+// SCENE 1 — HOOK (frame 0): the challenge. The real-number matrix (30 · 10 / 20 · 140) spins in; a 10-second countdown
+// ring ticks; "Calculate PRECISION in 10 seconds?"; MOST PEOPLE CAN'T stamp; all 4 formulas by the end; save.
 export const S1: React.FC = () => {
   const frame = useCurrentFrame();
   const s = useScene("s1");
-  const NOT = s.cueS(1, "Not");
-  const stamp = ease(frame, [NOT - 3, NOT + 4], [0, 1]);
+  const CANT = s.cueS(1, "can't.");
+  const left = Math.max(0, 10 - frame / 30);
+  const stamp = ease(frame, [CANT - 3, CANT + 4], [0, 1]);
+  const R = 70, CIRC = 2 * Math.PI * R;
   return (
     <AbsoluteFill>
       <Pop x={540} y={250} at={0}>
@@ -101,32 +103,28 @@ export const S1: React.FC = () => {
       </Pop>
       <Pop x={540} y={400} at={0}>
         <div style={{ textAlign: "center", fontFamily: theme.fonts.display, fontWeight: 800, lineHeight: 1.04, whiteSpace: "nowrap" }}>
-          <div style={{ fontSize: 56, color: C.text }}>Is the</div>
-          <div style={{ fontSize: 84, color: C.yellow, textShadow: glowText(C.yellow, 0.6) }}>CONFUSION MATRIX</div>
-          <div style={{ fontSize: 56, color: C.text, transform: frame < NOT ? `translate(${Math.sin(frame * 1.9) * 4}px, ${Math.cos(frame * 2.3) * 2}px)` : undefined, textShadow: frame < NOT && frame % 9 < 2 ? `-4px 0 ${C.red}, 4px 0 ${C.cyan}` : undefined }}>confusing you<span style={{ color: C.yellow }}>?</span></div>
+          <div style={{ fontSize: 56, color: C.text }}>Calculate</div>
+          <div style={{ fontSize: 96, color: C.orange, textShadow: glowText(C.orange, 0.6) }}>PRECISION</div>
+          <div style={{ fontSize: 56, color: C.text }}>in <span style={{ color: C.yellow }}>10 seconds</span>?</div>
         </div>
       </Pop>
-      <Pop x={540} y={850} at={0}>
-        <Matrix abbr w={980} ch={290} assemble={0} snap={NOT} pos="FRAUD" neg="NORMAL" />
+      <Pop x={540} y={810} at={0}>
+        <Matrix w={980} ch={230} assemble={0} snap={CANT} />
       </Pop>
-      {frame >= NOT - 3 ? (
-        <div style={{ position: "absolute", left: 590, top: 870, transform: `translate(-50%, -50%) rotate(-8deg) scale(${2 - stamp})`, opacity: stamp, padding: "12px 40px", border: `8px solid ${C.green}`, borderRadius: 20, fontFamily: theme.fonts.display, fontWeight: 800, fontSize: 90, color: C.green, background: "rgba(10,14,40,0.9)", textShadow: glowText(C.green, 0.5), whiteSpace: "nowrap" }}>NOT ANY MORE ✓</div>
-      ) : null}
-      {frame >= NOT ? (
-        <svg style={{ position: "absolute", left: 0, top: 0 }} width={1080} height={1920}>
-          {Array.from({ length: 28 }, (_, i) => {
-            const ang = (i / 28) * Math.PI * 2 + (i % 3) * 0.2;
-            const t = (frame - NOT) / 22;
-            if (t > 1) return null;
-            const r = 80 + t * (300 + (i % 4) * 60);
-            return <circle key={i} cx={590 + Math.cos(ang) * r} cy={870 + Math.sin(ang) * r * 0.8} r={9 * (1 - t) + 2} fill={[C.green, C.yellow, C.cyan, C.orange][i % 4]} opacity={1 - t} />;
-          })}
+      <div style={{ position: "absolute", left: 540, top: 1140, transform: "translate(-50%, -50%)", opacity: 1 - stamp * 0.6 }}>
+        <svg width={180} height={180} viewBox="0 0 180 180">
+          <circle cx={90} cy={90} r={R} fill="rgba(10,14,40,0.85)" stroke={alpha(C.text, 0.15)} strokeWidth={12} />
+          <circle cx={90} cy={90} r={R} fill="none" stroke={left < 4 ? C.red : C.yellow} strokeWidth={12} strokeLinecap="round" strokeDasharray={`${(left / 10) * CIRC} ${CIRC}`} transform="rotate(-90 90 90)" style={{ filter: `drop-shadow(0 0 10px ${left < 4 ? C.red : C.yellow})` }} />
+          <text x={90} y={92} textAnchor="middle" dominantBaseline="central" fontFamily={theme.fonts.display} fontWeight={800} fontSize={70} fill={C.text}>{Math.ceil(left)}</text>
         </svg>
+      </div>
+      {frame >= CANT - 3 ? (
+        <div style={{ position: "absolute", left: 540, top: 820, transform: `translate(-50%, -50%) rotate(-8deg) scale(${2 - stamp})`, opacity: stamp, padding: "12px 36px", border: `8px solid ${C.red}`, borderRadius: 20, fontFamily: theme.fonts.display, fontWeight: 800, fontSize: 80, color: C.red, background: "rgba(10,14,40,0.9)", textShadow: glowText(C.red, 0.5), whiteSpace: "nowrap" }}>MOST PEOPLE CAN'T</div>
       ) : null}
-      <Pop x={540} y={1230} at={s.cueS(1, "minute,") - 4}>
-        <Txt size={44}>1 minute → <span style={{ color: C.green }}>4 formulas, real numbers</span></Txt>
+      <Pop x={540} y={1250} at={s.cueS(1, "end") - 4}>
+        <Txt size={42}>by the end: <span style={{ color: C.green }}>all 4 formulas, in seconds</span></Txt>
       </Pop>
-      <Pop x={540} y={1330} at={s.cueS(2, "save") - 4}>
+      <Pop x={540} y={1340} at={s.cueS(2, "save") - 4}>
         <Pill color={C.green} size={32}>
           <Bookmark size={32} color={C.green} />
           ASKED IN EVERY ML INTERVIEW · SAVE IT

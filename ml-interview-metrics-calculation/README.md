@@ -1,10 +1,10 @@
 # ML Interview (unnumbered) · How to calculate accuracy, precision, recall and F1
 
-User: same hook as the classification-metrics reel, then a full worked calculation on one confusion matrix. Example: a spam filter on 200 emails, TP 30 · FN 10 · FP 20 · TN 140. 2:31, −14.2 LUFS. Scenes after the hook are shifted down + scaled 1.06 (`Main.tsx`). Cover on `InterviewCover` (unnumbered). Deliverables in `out/`: `ML_Interview_Metrics_Calculation.mp4`, `_Cover.png`, `.srt`; caption in `CAPTION.md`.
+User: a challenge hook (different from the classification-metrics reel), then a full worked calculation on one confusion matrix. Example: a spam filter on 200 emails, TP 30 · FN 10 · FP 20 · TN 140. 2:34, −14.2 LUFS. Scenes after the hook are shifted down + scaled 1.06 (`Main.tsx`). Cover on `InterviewCover` (unnumbered). Deliverables in `out/`: `ML_Interview_Metrics_Calculation.mp4`, `_Cover.png`, `.srt`; caption in `CAPTION.md`.
 
 ## Storyboard
 
-1. **Hook:** "Is the CONFUSION MATRIX confusing you?" over the big TP · FN / FP · TN matrix (spin in, wobble, snap + sparks), NOT ANY MORE ✓, "1 minute → 4 formulas, real numbers", save.
+1. **Hook (v2, user: different from the metrics reel):** "Can you calculate precision from this confusion matrix in 10 seconds?" · the real-number matrix (30 · 10 / 20 · 140) spins in · a 10-second countdown ring · MOST PEOPLE CAN'T stamp · "by the end: all 4 formulas, in seconds" · save.
 2. **The example:** spam = positive; each box fills and counts up on its sentence (30 · 10 · 20 · 140).
 3. **Totals:** actual spam 40, predicted spam 50, total 200.
 4. **Accuracy:** the diagonal lights up; (30 + 140) / 200 = 85%.

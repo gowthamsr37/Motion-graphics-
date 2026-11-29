@@ -2,7 +2,7 @@
 
 ## Caption
 
-Is the confusion matrix confusing you? Not any more. 🧩 Let's calculate every metric with real numbers.
+Can you calculate precision from this confusion matrix in 10 seconds? ⏱️ Most people can't. Let's calculate every metric with real numbers.
 
 📧 A spam filter checks 200 emails (spam = positive):
 ✅ TP = 30 (spam caught) · ❌ FN = 10 (spam missed)
