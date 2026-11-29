@@ -59,7 +59,7 @@ export const MLIQMetrics: React.FC = () => {
         const Comp = SCENES[id];
         return (
           <Sequence key={id} from={s.from} durationInFrames={s.duration} name={id}>
-            {i === 0 ? <Comp /> : <SceneShell dur={s.duration}>{Comp ? <Comp /> : null}</SceneShell>}
+            <AbsoluteFill style={i === 0 ? undefined : { transform: "translateY(100px) scale(1.06)", transformOrigin: "540px 200px" }}>{i === 0 ? <Comp /> : <SceneShell dur={s.duration}>{Comp ? <Comp /> : null}</SceneShell>}</AbsoluteFill>
           </Sequence>
         );
       })}

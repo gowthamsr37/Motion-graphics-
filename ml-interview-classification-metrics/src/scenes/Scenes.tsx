@@ -156,21 +156,21 @@ export const S1: React.FC = () => {
   const stamp = ease(frame, [NOT - 3, NOT + 4], [0, 1]);
   return (
     <AbsoluteFill>
-      <Pop x={540} y={215} at={0}>
+      <Pop x={540} y={250} at={0}>
         <Pill color={C.red} size={30} solid>ML INTERVIEW QUESTION</Pill>
       </Pop>
-      <Pop x={540} y={360} at={0}>
+      <Pop x={540} y={400} at={0}>
         <div style={{ textAlign: "center", fontFamily: theme.fonts.display, fontWeight: 800, lineHeight: 1.04, whiteSpace: "nowrap" }}>
           <div style={{ fontSize: 56, color: C.text }}>Is the</div>
           <div style={{ fontSize: 84, color: C.yellow, textShadow: glowText(C.yellow, 0.6) }}>CONFUSION MATRIX</div>
           <div style={{ fontSize: 56, color: C.text, transform: frame < NOT ? `translate(${Math.sin(frame * 1.9) * 4}px, ${Math.cos(frame * 2.3) * 2}px)` : undefined, textShadow: frame < NOT && frame % 9 < 2 ? `-4px 0 ${C.red}, 4px 0 ${C.cyan}` : undefined }}>confusing you<span style={{ color: C.yellow }}>?</span></div>
         </div>
       </Pop>
-      <Pop x={540} y={800} at={0}>
-        <Matrix abbr w={1000} ch0={250} assemble={0} snap={NOT} />
+      <Pop x={540} y={850} at={0}>
+        <Matrix abbr w={980} ch0={290} assemble={0} snap={NOT} />
       </Pop>
       {frame >= NOT - 3 ? (
-        <div style={{ position: "absolute", left: 590, top: 800, transform: `translate(-50%, -50%) rotate(-8deg) scale(${2 - stamp})`, opacity: stamp, padding: "12px 40px", border: `8px solid ${C.green}`, borderRadius: 20, fontFamily: theme.fonts.display, fontWeight: 800, fontSize: 90, color: C.green, background: "rgba(10,14,40,0.9)", textShadow: glowText(C.green, 0.5), whiteSpace: "nowrap" }}>NOT ANY MORE ✓</div>
+        <div style={{ position: "absolute", left: 590, top: 870, transform: `translate(-50%, -50%) rotate(-8deg) scale(${2 - stamp})`, opacity: stamp, padding: "12px 40px", border: `8px solid ${C.green}`, borderRadius: 20, fontFamily: theme.fonts.display, fontWeight: 800, fontSize: 90, color: C.green, background: "rgba(10,14,40,0.9)", textShadow: glowText(C.green, 0.5), whiteSpace: "nowrap" }}>NOT ANY MORE ✓</div>
       ) : null}
       {frame >= NOT ? (
         <svg style={{ position: "absolute", left: 0, top: 0 }} width={1080} height={1920}>
@@ -179,14 +179,14 @@ export const S1: React.FC = () => {
             const t = (frame - NOT) / 22;
             if (t > 1) return null;
             const r = 80 + t * (300 + (i % 4) * 60);
-            return <circle key={i} cx={590 + Math.cos(ang) * r} cy={800 + Math.sin(ang) * r * 0.8} r={9 * (1 - t) + 2} fill={[C.green, C.yellow, C.cyan, C.orange][i % 4]} opacity={1 - t} />;
+            return <circle key={i} cx={590 + Math.cos(ang) * r} cy={870 + Math.sin(ang) * r * 0.8} r={9 * (1 - t) + 2} fill={[C.green, C.yellow, C.cyan, C.orange][i % 4]} opacity={1 - t} />;
           })}
         </svg>
       ) : null}
-      <Pop x={540} y={1095} at={s.cueS(1, "minute,") - 4}>
+      <Pop x={540} y={1230} at={s.cueS(1, "minute,") - 4}>
         <Txt size={44}>1 minute → <span style={{ color: C.green }}>every box + every metric</span></Txt>
       </Pop>
-      <Pop x={540} y={1190} at={s.cueS(2, "save") - 4}>
+      <Pop x={540} y={1330} at={s.cueS(2, "save") - 4}>
         <Pill color={C.green} size={32}>
           <Bookmark size={32} color={C.green} />
           ASKED IN EVERY ML INTERVIEW · SAVE IT
@@ -375,7 +375,7 @@ const MetricScene: React.FC<{ id: string; name: string; c: string; q: React.Reac
         <Term t={name} c={c} />
       </Pop>
       <Pop x={540} y={335} at={Q - 4}>
-        <Txt size={40} font="body" style={{ textAlign: "center" }}>{q}</Txt>
+        <Txt size={36} font="body" style={{ textAlign: "center" }}>{q}</Txt>
       </Pop>
       <Pop x={540} y={555} at={Q + 4}>
         <Matrix small pulse hi={frame >= Q + 10 ? hi : undefined} w={900} />
