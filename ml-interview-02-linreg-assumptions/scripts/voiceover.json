@@ -204,7 +204,7 @@
    "id": "s10",
    "title": "Quiz + CTA",
    "lead": 0.3,
-   "hold": 0.8,
+   "hold": 0.2,
    "segments": [
     {
      "text": "Quick question! Your errors spread wider as salary goes up, like a funnel. Which assumption broke? Vote in the caption poll!",
