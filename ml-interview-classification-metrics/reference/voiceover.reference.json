@@ -1,0 +1,222 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 1.05,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "Hook (frame 0)",
+   "lead": 0.15,
+   "hold": 0.4,
+   "segments": [
+    {
+     "text": "Interview question: what are the assumptions of linear regression?",
+     "caption": "Interview question: what are the assumptions of linear regression?",
+     "pause": 0.32
+    },
+    {
+     "text": "It comes up in almost every data science interview. So save this.",
+     "caption": "It comes up in almost every data science interview. So save this.",
+     "pause": 0.32
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "All 5 assumptions",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "There are five assumptions.",
+     "caption": "There are 5 assumptions.",
+     "pause": 0.32
+    },
+    {
+     "text": "One: linearity. Two: independence of errors. Three: normality of errors. Four: equal variance, also called homoscedasticity. And five: no multicollinearity.",
+     "caption": "1: linearity. 2: independence of errors. 3: normality of errors. 4: equal variance, also called homoscedasticity. And 5: no multicollinearity.",
+     "pause": 0.32
+    },
+    {
+     "text": "Let's look at each of them in detail: what it means, why it matters, and how to check it.",
+     "caption": "Let's look at each of them in detail: what it means, why it matters, and how to check it.",
+     "pause": 0.32
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Key idea: the error",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "But first, one key idea. Say you predict salary from experience. Your line says five years means ten lakh. Riya, with five years, earns twelve. That two lakh gap is the error, or residual.",
+     "caption": "But first, one key idea. Say you predict salary from experience. Your line says 5 years means 10 lakh. Riya, with 5 years, earns 12. That 2 lakh gap is the error, or residual.",
+     "pause": 0.32
+    },
+    {
+     "text": "Almost every assumption is a promise about these errors. Remember that, and the rest is easy.",
+     "caption": "Almost every assumption is a promise about these errors. Remember that, and the rest is easy.",
+     "pause": 0.32
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "L Linearity",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "Assumption one: linearity.",
+     "caption": "Assumption 1: linearity.",
+     "pause": 0.32
+    },
+    {
+     "text": "Your line assumes every extra year adds the same raise. But what if salaries jump fast early, and then flatten? A straight line will miss in the same direction, again and again.",
+     "caption": "Your line assumes every extra year adds the same raise. But what if salaries jump fast early, and then flatten? A straight line will miss in the same direction, again and again.",
+     "pause": 0.32
+    },
+    {
+     "text": "So, plot the errors. Random scatter? You're fine. A smile shaped curve? Your data is bending. Add a squared term.",
+     "caption": "So, plot the errors. Random scatter? You're fine. A smile shaped curve? Your data is bending. Add a squared term.",
+     "pause": 0.32
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "I Independence",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "Assumption two: independence of errors.",
+     "caption": "Assumption 2: independence of errors.",
+     "pause": 0.32
+    },
+    {
+     "text": "One person's error shouldn't tell you anything about the next person's. This breaks with time data. If sales were high yesterday, they're probably high today, so the errors move together. And your model feels more confident than it should.",
+     "caption": "One person's error shouldn't tell you anything about the next person's. This breaks with time data. If sales were high yesterday, they're probably high today, so the errors move together. And your model feels more confident than it should.",
+     "pause": 0.32
+    },
+    {
+     "text": "The check is the Durbin Watson test. Around two means you're safe. If not, add lag features, or use a time series model.",
+     "caption": "The check is the Durbin-Watson test. Around 2 means you're safe. If not, add lag features, or use a time series model.",
+     "pause": 0.32
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "N Normality",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "Assumption three: normality of errors. And here's the trap.",
+     "caption": "Assumption 3: normality of errors. And here's the trap.",
+     "pause": 0.32
+    },
+    {
+     "text": "Not the salaries. The errors. Most errors should be small, and a few big, in a bell shape. Why care? Your p values and confidence intervals are built on it.",
+     "caption": "Not the salaries. The errors. Most errors should be small, and a few big, in a bell shape. Why care? Your p values and confidence intervals are built on it.",
+     "pause": 0.32
+    },
+    {
+     "text": "Check with a Q Q plot. If the dots hug the line, you're good. If they curve away, try predicting the log of salary.",
+     "caption": "Check with a Q-Q plot. If the dots hug the line, you're good. If they curve away, try predicting the log of salary.",
+     "pause": 0.32
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "E Equal variance",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "Assumption four: equal variance. The fancy name is homoscedasticity.",
+     "caption": "Assumption 4: equal variance. The fancy name is homoscedasticity.",
+     "pause": 0.32
+    },
+    {
+     "text": "Think about it. For freshers, your guesses are off by maybe fifty thousand. For seniors, off by ten lakh. The errors fan out like a funnel, and your standard errors start lying.",
+     "caption": "Think about it. For freshers, your guesses are off by maybe 50 thousand. For seniors, off by 10 lakh. The errors fan out like a funnel, and your standard errors start lying.",
+     "pause": 0.32
+    },
+    {
+     "text": "Spot the funnel in the residual plot, or run the Breusch Pagan test. Fix it by predicting log of salary instead.",
+     "caption": "Spot the funnel in the residual plot, or run the Breusch-Pagan test. Fix it by predicting log of salary instead.",
+     "pause": 0.32
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "+ No multicollinearity",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "Assumption five: no multicollinearity.",
+     "caption": "Assumption 5: no multicollinearity.",
+     "pause": 0.32
+    },
+    {
+     "text": "Suppose you use both years of experience and months of experience. Same information, twice. The model can't decide who gets the credit, so the coefficients go crazy.",
+     "caption": "Suppose you use both years of experience and months of experience. Same information, twice. The model can't decide who gets the credit, so the coefficients go crazy.",
+     "pause": 0.32
+    },
+    {
+     "text": "Check the V I F score. Above ten? Drop one of them.",
+     "caption": "Check the VIF score. Above 10? Drop one of them.",
+     "pause": 0.32
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "The perfect answer",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "So in the interview, say this.",
+     "caption": "So in the interview, say this.",
+     "pause": 0.32
+    },
+    {
+     "text": "Linearity, independence, normality of errors, equal variance, and no multicollinearity. Then add how you'd check each one.",
+     "caption": "Linearity, independence, normality of errors, equal variance, and no multicollinearity. Then add how you'd check each one.",
+     "pause": 0.32
+    },
+    {
+     "text": "That's what separates you from everyone else. Save this.",
+     "caption": "That's what separates you from everyone else. Save this.",
+     "pause": 0.32
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "title": "Quiz + CTA",
+   "lead": 0.3,
+   "hold": 0.2,
+   "segments": [
+    {
+     "text": "Quick question! Your errors spread wider as salary goes up, like a funnel. Which assumption broke? Vote in the caption poll!",
+     "caption": "Quick question! Your errors spread wider as salary goes up, like a funnel. Which assumption broke? Vote in the caption poll!",
+     "pause": 0.32
+    },
+    {
+     "text": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "caption": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "pause": 0.32
+    }
+   ]
+  }
+ ]
+}

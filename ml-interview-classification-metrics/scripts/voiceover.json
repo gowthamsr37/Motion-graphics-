@@ -1,0 +1,227 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 1.05,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "Hook + cheat sheet (frame 0)",
+   "lead": 0.15,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "Interview question: your fraud detection model is ninety nine percent accurate. Is it a good model?",
+     "caption": "Interview question: your fraud detection model is 99% accurate. Is it a good model?",
+     "pause": 0.34
+    },
+    {
+     "text": "Most people say yes. Wrong. It could be completely useless.",
+     "caption": "Most people say yes. Wrong. It could be completely useless.",
+     "pause": 0.34
+    },
+    {
+     "text": "Here's the cheat sheet: accuracy, precision, recall, F1, and ROC AUC, and exactly when to use each. Save this, and let's go through them.",
+     "caption": "Here's the cheat sheet: accuracy, precision, recall, F1, and ROC-AUC, and exactly when to use each. Save this, and let's go through them.",
+     "pause": 0.34
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "The accuracy trap",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "Here's why. Out of one thousand transactions, only ten are fraud.",
+     "caption": "Here's why. Out of 1,000 transactions, only 10 are fraud.",
+     "pause": 0.34
+    },
+    {
+     "text": "A lazy model says not fraud for every single one. It's right nine hundred and ninety times. Ninety nine percent accuracy, and it catches zero fraud.",
+     "caption": "A lazy model says not fraud for every single one. It's right 990 times. 99% accuracy, and it catches zero fraud.",
+     "pause": 0.34
+    },
+    {
+     "text": "So accuracy lies when one class is rare.",
+     "caption": "So accuracy lies when one class is rare.",
+     "pause": 0.34
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "The confusion matrix",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "To see what really happened, use the confusion matrix. Four boxes.",
+     "caption": "To see what really happened, use the confusion matrix. Four boxes.",
+     "pause": 0.34
+    },
+    {
+     "text": "True positive: fraud, and we caught it. False positive: a false alarm, we blocked an innocent customer. False negative: fraud we missed. True negative: normal, and we let it pass.",
+     "caption": "True positive: fraud, and we caught it. False positive: a false alarm, we blocked an innocent customer. False negative: fraud we missed. True negative: normal, and we let it pass.",
+     "pause": 0.34
+    },
+    {
+     "text": "Every classification metric is built from these four boxes.",
+     "caption": "Every classification metric is built from these four boxes.",
+     "pause": 0.34
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Precision",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "Metric one: precision.",
+     "caption": "Metric 1: precision.",
+     "pause": 0.34
+    },
+    {
+     "text": "Out of everything we flagged as fraud, how many really were fraud? Eight out of twenty. Forty percent.",
+     "caption": "Out of everything we flagged as fraud, how many really were fraud? 8 out of 20. 40%.",
+     "pause": 0.34
+    },
+    {
+     "text": "Use precision when false alarms are costly. Think of a spam filter. If a job offer lands in spam, that's a disaster. So spam filters care about precision.",
+     "caption": "Use precision when false alarms are costly. Think of a spam filter. If a job offer lands in spam, that's a disaster. So spam filters care about precision.",
+     "pause": 0.34
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Recall",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "Metric two: recall.",
+     "caption": "Metric 2: recall.",
+     "pause": 0.34
+    },
+    {
+     "text": "Out of all the real fraud, how many did we catch? Eight out of ten. Eighty percent.",
+     "caption": "Out of all the real fraud, how many did we catch? 8 out of 10. 80%.",
+     "pause": 0.34
+    },
+    {
+     "text": "Use recall when missing a case is costly. Think of cancer screening. A false alarm means one more test. But a miss can cost a life. So screening cares about recall.",
+     "caption": "Use recall when missing a case is costly. Think of cancer screening. A false alarm means one more test. But a miss can cost a life. So screening cares about recall.",
+     "pause": 0.34
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "The trade-off",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "But here's the catch. You can't max out both.",
+     "caption": "But here's the catch. You can't max out both.",
+     "pause": 0.34
+    },
+    {
+     "text": "Lower the threshold, and you flag more. Recall goes up, but precision falls. Raise the threshold, and precision goes up, but recall falls. It's always a trade-off.",
+     "caption": "Lower the threshold, and you flag more. Recall goes up, but precision falls. Raise the threshold, and precision goes up, but recall falls. It's always a trade-off.",
+     "pause": 0.34
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "F1 score",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "Metric three: the F1 score. Use it when both matter.",
+     "caption": "Metric 3: the F1 score. Use it when both matter.",
+     "pause": 0.34
+    },
+    {
+     "text": "It's the harmonic mean of precision and recall, so it's only high when both are high. Here, it's about zero point five three.",
+     "caption": "It's the harmonic mean of precision and recall, so it's only high when both are high. Here, it's about 0.53.",
+     "pause": 0.34
+    },
+    {
+     "text": "Watch this. Precision one hundred percent, recall ten percent. A simple average says fifty five. F1 says just eighteen. It punishes the weak side.",
+     "caption": "Watch this. Precision 100%, recall 10%. A simple average says 55. F1 says just 18. It punishes the weak side.",
+     "pause": 0.34
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "ROC-AUC",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "Metric four: ROC AUC.",
+     "caption": "Metric 4: ROC-AUC.",
+     "pause": 0.34
+    },
+    {
+     "text": "Instead of one threshold, it checks every threshold. It answers: pick one fraud and one normal transaction at random. How often does the model score the fraud higher?",
+     "caption": "Instead of one threshold, it checks every threshold. It answers: pick one fraud and one normal transaction at random. How often does the model score the fraud higher?",
+     "pause": 0.34
+    },
+    {
+     "text": "Zero point five is a coin flip. One is perfect. Use it to compare models, before you choose a threshold.",
+     "caption": "0.5 is a coin flip. 1 is perfect. Use it to compare models, before you choose a threshold.",
+     "pause": 0.34
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "The interview answer",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "So in the interview, say this.",
+     "caption": "So in the interview, say this.",
+     "pause": 0.34
+    },
+    {
+     "text": "Balanced classes: accuracy is fine. False alarms are expensive, like spam: precision. Misses are expensive, like cancer or fraud: recall. Need both: F1. Comparing models: ROC AUC.",
+     "caption": "Balanced classes: accuracy is fine. False alarms are expensive, like spam: precision. Misses are expensive, like cancer or fraud: recall. Need both: F1. Comparing models: ROC-AUC.",
+     "pause": 0.34
+    },
+    {
+     "text": "Save this.",
+     "caption": "Save this.",
+     "pause": 0.34
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "title": "Quiz + CTA",
+   "lead": 0.3,
+   "hold": 0.3,
+   "segments": [
+    {
+     "text": "Quick question! An airport scanner must never miss a weapon. Which metric matters most? Vote in the caption poll!",
+     "caption": "Quick question! An airport scanner must never miss a weapon. Which metric matters most? Vote in the caption poll!",
+     "pause": 0.34
+    },
+    {
+     "text": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "caption": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "pause": 0.34
+    }
+   ]
+  }
+ ]
+}
