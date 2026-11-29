@@ -1,0 +1,240 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 1.05,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "Hook (frame 0)",
+   "lead": 0.15,
+   "hold": 0.4,
+   "segments": [
+    {
+     "text": "Is the confusion matrix confusing you?",
+     "caption": "Is the confusion matrix confusing you?",
+     "pause": 0.35
+    },
+    {
+     "text": "Not any more. In the next minute, you'll understand every box, and every metric built from it.",
+     "caption": "Not any more. In the next minute, you'll understand every box, and every metric built from it.",
+     "pause": 0.35
+    },
+    {
+     "text": "Interviewers ask this all the time, so save it.",
+     "caption": "Interviewers ask this all the time, so save it.",
+     "pause": 0.35
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Basics: positive vs negative",
+   "lead": 0.28,
+   "hold": 0.4,
+   "segments": [
+    {
+     "text": "Say we build a model to catch fraud. Fraud is what we're looking for, so we call it positive. Normal is negative.",
+     "caption": "Say we build a model to catch fraud. Fraud is what we're looking for, so we call it positive. Normal is negative.",
+     "pause": 0.4
+    },
+    {
+     "text": "Positive doesn't mean good. It just means the thing we're hunting.",
+     "caption": "Positive doesn't mean good. It just means the thing we're hunting.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Basics: true vs false",
+   "lead": 0.28,
+   "hold": 0.4,
+   "segments": [
+    {
+     "text": "Now, true or false. True means the model was right. False means the model was wrong.",
+     "caption": "Now, true or false. True means the model was right. False means the model was wrong.",
+     "pause": 0.4
+    },
+    {
+     "text": "So every prediction gets two words: was it right, and what did it say?",
+     "caption": "So every prediction gets two words: was it right, and what did it say?",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "The four boxes",
+   "lead": 0.28,
+   "hold": 0.4,
+   "segments": [
+    {
+     "text": "True positive: it said fraud, and it was fraud. Caught it.",
+     "caption": "True positive: it said fraud, and it was fraud. Caught it.",
+     "pause": 0.4
+    },
+    {
+     "text": "True negative: it said normal, and it was normal.",
+     "caption": "True negative: it said normal, and it was normal.",
+     "pause": 0.4
+    },
+    {
+     "text": "False positive: it said fraud, but it was normal. A false alarm. We blocked an innocent customer.",
+     "caption": "False positive: it said fraud, but it was normal. A false alarm. We blocked an innocent customer.",
+     "pause": 0.4
+    },
+    {
+     "text": "False negative: it said normal, but it was fraud. The dangerous one. We missed it.",
+     "caption": "False negative: it said normal, but it was fraud. The dangerous one. We missed it.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "The interview trap",
+   "lead": 0.28,
+   "hold": 0.4,
+   "segments": [
+    {
+     "text": "Now the interview question. Your fraud model is ninety nine percent accurate. Good model?",
+     "caption": "Now the interview question. Your fraud model is 99% accurate. Good model?",
+     "pause": 0.4
+    },
+    {
+     "text": "Look at the boxes. Nine hundred and ninety true negatives, zero true positives. It never catches fraud. It just says normal every time. That's why accuracy alone can fool you.",
+     "caption": "Look at the boxes. 990 true negatives, 0 true positives. It never catches fraud. It just says normal every time. That's why accuracy alone can fool you.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Precision",
+   "lead": 0.28,
+   "hold": 0.4,
+   "segments": [
+    {
+     "text": "Now a better model: eight caught, twelve false alarms, two missed. Metric one: precision.",
+     "caption": "Now a better model: 8 caught, 12 false alarms, 2 missed. Metric 1: precision.",
+     "pause": 0.4
+    },
+    {
+     "text": "Precision asks: when the model shouts fraud, how often is it right? Eight out of twenty. Forty percent.",
+     "caption": "Precision asks: when the model shouts fraud, how often is it right? 8 out of 20. 40%.",
+     "pause": 0.4
+    },
+    {
+     "text": "It matters when false alarms hurt. A spam filter that hides a job offer is a disaster. And a bank that blocks too many genuine payments makes customers angry.",
+     "caption": "It matters when false alarms hurt. A spam filter that hides a job offer is a disaster. And a bank that blocks too many genuine payments makes customers angry.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "Recall",
+   "lead": 0.28,
+   "hold": 0.4,
+   "segments": [
+    {
+     "text": "Metric two: recall.",
+     "caption": "Metric 2: recall.",
+     "pause": 0.4
+    },
+    {
+     "text": "Recall asks: of all the fraud out there, how much did we catch? Eight out of ten. Eighty percent.",
+     "caption": "Recall asks: of all the fraud out there, how much did we catch? 8 out of 10. 80%.",
+     "pause": 0.4
+    },
+    {
+     "text": "It matters when misses hurt. In cancer screening, a false alarm means one more test, but a miss can cost a life. And for a fraud team, every missed fraud is money lost.",
+     "caption": "It matters when misses hurt. In cancer screening, a false alarm means one more test, but a miss can cost a life. And for a fraud team, every missed fraud is money lost.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "The trade-off",
+   "lead": 0.28,
+   "hold": 0.4,
+   "segments": [
+    {
+     "text": "But you can't max out both.",
+     "caption": "But you can't max out both.",
+     "pause": 0.4
+    },
+    {
+     "text": "Lower the threshold, and the model flags more. Recall goes up, but precision falls, because more innocent people get flagged. Raise it, and the opposite happens. So every team decides how strict to be. It's always a trade-off.",
+     "caption": "Lower the threshold, and the model flags more. Recall goes up, but precision falls, because more innocent people get flagged. Raise it, and the opposite happens. So every team decides how strict to be. It's always a trade-off.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "F1 score",
+   "lead": 0.28,
+   "hold": 0.4,
+   "segments": [
+    {
+     "text": "So which one do you report? If both matter, use the F1 score.",
+     "caption": "So which one do you report? If both matter, use the F1 score.",
+     "pause": 0.4
+    },
+    {
+     "text": "It combines precision and recall, and it's only high when both are high. Here, about zero point five three.",
+     "caption": "It combines precision and recall, and it's only high when both are high. Here, about 0.53.",
+     "pause": 0.4
+    },
+    {
+     "text": "Precision one hundred percent, recall ten percent? A simple average says fifty five. F1 says eighteen. It punishes the weak side.",
+     "caption": "Precision 100%, recall 10%? A simple average says 55. F1 says 18. It punishes the weak side.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "title": "The interview answer",
+   "lead": 0.28,
+   "hold": 0.4,
+   "segments": [
+    {
+     "text": "So in the interview, say this.",
+     "caption": "So in the interview, say this.",
+     "pause": 0.4
+    },
+    {
+     "text": "Balanced classes: accuracy is fine. False alarms are expensive: precision. Misses are expensive: recall. Need both: F1.",
+     "caption": "Balanced classes: accuracy is fine. False alarms are expensive: precision. Misses are expensive: recall. Need both: F1.",
+     "pause": 0.4
+    },
+    {
+     "text": "Save this.",
+     "caption": "Save this.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "title": "Quiz + CTA",
+   "lead": 0.28,
+   "hold": 0.25,
+   "segments": [
+    {
+     "text": "Quick question! An airport scanner must never miss a weapon. Which metric matters most? Vote in the caption poll!",
+     "caption": "Quick question! An airport scanner must never miss a weapon. Which metric matters most? Vote in the caption poll!",
+     "pause": 0.4
+    },
+    {
+     "text": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "caption": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "pause": 0.4
+    }
+   ]
+  }
+ ]
+}
