@@ -10,14 +10,19 @@
    "hold": 0.4,
    "segments": [
     {
-     "text": "Precision, recall, F1. If these confuse you, it's because nobody explained this one box first: the confusion matrix.",
-     "caption": "Precision, recall, F1. If these confuse you, it's because nobody explained this one box first: the confusion matrix.",
-     "pause": 0.4
+     "text": "Is the confusion matrix confusing you?",
+     "caption": "Is the confusion matrix confusing you?",
+     "pause": 0.35
     },
     {
-     "text": "Give me one minute, and every metric will click. Interviewers ask this all the time, so save it.",
-     "caption": "Give me one minute, and every metric will click. Interviewers ask this all the time, so save it.",
-     "pause": 0.4
+     "text": "Not any more. In the next minute, you'll understand every box, and every metric built from it.",
+     "caption": "Not any more. In the next minute, you'll understand every box, and every metric built from it.",
+     "pause": 0.35
+    },
+    {
+     "text": "Interviewers ask this all the time, so save it.",
+     "caption": "Interviewers ask this all the time, so save it.",
+     "pause": 0.35
     }
    ]
   },

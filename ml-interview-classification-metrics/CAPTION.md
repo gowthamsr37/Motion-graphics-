@@ -2,7 +2,7 @@
 
 ## Caption
 
-Precision, recall, F1… confusing? It's because nobody explained the confusion matrix first. 🧩
+Is the confusion matrix confusing you? Not any more. 🧩
 
 ➕ Positive = the thing we're hunting (fraud), not "good"
 ✅ True = the model was right, ❌ False = it was wrong

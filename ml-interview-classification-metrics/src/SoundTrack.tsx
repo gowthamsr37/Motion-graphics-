@@ -41,9 +41,9 @@ const useHits = (): Hit[] => {
   { // S1 hook
     const s = T("s1"), h = at("s1");
     h(2, "impact.wav", 0.3);
-    for (let i = 0; i < 3; i++) h(i * 8, "pop.wav", 0.16);
-    h(s.cueS(0, "matrix.") - 6, "stamp.wav", 0.36);
-    h(s.cueS(1, "save") - 4, "sparkle.wav", 0.2);
+    h(s.cueS(1, "Not") - 3, "stamp.wav", 0.4);
+    h(s.cueS(1, "Not") + 6, "sparkle.wav", 0.2);
+    h(s.cueS(2, "save") - 4, "sparkle.wav", 0.2);
   }
   { // S2 positive / negative
     const s = T("s2"), h = at("s2");

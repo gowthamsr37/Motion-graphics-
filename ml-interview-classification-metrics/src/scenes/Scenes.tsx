@@ -43,10 +43,10 @@ const CELLS: Record<Cell, { n: number; t: string; d: string; c: string }> = {
   fp: { n: 12, t: "FALSE POSITIVE", d: "said fraud · was normal ✗", c: C.orange },
   tn: { n: 978, t: "TRUE NEGATIVE", d: "said normal · was normal ✓", c: C.cyan },
 };
-export const Matrix: React.FC<{ show?: Partial<Record<Cell, number>>; hi?: Cell[]; w?: number; small?: boolean; vals?: Partial<Record<Cell, number>>; alarm?: Cell; hideN?: boolean; blank?: boolean }> = ({ show, hi, w = 960, small, vals, alarm, hideN, blank }) => {
+export const Matrix: React.FC<{ show?: Partial<Record<Cell, number>>; hi?: Cell[]; w?: number; small?: boolean; vals?: Partial<Record<Cell, number>>; alarm?: Cell; hideN?: boolean; blank?: boolean; abbr?: boolean; ch0?: number }> = ({ show, hi, w = 960, small, vals, alarm, hideN, blank, abbr, ch0 }) => {
   const frame = useCurrentFrame();
   const cw = (w - 170) / 2;
-  const ch = small ? 150 : 210;
+  const ch = ch0 ?? (small ? 150 : 210);
   const cell = (k: Cell) => {
     const c = CELLS[k];
     const o = show && show[k] !== undefined ? ease(frame, [show[k]! - 4, show[k]! + 4], [0, 1]) : 1;
@@ -55,9 +55,9 @@ export const Matrix: React.FC<{ show?: Partial<Record<Cell, number>>; hi?: Cell[
     const al = alarm === k;
     return (
       <div key={k} style={{ width: cw, height: ch, boxSizing: "border-box", borderRadius: 18, background: alpha(c.c, dim ? 0.05 : 0.2), border: `4px solid ${dim ? alpha(c.c, 0.25) : c.c}`, boxShadow: al ? `0 0 34px ${C.red}` : hi && !dim ? `0 0 24px ${alpha(c.c, 0.6)}` : undefined, outline: al ? `5px solid ${C.red}` : undefined, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 4, opacity: o * (dim ? 0.45 : 1), transform: `scale(${0.85 + 0.15 * o})` }}>
-        {blank ? <div style={{ fontFamily: theme.fonts.display, fontWeight: 800, fontSize: 90, color: alpha(c.c, 0.8), lineHeight: 1 }}>?</div> : hideN ? null : <div style={{ fontFamily: theme.fonts.display, fontWeight: 800, fontSize: small ? 54 : 70, color: al ? C.red : c.c, lineHeight: 1 }}>{n}</div>}
-        {blank ? null : <div style={{ fontFamily: theme.fonts.body, fontWeight: 800, fontSize: hideN ? 30 : small ? 20 : 24, letterSpacing: "0.08em", color: C.text }}>{c.t}</div>}
-        {small || blank ? null : <div style={{ fontFamily: theme.fonts.body, fontWeight: 700, fontSize: hideN ? 26 : 24, color: hideN ? c.c : C.dim }}>{c.d}</div>}
+        {abbr ? <div style={{ fontFamily: theme.fonts.display, fontWeight: 800, fontSize: 130, color: c.c, lineHeight: 1, textShadow: glowText(c.c, 0.5) }}>{k.toUpperCase()}</div> : blank ? <div style={{ fontFamily: theme.fonts.display, fontWeight: 800, fontSize: 90, color: alpha(c.c, 0.8), lineHeight: 1 }}>?</div> : hideN ? null : <div style={{ fontFamily: theme.fonts.display, fontWeight: 800, fontSize: small ? 54 : 70, color: al ? C.red : c.c, lineHeight: 1 }}>{n}</div>}
+        {blank ? null : <div style={{ fontFamily: theme.fonts.body, fontWeight: 800, fontSize: abbr ? 26 : hideN ? 30 : small ? 20 : 24, letterSpacing: "0.08em", color: C.text }}>{c.t}</div>}
+        {small || blank || abbr ? null : <div style={{ fontFamily: theme.fonts.body, fontWeight: 700, fontSize: hideN ? 26 : 24, color: hideN ? c.c : C.dim }}>{c.d}</div>}
       </div>
     );
   };
@@ -136,41 +136,37 @@ export const STrap: React.FC = () => {
   );
 };
 
-// SCENE 1 — HOOK (frame 0): an empty CONFUSION MATRIX (? in every box); Precision · Recall · F1 chips "confuse you";
-// "give me one minute, every metric will click"; save.
+// SCENE 1 — HOOK (frame 0): "Is the CONFUSION MATRIX confusing you?" over a big matrix filled with TP · FN / FP · TN;
+// NOT ANY MORE stamp; every box + every metric in 1 minute; save.
 export const S1: React.FC = () => {
   const frame = useCurrentFrame();
   const s = useScene("s1");
-  const CHIPS = [{ t: "Precision", c: C.orange }, { t: "Recall", c: C.green }, { t: "F1", c: C.violet }];
+  const NOT = s.cueS(1, "Not");
+  const stamp = ease(frame, [NOT - 3, NOT + 4], [0, 1]);
   return (
     <AbsoluteFill>
       <Pop x={540} y={215} at={0}>
         <Pill color={C.red} size={30} solid>ML INTERVIEW QUESTION</Pill>
       </Pop>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 290, display: "flex", justifyContent: "center", gap: 16 }}>
-        {CHIPS.map((k, i) => (
-          <div key={k.t} style={{ opacity: ease(frame, [i * 8, i * 8 + 6], [0, 1]), transform: `rotate(${(i - 1) * 4}deg)` }}>
-            <Pill color={k.c} size={40}>{k.t}?</Pill>
-          </div>
-        ))}
-      </div>
-      <Pop x={540} y={430} at={s.cueS(0, "confuse") - 4}>
-        <Txt size={46}>confused? <span style={{ color: C.yellow }}>start with this box</span> ↓</Txt>
-      </Pop>
-      <Pop x={540} y={720} at={0}>
-        <div style={{ position: "relative" }}>
-          <Matrix small blank w={900} />
-          <div style={{ position: "absolute", left: 160, right: 0, top: "52%", transform: "translateY(-50%) rotate(-4deg)", display: "flex", justifyContent: "center", opacity: ease(frame, [s.cueS(0, "matrix.") - 6, s.cueS(0, "matrix.") + 2], [0, 1]) }}>
-            <div style={{ padding: "12px 34px", borderRadius: 18, background: C.yellow, boxShadow: `0 0 40px ${alpha(C.yellow, 0.6)}`, fontFamily: theme.fonts.display, fontWeight: 800, fontSize: 70, color: C.ink, whiteSpace: "nowrap" }}>CONFUSION MATRIX</div>
-          </div>
+      <Pop x={540} y={360} at={0}>
+        <div style={{ textAlign: "center", fontFamily: theme.fonts.display, fontWeight: 800, lineHeight: 1.04, whiteSpace: "nowrap" }}>
+          <div style={{ fontSize: 56, color: C.text }}>Is the</div>
+          <div style={{ fontSize: 84, color: C.yellow, textShadow: glowText(C.yellow, 0.6) }}>CONFUSION MATRIX</div>
+          <div style={{ fontSize: 56, color: C.text }}>confusing you<span style={{ color: C.yellow }}>?</span></div>
         </div>
       </Pop>
-      <Pop x={540} y={1000} at={s.cueS(1, "minute,") - 4}>
-        <Txt size={46}>1 minute → <span style={{ color: C.green }}>every metric clicks</span></Txt>
+      <Pop x={540} y={800} at={0}>
+        <Matrix abbr w={1000} ch0={250} />
       </Pop>
-      <Pop x={540} y={1110} at={s.cueS(1, "save") - 4}>
-        <Pill color={C.green} size={34}>
-          <Bookmark size={34} color={C.green} />
+      {frame >= NOT - 3 ? (
+        <div style={{ position: "absolute", left: 590, top: 800, transform: `translate(-50%, -50%) rotate(-8deg) scale(${2 - stamp})`, opacity: stamp, padding: "12px 40px", border: `8px solid ${C.green}`, borderRadius: 20, fontFamily: theme.fonts.display, fontWeight: 800, fontSize: 90, color: C.green, background: "rgba(10,14,40,0.9)", textShadow: glowText(C.green, 0.5), whiteSpace: "nowrap" }}>NOT ANY MORE ✓</div>
+      ) : null}
+      <Pop x={540} y={1095} at={s.cueS(1, "minute,") - 4}>
+        <Txt size={44}>1 minute → <span style={{ color: C.green }}>every box + every metric</span></Txt>
+      </Pop>
+      <Pop x={540} y={1190} at={s.cueS(2, "save") - 4}>
+        <Pill color={C.green} size={32}>
+          <Bookmark size={32} color={C.green} />
           ASKED IN EVERY ML INTERVIEW · SAVE IT
         </Pill>
       </Pop>
