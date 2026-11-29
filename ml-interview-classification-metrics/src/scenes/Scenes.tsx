@@ -43,7 +43,7 @@ const CELLS: Record<Cell, { n: number; t: string; d: string; c: string }> = {
   fp: { n: 12, t: "FALSE POSITIVE", d: "said fraud · was normal ✗", c: C.orange },
   tn: { n: 978, t: "TRUE NEGATIVE", d: "said normal · was normal ✓", c: C.cyan },
 };
-export const Matrix: React.FC<{ show?: Partial<Record<Cell, number>>; hi?: Cell[]; w?: number; small?: boolean; vals?: Partial<Record<Cell, number>>; alarm?: Cell; hideN?: boolean; blank?: boolean; abbr?: boolean; ch0?: number }> = ({ show, hi, w = 960, small, vals, alarm, hideN, blank, abbr, ch0 }) => {
+export const Matrix: React.FC<{ show?: Partial<Record<Cell, number>>; hi?: Cell[]; w?: number; small?: boolean; vals?: Partial<Record<Cell, number>>; alarm?: Cell; hideN?: boolean; blank?: boolean; abbr?: boolean; ch0?: number; assemble?: number; snap?: number; countFrom?: number; pulse?: boolean }> = ({ show, hi, w = 960, small, vals, alarm, hideN, blank, abbr, ch0, assemble, snap, countFrom, pulse }) => {
   const frame = useCurrentFrame();
   const cw = (w - 170) / 2;
   const ch = ch0 ?? (small ? 150 : 210);
@@ -51,10 +51,21 @@ export const Matrix: React.FC<{ show?: Partial<Record<Cell, number>>; hi?: Cell[
     const c = CELLS[k];
     const o = show && show[k] !== undefined ? ease(frame, [show[k]! - 4, show[k]! + 4], [0, 1]) : 1;
     const dim = hi && !hi.includes(k);
-    const n = vals && vals[k] !== undefined ? vals[k]! : c.n;
+    const n0 = vals && vals[k] !== undefined ? vals[k]! : c.n;
+    const n = countFrom !== undefined ? Math.round(n0 * ease(frame, [countFrom, countFrom + 24], [0, 1])) : n0;
     const al = alarm === k;
+    const OFF: Record<Cell, [number, number, number]> = { tp: [-320, -260, -28], fn: [320, -260, 28], fp: [-320, 260, 22], tn: [320, 260, -22] };
+    const PH: Record<Cell, number> = { tp: 0, fn: 1.7, fp: 3.1, tn: 4.4 };
+    const a = assemble !== undefined ? ease(frame, [assemble, assemble + 16], [0, 1]) : 1;
+    const wob = assemble !== undefined && snap !== undefined && frame < snap ? 1 : 0;
+    const sn = snap !== undefined ? ease(frame, [snap, snap + 10], [0, 1]) : 0;
+    const tx = OFF[k][0] * (1 - a) + (wob ? Math.sin(frame * 0.35 + PH[k]) * 8 : 0) + (al ? Math.sin(frame * 1.6) * 7 : 0);
+    const ty = OFF[k][1] * (1 - a) + (wob ? Math.cos(frame * 0.3 + PH[k]) * 6 : 0);
+    const rot = OFF[k][2] * (1 - a) + (wob ? Math.sin(frame * 0.27 + PH[k]) * 5 : 0);
+    const pul = pulse && hi && hi.includes(k) ? 1 + 0.035 * Math.sin(frame * 0.25) : 1;
+    const flash = snap !== undefined ? Math.max(0, 1 - Math.abs(frame - snap - 4) / 10) : 0;
     return (
-      <div key={k} style={{ width: cw, height: ch, boxSizing: "border-box", borderRadius: 18, background: alpha(c.c, dim ? 0.05 : 0.2), border: `4px solid ${dim ? alpha(c.c, 0.25) : c.c}`, boxShadow: al ? `0 0 34px ${C.red}` : hi && !dim ? `0 0 24px ${alpha(c.c, 0.6)}` : undefined, outline: al ? `5px solid ${C.red}` : undefined, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 4, opacity: o * (dim ? 0.45 : 1), transform: `scale(${0.85 + 0.15 * o})` }}>
+      <div key={k} style={{ width: cw, height: ch, boxSizing: "border-box", borderRadius: 18, background: alpha(c.c, dim ? 0.05 : 0.2), border: `4px solid ${dim ? alpha(c.c, 0.25) : c.c}`, boxShadow: al ? `0 0 ${34 + 14 * Math.sin(frame * 0.5)}px ${C.red}` : flash > 0 ? `0 0 ${60 * flash}px ${c.c}` : hi && !dim ? `0 0 24px ${alpha(c.c, 0.6)}` : undefined, outline: al ? `5px solid ${C.red}` : undefined, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 4, opacity: o * a * (dim ? 0.45 : 1), transform: `translate(${tx}px, ${ty}px) rotate(${rot}deg) scale(${(0.85 + 0.15 * o) * pul * (1 + 0.08 * flash) * (0.6 + 0.4 * a) + 0 * sn})` }}>
         {abbr ? <div style={{ fontFamily: theme.fonts.display, fontWeight: 800, fontSize: 130, color: c.c, lineHeight: 1, textShadow: glowText(c.c, 0.5) }}>{k.toUpperCase()}</div> : blank ? <div style={{ fontFamily: theme.fonts.display, fontWeight: 800, fontSize: 90, color: alpha(c.c, 0.8), lineHeight: 1 }}>?</div> : hideN ? null : <div style={{ fontFamily: theme.fonts.display, fontWeight: 800, fontSize: small ? 54 : 70, color: al ? C.red : c.c, lineHeight: 1 }}>{n}</div>}
         {blank ? null : <div style={{ fontFamily: theme.fonts.body, fontWeight: 800, fontSize: abbr ? 26 : hideN ? 30 : small ? 20 : 24, letterSpacing: "0.08em", color: C.text }}>{c.t}</div>}
         {small || blank || abbr ? null : <div style={{ fontFamily: theme.fonts.body, fontWeight: 700, fontSize: hideN ? 26 : 24, color: hideN ? c.c : C.dim }}>{c.d}</div>}
@@ -99,7 +110,7 @@ export const STrap: React.FC = () => {
           </div>
         </Pop>
         <Pop x={540} y={720} at={s.sent(1).from - 4}>
-          <Matrix small w={900} vals={{ tp: 0, fn: 10, fp: 0, tn: 990 }} alarm={frame >= ZERO - 4 ? "tp" : undefined} />
+          <Matrix small w={900} vals={{ tp: 0, fn: 10, fp: 0, tn: 990 }} countFrom={s.sent(1).from} alarm={frame >= ZERO - 4 ? "tp" : undefined} />
         </Pop>
         <Pop x={540} y={980} at={s.cueS(0, "Good") - 4} out={s.sent(1).from - 4}>
           <Txt size={68}>good model<span style={{ color: C.yellow }}>?</span></Txt>
@@ -152,14 +163,25 @@ export const S1: React.FC = () => {
         <div style={{ textAlign: "center", fontFamily: theme.fonts.display, fontWeight: 800, lineHeight: 1.04, whiteSpace: "nowrap" }}>
           <div style={{ fontSize: 56, color: C.text }}>Is the</div>
           <div style={{ fontSize: 84, color: C.yellow, textShadow: glowText(C.yellow, 0.6) }}>CONFUSION MATRIX</div>
-          <div style={{ fontSize: 56, color: C.text }}>confusing you<span style={{ color: C.yellow }}>?</span></div>
+          <div style={{ fontSize: 56, color: C.text, transform: frame < NOT ? `translate(${Math.sin(frame * 1.9) * 4}px, ${Math.cos(frame * 2.3) * 2}px)` : undefined, textShadow: frame < NOT && frame % 9 < 2 ? `-4px 0 ${C.red}, 4px 0 ${C.cyan}` : undefined }}>confusing you<span style={{ color: C.yellow }}>?</span></div>
         </div>
       </Pop>
       <Pop x={540} y={800} at={0}>
-        <Matrix abbr w={1000} ch0={250} />
+        <Matrix abbr w={1000} ch0={250} assemble={0} snap={NOT} />
       </Pop>
       {frame >= NOT - 3 ? (
         <div style={{ position: "absolute", left: 590, top: 800, transform: `translate(-50%, -50%) rotate(-8deg) scale(${2 - stamp})`, opacity: stamp, padding: "12px 40px", border: `8px solid ${C.green}`, borderRadius: 20, fontFamily: theme.fonts.display, fontWeight: 800, fontSize: 90, color: C.green, background: "rgba(10,14,40,0.9)", textShadow: glowText(C.green, 0.5), whiteSpace: "nowrap" }}>NOT ANY MORE ✓</div>
+      ) : null}
+      {frame >= NOT ? (
+        <svg style={{ position: "absolute", left: 0, top: 0 }} width={1080} height={1920}>
+          {Array.from({ length: 28 }, (_, i) => {
+            const ang = (i / 28) * Math.PI * 2 + (i % 3) * 0.2;
+            const t = (frame - NOT) / 22;
+            if (t > 1) return null;
+            const r = 80 + t * (300 + (i % 4) * 60);
+            return <circle key={i} cx={590 + Math.cos(ang) * r} cy={800 + Math.sin(ang) * r * 0.8} r={9 * (1 - t) + 2} fill={[C.green, C.yellow, C.cyan, C.orange][i % 4]} opacity={1 - t} />;
+          })}
+        </svg>
       ) : null}
       <Pop x={540} y={1095} at={s.cueS(1, "minute,") - 4}>
         <Txt size={44}>1 minute → <span style={{ color: C.green }}>every box + every metric</span></Txt>
@@ -303,6 +325,7 @@ export const SBoxes: React.FC = () => {
       <Pop x={540} y={700} at={0}>
         <Matrix hideN show={{ tp: s.sent(0).from, tn: s.sent(1).from, fp: s.sent(2).from, fn: s.sent(3).from }} />
       </Pop>
+      {(["tp", "tn", "fp", "fn"] as Cell[]).map((k, i) => <FlyCard key={k} k={k} at={s.sent(i).from} />)}
       <Pop x={540} y={1060} at={s.cueS(2, "alarm.") - 4} out={s.sent(3).from - 4}>
         <Pill color={C.orange} size={34}>FALSE ALARM: an innocent customer blocked</Pill>
       </Pop>
@@ -310,6 +333,33 @@ export const SBoxes: React.FC = () => {
         <Pill color={C.red} size={34} solid>THE DANGEROUS ONE: WE MISSED IT</Pill>
       </Pop>
     </AbsoluteFill>
+  );
+};
+
+// a transaction card that flies from the top into its box, then leaves a ✓ / ✗ badge in the box's corner
+const CARD: Record<Cell, { said: string; was: string; ok: boolean; x: number; y: number }> = {
+  tp: { said: "FRAUD", was: "FRAUD", ok: true, x: 417, y: 610 },
+  fn: { said: "NORMAL", was: "FRAUD", ok: false, x: 822, y: 610 },
+  fp: { said: "FRAUD", was: "NORMAL", ok: false, x: 417, y: 830 },
+  tn: { said: "NORMAL", was: "NORMAL", ok: true, x: 822, y: 830 },
+};
+const FlyCard: React.FC<{ k: Cell; at: number }> = ({ k, at }) => {
+  const frame = useCurrentFrame();
+  const c = CARD[k];
+  const t = ease(frame, [at, at + 18], [0, 1]);
+  if (frame < at) return null;
+  const land = frame >= at + 18;
+  const x = 540 + (c.x - 540) * t, y = 330 + (c.y - 330) * t - Math.sin(t * Math.PI) * 120;
+  const badge = ease(frame, [at + 18, at + 24], [0, 1]);
+  return (
+    <>
+      {!land ? (
+        <div style={{ position: "absolute", left: x, top: y, transform: `translate(-50%, -50%) rotate(${(1 - t) * (k === "fn" || k === "tn" ? 20 : -20)}deg) scale(${1.1 - 0.5 * t})`, padding: "12px 18px", borderRadius: 14, background: "#F8FAFC", boxShadow: "0 12px 30px rgba(0,0,0,0.5)", fontFamily: theme.fonts.display, fontWeight: 800, fontSize: 26, color: "#0A1A3A", whiteSpace: "nowrap", zIndex: 6 }}>
+          said <span style={{ color: c.said === "FRAUD" ? "#DC2626" : "#0284C7" }}>{c.said}</span> · was <span style={{ color: c.was === "FRAUD" ? "#DC2626" : "#0284C7" }}>{c.was}</span>
+        </div>
+      ) : null}
+      <div style={{ position: "absolute", left: c.x + 160, top: c.y - 72, transform: `translate(-50%, -50%) scale(${badge})`, width: 64, height: 64, borderRadius: 32, background: c.ok ? C.green : C.red, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: theme.fonts.display, fontWeight: 800, fontSize: 40, color: C.ink, boxShadow: `0 0 20px ${c.ok ? C.green : C.red}`, zIndex: 6 }}>{c.ok ? "✓" : "✗"}</div>
+    </>
   );
 };
 
@@ -328,12 +378,12 @@ const MetricScene: React.FC<{ id: string; name: string; c: string; q: React.Reac
         <Txt size={40} font="body" style={{ textAlign: "center" }}>{q}</Txt>
       </Pop>
       <Pop x={540} y={555} at={Q + 4}>
-        <Matrix small hi={frame >= Q + 10 ? hi : undefined} w={900} />
+        <Matrix small pulse hi={frame >= Q + 10 ? hi : undefined} w={900} />
       </Pop>
       <Pop x={540} y={800} at={V - 6}>
         <Panel w={960} h={150} color={c} style={{ flexDirection: "row", gap: 28 }}>
           <Txt size={38} font="mono">{formula}</Txt>
-          <Txt size={72} color={c} glow>{value}</Txt>
+          <Txt size={72} color={c} glow>{Math.round(parseFloat(value) * ease(frame, [V - 4, V + 16], [0, 1]))}%</Txt>
         </Panel>
       </Pop>
       <Pop x={540} y={1040} at={s.cueS(2, ex.w) - 4}>
