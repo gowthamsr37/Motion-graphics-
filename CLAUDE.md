@@ -20,6 +20,8 @@ REF=which-test bash .claude/skills/data-science-explainer/new-video.sh <folder> 
 
 Put the page handle @curious_datascientist on the end card, the cover and the caption.
 
+**What goes viral on this account (dashboard, 30 Nov 2026):** the only two big hits are the "Which X should I use?" decision guides: `ml-algorithms/` (17.5K views, 208 shares) and `which-test/` (16.7K, 245 shares); every topic explainer sits at 1.5–3K. Formula: the hook names 4 confusing options the viewer already knows ("XGBoost, SVM, KNN, logistic regression…" / "z-test, t-test, chi-square or ANOVA") + "which one should you use?" + a cheat sheet / decision guide early + a share ask; the cover says "WHICH ___?" in big type. Make this the main format (60–90 s, cheat sheet in the first 3–5 s). Queue: which chart, which regression metric, which missing-value fix, which encoding, which scaling, which clustering, which neural network, which SQL join, which Python library, which cross-validation.
+
 **Growth rules (Nov 2026):** a title card from frame 0 that names the topic and everything the reel will cover (on screen within 2–3 s), problem/puzzle hooks and covers, A/B/C/D quiz options with a "VOTE IN THE CAPTION POLL" hint, a save moment, small purposeful animations, and a CAPTION.md with caption + poll + pinned comment and 5–8 hashtags. Details at the end of the `data-science-explainer` skill.
 
 Deviate only when the user explicitly asks for something different.
