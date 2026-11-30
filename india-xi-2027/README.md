@@ -1,6 +1,6 @@
 # The World Cup XI File: India's XI for the 2027 ODI World Cup
 
-A Beyond The Scoreboard reel (1080×1920, 30 fps, about 153 s) in the dark broadcast style first used for `rcb-2026`.
+A Beyond The Scoreboard reel (1080×1920, 30 fps, about 155 s) in the dark broadcast style first used for `rcb-2026`.
 
 ## Method
 The data is every India men's ODI in Cricsheet from 1 Jan 2025 to 3 Oct 2026, measuring runs, average and strike rate with the bat, and wickets, economy, average and balls per wicket with the ball. Picks favour South African conditions (seam and bounce).
@@ -26,3 +26,6 @@ The data is every India men's ODI in Cricsheet from 1 Jan 2025 to 3 Oct 2026, me
 ## Sources
 - Data: Cricsheet (cricsheet.org).
 - Photos: BCCI / ICC images supplied by the page.
+
+## Slot 9
+Slot 9 is shared by conditions: Harshit Rana on flat pitches, Mohammed Siraj on green ones.
