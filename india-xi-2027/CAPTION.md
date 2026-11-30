@@ -8,11 +8,10 @@ India's 2027 World Cup XI, picked purely on numbers. 🇮🇳📊 And one supers
 6️⃣ Hardik Pandya
 7️⃣ Axar Patel
 8️⃣ Kuldeep Yadav
-9️⃣ Harshit Rana
+9️⃣ Harshit Rana / Mohammed Siraj (by pitch)
 🔟 Arshdeep Singh
 1️⃣1️⃣ Jasprit Bumrah
 
-First reserve: Mohammed Siraj.
 Why Axar over Jadeja? Since 2025: a wicket every 42 balls against every 55.
 
 Agree? Drop your XI in the comments 👇

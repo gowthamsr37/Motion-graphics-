@@ -137,7 +137,7 @@ const XI = [
   { id: "HAR", name: "Hardik Pandya", role: "Pace all-rounder" },
   { id: "AXR", name: "Axar Patel", role: "Spin all-rounder" },
   { id: "KUL", name: "Kuldeep Yadav", role: "Wrist spin" },
-  { id: "HRA", name: "Harshit Rana", role: "Pace" },
+  { id: "HRA", name: "Harshit Rana / Mohammed Siraj", role: "Pace · by pitch" },
   { id: "ARS", name: "Arshdeep Singh", role: "Left-arm pace" },
   { id: "BUM", name: "Jasprit Bumrah", role: "Spearhead" },
 ];
@@ -155,8 +155,8 @@ const Tracker: React.FC<{ before: number; now?: [number, number][]; y?: number }
         const on = pick === undefined ? 0 : pick === -999 ? 1 : spring({ frame: frame - pick, fps, config: { damping: 10, stiffness: 220, mass: 0.6 } });
         return (
           <div key={p.id} style={{ position: "absolute", left: x0 + i * (W + G), top: 0, width: W, height: W, borderRadius: W / 2, border: `3px solid ${on > 0.5 ? C.accent : "rgba(255,255,255,0.22)"}`, background: on > 0.01 ? `rgba(255,138,31,${0.9 * Math.min(1, on)})` : "rgba(255,255,255,0.04)", display: "flex", alignItems: "center", justifyContent: "center", transform: `scale(${pick !== undefined && pick !== -999 ? interpolate(on, [0, 1], [1.5, 1]) : 1})` }}>
-            <Disp size={28} color={on > 0.5 ? WHITE : "rgba(255,255,255,0.35)"}>
-              {on > 0.5 ? p.id : i + 1}
+            <Disp size={p.id === "HRA" && on > 0.5 ? 20 : 28} color={on > 0.5 ? WHITE : "rgba(255,255,255,0.35)"}>
+              {on > 0.5 ? (p.id === "HRA" ? "HR/MS" : p.id) : i + 1}
             </Disp>
           </div>
         );
@@ -500,7 +500,7 @@ const S8: React.FC = () => {
   return (
     <Shell>
       <Card n={8} first="Kuldeep" last="Yadav" role="Wrist spin" cut="kuldeep-roar-cut.png" cutX={420} cutY={520} cutH={640} at={b.kul} out={b.har - 6} stats={[{ v: "29", l: "wickets · most by an Indian", at: b.n29 - 2 }, { v: "5.65", l: "economy", at: b.n29 + 20 }]} />
-      <Card n={9} first="Harshit" last="Rana" role="Pace" at={b.har + 2} out={b.ars - 6} stats={[{ v: "26.4", l: "balls per wicket · best Indian pacer", at: b.n26 - 2 }, { v: "26", l: "wickets", at: b.n26 + 20 }]} />
+      <Card n={9} first="Harshit" last="Rana" role="Pace · shares slot 9" at={b.har + 2} out={b.ars - 6} stats={[{ v: "26.4", l: "balls per wicket · best Indian pacer", at: b.n26 - 2 }, { v: "26", l: "wickets", at: b.n26 + 20 }]} />
       <Card n={10} first="Arshdeep" last="Singh" role="Left-arm pace" cut="arshdeep-cut.png" cutX={640} cutH={880} at={b.ars + 2} out={b.bum - 6} stats={[{ v: "Left-arm", l: "the angle", at: b.ars + 30 }]} />
       <Card n={11} first="Jasprit" last="Bumrah" role="Spearhead" cut="bumrah-arms-cut.png" cutX={600} at={b.bum + 2} stats={[{ v: "No.1", l: "first name on the sheet", at: b.first - 2 }]} />
       <Burst at={b.first} x={300} y={680} r={260} />
@@ -515,8 +515,8 @@ const s9Beats = (fps: number) => ({
   y2023: wordAt(fps, "s9", "2023", 1.98),
   n44: wordAt(fps, "s9", "44", 7.2),
   since: sentence(fps, "s9", 1).from,
-  reserve: wordAt(fps, "s9", "reserve", 12.54),
-  green: wordAt(fps, "s9", "green", 14.26),
+  reserve: wordAt(fps, "s9", "shared", 12.6),
+  green: wordAt(fps, "s9", "green", 16),
 });
 const SIRAJ: [string, number, string][] = [["2022", 24, "23.5"], ["2023", 44, "19.0"], ["2024", 3, "52.3"], ["2025", 2, "47.0"], ["2026", 4, "44.0"]];
 const S9: React.FC = () => {
@@ -557,7 +557,7 @@ const S9: React.FC = () => {
       </In>
       <In at={b.reserve - 4} center y={1170}>
         <span style={{ display: "inline-block", background: BLUE, padding: "8px 26px 2px", transform: "skewX(-8deg)" }}>
-          <Disp size={60} color={WHITE}>First reserve · plays on a green pitch</Disp>
+          <Disp size={54} color={WHITE}>Slot 9 · Harshit (flat) / Siraj (green)</Disp>
         </span>
       </In>
     </Shell>
@@ -585,7 +585,7 @@ const S10: React.FC = () => {
       {XI.map((p, i) => (
         <div key={p.id} style={{ position: "absolute", left: 70, right: 70, top: 400 + i * 74, height: 66, display: "flex", alignItems: "center", gap: 22, borderLeft: `8px solid ${group(i)}`, paddingLeft: 20, background: "rgba(255,255,255,0.04)", opacity: fade(frame, b.sheet + i * 5, 6), transform: `translateX(${(1 - fade(frame, b.sheet + i * 5, 6)) * -60}px)` }}>
           <Disp size={44} color={C.ink2}>{i + 1}</Disp>
-          <Disp size={50} color={WHITE}>{p.name}{p.id === "GIL" ? " (c)" : p.id === "RAH" ? " (wk)" : ""}</Disp>
+          <Disp size={p.id === "HRA" ? 38 : 50} color={WHITE}>{p.name}{p.id === "GIL" ? " (c)" : p.id === "RAH" ? " (wk)" : ""}</Disp>
           <div style={{ marginLeft: "auto", paddingRight: 18 }}><Label size={16} color={group(i)}>{p.role}</Label></div>
         </div>
       ))}
