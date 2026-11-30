@@ -500,7 +500,7 @@ const S8: React.FC = () => {
   return (
     <Shell>
       <Card n={8} first="Kuldeep" last="Yadav" role="Wrist spin" cut="kuldeep-roar-cut.png" cutX={420} cutY={520} cutH={640} at={b.kul} out={b.har - 6} stats={[{ v: "29", l: "wickets · most by an Indian", at: b.n29 - 2 }, { v: "5.65", l: "economy", at: b.n29 + 20 }]} />
-      <Card n={9} first="Harshit" last="Rana" role="Pace · shares slot 9" cut="harshit-cut.png" cutX={560} cutY={380} cutH={820} at={b.har + 2} out={b.ars - 6} stats={[{ v: "26.4", l: "balls per wicket · best Indian pacer", at: b.n26 - 2 }, { v: "26", l: "wickets", at: b.n26 + 20 }]} />
+      <Card n={9} first="Harshit" last="Rana" role="Pace · shares slot 9" cut="harshit-cut.png" cutX={470} cutY={420} cutH={760} at={b.har + 2} out={b.ars - 6} stats={[{ v: "26.4", l: "balls per wicket · best Indian pacer", at: b.n26 - 2 }, { v: "26", l: "wickets", at: b.n26 + 20 }]} />
       <Card n={10} first="Arshdeep" last="Singh" role="Left-arm pace" cut="arshdeep-cut.png" cutX={640} cutH={880} at={b.ars + 2} out={b.bum - 6} stats={[{ v: "Left-arm", l: "the angle", at: b.ars + 30 }]} />
       <Card n={11} first="Jasprit" last="Bumrah" role="Spearhead" cut="bumrah-arms-cut.png" cutX={600} at={b.bum + 2} stats={[{ v: "No.1", l: "first name on the sheet", at: b.first - 2 }]} />
       <Burst at={b.first} x={300} y={680} r={260} />
