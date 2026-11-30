@@ -1,0 +1,237 @@
+{
+  "voice": "am_michael",
+  "lang": "en-us",
+  "speed": 1.0,
+  "fix": [
+    [
+      "\u026ann\u02c8\u026a\u014bz",
+      "\u02c8\u026an\u026a\u014bz"
+    ],
+    [
+      "v\u02c8\u025c\u02d0\u0279\u00e6t",
+      "v\u026a\u0279\u02c8\u0251\u02d0t"
+    ],
+    [
+      "\u02c8\u026aa\u026a\u025a",
+      "\u02c8a\u026aj\u025a"
+    ],
+    [
+      "d\u0292\u02c8e\u026add\u0292\u0259",
+      "d\u0292\u0259d\u02c8e\u026ad\u0292\u0259"
+    ],
+    [
+      "p\u02c8\u00e6nd\u026a\u0259",
+      "p\u02c8\u028cndj\u0259"
+    ],
+    [
+      "s\u02c8\u025c\u02d0\u0279\u00e6d\u0292",
+      "s\u026a\u0279\u02c8\u0251\u02d0d\u0292"
+    ],
+    [
+      "j\u02c8\u00e6d\u00e6v",
+      "j\u02c8\u0251\u02d0d\u0259v"
+    ]
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "lead": 0.05,
+      "hold": 0.5,
+      "segments": [
+        {
+          "text": "India's World Cup eleven.",
+          "caption": "India's World Cup XI.",
+          "pause": 0.25
+        },
+        {
+          "text": "Picked purely on numbers.",
+          "caption": "Picked purely on numbers.",
+          "pause": 0.35
+        },
+        {
+          "text": "And one superstar doesn't make it.",
+          "caption": "And one superstar doesn't make it.",
+          "pause": 0.3
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "lead": 0.3,
+      "hold": 0.6,
+      "segments": [
+        {
+          "text": "We took every India ODI since January 2025. Runs, averages, strike rates, wickets and economy.",
+          "caption": "We took every India ODI since January 2025. Runs, averages, strike rates, wickets and economy.",
+          "pause": 0.5
+        },
+        {
+          "text": "Then one question. Who wins in South Africa, where the ball bounces and seams?",
+          "caption": "Then one question. Who wins in South Africa, where the ball bounces and seams?",
+          "pause": 0.3
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "lead": 0.3,
+      "hold": 0.6,
+      "segments": [
+        {
+          "text": "At the top, Rohit Sharma. Eleven hundred and eleven runs at fifty, striking at a hundred and one.",
+          "caption": "At the top, Rohit Sharma. 1,111 runs at 50, striking at 101.",
+          "pause": 0.5
+        },
+        {
+          "text": "Alongside him, the captain. Shubman Gill. Eleven forty-seven runs, averaging sixty-four.",
+          "caption": "Alongside him, the captain. Shubman Gill. 1,147 runs, averaging 64.",
+          "pause": 0.3
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "lead": 0.3,
+      "hold": 0.6,
+      "segments": [
+        {
+          "text": "Number three picks itself. Virat Kohli.",
+          "caption": "Number 3 picks itself. Virat Kohli.",
+          "pause": 0.4
+        },
+        {
+          "text": "More ODI runs than any Indian since 2025. Twelve hundred and three, at an average of sixty-seven.",
+          "caption": "More ODI runs than any Indian since 2025. 1,203, at an average of 67.",
+          "pause": 0.3
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "lead": 0.3,
+      "hold": 0.6,
+      "segments": [
+        {
+          "text": "Shreyas Iyer at four. Six hundred and fifty-seven runs, at forty-one.",
+          "caption": "Shreyas Iyer at 4. 657 runs, at 41.",
+          "pause": 0.45
+        },
+        {
+          "text": "And at five, the keeper. KL Rahul averages sixty-five, at a strike rate of one seventeen. India's best finisher in years.",
+          "caption": "And at 5, the keeper. KL Rahul averages 65, at a strike rate of 117. India's best finisher in years.",
+          "pause": 0.3
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "lead": 0.3,
+      "hold": 0.6,
+      "segments": [
+        {
+          "text": "Then the key piece. South Africa means seam and bounce.",
+          "caption": "Then the key piece. South Africa means seam and bounce.",
+          "pause": 0.4
+        },
+        {
+          "text": "Hardik Pandya is India's only proven pace-bowling all-rounder. Without him, the balance breaks.",
+          "caption": "Hardik Pandya is India's only proven pace-bowling all-rounder. Without him, the balance breaks.",
+          "pause": 0.3
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "lead": 0.3,
+      "hold": 0.6,
+      "segments": [
+        {
+          "text": "Now, the big call. Ravindra Jadeja is out.",
+          "caption": "Now, the big call. Ravindra Jadeja is out.",
+          "pause": 0.6
+        },
+        {
+          "text": "Since 2025, Jadeja has taken a wicket every fifty-five balls, at an average of forty-eight.",
+          "caption": "Since 2025, Jadeja has taken a wicket every 55 balls, at an average of 48.",
+          "pause": 0.45
+        },
+        {
+          "text": "Axar Patel takes one every forty-two balls, goes at under five an over, and averages thirty-five with the bat.",
+          "caption": "Axar Patel takes one every 42 balls, goes at under five an over, and averages 35 with the bat.",
+          "pause": 0.45
+        },
+        {
+          "text": "Same job. Better numbers.",
+          "caption": "Same job. Better numbers.",
+          "pause": 0.3
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "lead": 0.3,
+      "hold": 0.6,
+      "segments": [
+        {
+          "text": "Kuldeep Yadav. Twenty-nine wickets, more than any Indian since 2025.",
+          "caption": "Kuldeep Yadav. 29 wickets, more than any Indian since 2025.",
+          "pause": 0.45
+        },
+        {
+          "text": "Harshit Rana. A wicket every twenty-six balls, the best strike rate of any Indian pacer.",
+          "caption": "Harshit Rana. A wicket every 26 balls, the best strike rate of any Indian pacer.",
+          "pause": 0.45
+        },
+        {
+          "text": "Arshdeep Singh brings the left-arm angle.",
+          "caption": "Arshdeep Singh brings the left-arm angle.",
+          "pause": 0.45
+        },
+        {
+          "text": "And Jasprit Bumrah leads the attack. Rested more than he's played. But in a World Cup, he's the first name on the sheet.",
+          "caption": "And Jasprit Bumrah leads the attack. Rested more than he's played. But in a World Cup, he's the first name on the sheet.",
+          "pause": 0.3
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "lead": 0.3,
+      "hold": 0.6,
+      "segments": [
+        {
+          "text": "And Mohammed Siraj? In 2023, he was the number one ODI bowler in the world. Forty-four wickets, at nineteen.",
+          "caption": "And Mohammed Siraj? In 2023, he was the No.1 ODI bowler in the world. 44 wickets, at 19.",
+          "pause": 0.45
+        },
+        {
+          "text": "Since then, nine wickets in ten games. He's first reserve. If the pitch is green, he plays.",
+          "caption": "Since then, 9 wickets in 10 games. He's first reserve. If the pitch is green, he plays.",
+          "pause": 0.3
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "lead": 0.3,
+      "hold": 1.8,
+      "segments": [
+        {
+          "text": "Six batters. Two all-rounders. Four bowlers. Batting all the way to number nine.",
+          "caption": "Six batters. Two all-rounders. Four bowlers. Batting all the way to No.9.",
+          "pause": 0.5
+        },
+        {
+          "text": "This is India's eleven for 2027. Agree? Drop your eleven in the comments.",
+          "caption": "This is India's XI for 2027. Agree? Drop your XI in the comments.",
+          "pause": 0.6
+        },
+        {
+          "text": "Beyond The Scoreboard.",
+          "caption": "Beyond The Scoreboard.",
+          "pause": 0.3
+        }
+      ]
+    }
+  ]
+}
