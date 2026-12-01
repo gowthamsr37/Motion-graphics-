@@ -1,0 +1,219 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 1.05,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "Hook (frame 0)",
+   "lead": 0.15,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "Can you calculate precision from this confusion matrix in ten seconds?",
+     "caption": "Can you calculate precision from this confusion matrix in 10 seconds?",
+     "pause": 0.4
+    },
+    {
+     "text": "Most people can't. By the end of this video, you'll calculate accuracy, precision, recall and F1, in seconds.",
+     "caption": "Most people can't. By the end of this video, you'll calculate accuracy, precision, recall and F1, in seconds.",
+     "pause": 0.4
+    },
+    {
+     "text": "Interviewers love this question, so save it.",
+     "caption": "Interviewers love this question, so save it.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "The example: 200 emails",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "Here's our example. A spam filter checks two hundred emails. Spam is what we're hunting, so spam is positive.",
+     "caption": "Here's our example. A spam filter checks 200 emails. Spam is what we're hunting, so spam is positive.",
+     "pause": 0.4
+    },
+    {
+     "text": "It caught thirty spam emails. Those are true positives.",
+     "caption": "It caught 30 spam emails. Those are true positives.",
+     "pause": 0.4
+    },
+    {
+     "text": "It missed ten spam emails. False negatives.",
+     "caption": "It missed 10 spam emails. False negatives.",
+     "pause": 0.4
+    },
+    {
+     "text": "It wrongly flagged twenty normal emails as spam. False positives.",
+     "caption": "It wrongly flagged 20 normal emails as spam. False positives.",
+     "pause": 0.4
+    },
+    {
+     "text": "And it correctly let through one hundred and forty normal emails. True negatives.",
+     "caption": "And it correctly let through 140 normal emails. True negatives.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Totals first",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "Before any formula, add them up.",
+     "caption": "Before any formula, add them up.",
+     "pause": 0.4
+    },
+    {
+     "text": "Actual spam is thirty plus ten: forty. Predicted spam is thirty plus twenty: fifty. And everything together: two hundred.",
+     "caption": "Actual spam is 30 plus 10: 40. Predicted spam is 30 plus 20: 50. And everything together: 200.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Accuracy",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "Formula one: accuracy.",
+     "caption": "Formula 1: accuracy.",
+     "pause": 0.4
+    },
+    {
+     "text": "Accuracy asks: out of all predictions, how many were right? The right ones are on the diagonal: true positives plus true negatives.",
+     "caption": "Accuracy asks: out of all predictions, how many were right? The right ones are on the diagonal: true positives plus true negatives.",
+     "pause": 0.4
+    },
+    {
+     "text": "Thirty plus one hundred forty is one hundred seventy. Divided by two hundred. That's eighty five percent.",
+     "caption": "30 plus 140 is 170. Divided by 200. That's 85%.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Precision",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "Formula two: precision.",
+     "caption": "Formula 2: precision.",
+     "pause": 0.4
+    },
+    {
+     "text": "Precision asks: when the filter says spam, how often is it right? So look only at the predicted spam column.",
+     "caption": "Precision asks: when the filter says spam, how often is it right? So look only at the predicted spam column.",
+     "pause": 0.4
+    },
+    {
+     "text": "Thirty correct, twenty wrong. Thirty out of fifty. Sixty percent. So four out of ten emails in your spam folder are actually normal.",
+     "caption": "30 correct, 20 wrong. 30 out of 50. 60%. So 4 out of 10 emails in your spam folder are actually normal.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Recall",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "Formula three: recall.",
+     "caption": "Formula 3: recall.",
+     "pause": 0.4
+    },
+    {
+     "text": "Recall asks: of all the real spam, how much did we catch? So look only at the actual spam row.",
+     "caption": "Recall asks: of all the real spam, how much did we catch? So look only at the actual spam row.",
+     "pause": 0.4
+    },
+    {
+     "text": "Thirty caught, ten missed. Thirty out of forty. Seventy five percent. So one in four spam emails still lands in your inbox.",
+     "caption": "30 caught, 10 missed. 30 out of 40. 75%. So 1 in 4 spam emails still lands in your inbox.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "F1 score",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "Formula four: the F1 score. It combines precision and recall into one number.",
+     "caption": "Formula 4: the F1 score. It combines precision and recall into one number.",
+     "pause": 0.4
+    },
+    {
+     "text": "Two times precision times recall, divided by precision plus recall.",
+     "caption": "2 times precision times recall, divided by precision plus recall.",
+     "pause": 0.4
+    },
+    {
+     "text": "Two times zero point six times zero point seven five is zero point nine. Divided by one point three five. That's zero point six seven, or sixty seven percent.",
+     "caption": "2 times 0.6 times 0.75 is 0.9. Divided by 1.35. That's 0.67, or 67%.",
+     "pause": 0.4
+    },
+    {
+     "text": "It's only high when both precision and recall are high.",
+     "caption": "It's only high when both precision and recall are high.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "The full answer",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "So here's the full answer, from one confusion matrix.",
+     "caption": "So here's the full answer, from one confusion matrix.",
+     "pause": 0.4
+    },
+    {
+     "text": "Accuracy eighty five percent. Precision sixty. Recall seventy five. F1 sixty seven.",
+     "caption": "Accuracy 85%. Precision 60. Recall 75. F1 67.",
+     "pause": 0.4
+    },
+    {
+     "text": "In the interview, always draw the matrix first, then the formulas. Save this.",
+     "caption": "In the interview, always draw the matrix first, then the formulas. Save this.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "Quiz + CTA",
+   "lead": 0.3,
+   "hold": 0.3,
+   "segments": [
+    {
+     "text": "Your turn! True positives eight, false positives two, false negatives two, true negatives eighty eight. What's the precision? Vote in the caption poll!",
+     "caption": "Your turn! TP 8, FP 2, FN 2, TN 88. What's the precision? Vote in the caption poll!",
+     "pause": 0.4
+    },
+    {
+     "text": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "caption": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "pause": 0.4
+    }
+   ]
+  }
+ ]
+}
