@@ -10,18 +10,18 @@
    "hold": 0.45,
    "segments": [
     {
-     "text": "Ravi's loan got rejected. He asked the bank: why?",
-     "caption": "Ravi's loan got rejected. He asked the bank: why?",
+     "text": "Your loan is rejected. You ask why, and the bank says: we don't know.",
+     "caption": "Your loan is rejected. You ask why, and the bank says: we don't know.",
      "pause": 0.4
     },
     {
-     "text": "The bank said: the model says no. They couldn't explain it, because they used X G Boost.",
-     "caption": "The bank said: the model says no. They couldn't explain it, because they used XGBoost.",
+     "text": "Their A I said no, and nobody can explain it.",
+     "caption": "Their AI said no, and nobody can explain it.",
      "pause": 0.4
     },
     {
-     "text": "That's why interviewers ask: when do you use a simple model, and when a complex one? The answer is interpretability. Save this.",
-     "caption": "That's why interviewers ask: when do you use a simple model, and when a complex one? The answer is interpretability. Save this.",
+     "text": "Interviewers love this one: logistic regression or X G Boost? Answer it wrong, and you're rejected too. Save this.",
+     "caption": "Interviewers love this one: logistic regression or XGBoost? Answer it wrong, and you're rejected too. Save this.",
      "pause": 0.4
     }
    ]
@@ -33,13 +33,13 @@
    "hold": 0.45,
    "segments": [
     {
-     "text": "Interpretability means how easily a human can understand why a model made a prediction.",
-     "caption": "Interpretability means how easily a human can understand why a model made a prediction.",
+     "text": "The answer is one word: interpretability. Can a human understand why the model decided?",
+     "caption": "The answer is one word: interpretability. Can a human understand why the model decided?",
      "pause": 0.4
     },
     {
-     "text": "The test is simple. Can you explain the decision to the customer?",
-     "caption": "The test is simple. Can you explain the decision to the customer?",
+     "text": "Can the bank explain it to you? That's the test.",
+     "caption": "Can the bank explain it to you? That's the test.",
      "pause": 0.4
     }
    ]
@@ -51,64 +51,69 @@
    "hold": 0.45,
    "segments": [
     {
-     "text": "Let's build a loan approval model with logistic regression, using five features.",
-     "caption": "Let's build a loan approval model with logistic regression, using five features.",
+     "text": "Let's see it. A bank predicts loan approval with logistic regression, using five things.",
+     "caption": "Let's see it. A bank predicts loan approval with logistic regression, using five things.",
      "pause": 0.4
     },
     {
-     "text": "Credit score, monthly income, E M I burden, late payments, and years in the job. The model learns one coefficient for each.",
-     "caption": "Credit score, monthly income, EMI burden, late payments, and years in the job. The model learns one coefficient for each.",
+     "text": "Credit score, income, E M I burden, late payments, and years in the job.",
+     "caption": "Credit score, income, EMI burden, late payments, and years in the job.",
      "pause": 0.4
     }
    ]
   },
   {
    "id": "s4",
-   "title": "How to read a coefficient",
+   "title": "The scorecard",
    "lead": 0.3,
    "hold": 0.45,
    "segments": [
     {
-     "text": "Reading them is easy. The sign gives the direction. Plus helps approval, minus hurts it.",
-     "caption": "Reading them is easy. The sign gives the direction. Plus helps approval, minus hurts it.",
+     "text": "Think of it like a scorecard. Each feature gets a weight, called a coefficient.",
+     "caption": "Think of it like a scorecard. Each feature gets a weight, called a coefficient.",
      "pause": 0.4
     },
     {
-     "text": "And e to the power of the coefficient tells you how much the odds of approval change.",
-     "caption": "And e to the power of the coefficient tells you how much the odds of approval change.",
+     "text": "Plus adds points. Minus cuts points. A bigger number means a bigger effect.",
+     "caption": "Plus adds points. Minus cuts points. A bigger number means a bigger effect.",
+     "pause": 0.4
+    },
+    {
+     "text": "Add them up. High score: approved. Low score: rejected.",
+     "caption": "Add them up. High score: approved. Low score: rejected.",
      "pause": 0.4
     }
    ]
   },
   {
    "id": "s5",
-   "title": "The five coefficients",
+   "title": "The five weights",
    "lead": 0.3,
    "hold": 0.45,
    "segments": [
     {
-     "text": "One: credit score, plus zero point eight for every fifty points. The odds of approval multiply by two point two.",
-     "caption": "1: credit score, +0.8 for every 50 points. The odds of approval multiply by 2.2.",
+     "text": "Credit score: plus one point five for every hundred points. A good score helps a lot.",
+     "caption": "Credit score: +1.5 for every 100 points. A good score helps a lot.",
      "pause": 0.4
     },
     {
-     "text": "Two: income, plus zero point four for every ten thousand rupees. Odds go up one and a half times.",
-     "caption": "2: income, +0.4 for every Rs 10,000. Odds go up 1.5 times.",
+     "text": "Income: plus zero point four for every ten thousand rupees.",
+     "caption": "Income: +0.4 for every Rs 10,000.",
      "pause": 0.4
     },
     {
-     "text": "Three: E M I burden, minus zero point seven for every ten percent of income. The odds halve.",
-     "caption": "3: EMI burden, \u22120.7 for every 10% of income. The odds halve.",
+     "text": "E M I burden: minus zero point seven for every ten percent of salary that goes to E M Is.",
+     "caption": "EMI burden: \u22120.7 for every 10% of salary that goes to EMIs.",
      "pause": 0.4
     },
     {
-     "text": "Four: late payments, minus zero point nine each. Odds drop to zero point four. The biggest red flag.",
-     "caption": "4: late payments, \u22120.9 each. Odds drop to 0.4. The biggest red flag.",
+     "text": "Late payments: minus one for each one. A big red flag.",
+     "caption": "Late payments: \u22121 for each one. A big red flag.",
      "pause": 0.4
     },
     {
-     "text": "Five: years in the job, plus zero point two each. Odds go up one point two times.",
-     "caption": "5: years in the job, +0.2 each. Odds go up 1.2 times.",
+     "text": "Years in the job: plus zero point two per year. A small boost.",
+     "caption": "Years in the job: +0.2 per year. A small boost.",
      "pause": 0.4
     }
    ]
@@ -120,13 +125,13 @@
    "hold": 0.45,
    "segments": [
     {
-     "text": "Now Ravi's rejection is easy to explain. Two late payments, and E M Is eat half his income.",
-     "caption": "Now Ravi's rejection is easy to explain. 2 late payments, and EMIs eat half his income.",
+     "text": "Now look at Ravi. Two late payments: minus two. E M Is eat half his salary: minus three point five.",
+     "caption": "Now look at Ravi. 2 late payments: \u22122. EMIs eat half his salary: \u22123.5.",
      "pause": 0.4
     },
     {
-     "text": "The bank can tell him exactly what to fix. That's interpretability.",
-     "caption": "The bank can tell him exactly what to fix. That's interpretability.",
+     "text": "That's why he was rejected. And the bank can tell him exactly what to fix.",
+     "caption": "That's why he was rejected. And the bank can tell him exactly what to fix.",
      "pause": 0.4
     }
    ]
@@ -138,13 +143,13 @@
    "hold": 0.45,
    "segments": [
     {
-     "text": "X G Boost is hundreds of trees voting together. It might be three percent more accurate.",
-     "caption": "XGBoost is hundreds of trees voting together. It might be 3% more accurate.",
+     "text": "X G Boost is five hundred trees voting together. It might be three percent more accurate.",
+     "caption": "XGBoost is 500 trees voting together. It might be 3% more accurate.",
      "pause": 0.4
     },
     {
-     "text": "But there's no coefficient to read. Ask it why, and it can't tell you.",
-     "caption": "But there's no coefficient to read. Ask it why, and it can't tell you.",
+     "text": "But there's no scorecard. Ask it why, and it can't answer.",
+     "caption": "But there's no scorecard. Ask it why, and it can't answer.",
      "pause": 0.4
     }
    ]

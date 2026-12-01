@@ -58,61 +58,70 @@ const Side: React.FC<{ at: number; children: React.ReactNode }> = ({ at, childre
   <Pop x={0} y={0} at={at} anchor="left" style={{ position: "relative", transform: "none" }}>{children}</Pop>
 );
 
-// SCENE 1 — HOOK: LOAN REJECTED → WHY? → "the model says no" (black box, XGBoost) → simple vs complex → INTERPRETABILITY
+// SCENE 1 — HOOK: LOAN REJECTED (frame 0) → "why?" → bank: "we don't know 🤷" → AI black box, NOBODY CAN EXPLAIN →
+// interview card: logistic regression or XGBoost? → "answer wrong" REJECTED → save
 export const S1: React.FC = () => {
   const frame = useCurrentFrame();
   const s = useScene("s1");
-  const WHY = s.cueS(0, "why?");
-  const NO = s.cueS(1, "no.");
-  const XG = s.cueS(1, "XGBoost.");
+  const WHY = s.cueS(0, "why,");
+  const KNOW = s.cueS(0, "know.");
+  const AI = s.cueS(1, "AI");
+  const EXP = s.cueS(1, "explain");
   const Q = s.sent(2).from;
-  const INT = s.cueS(2, "interpretability.");
+  const REJ = s.cueS(2, "rejected");
   const top = 1 - ease(frame, [Q - 8, Q], [0, 1]);
-  const shake = frame < 14 ? Math.sin(frame * 2.4) * (14 - frame) * 0.8 : 0;
+  const shake = frame < 16 ? Math.sin(frame * 2.4) * (16 - frame) * 1.0 : 0;
   return (
     <AbsoluteFill>
       <div style={{ position: "absolute", inset: 0, opacity: top }}>
-        <Pop x={540} y={420} at={0}>
-          <div style={{ transform: `translateX(${shake}px)`, width: 860, padding: "34px 40px", borderRadius: 40, background: "#F8FAFC", boxShadow: "0 20px 60px rgba(0,0,0,0.55)", display: "flex", alignItems: "center", gap: 30 }}>
-            <div style={{ width: 120, height: 120, borderRadius: 30, background: C.red, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: F, fontWeight: 800, fontSize: 80, color: "#fff" }}>✗</div>
+        <Pop x={540} y={380} at={0}>
+          <div style={{ transform: `translateX(${shake}px) rotate(-2deg)`, width: 900, padding: "36px 40px", borderRadius: 40, background: "#F8FAFC", boxShadow: "0 20px 60px rgba(0,0,0,0.55)", display: "flex", alignItems: "center", gap: 30 }}>
+            <div style={{ width: 130, height: 130, borderRadius: 32, background: C.red, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: F, fontWeight: 800, fontSize: 90, color: "#fff" }}>✗</div>
             <div>
-              <div style={{ fontFamily: theme.fonts.body, fontWeight: 800, fontSize: 30, color: "#64748B" }}>BANK · Ravi Kumar</div>
-              <div style={{ fontFamily: F, fontWeight: 800, fontSize: 76, color: "#B91C1C", lineHeight: 1.05 }}>LOAN REJECTED</div>
+              <div style={{ fontFamily: theme.fonts.body, fontWeight: 800, fontSize: 30, color: "#64748B" }}>YOUR BANK · loan application</div>
+              <div style={{ fontFamily: F, fontWeight: 800, fontSize: 84, color: "#B91C1C", lineHeight: 1.0 }}>REJECTED</div>
             </div>
           </div>
         </Pop>
-        <Pop x={540} y={690} at={WHY - 4}>
-          <div style={{ fontFamily: F, fontWeight: 800, fontSize: 150, color: C.yellow, textShadow: glowText(C.yellow, 0.7) }}>WHY?</div>
+        <Pop x={300} y={640} at={WHY - 4}>
+          <div style={{ padding: "22px 40px", borderRadius: 34, background: C.yellow, fontFamily: F, fontWeight: 800, fontSize: 80, color: C.ink }}>WHY?</div>
         </Pop>
-        <Pop x={540} y={1000} at={s.sent(1).from - 4}>
-          <div style={{ display: "flex", alignItems: "center", gap: 36 }}>
-            <BlackBox />
-            <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-              <Txt size={50}>“the model</Txt>
-              <Txt size={50} color={C.red}>says no.” 🤷</Txt>
-              <div style={{ opacity: ease(frame, [XG - 4, XG + 4], [0, 1]) }}><Chip t="XGBoost" c={C.green} size={40} /></div>
+        <Pop x={700} y={820} at={KNOW - 8}>
+          <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
+            <div style={{ padding: "22px 34px", borderRadius: 30, background: "#F8FAFC", fontFamily: F, fontWeight: 800, fontSize: 50, color: "#0A1A3A", whiteSpace: "nowrap" }}>“we don't know” 🤷</div>
+            <div style={{ fontSize: 100 }}>🏦</div>
+          </div>
+        </Pop>
+        <Pop x={540} y={1040} at={AI - 4}>
+          <div style={{ display: "flex", alignItems: "center", gap: 30 }}>
+            <BlackBox s={0.8} />
+            <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+              <Txt size={46}>the AI said</Txt>
+              <Txt size={70} color={C.red} glow>NO</Txt>
             </div>
           </div>
         </Pop>
-        <Stamp at={NO + 10} text="CAN'T EXPLAIN" x={540} y={1200} size={70} />
+        <Stamp at={EXP} text="NOBODY CAN EXPLAIN" y={1200} size={62} />
       </div>
       {frame >= Q - 8 ? (
         <AbsoluteFill style={{ opacity: 1 - top }}>
           <Pop x={540} y={250} at={Q}>
             <Pill color={C.red} size={30} solid>ML INTERVIEW QUESTION</Pill>
           </Pop>
-          <div style={{ position: "absolute", left: 0, right: 0, top: 360, display: "flex", justifyContent: "center", gap: 50 }}>
-            <Side at={s.cueS(2, "simple") - 4}>
-              <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }}><GlassBox /><Txt size={44} color={C.cyan}>SIMPLE</Txt><Txt size={28} font="body" color={C.dim}>logistic regression</Txt></div>
+          <div style={{ position: "absolute", left: 0, right: 0, top: 350, display: "flex", justifyContent: "center", alignItems: "center", gap: 30 }}>
+            <Side at={s.cueS(2, "logistic") - 4}>
+              <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }}><GlassBox /><Txt size={40} color={C.cyan}>logistic regression</Txt></div>
             </Side>
-            <Side at={s.cueS(2, "complex") - 4}>
-              <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }}><BlackBox /><Txt size={44} color={C.green}>COMPLEX</Txt><Txt size={28} font="body" color={C.dim}>XGBoost</Txt></div>
+            <Side at={s.cueS(2, "or") - 2}><Txt size={60} color={C.yellow}>or</Txt></Side>
+            <Side at={s.cueS(2, "XGBoost?") - 4}>
+              <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }}><BlackBox /><Txt size={40} color={C.green}>XGBoost</Txt></div>
             </Side>
           </div>
-          <Pop x={540} y={900} at={INT - 4}>
-            <div style={{ fontFamily: F, fontWeight: 800, fontSize: 92, color: C.yellow, textShadow: glowText(C.yellow, 0.6) }}>INTERPRETABILITY</div>
+          <Pop x={540} y={810} at={s.cueS(2, "wrong,") - 4}>
+            <Txt size={50}>answer it wrong…</Txt>
           </Pop>
-          <Pop x={540} y={1080} at={s.cueS(2, "Save") - 4}>
+          <Stamp at={REJ} text="REJECTED TOO" y={950} size={84} />
+          <Pop x={540} y={1110} at={s.cueS(2, "Save") - 4}>
             <Pill color={C.green} size={34}>
               <Bookmark size={34} color={C.green} />
               SAVE THIS FOR YOUR INTERVIEW
@@ -130,11 +139,11 @@ export const S2: React.FC = () => {
   return (
     <AbsoluteFill>
       <Pop x={540} y={240} at={0}>
-        <Head tag="THE DEFINITION" c={C.yellow} t={<span style={{ color: C.yellow }}>interpretability</span>} />
+        <Head tag="THE ANSWER IN ONE WORD" c={C.yellow} t={<span style={{ color: C.yellow }}>interpretability</span>} />
       </Pop>
       <Pop x={540} y={490} at={s.cueS(0, "human") - 6}>
         <Panel w={1000} h={230} color={C.yellow}>
-          <Txt size={42} font="body" style={{ textAlign: "center", whiteSpace: "normal", width: 920, lineHeight: 1.3 }}>how easily a <span style={{ color: C.yellow }}>human</span> can understand <span style={{ color: C.cyan }}>why</span> a model made a prediction</Txt>
+          <Txt size={42} font="body" style={{ textAlign: "center", whiteSpace: "normal", width: 920, lineHeight: 1.3 }}>can a <span style={{ color: C.yellow }}>human</span> understand <span style={{ color: C.cyan }}>why</span> the model decided?</Txt>
         </Panel>
       </Pop>
       <Pop x={540} y={760} at={s.sent(1).from - 4}>
@@ -154,7 +163,7 @@ export const S2: React.FC = () => {
 // SCENE 3 — THE LOAN MODEL: 5 features appear on their words → one coefficient each
 const FEATS = [
   { n: "Credit score", w: "Credit", c: C.cyan, i: "💳" },
-  { n: "Monthly income", w: "monthly", c: C.green, i: "💰" },
+  { n: "Income", w: "income,", c: C.green, i: "💰" },
   { n: "EMI burden", w: "EMI", c: C.orange, i: "📉" },
   { n: "Late payments", w: "late", c: C.red, i: "⏰" },
   { n: "Years in job", w: "years", c: C.violet, i: "💼" },
@@ -162,7 +171,7 @@ const FEATS = [
 export const S3: React.FC = () => {
   const frame = useCurrentFrame();
   const s = useScene("s3");
-  const CO = s.cueS(1, "coefficient");
+  const CO = s.sent(1).to + 6;
   return (
     <AbsoluteFill>
       <Pop x={540} y={240} at={0}>
@@ -180,37 +189,45 @@ export const S3: React.FC = () => {
         </Pop>
       ))}
       <Pop x={540} y={1170} at={CO}>
-        <Pill color={C.yellow} size={34}>one coefficient (β) per feature</Pill>
+        <Pill color={C.yellow} size={34}>each one gets a weight</Pill>
       </Pop>
     </AbsoluteFill>
   );
 };
 
-// SCENE 4 — HOW TO READ: sign = direction (+ helps, − hurts); e^β = odds multiplier
+// SCENE 4 — THE SCORECARD: weight = coefficient; + adds points, − cuts points, bigger = stronger; add up → score meter
 export const S4: React.FC = () => {
+  const frame = useCurrentFrame();
   const s = useScene("s4");
+  const ADD = s.cueS(2, "Add");
+  const AP = s.cueS(2, "approved.");
+  const RJ = s.cueS(2, "rejected.");
+  const needle = ease(frame, [ADD, AP], [0.5, 0.82]) - ease(frame, [RJ - 6, RJ + 6], [0, 0.62]);
   return (
     <AbsoluteFill>
       <Pop x={540} y={240} at={0}>
-        <Head tag="HOW TO READ A COEFFICIENT" c={C.green} t={<>2 simple rules</>} />
+        <Head tag="HOW IT WORKS" c={C.green} t={<>think of it like a <span style={{ color: C.green }}>scorecard</span> 📝</>} />
       </Pop>
-      <Pop x={540} y={430} at={s.cueS(0, "sign") - 4}>
-        <Txt size={46}>① the <span style={{ color: C.yellow }}>sign</span> = direction</Txt>
+      <Pop x={540} y={420} at={s.cueS(0, "weight,") - 4}>
+        <Txt size={42}>each feature's <span style={{ color: C.yellow }}>weight</span> = its <span style={{ color: C.yellow }}>coefficient</span></Txt>
       </Pop>
       <div style={{ position: "absolute", left: 0, right: 0, top: 500, display: "flex", justifyContent: "center", gap: 30 }}>
-        <Side at={s.cueS(0, "Plus") - 4}><Panel w={470} h={200} color={C.green} style={{ gap: 6 }}><Txt size={90} color={C.green} glow>+</Txt><Txt size={38}>helps approval ✓</Txt></Panel></Side>
-        <Side at={s.cueS(0, "minus") - 4}><Panel w={470} h={200} color={C.red} style={{ gap: 6 }}><Txt size={90} color={C.red} glow>−</Txt><Txt size={38}>hurts approval ✗</Txt></Panel></Side>
+        <Side at={s.sent(1).from - 4}><Panel w={470} h={200} color={C.green} style={{ gap: 6 }}><Txt size={90} color={C.green} glow>+</Txt><Txt size={38}>adds points</Txt></Panel></Side>
+        <Side at={s.cueS(1, "Minus") - 4}><Panel w={470} h={200} color={C.red} style={{ gap: 6 }}><Txt size={90} color={C.red} glow>−</Txt><Txt size={38}>cuts points</Txt></Panel></Side>
       </div>
-      <Pop x={540} y={800} at={s.cueS(1, "power") - 6}>
-        <Txt size={46}>② <span style={{ color: C.yellow }}>e^β</span> = how much the odds change</Txt>
+      <Pop x={540} y={780} at={s.cueS(1, "bigger") - 4}>
+        <Txt size={40}>bigger number = <span style={{ color: C.yellow }}>bigger effect</span></Txt>
       </Pop>
-      <Pop x={540} y={980} at={s.cueS(1, "odds") - 4}>
-        <Panel w={1000} h={220} color={C.yellow} style={{ flexDirection: "row", gap: 40 }}>
-          <div style={{ textAlign: "center" }}><Txt size={34} font="body" color={C.dim}>e^β &gt; 1</Txt><Txt size={46} color={C.green}>odds go up</Txt></div>
-          <div style={{ width: 3, height: 140, background: alpha(C.text, 0.2) }} />
-          <div style={{ textAlign: "center" }}><Txt size={34} font="body" color={C.dim}>e^β = 1</Txt><Txt size={46} color={C.dim}>no effect</Txt></div>
-          <div style={{ width: 3, height: 140, background: alpha(C.text, 0.2) }} />
-          <div style={{ textAlign: "center" }}><Txt size={34} font="body" color={C.dim}>e^β &lt; 1</Txt><Txt size={46} color={C.red}>odds go down</Txt></div>
+      <Pop x={540} y={1010} at={ADD - 4}>
+        <Panel w={1000} h={250} color={C.yellow} style={{ gap: 18 }}>
+          <Txt size={32} font="body" color={C.dim}>TOTAL SCORE</Txt>
+          <div style={{ position: "relative", width: 860, height: 50, borderRadius: 25, background: `linear-gradient(90deg, ${C.red}, ${C.yellow}, ${C.green})` }}>
+            <div style={{ position: "absolute", left: `${needle * 100}%`, top: -16, width: 14, height: 82, marginLeft: -7, borderRadius: 7, background: C.text, boxShadow: "0 0 16px #fff" }} />
+          </div>
+          <div style={{ width: 860, display: "flex", justifyContent: "space-between" }}>
+            <Txt size={38} color={C.red} style={{ opacity: frame >= RJ - 4 ? 1 : 0.35 }}>REJECTED ✗</Txt>
+            <Txt size={38} color={C.green} style={{ opacity: frame >= AP - 4 ? 1 : 0.35 }}>APPROVED ✓</Txt>
+          </div>
         </Panel>
       </Pop>
     </AbsoluteFill>
@@ -219,11 +236,11 @@ export const S4: React.FC = () => {
 
 // SCENE 5 — THE 5 COEFFICIENTS: rows light up one per sentence, with an odds-multiplier bar around 1×
 const COEF = [
-  { n: "Credit score", u: "per +50 points", b: "+0.8", m: 2.2, t: "odds × 2.2", c: C.cyan },
-  { n: "Income", u: "per +Rs 10,000", b: "+0.4", m: 1.5, t: "odds × 1.5", c: C.green },
-  { n: "EMI burden", u: "per +10% of income", b: "−0.7", m: 0.5, t: "odds halve", c: C.orange },
-  { n: "Late payments", u: "per late payment", b: "−0.9", m: 0.4, t: "odds × 0.4 🚩", c: C.red },
-  { n: "Years in job", u: "per year", b: "+0.2", m: 1.2, t: "odds × 1.2", c: C.violet },
+  { n: "Credit score", u: "per 100 points", b: "+1.5", t: "helps a lot", v: 1.5, c: C.cyan },
+  { n: "Income", u: "per Rs 10,000", b: "+0.4", t: "helps a bit", v: 0.4, c: C.green },
+  { n: "EMI burden", u: "per 10% of salary", b: "−0.7", t: "hurts", v: -0.7, c: C.orange },
+  { n: "Late payments", u: "per late payment", b: "−1.0", t: "red flag 🚩", v: -1.0, c: C.red },
+  { n: "Years in job", u: "per year", b: "+0.2", t: "small boost", v: 0.2, c: C.violet },
 ];
 export const S5: React.FC = () => {
   const frame = useCurrentFrame();
@@ -232,14 +249,14 @@ export const S5: React.FC = () => {
   return (
     <AbsoluteFill>
       <Pop x={540} y={230} at={0}>
-        <Head tag="THE 5 COEFFICIENTS" c={C.cyan} t={<>what each <span style={{ color: C.cyan }}>β</span> means</>} />
+        <Head tag="THE 5 WEIGHTS (COEFFICIENTS)" c={C.cyan} t={<>points on the <span style={{ color: C.cyan }}>scorecard</span></>} />
       </Pop>
       {COEF.map((r, i) => {
         const at = s.sent(i).from - 4;
         const p = ease(frame, [at, at + 8], [0, 1]);
         const bar = ease(frame, [at + 8, at + 26], [0, 1]);
-        const pos = r.m >= 1;
-        const len = (pos ? Math.min((r.m - 1) / 1.2, 1) : (1 - r.m) / 0.6) * 150 * bar;
+        const pos = r.v > 0;
+        const len = (Math.abs(r.v) / 1.5) * 150 * bar;
         const on = i === cur;
         return (
           <div key={r.n} style={{ position: "absolute", left: 40, top: 390 + i * 165, width: 1000, height: 145, boxSizing: "border-box", borderRadius: 24, opacity: p * (on ? 1 : 0.55), transform: `scale(${on ? 1.02 : 0.97})`, background: on ? alpha(r.c, 0.18) : "rgba(14,24,64,0.75)", border: `4px solid ${on ? r.c : alpha(r.c, 0.4)}`, boxShadow: on ? `0 0 30px ${alpha(r.c, 0.4)}` : undefined, display: "flex", alignItems: "center", padding: "0 26px", gap: 20 }}>
@@ -270,8 +287,8 @@ export const S6: React.FC = () => {
   const R = [
     { n: "Credit score", v: "720", bad: false, at: 0 },
     { n: "Income", v: "Rs 40,000", bad: false, at: 0 },
-    { n: "EMI burden", v: "50% 🚩", bad: true, at: E },
-    { n: "Late payments", v: "2 🚩", bad: true, at: L },
+    { n: "EMI burden", v: "50% → −3.5 🚩", bad: true, at: E },
+    { n: "Late payments", v: "2 → −2.0 🚩", bad: true, at: L },
     { n: "Years in job", v: "3", bad: false, at: 0 },
   ];
   return (
@@ -311,7 +328,7 @@ export const S7: React.FC = () => {
   return (
     <AbsoluteFill>
       <Pop x={540} y={240} at={0}>
-        <Head tag="NOW, XGBOOST" c={C.green} t={<>hundreds of <span style={{ color: C.green }}>trees</span> voting</>} />
+        <Head tag="NOW, XGBOOST" c={C.green} t={<><span style={{ color: C.green }}>500 trees</span> voting together</>} />
       </Pop>
       <svg style={{ position: "absolute", left: 90, top: 380 }} width={900} height={400} viewBox="0 0 900 400">
         {Array.from({ length: 40 }, (_, i) => {
@@ -328,7 +345,7 @@ export const S7: React.FC = () => {
           <div style={{ padding: "18px 30px", borderRadius: 26, background: "#F8FAFC", fontFamily: F, fontWeight: 800, fontSize: 46, color: "#0A1A3A" }}>“why?”</div>
           <Txt size={50}>→</Txt>
           <Txt size={110} color={C.red} glow>?</Txt>
-          <Txt size={34} font="body" color={C.dim}>no coefficients</Txt>
+          <Txt size={34} font="body" color={C.dim}>no scorecard</Txt>
         </div>
       </Pop>
     </AbsoluteFill>

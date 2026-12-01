@@ -5,9 +5,9 @@ import { theme } from "./theme";
 
 const F = theme.fonts.display;
 const ROWS = [
-  { n: "Credit score", b: "+0.8", t: "odds × 2.2", c: IC.cyan },
-  { n: "Late payments", b: "−0.9", t: "odds × 0.4", c: "#F87171" },
-  { n: "EMI burden", b: "−0.7", t: "odds halve", c: "#FB923C" },
+  { n: "Credit score", b: "+1.5", t: "helps a lot", c: IC.cyan },
+  { n: "Late payments", b: "−1.0", t: "red flag", c: "#F87171" },
+  { n: "EMI burden", b: "−0.7", t: "hurts", c: "#FB923C" },
 ];
 const Diagram: React.FC = () => (
   <>
@@ -36,7 +36,7 @@ export const Cover: React.FC = () => (
   <InterviewCover
     lines={["SIMPLE OR", "COMPLEX", "MODEL?"]}
     sizes={[120, 130, 130]}
-    sub={<>Why the bank said no: <Hi>interpretability</Hi>.</>}
+    sub={<>Loan rejected. Bank can't say why. <Hi>Interpretability</Hi>.</>}
     diagram={<Diagram />}
     benefits={[
       { a: "Read", b: "Coefficients", i: "check", c: IC.cyan },

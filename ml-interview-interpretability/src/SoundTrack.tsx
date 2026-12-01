@@ -40,17 +40,17 @@ const useHits = (): Hit[] => {
 
   { // S1 hook
     const s = T("s1"), h = at("s1");
-    h(0, "impact.wav", 0.35);
-    h(1, "glitch.wav", 0.22);
-    h(s.cueS(0, "why?") - 4, "pop.wav", 0.28);
-    h(s.sent(1).from - 4, "whoosh.wav", 0.2);
-    h(s.cueS(1, "no.") + 7, "stamp.wav", 0.42);
-    h(s.cueS(1, "XGBoost.") - 4, "pop.wav", 0.2);
+    h(0, "impact.wav", 0.4);
+    h(1, "glitch.wav", 0.24);
+    h(s.cueS(0, "why,") - 4, "pop.wav", 0.28);
+    h(s.cueS(0, "know.") - 8, "pop.wav", 0.22);
+    h(s.cueS(1, "AI") - 4, "whoosh.wav", 0.2);
+    h(s.cueS(1, "explain") - 3, "stamp.wav", 0.42);
     h(s.sent(2).from, "whoosh.wav", 0.22);
-    h(s.cueS(2, "simple") - 4, "tap.wav", 0.2);
-    h(s.cueS(2, "complex") - 4, "tap.wav", 0.2);
-    h(s.cueS(2, "interpretability.") - 4, "sparkle.wav", 0.26);
-    h(s.cueS(2, "Save") - 4, "pop.wav", 0.18);
+    h(s.cueS(2, "logistic") - 4, "tap.wav", 0.2);
+    h(s.cueS(2, "XGBoost?") - 4, "tap.wav", 0.2);
+    h(s.cueS(2, "rejected") - 3, "stamp.wav", 0.4);
+    h(s.cueS(2, "Save") - 4, "sparkle.wav", 0.2);
   }
   { // S2 definition
     const s = T("s2"), h = at("s2");
@@ -62,15 +62,17 @@ const useHits = (): Hit[] => {
   { // S3 loan model
     const s = T("s3"), h = at("s3");
     h(2, "stamp.wav", 0.2);
-    ["Credit", "monthly", "EMI", "late", "years"].forEach((w, i) => h(s.cueS(1, w) - 4, `step${(i % 3) + 1}.wav`, 0.2));
-    h(s.cueS(1, "coefficient"), "sparkle.wav", 0.18);
+    ["Credit", "income,", "EMI", "late", "years"].forEach((w, i) => h(s.cueS(1, w) - 4, `step${(i % 3) + 1}.wav`, 0.2));
+    h(s.sent(1).to + 6, "sparkle.wav", 0.18);
   }
-  { // S4 how to read
+  { // S4 scorecard
     const s = T("s4"), h = at("s4");
     h(2, "stamp.wav", 0.2);
-    h(s.cueS(0, "Plus") - 4, "pop.wav", 0.22);
-    h(s.cueS(0, "minus") - 4, "glitch.wav", 0.18);
-    h(s.cueS(1, "power") - 6, "whoosh.wav", 0.18);
+    h(s.sent(1).from - 4, "pop.wav", 0.22);
+    h(s.cueS(1, "Minus") - 4, "glitch.wav", 0.18);
+    h(s.cueS(2, "Add") - 4, "whoosh.wav", 0.18);
+    h(s.cueS(2, "approved.") - 4, "sparkle.wav", 0.2);
+    h(s.cueS(2, "rejected.") - 4, "glitch.wav", 0.2);
   }
   { // S5 coefficients
     const s = T("s5"), h = at("s5");
