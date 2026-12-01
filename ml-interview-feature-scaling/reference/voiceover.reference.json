@@ -1,0 +1,184 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 1.05,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "Hook (frame 0)",
+   "lead": 0.15,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "The interviewer asked you to explain multicollinearity.",
+     "caption": "The interviewer asked you to explain multicollinearity.",
+     "pause": 0.4
+    },
+    {
+     "text": "You said: it's when features are correlated. And you got rejected.",
+     "caption": "You said: it's when features are correlated. And you got rejected.",
+     "pause": 0.4
+    },
+    {
+     "text": "Here's the answer that gets you selected: what it is, why it's a problem, how to detect it, and how to fix it. Save this.",
+     "caption": "Here's the answer that gets you selected: what it is, why it's a problem, how to detect it, and how to fix it. Save this.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "What it is",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "Multicollinearity is when two or more input features are strongly related to each other, so they carry the same information.",
+     "caption": "Multicollinearity is when two or more input features are strongly related to each other, so they carry the same information.",
+     "pause": 0.4
+    },
+    {
+     "text": "Like area in square feet and area in square metres. Or experience and age. They rise together.",
+     "caption": "Like area in square feet and area in square metres. Or experience and age. They rise together.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "The sofa analogy",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "Think of two friends carrying a sofa. You can see the sofa moved, but you can't tell who lifted more.",
+     "caption": "Think of two friends carrying a sofa. You can see the sofa moved, but you can't tell who lifted more.",
+     "pause": 0.4
+    },
+    {
+     "text": "Linear regression has the same problem. When two features move together, it can't separate their effects.",
+     "caption": "Linear regression has the same problem. When two features move together, it can't separate their effects.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Why it's a problem",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "That's why it's a problem. Say we predict salary using experience and age.",
+     "caption": "That's why it's a problem. Say we predict salary using experience and age.",
+     "pause": 0.4
+    },
+    {
+     "text": "The model might say: each extra year of experience reduces salary by forty thousand rupees. That's nonsense. Age stole the credit.",
+     "caption": "The model might say: each extra year of experience reduces salary by Rs 40,000. That's nonsense. Age stole the credit.",
+     "pause": 0.4
+    },
+    {
+     "text": "Remove just a few rows, and the coefficients can flip completely. Standard errors blow up, and important features look insignificant.",
+     "caption": "Remove just a few rows, and the coefficients can flip completely. Standard errors blow up, and important features look insignificant.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "The twist",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "But here's the twist interviewers love.",
+     "caption": "But here's the twist interviewers love.",
+     "pause": 0.4
+    },
+    {
+     "text": "Your predictions can still be accurate. Multicollinearity breaks interpretation, not prediction.",
+     "caption": "Your predictions can still be accurate. Multicollinearity breaks interpretation, not prediction.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "How to detect it",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "So how do you detect it? First, a correlation heatmap. Pairs above zero point eight are a warning.",
+     "caption": "So how do you detect it? First, a correlation heatmap. Pairs above 0.8 are a warning.",
+     "pause": 0.4
+    },
+    {
+     "text": "But the real tool is V I F, the variance inflation factor. Above five, take a look. Above ten, it's serious.",
+     "caption": "But the real tool is VIF, the variance inflation factor. Above 5, take a look. Above 10, it's serious.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "How to fix it",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "And how do you fix it? Four ways.",
+     "caption": "And how do you fix it? Four ways.",
+     "pause": 0.4
+    },
+    {
+     "text": "One: drop one of the correlated features. Two: combine them into one, like height and weight into BMI. Three: use regularization. Ridge shares the credit, lasso keeps one. Four: use PCA to create uncorrelated components.",
+     "caption": "1: drop one of the correlated features. 2: combine them into one, like height and weight into BMI. 3: use regularization. Ridge shares the credit, lasso keeps one. 4: use PCA to create uncorrelated components.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "The perfect answer",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "So in the interview, say this.",
+     "caption": "So in the interview, say this.",
+     "pause": 0.4
+    },
+    {
+     "text": "Multicollinearity is when features are highly correlated, so the model can't separate their effects. The coefficients become unstable and hard to interpret, though predictions can be fine. I detect it with V I F, and fix it by dropping or combining features, or using ridge or lasso.",
+     "caption": "Multicollinearity is when features are highly correlated, so the model can't separate their effects. The coefficients become unstable and hard to interpret, though predictions can be fine. I detect it with VIF, and fix it by dropping or combining features, or using ridge or lasso.",
+     "pause": 0.4
+    },
+    {
+     "text": "That's the answer that gets you selected. Save this.",
+     "caption": "That's the answer that gets you selected. Save this.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "Quiz + CTA",
+   "lead": 0.3,
+   "hold": 0.3,
+   "segments": [
+    {
+     "text": "Quick question! A feature has a V I F of twelve. What does it mean? Vote in the caption poll!",
+     "caption": "Quick question! A feature has a VIF of 12. What does it mean? Vote in the caption poll!",
+     "pause": 0.4
+    },
+    {
+     "text": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "caption": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "pause": 0.4
+    }
+   ]
+  }
+ ]
+}

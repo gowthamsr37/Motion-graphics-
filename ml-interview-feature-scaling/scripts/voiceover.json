@@ -1,0 +1,222 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 1.05,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "Hook (frame 0)",
+   "lead": 0.15,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "The interviewer asks: when do you use standardization, and when do you use normalization?",
+     "caption": "The interviewer asks: when do you use standardization, and when do you use normalization?",
+     "pause": 0.4
+    },
+    {
+     "text": "You say: they're basically the same thing. Rejected.",
+     "caption": "You say: they're basically the same thing. Rejected.",
+     "pause": 0.4
+    },
+    {
+     "text": "Here's the answer that gets you selected: why we scale, two myths, and exactly when to use which. Save this.",
+     "caption": "Here's the answer that gets you selected: why we scale, two myths, and exactly when to use which. Save this.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Why scale",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "First, why scale at all? Say we predict buying from age and salary.",
+     "caption": "First, why scale at all? Say we predict buying from age and salary.",
+     "pause": 0.4
+    },
+    {
+     "text": "Age goes from eighteen to sixty. Salary goes from fifteen thousand to one and a half lakh rupees.",
+     "caption": "Age goes from 18 to 60. Salary goes from Rs 15,000 to Rs 1.5 lakh.",
+     "pause": 0.4
+    },
+    {
+     "text": "K N N measures distance. So a gap of forty years counts less than a gap of a hundred rupees. Salary drowns out age.",
+     "caption": "KNN measures distance. So a gap of 40 years counts less than a gap of Rs 100. Salary drowns out age.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Definition + analogy",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "Feature scaling brings all features to a similar range, so no feature dominates just because of its units.",
+     "caption": "Feature scaling brings all features to a similar range, so no feature dominates just because of its units.",
+     "pause": 0.4
+    },
+    {
+     "text": "It's like comparing marks out of ten with marks out of a hundred. So turn both into percentages.",
+     "caption": "It's like comparing marks out of 10 with marks out of 100. So turn both into percentages.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Standardization",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "Standardization, also called the z-score. Subtract the mean, and divide by the standard deviation.",
+     "caption": "Standardization, also called the z-score. Subtract the mean, and divide by the standard deviation.",
+     "pause": 0.4
+    },
+    {
+     "text": "Every feature ends up with mean zero and standard deviation one.",
+     "caption": "Every feature ends up with mean 0 and standard deviation 1.",
+     "pause": 0.4
+    },
+    {
+     "text": "Say the average age is thirty eight, and the standard deviation is ten. Then age forty eight becomes plus one.",
+     "caption": "Say the average age is 38, and the standard deviation is 10. Then age 48 becomes +1.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Normalization",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "Normalization usually means min-max scaling. Subtract the minimum, and divide by max minus min.",
+     "caption": "Normalization usually means min-max scaling. Subtract the minimum, and divide by max minus min.",
+     "pause": 0.4
+    },
+    {
+     "text": "Every value lands between zero and one. Age eighteen becomes zero, age sixty becomes one, and age thirty nine becomes zero point five.",
+     "caption": "Every value lands between 0 and 1. Age 18 becomes 0, age 60 becomes 1, and age 39 becomes 0.5.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Two myths",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "Now, two myths. Myth one: scaling changes the shape of your data. Wrong. Only the axis numbers change.",
+     "caption": "Now, two myths. Myth 1: scaling changes the shape of your data. Wrong. Only the axis numbers change.",
+     "pause": 0.4
+    },
+    {
+     "text": "Myth two: scaling fixes outliers. Wrong. With min-max, one salary of fifty lakh becomes one, and everyone else gets squashed near zero.",
+     "caption": "Myth 2: scaling fixes outliers. Wrong. With min-max, one salary of Rs 50 lakh becomes 1, and everyone else gets squashed near 0.",
+     "pause": 0.4
+    },
+    {
+     "text": "With outliers, use the robust scaler. Subtract the median, and divide by the I Q R.",
+     "caption": "With outliers, use the robust scaler. Subtract the median, and divide by the IQR.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "Which models need it",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "Which models need scaling? Distance-based models, like K N N, K-means and S V M.",
+     "caption": "Which models need scaling? Distance-based models, like KNN, K-means and SVM.",
+     "pause": 0.4
+    },
+    {
+     "text": "Gradient descent models, like linear and logistic regression, and neural networks. Also P C A, ridge and lasso.",
+     "caption": "Gradient descent models, like linear and logistic regression, and neural networks. Also PCA, ridge and lasso.",
+     "pause": 0.4
+    },
+    {
+     "text": "But tree models, like random forest and X G Boost, don't care. They split one feature at a time.",
+     "caption": "But tree models, like random forest and XGBoost, don't care. They split one feature at a time.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "Which one to use",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "So, which one? Standardization is the safe default, for regression, S V M and P C A.",
+     "caption": "So, which one? Standardization is the safe default, for regression, SVM and PCA.",
+     "pause": 0.4
+    },
+    {
+     "text": "Normalization, when you need a fixed zero to one range, like image pixels or neural networks, with no big outliers.",
+     "caption": "Normalization, when you need a fixed 0 to 1 range, like image pixels or neural networks, with no big outliers.",
+     "pause": 0.4
+    },
+    {
+     "text": "And one rule: fit the scaler on the training data only. Otherwise, the test data leaks in.",
+     "caption": "And one rule: fit the scaler on the training data only. Otherwise, the test data leaks in.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "The perfect answer",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "So in the interview, say this.",
+     "caption": "So in the interview, say this.",
+     "pause": 0.4
+    },
+    {
+     "text": "Standardization gives mean zero and standard deviation one. It's my default. Normalization squeezes values into zero to one, but it's sensitive to outliers. With outliers, I use the robust scaler. Trees don't need scaling.",
+     "caption": "Standardization gives mean 0 and standard deviation 1. It's my default. Normalization squeezes values into 0 to 1, but it's sensitive to outliers. With outliers, I use the robust scaler. Trees don't need scaling.",
+     "pause": 0.4
+    },
+    {
+     "text": "That's the answer that gets you selected. Save this.",
+     "caption": "That's the answer that gets you selected. Save this.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "title": "Quiz + CTA",
+   "lead": 0.3,
+   "hold": 0.3,
+   "segments": [
+    {
+     "text": "Quick question! Which model will not improve after scaling? Vote in the caption poll!",
+     "caption": "Quick question! Which model will NOT improve after scaling? Vote in the caption poll!",
+     "pause": 0.4
+    },
+    {
+     "text": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "caption": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "pause": 0.4
+    }
+   ]
+  }
+ ]
+}
