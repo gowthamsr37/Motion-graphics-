@@ -2,8 +2,9 @@
 
 **Caption**
 
-Your loan is rejected. You ask why, and the bank says: "we don't know" 🤷 Their AI said no, and nobody can explain it.
-Interviewers love this one: logistic regression or XGBoost? 👇
+Interviewer: "Which model will you use, XGBoost or logistic regression?"
+You: "XGBoost, it's more accurate." ❌ REJECTED.
+Here's the answer that gets you selected 👇
 
 🔍 Interpretability = can a human understand WHY the model decided?
 📝 Logistic regression works like a scorecard. Each feature gets a weight (coefficient): plus adds points, minus cuts points.

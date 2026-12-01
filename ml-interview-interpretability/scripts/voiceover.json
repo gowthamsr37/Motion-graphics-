@@ -10,18 +10,18 @@
    "hold": 0.45,
    "segments": [
     {
-     "text": "Your loan is rejected. You ask why, and the bank says: we don't know.",
-     "caption": "Your loan is rejected. You ask why, and the bank says: we don't know.",
+     "text": "The interviewer asks: which model will you use, X G Boost or logistic regression?",
+     "caption": "The interviewer asks: which model will you use, XGBoost or logistic regression?",
      "pause": 0.4
     },
     {
-     "text": "Their A I said no, and nobody can explain it.",
-     "caption": "Their AI said no, and nobody can explain it.",
+     "text": "You say: X G Boost, it's more accurate. Rejected.",
+     "caption": "You say: XGBoost, it's more accurate. Rejected.",
      "pause": 0.4
     },
     {
-     "text": "Interviewers love this one: logistic regression or X G Boost? Answer it wrong, and you're rejected too. Save this.",
-     "caption": "Interviewers love this one: logistic regression or XGBoost? Answer it wrong, and you're rejected too. Save this.",
+     "text": "Here's the answer that gets you selected: what interpretability is, a real loan example, and when to use which. Save this.",
+     "caption": "Here's the answer that gets you selected: what interpretability is, a real loan example, and when to use which. Save this.",
      "pause": 0.4
     }
    ]
@@ -33,13 +33,13 @@
    "hold": 0.45,
    "segments": [
     {
-     "text": "The answer is one word: interpretability. Can a human understand why the model decided?",
-     "caption": "The answer is one word: interpretability. Can a human understand why the model decided?",
+     "text": "Imagine your loan is rejected. You ask why, and the bank says: we don't know. The model said no.",
+     "caption": "Imagine your loan is rejected. You ask why, and the bank says: we don't know. The model said no.",
      "pause": 0.4
     },
     {
-     "text": "Can the bank explain it to you? That's the test.",
-     "caption": "Can the bank explain it to you? That's the test.",
+     "text": "That's the problem. The key word is interpretability. Can a human understand why the model decided?",
+     "caption": "That's the problem. The key word is interpretability. Can a human understand why the model decided?",
      "pause": 0.4
     }
    ]

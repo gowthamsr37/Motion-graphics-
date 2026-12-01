@@ -58,69 +58,70 @@ const Side: React.FC<{ at: number; children: React.ReactNode }> = ({ at, childre
   <Pop x={0} y={0} at={at} anchor="left" style={{ position: "relative", transform: "none" }}>{children}</Pop>
 );
 
-// SCENE 1 — HOOK: LOAN REJECTED (frame 0) → "why?" → bank: "we don't know 🤷" → AI black box, NOBODY CAN EXPLAIN →
-// interview card: logistic regression or XGBoost? → "answer wrong" REJECTED → save
+// SCENE 1 — HOOK (interview template): interviewer "XGBoost or logistic regression?" → "XGBoost, it's more accurate!" →
+// REJECTED → the answer that gets you SELECTED: 4 parts → save
 export const S1: React.FC = () => {
   const frame = useCurrentFrame();
   const s = useScene("s1");
-  const WHY = s.cueS(0, "why,");
-  const KNOW = s.cueS(0, "know.");
-  const AI = s.cueS(1, "AI");
-  const EXP = s.cueS(1, "explain");
-  const Q = s.sent(2).from;
-  const REJ = s.cueS(2, "rejected");
-  const top = 1 - ease(frame, [Q - 8, Q], [0, 1]);
-  const shake = frame < 16 ? Math.sin(frame * 2.4) * (16 - frame) * 1.0 : 0;
+  const REJ = s.cueS(1, "Rejected.");
+  const ANS = s.sent(2).from;
+  const top = 1 - ease(frame, [ANS - 8, ANS], [0, 1]);
+  const CH = [
+    { t: "INTERPRETABILITY", w: "interpretability", c: C.yellow },
+    { t: "LOAN EXAMPLE", w: "loan", c: C.cyan },
+    { t: "XGBOOST'S PROBLEM", w: "loan", c: C.green },
+    { t: "WHEN TO USE WHICH", w: "which.", c: C.violet },
+  ];
   return (
     <AbsoluteFill>
+      <Pop x={540} y={250} at={0}>
+        <Pill color={C.red} size={30} solid>ML INTERVIEW QUESTION</Pill>
+      </Pop>
       <div style={{ position: "absolute", inset: 0, opacity: top }}>
-        <Pop x={540} y={380} at={0}>
-          <div style={{ transform: `translateX(${shake}px) rotate(-2deg)`, width: 900, padding: "36px 40px", borderRadius: 40, background: "#F8FAFC", boxShadow: "0 20px 60px rgba(0,0,0,0.55)", display: "flex", alignItems: "center", gap: 30 }}>
-            <div style={{ width: 130, height: 130, borderRadius: 32, background: C.red, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: F, fontWeight: 800, fontSize: 90, color: "#fff" }}>✗</div>
-            <div>
-              <div style={{ fontFamily: theme.fonts.body, fontWeight: 800, fontSize: 30, color: "#64748B" }}>YOUR BANK · loan application</div>
-              <div style={{ fontFamily: F, fontWeight: 800, fontSize: 84, color: "#B91C1C", lineHeight: 1.0 }}>REJECTED</div>
+        <Pop x={540} y={500} at={0}>
+          <Panel w={1000} h={340} color={C.cyan} style={{ gap: 12 }}>
+            <Txt size={34} font="body" color={C.dim}>INTERVIEWER</Txt>
+            <div style={{ fontFamily: F, fontWeight: 800, fontSize: 60, color: C.text, textAlign: "center", lineHeight: 1.15 }}>
+              “Which model will you use?<br />
+              <span style={{ color: C.green, textShadow: glowText(C.green, 0.5) }}>XGBoost</span> or <span style={{ color: C.cyan, textShadow: glowText(C.cyan, 0.5) }}>logistic regression</span>?”
             </div>
-          </div>
+          </Panel>
         </Pop>
-        <Pop x={300} y={640} at={WHY - 4}>
-          <div style={{ padding: "22px 40px", borderRadius: 34, background: C.yellow, fontFamily: F, fontWeight: 800, fontSize: 80, color: C.ink }}>WHY?</div>
-        </Pop>
-        <Pop x={700} y={820} at={KNOW - 8}>
-          <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-            <div style={{ padding: "22px 34px", borderRadius: 30, background: "#F8FAFC", fontFamily: F, fontWeight: 800, fontSize: 50, color: "#0A1A3A", whiteSpace: "nowrap" }}>“we don't know” 🤷</div>
-            <div style={{ fontSize: 100 }}>🏦</div>
-          </div>
-        </Pop>
-        <Pop x={540} y={1040} at={AI - 4}>
-          <div style={{ display: "flex", alignItems: "center", gap: 30 }}>
-            <BlackBox s={0.8} />
-            <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-              <Txt size={46}>the AI said</Txt>
-              <Txt size={70} color={C.red} glow>NO</Txt>
+        <div style={{ position: "absolute", left: 0, right: 0, top: 710, display: "flex", justifyContent: "center", alignItems: "center", gap: 40 }}>
+          <Side at={s.cueS(0, "XGBoost") - 2}><BlackBox s={0.6} /></Side>
+          <Side at={s.cueS(0, "or") - 2}><Txt size={50} color={C.yellow}>vs</Txt></Side>
+          <Side at={s.cueS(0, "logistic") - 2}><GlassBox s={0.6} /></Side>
+        </div>
+        <Pop x={540} y={1050} at={s.sent(1).from - 4}>
+          <div style={{ position: "relative" }}>
+            <div style={{ padding: "26px 40px", borderRadius: 34, background: "#F8FAFC", boxShadow: "0 16px 40px rgba(0,0,0,0.5)", fontFamily: F, fontWeight: 800, fontSize: 48, color: "#0A1A3A", whiteSpace: "nowrap" }}>
+              XGBoost! it's more<br />accurate 😎
             </div>
+            <svg style={{ position: "absolute", left: 60, top: "100%" }} width={70} height={50} viewBox="0 0 70 50"><path d="M0 0 H60 L10 50 Z" fill="#F8FAFC" /></svg>
           </div>
         </Pop>
-        <Stamp at={EXP} text="NOBODY CAN EXPLAIN" y={1200} size={62} />
+        <Stamp at={REJ} text="REJECTED" y={1060} size={110} />
       </div>
-      {frame >= Q - 8 ? (
+      {frame >= ANS - 8 ? (
         <AbsoluteFill style={{ opacity: 1 - top }}>
-          <Pop x={540} y={250} at={Q}>
-            <Pill color={C.red} size={30} solid>ML INTERVIEW QUESTION</Pill>
+          <Pop x={540} y={480} at={ANS}>
+            <div style={{ textAlign: "center", fontFamily: F, fontWeight: 800, lineHeight: 1.05, whiteSpace: "nowrap" }}>
+              <div style={{ fontSize: 50, color: C.text }}>the answer that gets you</div>
+              <div style={{ fontSize: 110, color: C.green, textShadow: glowText(C.green, 0.6) }}>SELECTED ✓</div>
+            </div>
           </Pop>
-          <div style={{ position: "absolute", left: 0, right: 0, top: 350, display: "flex", justifyContent: "center", alignItems: "center", gap: 30 }}>
-            <Side at={s.cueS(2, "logistic") - 4}>
-              <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }}><GlassBox /><Txt size={40} color={C.cyan}>logistic regression</Txt></div>
-            </Side>
-            <Side at={s.cueS(2, "or") - 2}><Txt size={60} color={C.yellow}>or</Txt></Side>
-            <Side at={s.cueS(2, "XGBoost?") - 4}>
-              <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }}><BlackBox /><Txt size={40} color={C.green}>XGBoost</Txt></div>
-            </Side>
+          <div style={{ position: "absolute", left: 60, right: 60, top: 640, display: "grid", gridTemplateColumns: "1fr 1fr", gap: 22 }}>
+            {CH.map((k, i) => {
+              const at = s.cueS(2, k.w) + (i === 2 ? 10 : 0);
+              const p = ease(frame, [at - 4, at + 4], [0, 1]);
+              return (
+                <div key={k.t} style={{ opacity: p, transform: `scale(${0.6 + 0.4 * p})`, height: 170, borderRadius: 26, background: alpha(k.c, 0.2), border: `4px solid ${k.c}`, boxShadow: `0 0 26px ${alpha(k.c, 0.4)}`, display: "flex", alignItems: "center", justifyContent: "center", gap: 14, padding: "0 14px" }}>
+                  <div style={{ flexShrink: 0, width: 60, height: 60, borderRadius: 30, background: k.c, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: F, fontWeight: 800, fontSize: 34, color: C.ink }}>{i + 1}</div>
+                  <div style={{ fontFamily: F, fontWeight: 800, fontSize: 34, color: C.text, lineHeight: 1.1 }}>{k.t}</div>
+                </div>
+              );
+            })}
           </div>
-          <Pop x={540} y={810} at={s.cueS(2, "wrong,") - 4}>
-            <Txt size={50}>answer it wrong…</Txt>
-          </Pop>
-          <Stamp at={REJ} text="REJECTED TOO" y={950} size={84} />
           <Pop x={540} y={1110} at={s.cueS(2, "Save") - 4}>
             <Pill color={C.green} size={34}>
               <Bookmark size={34} color={C.green} />
@@ -133,29 +134,59 @@ export const S1: React.FC = () => {
   );
 };
 
-// SCENE 2 — DEFINITION + the customer test
+// SCENE 2 — THE LOAN STORY → DEFINITION: REJECTED card, "why?", "we don't know 🤷", the model said no → interpretability
 export const S2: React.FC = () => {
+  const frame = useCurrentFrame();
   const s = useScene("s2");
+  const D = s.sent(1).from;
+  const top = 1 - ease(frame, [D - 8, D], [0, 1]);
   return (
     <AbsoluteFill>
-      <Pop x={540} y={240} at={0}>
-        <Head tag="THE ANSWER IN ONE WORD" c={C.yellow} t={<span style={{ color: C.yellow }}>interpretability</span>} />
-      </Pop>
-      <Pop x={540} y={490} at={s.cueS(0, "human") - 6}>
-        <Panel w={1000} h={230} color={C.yellow}>
-          <Txt size={42} font="body" style={{ textAlign: "center", whiteSpace: "normal", width: 920, lineHeight: 1.3 }}>can a <span style={{ color: C.yellow }}>human</span> understand <span style={{ color: C.cyan }}>why</span> the model decided?</Txt>
-        </Panel>
-      </Pop>
-      <Pop x={540} y={760} at={s.sent(1).from - 4}>
-        <Pill color={C.cyan} size={36} solid>THE TEST</Pill>
-      </Pop>
-      <Pop x={540} y={950} at={s.cueS(1, "explain") - 4}>
-        <div style={{ display: "flex", alignItems: "center", gap: 30 }}>
-          <div style={{ fontSize: 120 }}>🏦</div>
-          <div style={{ padding: "22px 34px", borderRadius: 30, background: "#F8FAFC", fontFamily: F, fontWeight: 800, fontSize: 44, color: "#0A1A3A", whiteSpace: "nowrap" }}>“rejected because…”</div>
-          <div style={{ fontSize: 120 }}>🧑</div>
-        </div>
-      </Pop>
+      <div style={{ position: "absolute", inset: 0, opacity: top }}>
+        <Pop x={540} y={330} at={2}>
+          <div style={{ transform: "rotate(-2deg)", width: 900, padding: "32px 40px", borderRadius: 40, background: "#F8FAFC", boxShadow: "0 20px 60px rgba(0,0,0,0.55)", display: "flex", alignItems: "center", gap: 30 }}>
+            <div style={{ width: 120, height: 120, borderRadius: 30, background: C.red, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: F, fontWeight: 800, fontSize: 84, color: "#fff" }}>✗</div>
+            <div>
+              <div style={{ fontFamily: theme.fonts.body, fontWeight: 800, fontSize: 30, color: "#64748B" }}>YOUR BANK · loan application</div>
+              <div style={{ fontFamily: F, fontWeight: 800, fontSize: 80, color: "#B91C1C", lineHeight: 1.0 }}>REJECTED</div>
+            </div>
+          </div>
+        </Pop>
+        <Pop x={300} y={600} at={s.cueS(0, "why,") - 4}>
+          <div style={{ padding: "22px 40px", borderRadius: 34, background: C.yellow, fontFamily: F, fontWeight: 800, fontSize: 80, color: C.ink }}>WHY?</div>
+        </Pop>
+        <Pop x={680} y={790} at={s.cueS(0, "know.") - 8}>
+          <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
+            <div style={{ padding: "22px 34px", borderRadius: 30, background: "#F8FAFC", fontFamily: F, fontWeight: 800, fontSize: 50, color: "#0A1A3A", whiteSpace: "nowrap" }}>“we don't know” 🤷</div>
+            <div style={{ fontSize: 100 }}>🏦</div>
+          </div>
+        </Pop>
+        <Pop x={540} y={1030} at={s.cueS(0, "model") - 4}>
+          <div style={{ display: "flex", alignItems: "center", gap: 30 }}>
+            <BlackBox s={0.8} />
+            <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+              <Txt size={46}>the model said</Txt>
+              <Txt size={70} color={C.red} glow>NO</Txt>
+            </div>
+          </div>
+        </Pop>
+      </div>
+      {frame >= D - 8 ? (
+        <AbsoluteFill style={{ opacity: 1 - top }}>
+          <Pop x={540} y={260} at={D}>
+            <Head tag="THE KEY WORD" c={C.yellow} t={<span style={{ color: C.yellow }}>interpretability</span>} />
+          </Pop>
+          <Pop x={540} y={540} at={s.cueS(1, "human") - 6}>
+            <Panel w={1000} h={230} color={C.yellow}>
+              <Txt size={44} font="body" style={{ textAlign: "center", whiteSpace: "normal", width: 920, lineHeight: 1.3 }}>can a <span style={{ color: C.yellow }}>human</span> understand <span style={{ color: C.cyan }}>why</span> the model decided?</Txt>
+            </Panel>
+          </Pop>
+          <div style={{ position: "absolute", left: 0, right: 0, top: 760, display: "flex", justifyContent: "center", gap: 60 }}>
+            <Side at={s.cueS(1, "decided?") - 2}><div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 8 }}><GlassBox s={0.8} /><Txt size={36} color={C.cyan}>yes → glass box</Txt></div></Side>
+            <Side at={s.cueS(1, "decided?") + 6}><div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 8 }}><BlackBox s={0.8} /><Txt size={36} color={C.green}>no → black box</Txt></div></Side>
+          </div>
+        </AbsoluteFill>
+      ) : null}
     </AbsoluteFill>
   );
 };

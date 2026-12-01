@@ -40,24 +40,23 @@ const useHits = (): Hit[] => {
 
   { // S1 hook
     const s = T("s1"), h = at("s1");
-    h(0, "impact.wav", 0.4);
-    h(1, "glitch.wav", 0.24);
-    h(s.cueS(0, "why,") - 4, "pop.wav", 0.28);
-    h(s.cueS(0, "know.") - 8, "pop.wav", 0.22);
-    h(s.cueS(1, "AI") - 4, "whoosh.wav", 0.2);
-    h(s.cueS(1, "explain") - 3, "stamp.wav", 0.42);
+    h(2, "impact.wav", 0.3);
+    h(s.cueS(0, "XGBoost") - 2, "pop.wav", 0.2);
+    h(s.cueS(0, "logistic") - 2, "pop.wav", 0.2);
+    h(s.sent(1).from - 4, "pop.wav", 0.22);
+    h(s.cueS(1, "Rejected.") - 3, "stamp.wav", 0.45);
     h(s.sent(2).from, "whoosh.wav", 0.22);
-    h(s.cueS(2, "logistic") - 4, "tap.wav", 0.2);
-    h(s.cueS(2, "XGBoost?") - 4, "tap.wav", 0.2);
-    h(s.cueS(2, "rejected") - 3, "stamp.wav", 0.4);
+    ["interpretability", "loan", "which."].forEach((w) => h(s.cueS(2, w) - 4, "tap.wav", 0.2));
     h(s.cueS(2, "Save") - 4, "sparkle.wav", 0.2);
   }
-  { // S2 definition
+  { // S2 loan story + definition
     const s = T("s2"), h = at("s2");
-    h(2, "stamp.wav", 0.2);
-    h(s.cueS(0, "human") - 6, "pop.wav", 0.18);
-    h(s.sent(1).from - 4, "tap.wav", 0.2);
-    h(s.cueS(1, "explain") - 4, "pop.wav", 0.22);
+    h(2, "glitch.wav", 0.2);
+    h(s.cueS(0, "why,") - 4, "pop.wav", 0.24);
+    h(s.cueS(0, "know.") - 8, "pop.wav", 0.2);
+    h(s.cueS(0, "model") - 4, "whoosh.wav", 0.18);
+    h(s.sent(1).from, "stamp.wav", 0.2);
+    h(s.cueS(1, "human") - 6, "pop.wav", 0.18);
   }
   { // S3 loan model
     const s = T("s3"), h = at("s3");

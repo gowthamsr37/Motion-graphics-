@@ -1,6 +1,6 @@
 # Simple or Complex Model? Interpretability (ML Interview Series, unnumbered)
 
-1080×1920, 30 fps, 147 s (v2: second-person hook, scorecard narration instead of odds), statistics house style. Hook v2: "Your loan is rejected… the bank says: we don't know."
+1080×1920, 30 fps, 153 s (v3: second-person hook, scorecard narration instead of odds), statistics house style. Hook v3 (interview template): interviewer "which model, XGBoost or logistic regression?" → "XGBoost, it's more accurate" → REJECTED → the answer that gets you selected; the loan story opens s2.
 Running example (user's request): a loan-approval logistic regression with 5 features and their coefficients.
 
 **Deliverables** (`out/`, gitignored): `Simple_vs_Complex_Models.mp4`, `Simple_vs_Complex_Models_Cover.png`, `.srt`. Caption: `CAPTION.md`.
