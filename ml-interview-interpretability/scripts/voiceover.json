@@ -1,0 +1,217 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 1.05,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "Hook (frame 0)",
+   "lead": 0.15,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "Ravi's loan got rejected. He asked the bank: why?",
+     "caption": "Ravi's loan got rejected. He asked the bank: why?",
+     "pause": 0.4
+    },
+    {
+     "text": "The bank said: the model says no. They couldn't explain it, because they used X G Boost.",
+     "caption": "The bank said: the model says no. They couldn't explain it, because they used XGBoost.",
+     "pause": 0.4
+    },
+    {
+     "text": "That's why interviewers ask: when do you use a simple model, and when a complex one? The answer is interpretability. Save this.",
+     "caption": "That's why interviewers ask: when do you use a simple model, and when a complex one? The answer is interpretability. Save this.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Definition",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "Interpretability means how easily a human can understand why a model made a prediction.",
+     "caption": "Interpretability means how easily a human can understand why a model made a prediction.",
+     "pause": 0.4
+    },
+    {
+     "text": "The test is simple. Can you explain the decision to the customer?",
+     "caption": "The test is simple. Can you explain the decision to the customer?",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "The loan model",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "Let's build a loan approval model with logistic regression, using five features.",
+     "caption": "Let's build a loan approval model with logistic regression, using five features.",
+     "pause": 0.4
+    },
+    {
+     "text": "Credit score, monthly income, E M I burden, late payments, and years in the job. The model learns one coefficient for each.",
+     "caption": "Credit score, monthly income, EMI burden, late payments, and years in the job. The model learns one coefficient for each.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "How to read a coefficient",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "Reading them is easy. The sign gives the direction. Plus helps approval, minus hurts it.",
+     "caption": "Reading them is easy. The sign gives the direction. Plus helps approval, minus hurts it.",
+     "pause": 0.4
+    },
+    {
+     "text": "And e to the power of the coefficient tells you how much the odds of approval change.",
+     "caption": "And e to the power of the coefficient tells you how much the odds of approval change.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "The five coefficients",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "One: credit score, plus zero point eight for every fifty points. The odds of approval multiply by two point two.",
+     "caption": "1: credit score, +0.8 for every 50 points. The odds of approval multiply by 2.2.",
+     "pause": 0.4
+    },
+    {
+     "text": "Two: income, plus zero point four for every ten thousand rupees. Odds go up one and a half times.",
+     "caption": "2: income, +0.4 for every Rs 10,000. Odds go up 1.5 times.",
+     "pause": 0.4
+    },
+    {
+     "text": "Three: E M I burden, minus zero point seven for every ten percent of income. The odds halve.",
+     "caption": "3: EMI burden, \u22120.7 for every 10% of income. The odds halve.",
+     "pause": 0.4
+    },
+    {
+     "text": "Four: late payments, minus zero point nine each. Odds drop to zero point four. The biggest red flag.",
+     "caption": "4: late payments, \u22120.9 each. Odds drop to 0.4. The biggest red flag.",
+     "pause": 0.4
+    },
+    {
+     "text": "Five: years in the job, plus zero point two each. Odds go up one point two times.",
+     "caption": "5: years in the job, +0.2 each. Odds go up 1.2 times.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Ravi explained",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "Now Ravi's rejection is easy to explain. Two late payments, and E M Is eat half his income.",
+     "caption": "Now Ravi's rejection is easy to explain. 2 late payments, and EMIs eat half his income.",
+     "pause": 0.4
+    },
+    {
+     "text": "The bank can tell him exactly what to fix. That's interpretability.",
+     "caption": "The bank can tell him exactly what to fix. That's interpretability.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "XGBoost black box",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "X G Boost is hundreds of trees voting together. It might be three percent more accurate.",
+     "caption": "XGBoost is hundreds of trees voting together. It might be 3% more accurate.",
+     "pause": 0.4
+    },
+    {
+     "text": "But there's no coefficient to read. Ask it why, and it can't tell you.",
+     "caption": "But there's no coefficient to read. Ask it why, and it can't tell you.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "When to use which",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "So, use a simple model when you must explain decisions. Loans, healthcare, insurance, hiring.",
+     "caption": "So, use a simple model when you must explain decisions. Loans, healthcare, insurance, hiring.",
+     "pause": 0.4
+    },
+    {
+     "text": "Use X G Boost when accuracy matters most, and nobody asks why. Fraud detection, recommendations, delivery time.",
+     "caption": "Use XGBoost when accuracy matters most, and nobody asks why. Fraud detection, recommendations, delivery time.",
+     "pause": 0.4
+    },
+    {
+     "text": "The twist: SHAP can explain X G Boost, but only approximately. So regulated decisions still prefer simple models.",
+     "caption": "The twist: SHAP can explain XGBoost, but only approximately. So regulated decisions still prefer simple models.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "The perfect answer",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "So in the interview, say this.",
+     "caption": "So in the interview, say this.",
+     "pause": 0.4
+    },
+    {
+     "text": "I start with a simple baseline. If decisions must be explained, like loans, I use logistic regression and read its coefficients. If accuracy matters most, I use X G Boost, and explain it with SHAP.",
+     "caption": "I start with a simple baseline. If decisions must be explained, like loans, I use logistic regression and read its coefficients. If accuracy matters most, I use XGBoost, and explain it with SHAP.",
+     "pause": 0.4
+    },
+    {
+     "text": "That's the answer that gets you selected. Save this.",
+     "caption": "That's the answer that gets you selected. Save this.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "title": "Quiz + CTA",
+   "lead": 0.3,
+   "hold": 0.3,
+   "segments": [
+    {
+     "text": "Quick question! A hospital must explain why a patient is high risk. Which model? Vote in the caption poll!",
+     "caption": "Quick question! A hospital must explain why a patient is high risk. Which model? Vote in the caption poll!",
+     "pause": 0.4
+    },
+    {
+     "text": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "caption": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "pause": 0.4
+    }
+   ]
+  }
+ ]
+}
