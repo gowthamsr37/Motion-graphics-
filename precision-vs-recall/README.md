@@ -1,0 +1,21 @@
+# Precision vs Recall (ML Interview Series, unnumbered)
+
+1080×1920, 30 fps, 156 s, statistics house style. Hook: "❤️ most loved interview question: precision or recall?" with the
+full side-by-side cheat sheet (formulas + 5 examples each) visible at frame 0. Voice 0.97×, 0.55 s pauses.
+
+**Deliverables** (`out/`, gitignored): `Precision_vs_Recall.mp4`, `Precision_vs_Recall_Cover.png`, `.srt`. Caption: `CAPTION.md`.
+
+| # | Scene |
+|---|---|
+| s1 | Hook + cheat sheet at frame 0 |
+| s2 | Setup: spam filter, 200 emails → TP 30 · FP 20 · FN 10 · TN 140 |
+| s3 | What each asks: flagged pile (30 ✓ + 20 ✗) vs real spam (30 caught + 10 missed) |
+| s4 | Calculation side by side: 30/(30+20) = 0.6 · 30/(30+10) = 0.75 |
+| s5 | Rule: precision ← false alarm costly · recall ← miss costly |
+| s6 | 5 precision examples |
+| s7 | 5 recall examples |
+| s8 | Trade-off slider (stricter → precision ↑ recall ↓) + F1 |
+| s9 | The perfect interview answer (save) |
+| s10 | Quiz (B, recall) + end card |
+
+Rebuild: `BROWSER=<chrome-headless-shell> bash scripts/build.sh`
