@@ -59,18 +59,33 @@
   },
   {
    "id": "s4",
-   "title": "Calculation side by side",
+   "title": "Calculation on the confusion matrix",
    "lead": 0.3,
    "hold": 0.7,
    "segments": [
     {
-     "text": "Precision: the thirty I caught, divided by everything I flagged, thirty plus twenty. Thirty over fifty is zero point six.",
-     "caption": "Precision: the 30 I caught, divided by everything I flagged, 30 + 20. 30 over 50 is 0.6.",
+     "text": "Here's the confusion matrix for our spam filter.",
+     "caption": "Here's the confusion matrix for our spam filter.",
      "pause": 0.55
     },
     {
-     "text": "Recall: the same thirty, divided by all the real spam, thirty plus ten. Thirty over forty is zero point seven five.",
-     "caption": "Recall: the same 30, divided by all the real spam, 30 + 10. 30 over 40 is 0.75.",
+     "text": "Precision looks only at the emails we flagged as spam. Thirty right, plus twenty wrong. That's fifty flagged.",
+     "caption": "Precision looks only at the emails we flagged as spam. 30 right, plus 20 wrong. That's 50 flagged.",
+     "pause": 0.55
+    },
+    {
+     "text": "So precision is thirty divided by fifty: zero point six. Six out of ten flags were correct.",
+     "caption": "So precision is 30 divided by 50: 0.6. 6 out of 10 flags were correct.",
+     "pause": 0.55
+    },
+    {
+     "text": "Recall looks only at the real spam. Thirty caught, plus ten missed. That's forty real spam emails.",
+     "caption": "Recall looks only at the real spam. 30 caught, plus 10 missed. That's 40 real spam emails.",
+     "pause": 0.55
+    },
+    {
+     "text": "So recall is thirty divided by forty: zero point seven five. We caught three out of four spam emails.",
+     "caption": "So recall is 30 divided by 40: 0.75. We caught 3 out of 4 spam emails.",
      "pause": 0.55
     }
    ]

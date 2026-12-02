@@ -158,42 +158,81 @@ export const S3: React.FC = () => {
   );
 };
 
-// SCENE 4 — CALCULATION SIDE BY SIDE: 30 / (30 + 20) = 30/50 = 0.6 · 30 / (30 + 10) = 30/40 = 0.75
+// SCENE 4 — CALCULATION ON THE CONFUSION MATRIX: big 2×2 → precision = the "flagged" column (30 + 20 = 50) → 30 ÷ 50 = 0.6
+// → recall = the "real spam" row (30 + 10 = 40) → 30 ÷ 40 = 0.75 → both results side by side
 export const S4: React.FC = () => {
   const frame = useCurrentFrame();
   const s = useScene("s4");
-  const line = (t: React.ReactNode, at: number, size = 56) => {
-    const p = ease(frame, [at - 2, at + 8], [0, 1]);
-    return <div style={{ opacity: p, transform: `translateY(${(1 - p) * 16}px)`, fontFamily: F, fontWeight: 800, fontSize: size, color: C.text, whiteSpace: "nowrap" }}>{t}</div>;
+  const P1 = s.sent(1).from, P2 = s.sent(2).from, R1 = s.sent(3).from, R2 = s.sent(4).from;
+  const pOn = ease(frame, [P1 - 4, P1 + 6], [0, 1]) * (1 - ease(frame, [R1 - 6, R1 + 4], [0, 1]));
+  const rOn = ease(frame, [R1 - 4, R1 + 6], [0, 1]);
+  const anyOn = Math.max(pOn, rOn);
+  // cells: [row][col] rows = actual (spam, not spam), cols = predicted (flagged, not flagged)
+  const CELLS = [
+    [{ n: 30, t: "spam caught ✅", c: C.green }, { n: 10, t: "spam missed ❌", c: C.orange }],
+    [{ n: 20, t: "good flagged ⚠️", c: C.red }, { n: 140, t: "good kept 📥", c: C.dim }],
+  ];
+  const lit = (r: number, c: number) => Math.max(c === 0 ? pOn : 0, r === 0 ? rOn : 0);
+  const X0 = 300, Y0 = 470, CW = 330, CH = 190;
+  const Frac: React.FC<{ top: number; bot: number; tl: string; bl: string; res: string; c: string; at: number; resAt: number; note: string }> = ({ top, bot, tl, bl, res, c, at, resAt, note }) => {
+    const a = ease(frame, [at - 2, at + 8], [0, 1]);
+    const b = ease(frame, [resAt - 2, resAt + 8], [0, 1]);
+    return (
+      <div style={{ opacity: a, display: "flex", alignItems: "center", gap: 34 }}>
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
+          <div style={{ display: "flex", alignItems: "baseline", gap: 14 }}><span style={{ fontFamily: F, fontWeight: 800, fontSize: 80, color: C.green }}>{top}</span><Txt size={28} font="body" color={C.dim}>{tl}</Txt></div>
+          <div style={{ width: 380, height: 8, borderRadius: 4, background: C.text, margin: "6px 0" }} />
+          <div style={{ display: "flex", alignItems: "baseline", gap: 14 }}><span style={{ fontFamily: F, fontWeight: 800, fontSize: 80, color: c }}>{bot}</span><Txt size={28} font="body" color={C.dim}>{bl}</Txt></div>
+        </div>
+        <div style={{ opacity: b, display: "flex", flexDirection: "column", alignItems: "center" }}>
+          <span style={{ fontFamily: F, fontWeight: 800, fontSize: 120, color: c, textShadow: glowText(c, 0.6) }}>= {res}</span>
+          <Txt size={30} font="body">{note}</Txt>
+        </div>
+      </div>
+    );
   };
-  const P = s.sent(0).from, R = s.sent(1).from;
-  const col = (k: string, c: string, lines: React.ReactNode, at: number) => (
-    <Side at={at}>
-      <Panel w={480} h={760} color={c} style={{ gap: 26, justifyContent: "flex-start", paddingTop: 34 }}>
-        <Txt size={50} color={c} glow>{k}</Txt>
-        {lines}
-      </Panel>
-    </Side>
-  );
+  const RES = s.cueS(4, "0.75.");
+  const done = ease(frame, [Math.max(RES + 80, s.voEnd - 4), Math.max(RES + 90, s.voEnd + 6)], [0, 1]);
+  void R2;
   return (
     <AbsoluteFill>
-      <Pop x={540} y={240} at={0}>
-        <Head tag="CALCULATION, SIDE BY SIDE" c={C.yellow} t={<>TP = 30 · FP = 20 · FN = 10</>} />
+      <Pop x={540} y={230} at={0}>
+        <Head tag="THE CALCULATION" c={C.yellow} t={pOn > 0.5 ? <><span style={{ color: PC }}>precision</span>: only the flagged column</> : rOn > 0.5 ? <><span style={{ color: RC }}>recall</span>: only the real-spam row</> : <>the <span style={{ color: C.yellow }}>confusion matrix</span></>} />
       </Pop>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 380, display: "flex", justifyContent: "center", gap: 26 }}>
-        {col("PRECISION", PC, <>
-          {line(<span style={{ fontSize: 36 }}>TP / (TP + <span style={{ color: C.red }}>FP</span>)</span>, P + 4)}
-          {line(<>30 / (30 + <span style={{ color: C.red }}>20</span>)</>, s.cueS(0, "flagged,") - 2)}
-          {line(<>= 30 / 50</>, s.cueS(0, "over") - 6)}
-          {line(<>= <span style={{ color: PC, fontSize: 110, textShadow: glowText(PC, 0.6) }}>0.6</span></>, s.cueS(0, "0.6.") - 4)}
-        </>, P - 4)}
-        {col("RECALL", RC, <>
-          {line(<span style={{ fontSize: 36 }}>TP / (TP + <span style={{ color: C.orange }}>FN</span>)</span>, R + 4)}
-          {line(<>30 / (30 + <span style={{ color: C.orange }}>10</span>)</>, s.cueS(1, "spam,") - 2)}
-          {line(<>= 30 / 40</>, s.cueS(1, "over") - 6)}
-          {line(<>= <span style={{ color: RC, fontSize: 110, textShadow: glowText(RC, 0.6) }}>0.75</span></>, s.cueS(1, "0.75.") - 4)}
-        </>, R - 4)}
+      {/* axis labels */}
+      <div style={{ position: "absolute", left: X0, top: Y0 - 70, width: CW * 2, display: "flex" }}>
+        <div style={{ width: CW, textAlign: "center", opacity: 1 - 0.6 * rOn }}><Txt size={28} font="body" color={pOn > 0.5 ? PC : C.dim}>flagged as spam</Txt></div>
+        <div style={{ width: CW, textAlign: "center", opacity: 0.4 + 0.6 * (1 - anyOn) }}><Txt size={28} font="body" color={C.dim}>not flagged</Txt></div>
       </div>
+      <div style={{ position: "absolute", left: X0 - 250, top: Y0, height: CH * 2, display: "flex", flexDirection: "column" }}>
+        <div style={{ height: CH, width: 230, display: "flex", alignItems: "center", justifyContent: "flex-end", opacity: 1 - 0.6 * pOn }}><Txt size={28} font="body" color={rOn > 0.5 ? RC : C.dim}>real spam</Txt></div>
+        <div style={{ height: CH, width: 230, display: "flex", alignItems: "center", justifyContent: "flex-end", opacity: 0.4 + 0.6 * (1 - anyOn) }}><Txt size={28} font="body" color={C.dim}>real good</Txt></div>
+      </div>
+      <Pop x={540} y={Y0 + CH} at={2} anchor="left" style={{ position: "absolute", left: X0, top: Y0, transform: "none" }}>
+        <div style={{ display: "grid", gridTemplateColumns: `${CW}px ${CW}px`, gap: 0 }}>
+          {CELLS.flatMap((row, r) => row.map((cell, c) => {
+            const L = lit(r, c);
+            const op = 1 - 0.75 * anyOn * (1 - L);
+            return (
+              <div key={`${r}${c}`} style={{ height: CH - 12, margin: 6, borderRadius: 22, background: alpha(cell.c, 0.12 + 0.2 * L), border: `4px solid ${L > 0.5 ? (pOn > 0.5 ? PC : RC) : alpha(cell.c, 0.6)}`, boxShadow: L > 0.5 ? `0 0 30px ${pOn > 0.5 ? PC : RC}` : undefined, opacity: op, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 4 }}>
+                <span style={{ fontFamily: F, fontWeight: 800, fontSize: 84, color: cell.c === C.dim ? C.text : cell.c }}>{cell.n}</span>
+                <Txt size={26} font="body">{cell.t}</Txt>
+              </div>
+            );
+          }))}
+        </div>
+      </Pop>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 920, display: "flex", justifyContent: "center", opacity: 1 - done }}>
+        {pOn > 0.01 ? <Frac top={30} bot={50} tl="right" bl={`flagged (30 + 20)`} res="0.6" c={PC} at={s.cueS(1, "flagged.") - 4} resAt={s.cueS(2, "0.6.") - 4} note="6 of 10 flags correct" /> : null}
+        {rOn > 0.01 ? <Frac top={30} bot={40} tl="caught" bl={`real spam (30 + 10)`} res="0.75" c={RC} at={s.cueS(3, "emails.") - 4} resAt={s.cueS(4, "0.75.") - 4} note="caught 3 of 4 spam" /> : null}
+      </div>
+      {done > 0 ? (
+        <div style={{ position: "absolute", left: 0, right: 0, top: 930, display: "flex", justifyContent: "center", gap: 30, opacity: done }}>
+          {[{ k: "PRECISION", v: "0.6", c: PC }, { k: "RECALL", v: "0.75", c: RC }].map((x) => (
+            <Panel key={x.k} w={440} h={240} color={x.c} style={{ gap: 6 }}><Txt size={40} color={x.c}>{x.k}</Txt><Txt size={110} color={x.c} glow>{x.v}</Txt></Panel>
+          ))}
+        </div>
+      ) : null}
     </AbsoluteFill>
   );
 };

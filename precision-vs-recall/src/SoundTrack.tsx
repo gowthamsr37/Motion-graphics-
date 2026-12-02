@@ -56,11 +56,15 @@ const useHits = (): Hit[] => {
     h(s.sent(0).from - 4, "pop.wav", 0.22);
     h(s.sent(1).from - 4, "pop.wav", 0.22);
   }
-  { // S4 calc
+  { // S4 calc on the matrix
     const s = T("s4"), h = at("s4");
     h(2, "stamp.wav", 0.2);
-    h(s.cueS(0, "0.6.") - 4, "sparkle.wav", 0.24);
-    h(s.cueS(1, "0.75.") - 4, "sparkle.wav", 0.24);
+    h(s.sent(1).from - 4, "whoosh.wav", 0.2);
+    h(s.cueS(1, "flagged.") - 4, "pop.wav", 0.22);
+    h(s.cueS(2, "0.6.") - 4, "sparkle.wav", 0.24);
+    h(s.sent(3).from - 4, "whoosh.wav", 0.2);
+    h(s.cueS(3, "emails.") - 4, "pop.wav", 0.22);
+    h(s.cueS(4, "0.75.") - 4, "sparkle.wav", 0.24);
   }
   { // S5 rule
     const s = T("s5"), h = at("s5");
