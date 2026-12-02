@@ -38,15 +38,12 @@ const useHits = (): Hit[] => {
   // page turns
   SCENE_IDS.slice(1).forEach((id) => at(id)(2, "page.wav", 0.32));
 
-  { // S1 hook + cheat sheet
+  { // S1 hook + cheat sheet at frame 0
     const s = T("s1"), h = at("s1");
     h(0, "impact.wav", 0.35);
-    h(s.cueS(0, "5.") - 2, "pop.wav", 0.24);
-    h(s.sent(1).from - 4, "pop.wav", 0.22);
-    h(s.cueS(1, "Rejected.") - 3, "stamp.wav", 0.45);
-    h(s.sent(2).from, "whoosh.wav", 0.22);
-    for (let k = 0; k < 6; k++) h(s.cueS(2, "every") - 4 + k * 3, "tick.wav", 0.14);
-    h(s.cueS(2, "Save") - 4, "sparkle.wav", 0.22);
+    for (let k = 0; k < 6; k++) h(k * 2, "tick.wav", 0.12);
+    h(s.sent(1).from - 4, "whoosh.wav", 0.2);
+    h(s.cueS(1, "Save") - 4, "sparkle.wav", 0.22);
   }
   for (const id of ["s2", "s3", "s4", "s5", "s6", "s7"] as const) {
     const s = T(id), h = at(id);

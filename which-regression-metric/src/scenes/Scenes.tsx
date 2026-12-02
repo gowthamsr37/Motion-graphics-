@@ -51,67 +51,48 @@ const M = [
   { k: "ADJ R²", f: "Adjusted R-squared", c: C.violet, use: "compare models", icon: "⚖️" },
 ];
 
-// SCENE 1 — HOOK: interviewer "error of 5, is that good?" → "yes, 5 is small 😎" → REJECTED → "5 marks or Rs 5 lakh?" →
-// the whole cheat sheet (short name + full form + use) → save
+// SCENE 1 — HOOK: "❤️ the most loved interview question" + "which regression metric would you use?" with the whole cheat
+// sheet on screen from frame 0 → "here's how to tackle it" → save
 export const S1: React.FC = () => {
   const frame = useCurrentFrame();
   const s = useScene("s1");
-  const REJ = s.cueS(1, "Rejected.");
-  const ANS = s.sent(2).from;
-  const top = 1 - ease(frame, [ANS - 8, ANS], [0, 1]);
-  const GRID = Math.min(s.cueS(2, "every") - 4, ANS + 14);
+  const T2 = s.sent(1).from;
+  const pulse = frame >= T2 - 4 && frame < T2 + 40 ? 1 + 0.03 * Math.sin((frame - T2) * 0.4) : 1;
   return (
     <AbsoluteFill>
-      <Pop x={540} y={250} at={0}>
-        <Pill color={C.red} size={30} solid>ML INTERVIEW QUESTION</Pill>
+      <Pop x={540} y={220} at={-30}>
+        <Pill color={C.red} size={32} solid>❤️ MOST LOVED INTERVIEW QUESTION</Pill>
       </Pop>
-      <div style={{ position: "absolute", inset: 0, opacity: top }}>
-        <Pop x={540} y={540} at={0}>
-          <Panel w={1000} h={420} color={C.cyan} style={{ gap: 6 }}>
-            <Txt size={34} font="body" color={C.dim}>INTERVIEWER</Txt>
-            <Txt size={50}>“Your model's error is</Txt>
-            <div style={{ fontFamily: F, fontWeight: 800, fontSize: 170, lineHeight: 1, color: C.yellow, textShadow: glowText(C.yellow, 0.6) }}>5</div>
-            <Txt size={50}>Is that good?”</Txt>
-          </Panel>
-        </Pop>
-        <Pop x={540} y={1010} at={s.sent(1).from - 4}>
-          <div style={{ position: "relative" }}>
-            <div style={{ padding: "26px 40px", borderRadius: 34, background: "#F8FAFC", boxShadow: "0 16px 40px rgba(0,0,0,0.5)", fontFamily: F, fontWeight: 800, fontSize: 52, color: "#0A1A3A", whiteSpace: "nowrap" }}>Yes, 5 is small! 😎</div>
-            <svg style={{ position: "absolute", left: 60, top: "100%" }} width={70} height={50} viewBox="0 0 70 50"><path d="M0 0 H60 L10 50 Z" fill="#F8FAFC" /></svg>
-          </div>
-        </Pop>
-        <Stamp at={REJ} text="REJECTED" y={1020} size={110} />
-      </div>
-      {frame >= ANS - 8 ? (
-        <AbsoluteFill style={{ opacity: 1 - top }}>
-          <Pop x={540} y={380} at={ANS}>
-            <div style={{ display: "flex", alignItems: "center", gap: 26, fontFamily: F, fontWeight: 800, fontSize: 64, whiteSpace: "nowrap" }}>
-              <span style={{ color: C.cyan }}>5 marks?</span><span style={{ color: C.dim, fontSize: 44 }}>or</span><span style={{ color: C.orange }}>Rs 5 lakh?</span>
+      <Pop x={540} y={350} at={-30}>
+        <div style={{ textAlign: "center", fontFamily: F, fontWeight: 800, lineHeight: 1.05, whiteSpace: "nowrap" }}>
+          <div style={{ fontSize: 54, color: C.text }}>“Which regression metric</div>
+          <div style={{ fontSize: 54, color: C.text }}>would you <span style={{ color: C.yellow, textShadow: glowText(C.yellow, 0.5) }}>use</span>?”</div>
+        </div>
+      </Pop>
+      <div style={{ position: "absolute", left: 50, right: 50, top: 470, display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20, transform: `scale(${pulse})`, transformOrigin: "540px 300px" }}>
+        {M.map((m, i) => {
+          const p = 1;
+          return (
+            <div key={m.k} style={{ opacity: p, height: 210, borderRadius: 26, background: alpha(m.c, 0.16), border: `4px solid ${m.c}`, boxShadow: `0 0 22px ${alpha(m.c, 0.35)}`, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 4, padding: "0 12px" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+                <span style={{ fontSize: 44 }}>{m.icon}</span>
+                <span style={{ fontFamily: F, fontWeight: 800, fontSize: 56, color: m.c }}>{m.k}</span>
+              </div>
+              <Txt size={24} font="body" color={C.dim}>({m.f})</Txt>
+              <Txt size={30} font="body" style={{ textAlign: "center", whiteSpace: "normal", lineHeight: 1.15 }}>{m.use}</Txt>
             </div>
-          </Pop>
-          <div style={{ position: "absolute", left: 50, right: 50, top: 470, display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
-            {M.map((m, i) => {
-              const p = ease(frame, [GRID + i * 3, GRID + 8 + i * 3], [0, 1]);
-              return (
-                <div key={m.k} style={{ opacity: p, transform: `scale(${0.7 + 0.3 * p})`, height: 210, borderRadius: 26, background: alpha(m.c, 0.16), border: `4px solid ${m.c}`, boxShadow: `0 0 22px ${alpha(m.c, 0.35)}`, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 4, padding: "0 12px" }}>
-                  <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-                    <span style={{ fontSize: 44 }}>{m.icon}</span>
-                    <span style={{ fontFamily: F, fontWeight: 800, fontSize: 56, color: m.c }}>{m.k}</span>
-                  </div>
-                  <Txt size={24} font="body" color={C.dim}>({m.f})</Txt>
-                  <Txt size={30} font="body" style={{ textAlign: "center", whiteSpace: "normal", lineHeight: 1.15 }}>{m.use}</Txt>
-                </div>
-              );
-            })}
-          </div>
-          <Pop x={540} y={1210} at={s.cueS(2, "Save") - 4}>
-            <Pill color={C.green} size={36}>
-              <Bookmark size={36} color={C.green} />
-              SAVE THIS CHEAT SHEET
-            </Pill>
-          </Pop>
-        </AbsoluteFill>
-      ) : null}
+          );
+        })}
+      </div>
+      <Pop x={540} y={1210} at={T2 - 4} out={s.cueS(1, "Save") - 6}>
+        <Pill color={C.yellow} size={36} solid>HERE'S HOW TO TACKLE IT 👇</Pill>
+      </Pop>
+      <Pop x={540} y={1210} at={s.cueS(1, "Save") - 4}>
+        <Pill color={C.green} size={36}>
+          <Bookmark size={36} color={C.green} />
+          SAVE THIS CHEAT SHEET
+        </Pill>
+      </Pop>
     </AbsoluteFill>
   );
 };
@@ -189,7 +170,7 @@ export const S5: React.FC = () => (
 export const S6: React.FC = () => (
   <MetricScene id="s6" i={4} what={<>how much of the variation your model <span style={{ color: C.green }}>explains</span></>}
     a="R² = 0.85" b="R² = 0.85" bw="house"
-    note={<N c={C.green}>no units: same meaning in both ✓</N>}
+    note={<N c={C.green}>explains 85% of the variance · same meaning in both ✓</N>}
     use={<>judging the <span style={{ color: C.green }}>fit</span> · but never use it alone</>} />
 );
 export const S7: React.FC = () => (

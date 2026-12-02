@@ -10,18 +10,13 @@
    "hold": 0.7,
    "segments": [
     {
-     "text": "The interviewer asks: your regression model has an error of five. Is that good?",
-     "caption": "The interviewer asks: your regression model has an error of 5. Is that good?",
+     "text": "The most loved interview question: which regression metric would you use?",
+     "caption": "The most loved interview question: which regression metric would you use?",
      "pause": 0.6
     },
     {
-     "text": "You say: yes, five is small. Rejected.",
-     "caption": "You say: yes, 5 is small. Rejected.",
-     "pause": 0.6
-    },
-    {
-     "text": "Five marks, or five lakh rupees? Here's every regression metric, and when to use which. Save this.",
-     "caption": "5 marks, or Rs 5 lakh? Here's every regression metric, and when to use which. Save this.",
+     "text": "Here's how you should tackle it: every metric, what it's for, and when to use it. Save this.",
+     "caption": "Here's how you should tackle it: every metric, what it's for, and when to use it. Save this.",
      "pause": 0.6
     }
    ]
@@ -130,8 +125,8 @@
      "pause": 0.6
     },
     {
-     "text": "Zero point eight five for marks, zero point eight five for house prices. No units, so it means the same in both.",
-     "caption": "0.85 for marks, 0.85 for house prices. No units, so it means the same in both.",
+     "text": "Zero point eight five means the model explains eighty five percent of the variance. And it means the same for marks and for house prices.",
+     "caption": "0.85 means the model explains 85% of the variance. And it means the same for marks and for house prices.",
      "pause": 0.6
     },
     {

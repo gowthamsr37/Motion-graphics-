@@ -1,6 +1,6 @@
 # Which Regression Metric? Cheat sheet (unnumbered)
 
-1080×1920, 30 fps, 144 s (v3: interview hook "error of 5, is that good?"; full metric names in the voice, short name + full form on screen; slower voice 0.97×; no quiz), statistics house style. "Which X?" format: the whole 6-metric cheat sheet on screen from frame 0.
+1080×1920, 30 fps, 144 s (v4: hook "❤️ most loved interview question: which regression metric would you use?" with the full cheat sheet visible at frame 0; full metric names in the voice; R² = "explains 85% of the variance"; slower 0.97×; no quiz), statistics house style. "Which X?" format: the whole 6-metric cheat sheet on screen from frame 0.
 User's brief: no formulas, only what each metric is useful for and when to use it; two examples with different units to show
 MAE/RMSE depend on units while R² doesn't.
 
@@ -8,7 +8,7 @@ MAE/RMSE depend on units while R² doesn't.
 
 | # | Scene |
 |---|---|
-| s1 | Hook: "error of 5, is that good?" → "yes, 5 is small" → REJECTED → "5 marks or Rs 5 lakh?" → full cheat sheet |
+| s1 | Hook: most loved interview question + full cheat sheet at frame 0 → here's how to tackle it → save |
 | s2–s7 | One metric per screen: what it tells you, 📚 exam marks vs 🏠 house prices, USE IT WHEN |
 | s8 | Units: model A (exam marks, MAE 5 marks) vs model B (house prices, MAE Rs 5 lakh); R² unitless, ≤ 1, < 0 if worse than the mean; quick rule |
 | s9 | End card (quiz dropped) |
