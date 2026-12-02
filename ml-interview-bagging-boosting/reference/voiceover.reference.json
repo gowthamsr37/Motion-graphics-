@@ -1,0 +1,222 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 1.05,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "Hook (frame 0)",
+   "lead": 0.15,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "The interviewer asks: which model will you use, X G Boost or logistic regression?",
+     "caption": "The interviewer asks: which model will you use, XGBoost or logistic regression?",
+     "pause": 0.4
+    },
+    {
+     "text": "You say: X G Boost, it's more accurate. Rejected.",
+     "caption": "You say: XGBoost, it's more accurate. Rejected.",
+     "pause": 0.4
+    },
+    {
+     "text": "Here's the answer that gets you selected: what interpretability is, a real loan example, and when to use which. Save this.",
+     "caption": "Here's the answer that gets you selected: what interpretability is, a real loan example, and when to use which. Save this.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Definition",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "Imagine your loan is rejected. You ask why, and the bank says: we don't know. The model said no.",
+     "caption": "Imagine your loan is rejected. You ask why, and the bank says: we don't know. The model said no.",
+     "pause": 0.4
+    },
+    {
+     "text": "That's the problem. The key word is interpretability. Can a human understand why the model decided?",
+     "caption": "That's the problem. The key word is interpretability. Can a human understand why the model decided?",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "The loan model",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "Let's see it. A bank predicts loan approval with logistic regression, using five things.",
+     "caption": "Let's see it. A bank predicts loan approval with logistic regression, using five things.",
+     "pause": 0.4
+    },
+    {
+     "text": "Credit score, income, ee em eye burden, late payments, and years in the job.",
+     "caption": "Credit score, income, EMI burden, late payments, and years in the job.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "The scorecard",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "Think of it like a scorecard. Each feature gets a weight, called a coefficient.",
+     "caption": "Think of it like a scorecard. Each feature gets a weight, called a coefficient.",
+     "pause": 0.4
+    },
+    {
+     "text": "Plus adds points. Minus cuts points. A bigger number means a bigger effect.",
+     "caption": "Plus adds points. Minus cuts points. A bigger number means a bigger effect.",
+     "pause": 0.4
+    },
+    {
+     "text": "Add them up. High score: approved. Low score: rejected.",
+     "caption": "Add them up. High score: approved. Low score: rejected.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "The five weights",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "Credit score: plus one point five for every hundred points. A good score helps a lot.",
+     "caption": "Credit score: +1.5 for every 100 points. A good score helps a lot.",
+     "pause": 0.4
+    },
+    {
+     "text": "Income: plus zero point four for every ten thousand rupees.",
+     "caption": "Income: +0.4 for every Rs 10,000.",
+     "pause": 0.4
+    },
+    {
+     "text": "ee em eye burden: minus zero point seven for every ten percent of salary that goes to ee em eyes.",
+     "caption": "EMI burden: \u22120.7 for every 10% of salary that goes to EMIs.",
+     "pause": 0.4
+    },
+    {
+     "text": "Late payments: minus one for each one. A big red flag.",
+     "caption": "Late payments: \u22121 for each one. A big red flag.",
+     "pause": 0.4
+    },
+    {
+     "text": "Years in the job: plus zero point two per year. A small boost.",
+     "caption": "Years in the job: +0.2 per year. A small boost.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Ravi explained",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "Now look at Ravi. Two late payments: minus two. ee em eyes eat half his salary: minus three point five.",
+     "caption": "Now look at Ravi. 2 late payments: \u22122. EMIs eat half his salary: \u22123.5.",
+     "pause": 0.4
+    },
+    {
+     "text": "That's why he was rejected. And the bank can tell him exactly what to fix.",
+     "caption": "That's why he was rejected. And the bank can tell him exactly what to fix.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "XGBoost black box",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "X G Boost is five hundred trees voting together. It might be three percent more accurate.",
+     "caption": "XGBoost is 500 trees voting together. It might be 3% more accurate.",
+     "pause": 0.4
+    },
+    {
+     "text": "But there's no scorecard. Ask it why, and it can't answer.",
+     "caption": "But there's no scorecard. Ask it why, and it can't answer.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "When to use which",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "So, use a simple model when you must explain decisions. Loans, healthcare, insurance, hiring.",
+     "caption": "So, use a simple model when you must explain decisions. Loans, healthcare, insurance, hiring.",
+     "pause": 0.4
+    },
+    {
+     "text": "Use X G Boost when accuracy matters most, and nobody asks why. Fraud detection, recommendations, delivery time.",
+     "caption": "Use XGBoost when accuracy matters most, and nobody asks why. Fraud detection, recommendations, delivery time.",
+     "pause": 0.4
+    },
+    {
+     "text": "The twist: SHAP can explain X G Boost, but only approximately. So regulated decisions still prefer simple models.",
+     "caption": "The twist: SHAP can explain XGBoost, but only approximately. So regulated decisions still prefer simple models.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "The perfect answer",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "So in the interview, say this.",
+     "caption": "So in the interview, say this.",
+     "pause": 0.4
+    },
+    {
+     "text": "I start with a simple baseline. If decisions must be explained, like loans, I use logistic regression and read its coefficients. If accuracy matters most, I use X G Boost, and explain it with SHAP.",
+     "caption": "I start with a simple baseline. If decisions must be explained, like loans, I use logistic regression and read its coefficients. If accuracy matters most, I use XGBoost, and explain it with SHAP.",
+     "pause": 0.4
+    },
+    {
+     "text": "That's the answer that gets you selected. Save this.",
+     "caption": "That's the answer that gets you selected. Save this.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "title": "Quiz + CTA",
+   "lead": 0.3,
+   "hold": 0.3,
+   "segments": [
+    {
+     "text": "Quick question! A hospital must explain why a patient is high risk. Which model? Vote in the caption poll!",
+     "caption": "Quick question! A hospital must explain why a patient is high risk. Which model? Vote in the caption poll!",
+     "pause": 0.4
+    },
+    {
+     "text": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "caption": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "pause": 0.4
+    }
+   ]
+  }
+ ]
+}

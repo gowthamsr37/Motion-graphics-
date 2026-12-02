@@ -1,0 +1,207 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 1.05,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "Hook (frame 0)",
+   "lead": 0.15,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "The interviewer asks: what's the difference between bagging and boosting?",
+     "caption": "The interviewer asks: what's the difference between bagging and boosting?",
+     "pause": 0.4
+    },
+    {
+     "text": "You say: both use many trees. Rejected.",
+     "caption": "You say: both use many trees. Rejected.",
+     "pause": 0.4
+    },
+    {
+     "text": "Here's the answer that gets you selected: how each one trains, what it fixes, and when to use which. Save this.",
+     "caption": "Here's the answer that gets you selected: how each one trains, what it fixes, and when to use which. Save this.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "What they share",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "First, what they share. Both are ensembles: many weak models combine into one strong model.",
+     "caption": "First, what they share. Both are ensembles: many weak models combine into one strong model.",
+     "pause": 0.4
+    },
+    {
+     "text": "The real difference is how they train. Together, or one after another.",
+     "caption": "The real difference is how they train. Together, or one after another.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Bagging",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "Bagging means bootstrap aggregating. Each model gets a random sample of the rows, with repeats.",
+     "caption": "Bagging means bootstrap aggregating. Each model gets a random sample of the rows, with repeats.",
+     "pause": 0.4
+    },
+    {
+     "text": "All the models train at the same time, in parallel. Then they vote, and the majority wins.",
+     "caption": "All the models train at the same time, in parallel. Then they vote, and the majority wins.",
+     "pause": 0.4
+    },
+    {
+     "text": "It's like asking a hundred friends separately, and going with the majority. Random forest is bagging.",
+     "caption": "It's like asking a hundred friends separately, and going with the majority. Random forest is bagging.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "What bagging fixes",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "Why does it work? One deep tree overfits. It memorizes the noise in its data.",
+     "caption": "Why does it work? One deep tree overfits. It memorizes the noise in its data.",
+     "pause": 0.4
+    },
+    {
+     "text": "But each tree makes different mistakes. When they vote, the mistakes cancel out. So bagging reduces variance.",
+     "caption": "But each tree makes different mistakes. When they vote, the mistakes cancel out. So bagging reduces variance.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Boosting",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "Boosting is different. Models train one after another, in a sequence.",
+     "caption": "Boosting is different. Models train one after another, in a sequence.",
+     "pause": 0.4
+    },
+    {
+     "text": "Each new model focuses on the mistakes of the previous one. The error shrinks step by step.",
+     "caption": "Each new model focuses on the mistakes of the previous one. The error shrinks step by step.",
+     "pause": 0.4
+    },
+    {
+     "text": "It's like a student who studies only the questions they got wrong, test after test. Ada Boost, gradient boosting and X G Boost are boosting.",
+     "caption": "It's like a student who studies only the questions they got wrong, test after test. AdaBoost, gradient boosting and XGBoost are boosting.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "What boosting fixes",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "Each small tree is weak alone. But stacked together, they fix each other. So boosting reduces bias.",
+     "caption": "Each small tree is weak alone. But stacked together, they fix each other. So boosting reduces bias.",
+     "pause": 0.4
+    },
+    {
+     "text": "The catch: keep adding trees, and it starts learning the noise. So you tune it, and use early stopping.",
+     "caption": "The catch: keep adding trees, and it starts learning the noise. So you tune it, and use early stopping.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "Side by side",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "So, side by side.",
+     "caption": "So, side by side.",
+     "pause": 0.4
+    },
+    {
+     "text": "Bagging trains in parallel, reduces variance, and is hard to overfit. Boosting trains in sequence, reduces bias, and is usually more accurate, but needs tuning.",
+     "caption": "Bagging trains in parallel, reduces variance, and is hard to overfit. Boosting trains in sequence, reduces bias, and is usually more accurate, but needs tuning.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "When to use which",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "When do you use which? Bagging, when your model overfits, or you want a strong result with little tuning.",
+     "caption": "When do you use which? Bagging, when your model overfits, or you want a strong result with little tuning.",
+     "pause": 0.4
+    },
+    {
+     "text": "Boosting, when you need top accuracy on tabular data, and you have time to tune. That's why X G Boost wins so many Kaggle competitions.",
+     "caption": "Boosting, when you need top accuracy on tabular data, and you have time to tune. That's why XGBoost wins so many Kaggle competitions.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "The perfect answer",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "So in the interview, say this.",
+     "caption": "So in the interview, say this.",
+     "pause": 0.4
+    },
+    {
+     "text": "Both are ensembles. Bagging trains models in parallel on bootstrap samples and votes, which reduces variance, like random forest. Boosting trains models in sequence, each fixing the last one's errors, which reduces bias, like X G Boost.",
+     "caption": "Both are ensembles. Bagging trains models in parallel on bootstrap samples and votes, which reduces variance, like random forest. Boosting trains models in sequence, each fixing the last one's errors, which reduces bias, like XGBoost.",
+     "pause": 0.4
+    },
+    {
+     "text": "That's the answer that gets you selected. Save this.",
+     "caption": "That's the answer that gets you selected. Save this.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "title": "Quiz + CTA",
+   "lead": 0.3,
+   "hold": 0.3,
+   "segments": [
+    {
+     "text": "Quick question! Your model overfits badly. Which one helps more? Vote in the caption poll!",
+     "caption": "Quick question! Your model overfits badly. Which one helps more? Vote in the caption poll!",
+     "pause": 0.4
+    },
+    {
+     "text": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "caption": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "pause": 0.4
+    }
+   ]
+  }
+ ]
+}
