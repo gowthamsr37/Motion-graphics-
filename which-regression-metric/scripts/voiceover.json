@@ -1,0 +1,179 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 1.05,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "Hook + cheat sheet (frame 0)",
+   "lead": 0.15,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "M A E, M S E, R M S E, MAPE, R squared, adjusted R squared.",
+     "caption": "MAE, MSE, RMSE, MAPE, R\u00b2, adjusted R\u00b2.",
+     "pause": 0.4
+    },
+    {
+     "text": "Which regression metric should you use? Here's the cheat sheet. Save it.",
+     "caption": "Which regression metric should you use? Here's the cheat sheet. Save it.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "MAE",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "M A E tells you the average miss, in the same units as your target.",
+     "caption": "MAE tells you the average miss, in the same units as your target.",
+     "pause": 0.4
+    },
+    {
+     "text": "Use it when you want a number anyone understands, and outliers shouldn't dominate.",
+     "caption": "Use it when you want a number anyone understands, and outliers shouldn't dominate.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "MSE",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "M S E punishes big misses heavily.",
+     "caption": "MSE punishes big misses heavily.",
+     "pause": 0.4
+    },
+    {
+     "text": "Use it as the loss when training models. Not for reports.",
+     "caption": "Use it as the loss when training models. Not for reports.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "RMSE",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "R M S E also punishes big misses, but stays in real units.",
+     "caption": "RMSE also punishes big misses, but stays in real units.",
+     "pause": 0.4
+    },
+    {
+     "text": "Use it when big errors are costly.",
+     "caption": "Use it when big errors are costly.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "MAPE",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "MAPE gives the error in percent.",
+     "caption": "MAPE gives the error in percent.",
+     "pause": 0.4
+    },
+    {
+     "text": "Use it for business people: we're off by eight percent. But avoid it when actual values can be zero.",
+     "caption": "Use it for business people: we're off by 8%. But avoid it when actual values can be zero.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "R squared",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "R squared tells you how much of the variation your model explains.",
+     "caption": "R\u00b2 tells you how much of the variation your model explains.",
+     "pause": 0.4
+    },
+    {
+     "text": "Use it to judge the fit, but never alone.",
+     "caption": "Use it to judge the fit, but never alone.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "Adjusted R squared",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "Adjusted R squared is R squared that punishes useless features.",
+     "caption": "Adjusted R\u00b2 is R\u00b2 that punishes useless features.",
+     "pause": 0.4
+    },
+    {
+     "text": "Use it to compare models with different numbers of features.",
+     "caption": "Use it to compare models with different numbers of features.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "Units + quick rule",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "Now, the big difference. Model A predicts exam marks: M A E is five marks. Model B predicts house prices: M A E is five lakh rupees.",
+     "caption": "Now, the big difference. Model A predicts exam marks: MAE is 5 marks. Model B predicts house prices: MAE is Rs 5 lakh.",
+     "pause": 0.4
+    },
+    {
+     "text": "Same five, different units. M A E, M S E and R M S E can be any size, so you can't compare them across problems.",
+     "caption": "Same 5, different units. MAE, MSE and RMSE can be any size, so you can't compare them across problems.",
+     "pause": 0.4
+    },
+    {
+     "text": "R squared has no units. It's at most one, usually between zero and one, and below zero if your model is worse than guessing the average.",
+     "caption": "R\u00b2 has no units. It's at most 1, usually between 0 and 1, and below 0 if your model is worse than guessing the average.",
+     "pause": 0.4
+    },
+    {
+     "text": "Quick rule: report M A E or R M S E for the size of the error, and R squared for how much you explain.",
+     "caption": "Quick rule: report MAE or RMSE for the size of the error, and R\u00b2 for how much you explain.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "Quiz + CTA",
+   "lead": 0.3,
+   "hold": 0.3,
+   "segments": [
+    {
+     "text": "Quick question! Your data has a few huge outliers you don't want to dominate. Which metric? Vote in the caption poll!",
+     "caption": "Quick question! Your data has a few huge outliers you don't want to dominate. Which metric? Vote in the caption poll!",
+     "pause": 0.4
+    },
+    {
+     "text": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "caption": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "pause": 0.4
+    }
+   ]
+  }
+ ]
+}

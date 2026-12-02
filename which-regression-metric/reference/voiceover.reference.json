@@ -1,0 +1,227 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 1.05,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "Hook (frame 0)",
+   "lead": 0.15,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "The interviewer asks: how do you evaluate a regression model?",
+     "caption": "The interviewer asks: how do you evaluate a regression model?",
+     "pause": 0.4
+    },
+    {
+     "text": "You say: R squared. Higher is better. Rejected.",
+     "caption": "You say: R\u00b2. Higher is better. Rejected.",
+     "pause": 0.4
+    },
+    {
+     "text": "Here's the answer that gets you selected: M A E, M S E, R M S E, R squared, and when to use which. Save this.",
+     "caption": "Here's the answer that gets you selected: MAE, MSE, RMSE, R\u00b2, and when to use which. Save this.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "The example",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "Say we predict students' exam marks, out of a hundred, from their study hours. Four students.",
+     "caption": "Say we predict students' exam marks, out of 100, from their study hours. 4 students.",
+     "pause": 0.4
+    },
+    {
+     "text": "Actual marks: sixty, eighty, fifty, ninety. Predicted: fifty eight, eighty four, forty seven, seventy nine.",
+     "caption": "Actual marks: 60, 80, 50, 90. Predicted: 58, 84, 47, 79.",
+     "pause": 0.4
+    },
+    {
+     "text": "So the errors are two, minus four, three, and eleven.",
+     "caption": "So the errors are 2, \u22124, 3, and 11.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "MAE",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "First, M A E, mean absolute error. Drop the minus signs, and average.",
+     "caption": "First, MAE, mean absolute error. Drop the minus signs, and average.",
+     "pause": 0.4
+    },
+    {
+     "text": "Two plus four plus three plus eleven is twenty. Divided by four, that's five.",
+     "caption": "2 + 4 + 3 + 11 is 20. Divided by 4, that's 5.",
+     "pause": 0.4
+    },
+    {
+     "text": "In plain words: on average, we're off by five marks. Anyone can understand that.",
+     "caption": "In plain words: on average, we're off by 5 marks. Anyone can understand that.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "MSE",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "Next, M S E, mean squared error. Square each error, then average.",
+     "caption": "Next, MSE, mean squared error. Square each error, then average.",
+     "pause": 0.4
+    },
+    {
+     "text": "Four, sixteen, nine, and a hundred and twenty one. The average is thirty seven point five.",
+     "caption": "4, 16, 9, and 121. The average is 37.5.",
+     "pause": 0.4
+    },
+    {
+     "text": "Squaring punishes big errors hard. That one eleven mark miss is most of the total. But the unit is marks squared, which means nothing to anyone.",
+     "caption": "Squaring punishes big errors hard. That one 11-mark miss is most of the total. But the unit is marks squared, which means nothing to anyone.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "RMSE",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "So take the square root. That's R M S E. The root of thirty seven point five is about six point one marks.",
+     "caption": "So take the square root. That's RMSE. The root of 37.5 is about 6.1 marks.",
+     "pause": 0.4
+    },
+    {
+     "text": "Back in marks. And notice: R M S E is bigger than M A E. That gap tells you there are some big misses.",
+     "caption": "Back in marks. And notice: RMSE is bigger than MAE. That gap tells you there are some big misses.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "R squared",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "Now, R squared. It compares your model with a lazy guess: give every student the class average, seventy.",
+     "caption": "Now, R\u00b2. It compares your model with a lazy guess: give every student the class average, 70.",
+     "pause": 0.4
+    },
+    {
+     "text": "Our squared errors add up to a hundred and fifty. The lazy guess adds up to a thousand.",
+     "caption": "Our squared errors add up to 150. The lazy guess adds up to 1,000.",
+     "pause": 0.4
+    },
+    {
+     "text": "So R squared is one minus a hundred and fifty over a thousand: zero point eight five. Study hours explain eighty five percent of the marks.",
+     "caption": "So R\u00b2 is 1 \u2212 150 / 1,000: 0.85. Study hours explain 85% of the marks.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "The R squared trap",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "Here's why higher is better got you rejected.",
+     "caption": "Here's why higher is better got you rejected.",
+     "pause": 0.4
+    },
+    {
+     "text": "Add a useless feature, like shoe size. R squared still goes up, from zero point eight five to zero point eight six. It never goes down.",
+     "caption": "Add a useless feature, like shoe size. R\u00b2 still goes up, from 0.85 to 0.86. It never goes down.",
+     "pause": 0.4
+    },
+    {
+     "text": "Adjusted R squared penalises extra features. It drops, from zero point eight four to zero point eight three, and catches the cheat.",
+     "caption": "Adjusted R\u00b2 penalises extra features. It drops, from 0.84 to 0.83, and catches the cheat.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "Which one",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "So, which one? M A E, when every error counts the same, and you want a number that's easy to explain.",
+     "caption": "So, which one? MAE, when every error counts the same, and you want a number that's easy to explain.",
+     "pause": 0.4
+    },
+    {
+     "text": "R M S E, when big errors are costly, like telling a topper they'll fail.",
+     "caption": "RMSE, when big errors are costly, like telling a topper they'll fail.",
+     "pause": 0.4
+    },
+    {
+     "text": "R squared, to show how much you explain. And adjusted R squared, to compare models with different features.",
+     "caption": "R\u00b2, to show how much you explain. And adjusted R\u00b2, to compare models with different features.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "The perfect answer",
+   "lead": 0.3,
+   "hold": 0.45,
+   "segments": [
+    {
+     "text": "So in the interview, say this.",
+     "caption": "So in the interview, say this.",
+     "pause": 0.4
+    },
+    {
+     "text": "I report M A E as an easy number that's robust to outliers, and R M S E when big errors matter more. I use R squared to show explained variation, but never alone, and adjusted R squared to compare models.",
+     "caption": "I report MAE as an easy number that's robust to outliers, and RMSE when big errors matter more. I use R\u00b2 to show explained variation, but never alone, and adjusted R\u00b2 to compare models.",
+     "pause": 0.4
+    },
+    {
+     "text": "That's the answer that gets you selected. Save this.",
+     "caption": "That's the answer that gets you selected. Save this.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "title": "Quiz + CTA",
+   "lead": 0.3,
+   "hold": 0.3,
+   "segments": [
+    {
+     "text": "Quick question! Your R M S E is much bigger than your M A E. What does that tell you? Vote in the caption poll!",
+     "caption": "Quick question! Your RMSE is much bigger than your MAE. What does that tell you? Vote in the caption poll!",
+     "pause": 0.4
+    },
+    {
+     "text": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "caption": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "pause": 0.4
+    }
+   ]
+  }
+ ]
+}
