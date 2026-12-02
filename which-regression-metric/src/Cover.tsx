@@ -26,7 +26,7 @@ export const Cover: React.FC = () => (
   <InterviewCover
     lines={["WHICH", "REGRESSION", "METRIC?"]}
     sizes={[120, 118, 130]}
-    sub={<>The <Hi>cheat sheet</Hi> to save before your interview.</>}
+    sub={<>The <Hi>most loved</Hi> interview question: the cheat sheet.</>}
     diagram={<Diagram />}
     benefits={[
       { a: "6 Metrics", b: "1 Screen", i: "check", c: IC.cyan },
