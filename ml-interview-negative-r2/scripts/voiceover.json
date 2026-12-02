@@ -12,17 +12,17 @@
     {
      "text": "The interviewer asks: can R squared be negative?",
      "caption": "The interviewer asks: can R\u00b2 be negative?",
-     "pause": 0.5
+     "pause": 0.55
     },
     {
      "text": "You say: no, it's always between zero and one. Rejected.",
      "caption": "You say: no, it's always between 0 and 1. Rejected.",
-     "pause": 0.5
+     "pause": 0.55
     },
     {
      "text": "Here's the answer that gets you selected: what R squared is, its formula, a manual calculation, and exactly when it goes negative. Save this.",
      "caption": "Here's the answer that gets you selected: what R\u00b2 is, its formula, a manual calculation, and exactly when it goes negative. Save this.",
-     "pause": 0.5
+     "pause": 0.55
     }
    ]
   },
@@ -35,12 +35,12 @@
     {
      "text": "R squared tells you how much of the variance your model explains, compared to a lazy baseline.",
      "caption": "R\u00b2 tells you how much of the variance your model explains, compared to a lazy baseline.",
-     "pause": 0.5
+     "pause": 0.55
     },
     {
      "text": "The lazy baseline just predicts the average, for everyone.",
      "caption": "The lazy baseline just predicts the average, for everyone.",
-     "pause": 0.5
+     "pause": 0.55
     }
    ]
   },
@@ -53,99 +53,135 @@
     {
      "text": "The formula: R squared equals one, minus your model's squared errors, divided by the baseline's squared errors.",
      "caption": "The formula: R\u00b2 equals 1, minus your model's squared errors, divided by the baseline's squared errors.",
-     "pause": 0.5
+     "pause": 0.55
     },
     {
      "text": "In plain words: how much smaller are your mistakes than the lazy guess?",
      "caption": "In plain words: how much smaller are your mistakes than the lazy guess?",
-     "pause": 0.5
+     "pause": 0.55
     }
    ]
   },
   {
    "id": "s4",
-   "title": "The data",
+   "title": "Step 1: the average",
    "lead": 0.3,
-   "hold": 0.6,
+   "hold": 0.7,
    "segments": [
     {
-     "text": "Let's calculate it by hand. Four students. Actual marks: sixty, eighty, fifty, and ninety.",
-     "caption": "Let's calculate it by hand. 4 students. Actual marks: 60, 80, 50, and 90.",
-     "pause": 0.5
+     "text": "Let's calculate it by hand, step by step. Three houses. Actual prices: forty, fifty, and sixty lakh rupees.",
+     "caption": "Let's calculate it by hand, step by step. 3 houses. Actual prices: Rs 40, 50, and 60 lakh.",
+     "pause": 0.55
     },
     {
-     "text": "The average is seventy.",
-     "caption": "The average is 70.",
-     "pause": 0.5
+     "text": "Step one: the average. Forty plus fifty plus sixty is a hundred and fifty. Divided by three: fifty.",
+     "caption": "Step 1: the average. 40 + 50 + 60 is 150. Divided by 3: 50.",
+     "pause": 0.55
     }
    ]
   },
   {
    "id": "s5",
-   "title": "Baseline",
+   "title": "Step 2: baseline squared errors",
    "lead": 0.3,
-   "hold": 0.6,
+   "hold": 0.7,
    "segments": [
     {
-     "text": "The baseline predicts seventy for everyone. Its errors are minus ten, ten, minus twenty, and twenty.",
-     "caption": "The baseline predicts 70 for everyone. Its errors are \u221210, 10, \u221220, and 20.",
-     "pause": 0.5
+     "text": "Step two: the lazy baseline. It predicts fifty for every house.",
+     "caption": "Step 2: the lazy baseline. It predicts 50 for every house.",
+     "pause": 0.55
     },
     {
-     "text": "Squared: a hundred, a hundred, four hundred, four hundred. Total: one thousand.",
-     "caption": "Squared: 100, 100, 400, 400. Total: 1,000.",
-     "pause": 0.5
+     "text": "House one: forty minus fifty is minus ten. Squared, a hundred. House two: zero. House three: sixty minus fifty is ten. Squared, a hundred.",
+     "caption": "House 1: 40 \u2212 50 is \u221210. Squared, 100. House 2: 0. House 3: 60 \u2212 50 is 10. Squared, 100.",
+     "pause": 0.55
+    },
+    {
+     "text": "Add them up: two hundred. This goes at the bottom of the formula.",
+     "caption": "Add them up: 200. This goes at the bottom of the formula.",
+     "pause": 0.55
     }
    ]
   },
   {
    "id": "s6",
-   "title": "Good model",
+   "title": "Step 3: model squared errors",
    "lead": 0.3,
-   "hold": 0.6,
+   "hold": 0.7,
    "segments": [
     {
-     "text": "Our model predicts fifty eight, eighty four, forty seven, and seventy nine. The squared errors are four, sixteen, nine, and a hundred and twenty one.",
-     "caption": "Our model predicts 58, 84, 47, and 79. The squared errors are 4, 16, 9, and 121.",
-     "pause": 0.5
+     "text": "Step three: our model. It predicts forty two, forty nine, and fifty seven.",
+     "caption": "Step 3: our model. It predicts 42, 49, and 57.",
+     "pause": 0.55
     },
     {
-     "text": "Total: a hundred and fifty. So R squared is one, minus a hundred and fifty over a thousand. Zero point eight five.",
-     "caption": "Total: 150. So R\u00b2 is 1, minus 150 over 1,000. 0.85.",
-     "pause": 0.5
+     "text": "The errors are minus two, one, and three. Squared: four, one, and nine.",
+     "caption": "The errors are \u22122, 1, and 3. Squared: 4, 1, and 9.",
+     "pause": 0.55
     },
     {
-     "text": "The model explains eighty five percent of the variance.",
-     "caption": "The model explains 85% of the variance.",
-     "pause": 0.5
+     "text": "Add them up: fourteen. This goes at the top.",
+     "caption": "Add them up: 14. This goes at the top.",
+     "pause": 0.55
     }
    ]
   },
   {
    "id": "s7",
-   "title": "Terrible model",
+   "title": "Step 4: plug in",
    "lead": 0.3,
-   "hold": 0.6,
+   "hold": 0.7,
    "segments": [
     {
-     "text": "Now, a terrible model. It predicts ninety, fifty, eighty, and sixty. Every guess is thirty marks off.",
-     "caption": "Now, a terrible model. It predicts 90, 50, 80, and 60. Every guess is 30 marks off.",
-     "pause": 0.5
+     "text": "Step four: plug in. Fourteen divided by two hundred is zero point zero seven.",
+     "caption": "Step 4: plug in. 14 divided by 200 is 0.07.",
+     "pause": 0.55
     },
     {
-     "text": "Squared errors: nine hundred each. Total: three thousand six hundred.",
-     "caption": "Squared errors: 900 each. Total: 3,600.",
-     "pause": 0.5
-    },
-    {
-     "text": "So R squared is one, minus three thousand six hundred over a thousand. Minus two point six. Negative!",
-     "caption": "So R\u00b2 is 1, minus 3,600 over 1,000. \u22122.6. Negative!",
-     "pause": 0.5
+     "text": "One minus zero point zero seven is zero point nine three. The model explains ninety three percent of the variance.",
+     "caption": "1 \u2212 0.07 is 0.93. The model explains 93% of the variance.",
+     "pause": 0.55
     }
    ]
   },
   {
    "id": "s8",
+   "title": "A backwards model",
+   "lead": 0.3,
+   "hold": 0.7,
+   "segments": [
+    {
+     "text": "Now, a terrible model. It predicts sixty, fifty, and forty. Exactly backwards.",
+     "caption": "Now, a terrible model. It predicts 60, 50, and 40. Exactly backwards.",
+     "pause": 0.55
+    },
+    {
+     "text": "The errors are minus twenty, zero, and twenty. Squared: four hundred, zero, and four hundred. Total: eight hundred.",
+     "caption": "The errors are \u221220, 0, and 20. Squared: 400, 0, and 400. Total: 800.",
+     "pause": 0.55
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "Negative!",
+   "lead": 0.3,
+   "hold": 0.7,
+   "segments": [
+    {
+     "text": "Plug in. Eight hundred divided by two hundred is four. One minus four is minus three.",
+     "caption": "Plug in. 800 divided by 200 is 4. 1 \u2212 4 is \u22123.",
+     "pause": 0.55
+    },
+    {
+     "text": "R squared is negative! This model's mistakes are four times bigger than the lazy guess.",
+     "caption": "R\u00b2 is negative! This model's mistakes are 4 times bigger than the lazy guess.",
+     "pause": 0.55
+    }
+   ]
+  },
+  {
+   "id": "s10",
    "title": "What negative means + when",
    "lead": 0.3,
    "hold": 0.6,
@@ -153,22 +189,22 @@
     {
      "text": "A negative R squared means your model is worse than just predicting the average.",
      "caption": "A negative R\u00b2 means your model is worse than just predicting the average.",
-     "pause": 0.5
+     "pause": 0.55
     },
     {
      "text": "It happens on test data, when the model overfits, when you drop the intercept, or when you pick the wrong model.",
      "caption": "It happens on test data, when the model overfits, when you drop the intercept, or when you pick the wrong model.",
-     "pause": 0.5
+     "pause": 0.55
     },
     {
      "text": "On training data, linear regression with an intercept stays between zero and one.",
      "caption": "On training data, linear regression with an intercept stays between 0 and 1.",
-     "pause": 0.5
+     "pause": 0.55
     }
    ]
   },
   {
-   "id": "s9",
+   "id": "s11",
    "title": "The perfect answer",
    "lead": 0.3,
    "hold": 0.6,
@@ -176,35 +212,30 @@
     {
      "text": "So in the interview, say this.",
      "caption": "So in the interview, say this.",
-     "pause": 0.5
+     "pause": 0.55
     },
     {
      "text": "Yes, R squared can be negative. It's one minus the model's squared errors over the baseline's. If the model does worse than predicting the mean, usually on test data, it goes below zero. Its maximum is one, but there's no minimum.",
      "caption": "Yes, R\u00b2 can be negative. It's 1 minus the model's squared errors over the baseline's. If the model does worse than predicting the mean, usually on test data, it goes below 0. Its maximum is 1, but there's no minimum.",
-     "pause": 0.5
+     "pause": 0.55
     },
     {
      "text": "That's the answer that gets you selected. Save this.",
      "caption": "That's the answer that gets you selected. Save this.",
-     "pause": 0.5
+     "pause": 0.55
     }
    ]
   },
   {
-   "id": "s10",
-   "title": "Quiz + CTA",
+   "id": "s12",
+   "title": "CTA",
    "lead": 0.3,
    "hold": 0.3,
    "segments": [
     {
-     "text": "Quick question! Your R squared on test data is exactly zero. What does it mean? Vote in the caption poll!",
-     "caption": "Quick question! Your R\u00b2 on test data is exactly 0. What does it mean? Vote in the caption poll!",
-     "pause": 0.5
-    },
-    {
      "text": "Share this with a friend preparing for interviews, and follow for more interview questions!",
      "caption": "Share this with a friend preparing for interviews, and follow for more interview questions!",
-     "pause": 0.5
+     "pause": 0.55
     }
    ]
   }

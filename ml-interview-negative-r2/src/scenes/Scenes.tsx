@@ -51,38 +51,6 @@ const R2Big: React.FC<{ v: string; c: string; size?: number }> = ({ v, c, size =
     <span style={{ fontSize: size, color: c, textShadow: glowText(c, 0.6) }}>{v}</span>
   </div>
 );
-// actual · predicted · error · error² table with a total row; every column has its own cue
-const ErrTable: React.FC<{ pred: number[]; c: string; pAt: number; eAt: number; sqAt: number; tAt: number; label: string }> = ({ pred, c, pAt, eAt, sqAt, tAt, label }) => {
-  const frame = useCurrentFrame();
-  const err = ACT.map((a, i) => a - pred[i]);
-  const sq = err.map((e) => e * e);
-  const tot = sq.reduce((x, y) => x + y, 0);
-  const W = [190, 160, 200, 160, 190];
-  const cell = (k: number, t: React.ReactNode, col: string, op: number, size = 44) => <div style={{ width: W[k], textAlign: "center", fontFamily: F, fontWeight: 800, fontSize: size, color: col, opacity: op }}>{t}</div>;
-  const op = (at: number, i = 0) => ease(frame, [at - 2 + i * 4, at + 6 + i * 4], [0, 1]);
-  return (
-    <div style={{ width: 1000, padding: "18px 0", borderRadius: 28, background: "rgba(14,24,64,0.9)", border: `3px solid ${alpha(c, 0.6)}`, display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
-      <div style={{ display: "flex" }}>
-        {["STUDENT", "ACTUAL", label, "ERROR", "ERROR²"].map((h, k) => <div key={h} style={{ width: W[k], textAlign: "center", fontFamily: theme.fonts.body, fontWeight: 800, fontSize: 24, color: k === 2 ? c : C.dim, letterSpacing: "0.06em" }}>{h}</div>)}
-      </div>
-      {ACT.map((a, i) => (
-        <div key={i} style={{ display: "flex", alignItems: "center", height: 70 }}>
-          {cell(0, NAMES[i], C.text, 1, 38)}
-          {cell(1, a, C.text, 1)}
-          {cell(2, pred[i], c, op(pAt, i))}
-          {cell(3, fmt(err[i]), err[i] < 0 ? C.orange : C.yellow, op(eAt, i))}
-          {cell(4, sq[i], C.text, op(sqAt, i))}
-        </div>
-      ))}
-      <div style={{ width: 900, height: 3, background: alpha(C.text, 0.15), margin: "4px 0" }} />
-      <div style={{ display: "flex", alignItems: "center", height: 70, opacity: op(tAt) }}>
-        <div style={{ width: W[0] + W[1] + W[2] + W[3], textAlign: "right", paddingRight: 20, boxSizing: "border-box", fontFamily: theme.fonts.body, fontWeight: 800, fontSize: 32, color: C.dim }}>TOTAL SQUARED ERROR</div>
-        {cell(4, tot.toLocaleString("en-IN"), c, 1, 52)}
-      </div>
-    </div>
-  );
-};
-
 // SCENE 1 — HOOK: interviewer "Can R² be negative?" → "No, always 0 to 1 😎" → REJECTED → SELECTED + 4 parts → save
 export const S1: React.FC = () => {
   const frame = useCurrentFrame();
@@ -237,124 +205,169 @@ export const S3: React.FC = () => {
   );
 };
 
-// SCENE 4 — THE DATA: 4 students, actual marks, the average 70
+// the house calculator: 3 house cards; rows (prediction · error · squared) reveal on their cues; total under them
+const HP = [40, 50, 60];
+const House: React.FC<{ i: number; c: string; pred?: number; pAt?: number; eAt?: number; sqAt?: number; hl?: boolean }> = ({ i, c, pred, pAt = 1e9, eAt = 1e9, sqAt = 1e9, hl }) => {
+  const frame = useCurrentFrame();
+  const o = (at: number) => ease(frame, [at - 2, at + 8], [0, 1]);
+  const e = pred === undefined ? 0 : HP[i] - pred;
+  const row = (label: string, v: React.ReactNode, col: string, op: number, big = false) => (
+    <div style={{ width: 280, display: "flex", justifyContent: "space-between", alignItems: "baseline", opacity: op, transform: `translateY(${(1 - op) * 14}px)` }}>
+      <span style={{ fontFamily: theme.fonts.body, fontWeight: 800, fontSize: 24, color: C.dim }}>{label}</span>
+      <span style={{ fontFamily: F, fontWeight: 800, fontSize: big ? 58 : 48, color: col }}>{v}</span>
+    </div>
+  );
+  return (
+    <div style={{ width: 310, padding: "22px 0", borderRadius: 28, background: hl ? alpha(c, 0.18) : "rgba(14,24,64,0.9)", border: `4px solid ${hl ? c : alpha(c, 0.5)}`, display: "flex", flexDirection: "column", alignItems: "center", gap: 12 }}>
+      <div style={{ fontSize: 60 }}>🏠</div>
+      <Txt size={28} font="body" color={C.dim}>house {i + 1}</Txt>
+      {row("actual", HP[i], C.text, 1)}
+      {pred !== undefined ? row("predicts", pred, c, o(pAt)) : null}
+      {pred !== undefined ? row("error", fmt(e), e < 0 ? C.orange : e > 0 ? C.yellow : C.dim, o(eAt)) : null}
+      {pred !== undefined ? row("squared", e * e, c, o(sqAt), true) : null}
+    </div>
+  );
+};
+const Houses: React.FC<{ c: string; pred?: number[]; pAt?: number[]; eAt?: number[]; sqAt?: number[]; appear?: number[]; hl?: number }> = ({ c, pred, pAt, eAt, sqAt, appear = [0, 0, 0], hl }) => (
+  <div style={{ position: "absolute", left: 0, right: 0, top: 380, display: "flex", justifyContent: "center", gap: 26 }}>
+    {HP.map((_, i) => (
+      <Side key={i} at={appear[i]}>
+        <House i={i} c={c} pred={pred?.[i]} pAt={pAt?.[i]} eAt={eAt?.[i]} sqAt={sqAt?.[i]} hl={hl === i} />
+      </Side>
+    ))}
+  </div>
+);
+const Sum: React.FC<{ at: number; text: React.ReactNode; tag: string; c: string; y?: number }> = ({ at, text, tag, c, y = 1050 }) => (
+  <Pop x={540} y={y} at={at}>
+    <Panel w={1000} h={220} color={c} style={{ gap: 10 }}>
+      <div style={{ fontFamily: F, fontWeight: 800, fontSize: 64, color: C.text, whiteSpace: "nowrap" }}>{text}</div>
+      <div style={{ padding: "6px 22px", borderRadius: 999, background: c, fontFamily: theme.fonts.body, fontWeight: 800, fontSize: 26, letterSpacing: "0.1em", color: C.ink }}>{tag}</div>
+    </Panel>
+  </Pop>
+);
+
+// SCENE 4 — STEP 1: 3 houses (Rs 40, 50, 60 lakh) → average 50
 export const S4: React.FC = () => {
   const s = useScene("s4");
   const A = s.cueS(0, "Actual");
-  const AV = s.sent(1).from;
   return (
     <AbsoluteFill>
       <Pop x={540} y={240} at={0}>
-        <Head tag="3 · MANUAL CALCULATION" c={C.green} t={<>4 students' <span style={{ color: C.green }}>exam marks</span> 📚</>} />
+        <Head tag="MANUAL CALCULATION · STEP 1" c={C.green} t={<>3 houses, prices in <span style={{ color: C.green }}>Rs lakh</span></>} />
       </Pop>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 420, display: "flex", justifyContent: "center", gap: 22 }}>
-        {ACT.map((a, i) => (
-          <Side key={i} at={A + i * 6}>
-            <div style={{ width: 225, height: 260, borderRadius: 26, background: "rgba(14,24,64,0.9)", border: `3px solid ${alpha(C.green, 0.6)}`, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 10 }}>
-              <div style={{ fontSize: 60 }}>🧑‍🎓</div>
-              <Txt size={34}>{NAMES[i]}</Txt>
-              <Txt size={64} color={C.green}>{a}</Txt>
-            </div>
-          </Side>
-        ))}
-      </div>
-      <Pop x={540} y={860} at={AV - 4}>
-        <Panel w={800} h={200} color={C.violet} style={{ gap: 6 }}>
-          <Txt size={32} font="body" color={C.dim}>(60 + 80 + 50 + 90) ÷ 4</Txt>
-          <Txt size={70}>average = <span style={{ color: C.violet }}>70</span></Txt>
-        </Panel>
-      </Pop>
+      <Houses c={C.green} appear={[A, A + 8, A + 16]} />
+      <Sum at={s.sent(1).from - 4} c={C.violet} y={880} text={<>(40 + 50 + 60) ÷ 3 = <span style={{ color: C.violet }}>50</span></>} tag="THE AVERAGE" />
     </AbsoluteFill>
   );
 };
 
-// SCENE 5 — BASELINE: predicts 70 for everyone → squared errors total 1,000 = SS_tot
+// SCENE 5 — STEP 2: baseline predicts 50 → −10, 0, 10 → 100, 0, 100 → 200 (bottom of the formula)
 export const S5: React.FC = () => {
+  const frame = useCurrentFrame();
   const s = useScene("s5");
+  const H1 = s.sent(1).from, H2 = s.cueS(1, "2:"), H3 = s.cueS(1, "3:");
+  const hl = frame >= H3 - 4 ? 2 : frame >= H2 - 4 ? 1 : frame >= H1 - 4 ? 0 : undefined;
   return (
     <AbsoluteFill>
       <Pop x={540} y={240} at={0}>
-        <Head tag="STEP 1 · THE LAZY BASELINE" c={C.violet} t={<>predict <span style={{ color: C.violet }}>70</span> for everyone</>} />
+        <Head tag="STEP 2 · THE LAZY BASELINE" c={C.violet} t={<>predict <span style={{ color: C.violet }}>50</span> for every house</>} />
       </Pop>
-      <Pop x={540} y={660} at={2}>
-        <ErrTable pred={[70, 70, 70, 70]} c={C.violet} label="BASELINE" pAt={4} eAt={s.cueS(0, "errors")} sqAt={s.cueS(1, "Squared:")} tAt={s.cueS(1, "Total:")} />
-      </Pop>
-      <Pop x={540} y={1080} at={s.cueS(1, "Total:") + 6}>
-        <Pill color={C.violet} size={40} solid>SS_tot = 1,000</Pill>
-      </Pop>
+      <Houses c={C.violet} pred={[50, 50, 50]} pAt={[8, 12, 16]} eAt={[H1, H2, H3]} sqAt={[H1 + 30, H2 + 4, H3 + 30]} hl={frame < s.sent(2).from - 4 ? hl : undefined} />
+      <Sum at={s.sent(2).from - 4} c={C.violet} text={<>100 + 0 + 100 = <span style={{ color: C.violet }}>200</span></>} tag="BOTTOM OF THE FORMULA" />
     </AbsoluteFill>
   );
 };
 
-// SCENE 6 — GOOD MODEL: squared errors total 150 → R² = 1 − 150/1,000 = 0.85 → explains 85% of the variance
+// SCENE 6 — STEP 3: model predicts 42, 49, 57 → −2, 1, 3 → 4, 1, 9 → 14 (top of the formula)
 export const S6: React.FC = () => {
-  const frame = useCurrentFrame();
   const s = useScene("s6");
-  const R = s.sent(1).from;
-  const top = 1 - ease(frame, [R + 30, R + 40], [0, 1]);
+  const P = s.cueS(0, "predicts"), E = s.sent(1).from, Q = s.cueS(1, "Squared:");
   return (
     <AbsoluteFill>
       <Pop x={540} y={240} at={0}>
-        <Head tag="STEP 2 · OUR MODEL" c={C.cyan} t={<>a <span style={{ color: C.green }}>good</span> model</>} />
+        <Head tag="STEP 3 · OUR MODEL" c={C.cyan} t={<>a <span style={{ color: C.green }}>good</span> model</>} />
       </Pop>
-      <div style={{ position: "absolute", inset: 0, opacity: top }}>
-        <Pop x={540} y={660} at={2}>
-          <ErrTable pred={[58, 84, 47, 79]} c={C.cyan} label="MODEL" pAt={s.cueS(0, "predicts")} eAt={s.cueS(0, "squared") - 12} sqAt={s.cueS(0, "squared")} tAt={s.cueS(1, "Total:")} />
-        </Pop>
-      </div>
-      {frame >= R + 30 ? (
-        <AbsoluteFill style={{ opacity: 1 - top }}>
-          <Pop x={540} y={540} at={R + 32}>
-            <Txt size={66}>R² = 1 − <span style={{ color: C.cyan }}>150</span> / <span style={{ color: C.violet }}>1,000</span></Txt>
-          </Pop>
-          <Pop x={540} y={720} at={s.cueS(1, "0.85.") - 4}>
-            <R2Big v="0.85" c={C.green} size={150} />
-          </Pop>
-          <Pop x={540} y={950} at={s.sent(2).from - 4}>
-            <Pill color={C.green} size={40} solid>EXPLAINS 85% OF THE VARIANCE ✓</Pill>
-          </Pop>
-        </AbsoluteFill>
-      ) : null}
+      <Houses c={C.cyan} pred={[42, 49, 57]} pAt={[P + 6, P + 18, P + 30]} eAt={[E + 10, E + 22, E + 34]} sqAt={[Q + 6, Q + 18, Q + 30]} />
+      <Sum at={s.sent(2).from - 4} c={C.cyan} text={<>4 + 1 + 9 = <span style={{ color: C.cyan }}>14</span></>} tag="TOP OF THE FORMULA" />
     </AbsoluteFill>
   );
 };
 
-// SCENE 7 — TERRIBLE MODEL: every guess 30 off → 3,600 → R² = 1 − 3,600/1,000 = −2.6 → NEGATIVE!
+// a big step-by-step equation: lines reveal on their cues
+const Steps2: React.FC<{ lines: { t: React.ReactNode; at: number }[]; y?: number }> = ({ lines, y = 420 }) => {
+  const frame = useCurrentFrame();
+  return (
+    <div style={{ position: "absolute", left: 0, right: 0, top: y, display: "flex", flexDirection: "column", alignItems: "center", gap: 30 }}>
+      {lines.map((l, i) => {
+        const p = ease(frame, [l.at - 2, l.at + 8], [0, 1]);
+        return <div key={i} style={{ opacity: p, transform: `translateY(${(1 - p) * 20}px)`, fontFamily: F, fontWeight: 800, fontSize: 72, color: C.text, whiteSpace: "nowrap" }}>{l.t}</div>;
+      })}
+    </div>
+  );
+};
+
+// SCENE 7 — STEP 4: R² = 1 − 14/200 = 1 − 0.07 = 0.93 → explains 93% of the variance
 export const S7: React.FC = () => {
-  const frame = useCurrentFrame();
   const s = useScene("s7");
-  const R = s.sent(2).from;
-  const top = 1 - ease(frame, [R - 8, R], [0, 1]);
   return (
     <AbsoluteFill>
       <Pop x={540} y={240} at={0}>
-        <Head tag="STEP 3 · A TERRIBLE MODEL" c={C.red} t={<>every guess <span style={{ color: C.red }}>30 marks off</span></>} />
+        <Head tag="STEP 4 · PLUG IN" c={C.yellow} t={<>R² = 1 − <span style={{ color: C.cyan }}>top</span> / <span style={{ color: C.violet }}>bottom</span></>} />
       </Pop>
-      <div style={{ position: "absolute", inset: 0, opacity: top }}>
-        <Pop x={540} y={660} at={2}>
-          <ErrTable pred={[90, 50, 80, 60]} c={C.red} label="TERRIBLE" pAt={s.cueS(0, "predicts")} eAt={s.cueS(0, "off.") - 8} sqAt={s.cueS(1, "Squared")} tAt={s.cueS(1, "Total:")} />
-        </Pop>
-      </div>
-      {frame >= R - 8 ? (
-        <AbsoluteFill style={{ opacity: 1 - top }}>
-          <Pop x={540} y={540} at={R}>
-            <Txt size={66}>R² = 1 − <span style={{ color: C.red }}>3,600</span> / <span style={{ color: C.violet }}>1,000</span></Txt>
-          </Pop>
-          <Pop x={540} y={730} at={s.cueS(2, "−2.6.") - 4}>
-            <R2Big v="−2.6" c={C.red} size={150} />
-          </Pop>
-          <Stamp at={s.cueS(2, "Negative!")} text="NEGATIVE!" y={960} size={100} />
-        </AbsoluteFill>
-      ) : null}
+      <Steps2 lines={[
+        { t: <>R² = 1 − <span style={{ color: C.cyan }}>14</span> / <span style={{ color: C.violet }}>200</span></>, at: s.sent(0).from + 10 },
+        { t: <>= 1 − <span style={{ color: C.yellow }}>0.07</span></>, at: s.cueS(0, "0.07.") - 2 },
+        { t: <>= <span style={{ color: C.green, fontSize: 130 }}>0.93</span></>, at: s.cueS(1, "0.93.") - 4 },
+      ]} />
+      <Pop x={540} y={1060} at={s.cueS(1, "explains") - 4}>
+        <Pill color={C.green} size={42} solid>EXPLAINS 93% OF THE VARIANCE ✓</Pill>
+      </Pop>
     </AbsoluteFill>
   );
 };
 
-// SCENE 8 — WHAT IT MEANS + WHEN: the R² scale (no floor) → 4 causes → training data with an intercept stays 0–1
+// SCENE 8 — THE BACKWARDS MODEL: predicts 60, 50, 40 → −20, 0, 20 → 400, 0, 400 → 800
 export const S8: React.FC = () => {
-  const frame = useCurrentFrame();
   const s = useScene("s8");
-  const X = (v: number) => 120 + ((v + 3) / 4) * 720;
+  const P = s.cueS(0, "predicts"), E = s.cueS(1, "errors"), Q = s.cueS(1, "Squared:");
+  return (
+    <AbsoluteFill>
+      <Pop x={540} y={240} at={0}>
+        <Head tag="NOW, A TERRIBLE MODEL" c={C.red} t={<>exactly <span style={{ color: C.red }}>backwards</span> 🙃</>} />
+      </Pop>
+      <Houses c={C.red} pred={[60, 50, 40]} pAt={[P + 6, P + 18, P + 30]} eAt={[E + 8, E + 20, E + 32]} sqAt={[Q + 6, Q + 18, Q + 30]} />
+      <Sum at={s.cueS(1, "Total:") - 4} c={C.red} text={<>400 + 0 + 400 = <span style={{ color: C.red }}>800</span></>} tag="THE NEW TOP" />
+    </AbsoluteFill>
+  );
+};
+
+// SCENE 9 — NEGATIVE: R² = 1 − 800/200 = 1 − 4 = −3 → NEGATIVE! · 4× worse than the lazy guess
+export const S9: React.FC = () => {
+  const s = useScene("s9");
+  const N = s.sent(1).from;
+  return (
+    <AbsoluteFill>
+      <Pop x={540} y={240} at={0}>
+        <Head tag="PLUG IN AGAIN" c={C.red} t={<>R² = 1 − <span style={{ color: C.red }}>top</span> / <span style={{ color: C.violet }}>bottom</span></>} />
+      </Pop>
+      <Steps2 lines={[
+        { t: <>R² = 1 − <span style={{ color: C.red }}>800</span> / <span style={{ color: C.violet }}>200</span></>, at: s.sent(0).from + 6 },
+        { t: <>= 1 − <span style={{ color: C.yellow }}>4</span></>, at: s.cueS(0, "4.") - 2 },
+        { t: <>= <span style={{ color: C.red, fontSize: 140, textShadow: glowText(C.red, 0.6) }}>−3</span></>, at: s.cueS(0, "−3.") - 4 },
+      ]} />
+      <Stamp at={N} text="NEGATIVE!" y={1010} size={96} />
+      <Pop x={540} y={1180} at={N + 30}>
+        <Txt size={38} font="body">mistakes <span style={{ color: C.red }}>4× bigger</span> than the lazy guess</Txt>
+      </Pop>
+    </AbsoluteFill>
+  );
+};
+
+// SCENE 10 — WHAT IT MEANS + WHEN: the R² scale (no floor) → 4 causes → training data with an intercept stays 0–1
+export const S10: React.FC = () => {
+  const frame = useCurrentFrame();
+  const s = useScene("s10");
+  const X = (v: number) => 140 + ((v + 3.2) / 4.2) * 700;
   const CAUSES = [
     { t: "🧪 test data", w: "test" },
     { t: "🎯 overfitting", w: "overfits," },
@@ -375,7 +388,7 @@ export const S8: React.FC = () => {
             <path d="M36 80 L16 95 L36 110" stroke={C.text} strokeWidth={5} fill="none" />
             <line x1={X(1) + 4} y1={50} x2={X(1) + 4} y2={140} stroke={C.yellow} strokeWidth={8} />
             <text x={X(1) - 4} y={40} textAnchor="end" fontFamily={F} fontWeight={800} fontSize={28} fill={C.yellow}>max 1</text>
-            {[{ v: 0, l: "0", c: C.text }, { v: 0.85, l: "0.85", c: C.green }, { v: -2.6, l: "−2.6", c: C.red }].map((t) => (
+            {[{ v: 0, l: "0", c: C.text }, { v: 0.93, l: "0.93", c: C.green }, { v: -3, l: "−3", c: C.red }].map((t) => (
               <g key={t.l}><circle cx={X(t.v)} cy={95} r={12} fill={t.c} /><text x={X(t.v)} y={170} textAnchor="middle" fontFamily={F} fontWeight={800} fontSize={36} fill={t.c}>{t.l}</text></g>
             ))}
             <text x={70} y={40} fontFamily={theme.fonts.body} fontWeight={800} fontSize={24} fill={C.red}>no minimum ←</text>
@@ -398,10 +411,10 @@ export const S8: React.FC = () => {
   );
 };
 
-// SCENE 9 — THE PERFECT ANSWER (save)
-export const S9: React.FC = () => {
+// SCENE 11 — THE PERFECT ANSWER (save)
+export const S11: React.FC = () => {
   const frame = useCurrentFrame();
-  const s = useScene("s9");
+  const s = useScene("s11");
   const R = [
     { k: "YES", t: "R² can be negative", c: C.green, w: "Yes," },
     { k: "FORMULA", t: "1 − model's squared errors / baseline's", c: C.yellow, w: "minus" },
@@ -439,46 +452,14 @@ export const S9: React.FC = () => {
   );
 };
 
-// SCENE 10 — QUIZ: R² = 0 on test data → B, as good as predicting the average + END CARD
-const OPTS = [{ l: "A perfect model", c: C.cyan }, { l: "Same as predicting the average", c: C.green }, { l: "Worse than the average", c: C.orange }, { l: "There's a bug", c: C.violet }];
-export const S10: React.FC = () => {
-  const frame = useCurrentFrame();
-  const s = useScene("s10");
-  const P0 = s.sent(0).from;
-  const Wd = s.cueS(0, "mean?");
-  const VOTE = s.cueS(0, "Vote");
-  const FOL = s.sent(1).from;
-  const clear = ease(frame, [FOL - 10, FOL], [0, 1]);
+// SCENE 12 — END CARD (quiz dropped for time)
+export const S12: React.FC = () => {
+  const s = useScene("s12");
+  const FOL = s.sent(0).from;
   return (
     <AbsoluteFill>
-      {clear < 1 ? (
-        <AbsoluteFill style={{ opacity: 1 - clear, transform: `translateY(${-30 * clear}px)` }}>
-          <Pop x={540} y={250} at={P0 - 6}>
-            <Pill color={C.yellow} size={46}>QUICK QUESTION!</Pill>
-          </Pop>
-          <Pop x={540} y={480} at={P0 + 4}>
-            <Panel w={980} h={250} color={C.orange} style={{ gap: 4 }}>
-              <Txt size={48}>test-data <span style={{ color: C.yellow }}>R² = 0</span></Txt>
-              <Txt size={46}>what does it mean?</Txt>
-            </Panel>
-          </Pop>
-          {OPTS.map((o, i) => (
-            <Pop key={o.l} x={540} y={720 + i * 110} at={Wd + 2 + i * 4}>
-              <div style={{ width: 900, height: 94, boxSizing: "border-box", borderRadius: 20, display: "flex", alignItems: "center", gap: 24, padding: "0 24px", background: "rgba(14,24,64,0.9)", border: `3px solid ${alpha(o.c, 0.8)}` }}>
-                <div style={{ width: 58, height: 58, borderRadius: 29, background: o.c, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: F, fontWeight: 800, fontSize: 32, color: C.ink }}>{"ABCD"[i]}</div>
-                <Txt size={40}>{o.l}</Txt>
-              </div>
-            </Pop>
-          ))}
-          <div style={{ transform: "scale(1.35)", transformOrigin: "540px 1230px", position: "absolute", inset: 0 }}>
-            <PollHint at={VOTE - 2} out={FOL - 4} y={1230} />
-          </div>
-        </AbsoluteFill>
-      ) : null}
-      {frame >= FOL - 6 ? (
-        <Cta FOL={FOL} FOLW={s.cueS(1, "follow")} DATAW={s.cueS(1, "more")} SIMPLE={s.cueS(1, "questions!")} line1="share it & follow for more" line2="INTERVIEW Qs!"
-          chips={[{ l: "R² ≤ 1", c: C.green }, { l: "can be < 0", c: C.red }]} />
-      ) : null}
+      <Cta FOL={FOL} FOLW={s.cueS(0, "follow")} DATAW={s.cueS(0, "more")} SIMPLE={s.cueS(0, "questions!")} line1="share it & follow for more" line2="INTERVIEW Qs!"
+        chips={[{ l: "R² ≤ 1", c: C.green }, { l: "can be < 0", c: C.red }]} />
     </AbsoluteFill>
   );
 };

@@ -6,24 +6,26 @@ import { AbsoluteFill, interpolateColors, Sequence, useCurrentFrame, useVideoCon
 import { Backdrop, Grade, Grain, Vignette } from "./components/Backdrop";
 import { Captions } from "./components/Captions";
 import { ease } from "./components/Motion";
-import { S1, S10, S2, S3, S4, S5, S6, S7, S8, S9 } from "./scenes/Scenes";
+import { S1, S10, S11, S12, S2, S3, S4, S5, S6, S7, S8, S9 } from "./scenes/Scenes";
 import { SoundTrack } from "./SoundTrack";
 import { theme } from "./theme";
 import { SCENE_IDS, sceneRange, totalFrames } from "./timing";
 
 const C = theme.colors;
-const SCENES: Record<string, React.FC> = { s1: S1, s2: S2, s3: S3, s4: S4, s5: S5, s6: S6, s7: S7, s8: S8, s9: S9, s10: S10 };
+const SCENES: Record<string, React.FC> = { s1: S1, s2: S2, s3: S3, s4: S4, s5: S5, s6: S6, s7: S7, s8: S8, s9: S9, s10: S10, s11: S11, s12: S12 };
 const LOOK: Record<string, { a: string; b: string; accent: string }> = {
   s1: { a: C.red, b: C.yellow, accent: C.red },
   s2: { a: C.cyan, b: C.violet, accent: C.cyan },
   s3: { a: C.yellow, b: C.cyan, accent: C.yellow },
   s4: { a: C.green, b: C.violet, accent: C.green },
   s5: { a: C.violet, b: C.cyan, accent: C.violet },
-  s6: { a: C.green, b: C.cyan, accent: C.green },
-  s7: { a: C.red, b: C.orange, accent: C.red },
-  s8: { a: C.red, b: C.green, accent: C.red },
-  s9: { a: C.cyan, b: C.green, accent: C.yellow },
-  s10: { a: C.green, b: C.violet, accent: C.yellow },
+  s6: { a: C.cyan, b: C.green, accent: C.cyan },
+  s7: { a: C.yellow, b: C.green, accent: C.yellow },
+  s8: { a: C.red, b: C.orange, accent: C.red },
+  s9: { a: C.red, b: C.violet, accent: C.red },
+  s10: { a: C.red, b: C.green, accent: C.red },
+  s11: { a: C.cyan, b: C.green, accent: C.yellow },
+  s12: { a: C.green, b: C.violet, accent: C.yellow },
 };
 
 const useLook = () => {

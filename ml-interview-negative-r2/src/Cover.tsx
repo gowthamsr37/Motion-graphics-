@@ -10,7 +10,7 @@ const Diagram: React.FC = () => (
       <div style={{ fontFamily: F, fontWeight: 800, fontSize: 64, color: IC.ink }}>R² = 1 − SS<sub style={{ fontSize: 30 }}>res</sub> / SS<sub style={{ fontSize: 30 }}>tot</sub></div>
       <div style={{ fontWeight: 700, fontSize: 28, color: IC.ink, opacity: 0.8 }}>your squared errors ÷ the average's</div>
     </DBox>
-    {[{ k: "GOOD MODEL", v: "0.85", d: "explains 85% of the variance", c: "#4ADE80" }, { k: "TERRIBLE MODEL", v: "−2.6", d: "worse than predicting the average", c: "#F87171" }].map((r, i) => (
+    {[{ k: "GOOD MODEL", v: "0.93", d: "explains 93% of the variance", c: "#4ADE80" }, { k: "BACKWARDS MODEL", v: "−3", d: "worse than predicting the average", c: "#F87171" }].map((r, i) => (
       <DBox key={r.k} c={r.c} style={{ left: 0, top: 260 + i * 240, width: 860, height: 214, flexDirection: "row", justifyContent: "space-between", padding: "0 34px", borderWidth: 4 }}>
         <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
           <div style={{ fontFamily: F, fontWeight: 800, fontSize: 36, color: r.c }}>{r.k}</div>

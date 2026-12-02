@@ -31,11 +31,11 @@ const cueS = (id, i, tok) => {
 const ev = {
   allData: 0.05, // the title card lands at frame 0
   sameType: sent("s1", 1),
-  quiz: sent("s10", 0), // the poll prompt
-  follow: sent("s10", 1),
+  quiz: sent("s12", 0), // the poll prompt
+  follow: sent("s12", 0),
   acc1: cueS("s1", 1, "Rejected."), // the hook lands
   acc2: sent("s1", 2), // the title
-  acc3: sent("s9", 2), // save this
+  acc3: sent("s11", 2), // save this
 };
 
 // ---------- dsp utils ----------
@@ -204,8 +204,8 @@ const sections = [
   // [from, to, style]
   [0, S("s2"), "drop"], // the title card: lifted chord from frame 0
   [S("s2"), S("s3"), "flow"],
-  [S("s3"), S("s9"), "grooveA"],
-  [S("s9"), ev.quiz, "build"], // the real checklist + save
+  [S("s3"), S("s11"), "grooveA"],
+  [S("s11"), ev.quiz, "build"], // the real checklist + save
   [ev.quiz, DUR - 0.6, "finale"], // your turn, teaser, CTA
 ];
 const styleAt = (t) => (sections.find(([a, b]) => t >= a && t < b) || [0, 0, "none"])[2];

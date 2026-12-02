@@ -59,53 +59,57 @@ const useHits = (): Hit[] => {
     h(s.cueS(0, "minus") - 2, "tap.wav", 0.2);
     h(s.cueS(0, "divided") - 2, "tap.wav", 0.2);
   }
-  { // S4 data
+  { // S4 average
     const s = T("s4"), h = at("s4");
     h(2, "stamp.wav", 0.2);
-    for (let k = 0; k < 4; k++) h(s.cueS(0, "Actual") + k * 6, `step${(k % 3) + 1}.wav`, 0.18);
-    h(s.sent(1).from - 4, "sparkle.wav", 0.2);
+    for (let k = 0; k < 3; k++) h(s.cueS(0, "Actual") + k * 8, `step${k + 1}.wav`, 0.2);
+    h(s.sent(1).from - 4, "pop.wav", 0.22);
   }
   { // S5 baseline
     const s = T("s5"), h = at("s5");
     h(2, "stamp.wav", 0.2);
-    for (let k = 0; k < 4; k++) h(s.cueS(0, "errors") + k * 4, "tap.wav", 0.16);
-    for (let k = 0; k < 4; k++) h(s.cueS(1, "Squared:") + k * 4, "tick.wav", 0.16);
-    h(s.cueS(1, "Total:") - 2, "pop.wav", 0.24);
+    [s.sent(1).from, s.cueS(1, "2:"), s.cueS(1, "3:")].forEach((f, k) => h(f - 2, `step${k + 1}.wav`, 0.2));
+    h(s.sent(2).from - 4, "sparkle.wav", 0.22);
   }
-  { // S6 good model
+  { // S6 model
     const s = T("s6"), h = at("s6");
     h(2, "stamp.wav", 0.2);
-    for (let k = 0; k < 4; k++) h(s.cueS(0, "squared") + k * 4, "tick.wav", 0.16);
-    h(s.cueS(1, "Total:") - 2, "pop.wav", 0.22);
-    h(s.cueS(1, "0.85.") - 4, "sparkle.wav", 0.26);
+    for (let k = 0; k < 3; k++) h(s.cueS(1, "Squared:") + 6 + k * 12, "tick.wav", 0.16);
+    h(s.sent(2).from - 4, "sparkle.wav", 0.22);
   }
-  { // S7 terrible model
+  { // S7 plug in
     const s = T("s7"), h = at("s7");
-    h(2, "glitch.wav", 0.22);
-    for (let k = 0; k < 4; k++) h(s.cueS(1, "Squared") + k * 4, "tick.wav", 0.16);
-    h(s.cueS(1, "Total:") - 2, "pop.wav", 0.22);
-    h(s.cueS(2, "−2.6.") - 4, "glitch.wav", 0.26);
-    h(s.cueS(2, "Negative!") - 3, "stamp.wav", 0.45);
+    h(2, "stamp.wav", 0.2);
+    h(s.cueS(0, "0.07.") - 2, "pop.wav", 0.2);
+    h(s.cueS(1, "0.93.") - 4, "sparkle.wav", 0.26);
   }
-  { // S8 when
+  { // S8 backwards
     const s = T("s8"), h = at("s8");
+    h(2, "glitch.wav", 0.22);
+    for (let k = 0; k < 3; k++) h(s.cueS(1, "Squared:") + 6 + k * 12, "tick.wav", 0.16);
+    h(s.cueS(1, "Total:") - 4, "pop.wav", 0.24);
+  }
+  { // S9 negative
+    const s = T("s9"), h = at("s9");
+    h(s.cueS(0, "4.") - 2, "pop.wav", 0.2);
+    h(s.cueS(0, "−3.") - 4, "glitch.wav", 0.26);
+    h(s.sent(1).from - 3, "stamp.wav", 0.45);
+  }
+  { // S10 when
+    const s = T("s10"), h = at("s10");
     h(2, "stamp.wav", 0.2);
     ["test", "overfits,", "intercept,", "wrong"].forEach((w, k) => h(s.cueS(1, w) - 4, `step${(k % 3) + 1}.wav`, 0.2));
     h(s.sent(2).from - 4, "sparkle.wav", 0.2);
   }
-  { // S9 answer
-    const s = T("s9"), h = at("s9");
+  { // S11 answer
+    const s = T("s11"), h = at("s11");
     ["Yes,", "minus", "mean,", "maximum"].forEach((w) => h(s.cueS(1, w) - 2, "tap.wav", 0.22));
     h(s.cueS(2, "selected.") - 4, "sparkle.wav", 0.22);
   }
-  { // S10 quiz + end card
-    const s = T("s10"), h = at("s10");
-    h(s.sent(0).from - 6, "stamp.wav", 0.35);
-    for (let i = 0; i < 4; i++) h(s.cueS(0, "mean?") + 2 + i * 4, "tap.wav", 0.18);
-    h(s.cueS(0, "Vote") - 6, "pop.wav", 0.28);
-    h(s.cueS(0, "Vote") + 6, "sparkle.wav", 0.18);
-    const FOLW = s.cueS(1, "follow"), SIMPLE = s.cueS(1, "questions!");
-    h(s.sent(1).from - 4, "scribble-short.wav", 0.16);
+  { // S12 end card
+    const s = T("s12"), h = at("s12");
+    const FOLW = s.cueS(0, "follow"), SIMPLE = s.cueS(0, "questions!");
+    h(s.sent(0).from - 4, "scribble-short.wav", 0.16);
     h(FOLW - 4, "pop.wav", 0.3);
     h(FOLW + 10, "click.wav", 0.3);
     h(FOLW + 14, "button.wav", 0.45);
