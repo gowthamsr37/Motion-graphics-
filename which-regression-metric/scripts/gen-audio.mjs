@@ -35,7 +35,7 @@ const ev = {
   follow: sent("s9", 1),
   acc1: sent("s1", 1), // the hook lands
   acc2: sent("s1", 1) + 1.5, // the title
-  acc3: sent("s8", 3), // save this
+  acc3: sent("s8", 2), // save this
 };
 
 // ---------- dsp utils ----------

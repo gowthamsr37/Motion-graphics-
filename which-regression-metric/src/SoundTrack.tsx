@@ -48,20 +48,19 @@ const useHits = (): Hit[] => {
   for (const id of ["s2", "s3", "s4", "s5", "s6", "s7"] as const) {
     const s = T(id), h = at(id);
     h(2, "stamp.wav", 0.22);
-    h(s.sent(0).from + 12, "pop.wav", 0.18);
-    h(s.sent(1).from - 4, "tap.wav", 0.22);
+    h(s.sent(1).from - 4, "pop.wav", 0.2);
+    h(s.sent(1).from + 30, "pop.wav", 0.18);
+    h(s.sent(2).from - 4, "tap.wav", 0.22);
   }
   { // S8 units + rule
     const s = T("s8"), h = at("s8");
     h(2, "stamp.wav", 0.22);
-    h(s.cueS(0, "A") - 4, "pop.wav", 0.22);
-    h(s.cueS(0, "B") - 4, "pop.wav", 0.22);
-    h(s.cueS(1, "size,") - 4, "glitch.wav", 0.18);
-    h(s.sent(2).from, "whoosh.wav", 0.2);
-    h(s.cueS(2, "most") - 4, "sparkle.wav", 0.2);
-    h(s.cueS(2, "below") - 4, "glitch.wav", 0.18);
-    h(s.cueS(3, "size") - 4, "pop.wav", 0.22);
-    h(s.cueS(3, "how") - 4, "pop.wav", 0.22);
+    h(s.cueS(0, "units.") - 4, "glitch.wav", 0.18);
+    h(s.sent(1).from, "whoosh.wav", 0.2);
+    h(s.cueS(1, "most") - 4, "sparkle.wav", 0.2);
+    h(s.cueS(1, "below") - 4, "glitch.wav", 0.18);
+    h(s.cueS(2, "size") - 4, "pop.wav", 0.22);
+    h(s.cueS(2, "how") - 4, "pop.wav", 0.22);
   }
   { // S9 quiz + end card
     const s = T("s9"), h = at("s9");

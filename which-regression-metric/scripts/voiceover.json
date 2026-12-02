@@ -10,8 +10,8 @@
    "hold": 0.45,
    "segments": [
     {
-     "text": "M A E, M S E, R M S E, MAPE, R squared, adjusted R squared.",
-     "caption": "MAE, MSE, RMSE, MAPE, R\u00b2, adjusted R\u00b2.",
+     "text": "Look: M. A. E., M S E, R M S E, MAPE, R squared, adjusted R squared.",
+     "caption": "Look: MAE, MSE, RMSE, MAPE, R\u00b2, adjusted R\u00b2.",
      "pause": 0.4
     },
     {
@@ -28,8 +28,13 @@
    "hold": 0.45,
    "segments": [
     {
-     "text": "M A E tells you the average miss, in the same units as your target.",
+     "text": "M. A. E. tells you the average miss, in the same units as your target.",
      "caption": "MAE tells you the average miss, in the same units as your target.",
+     "pause": 0.4
+    },
+    {
+     "text": "Predicting exam marks? An M. A. E. of five means you're off by five marks. Predicting house prices? Off by five lakh rupees.",
+     "caption": "Predicting exam marks? An MAE of 5 means you're off by 5 marks. Predicting house prices? Off by Rs 5 lakh.",
      "pause": 0.4
     },
     {
@@ -51,6 +56,11 @@
      "pause": 0.4
     },
     {
+     "text": "But its units get squared. Twenty five marks squared, or twenty five lakh squared. Nobody can read that.",
+     "caption": "But its units get squared. 25 marks\u00b2, or 25 lakh\u00b2. Nobody can read that.",
+     "pause": 0.4
+    },
+    {
      "text": "Use it as the loss when training models. Not for reports.",
      "caption": "Use it as the loss when training models. Not for reports.",
      "pause": 0.4
@@ -66,6 +76,11 @@
     {
      "text": "R M S E also punishes big misses, but stays in real units.",
      "caption": "RMSE also punishes big misses, but stays in real units.",
+     "pause": 0.4
+    },
+    {
+     "text": "About six marks for the exam model. About six lakh rupees for the house model.",
+     "caption": "About 6 marks for the exam model. About Rs 6 lakh for the house model.",
      "pause": 0.4
     },
     {
@@ -87,8 +102,13 @@
      "pause": 0.4
     },
     {
-     "text": "Use it for business people: we're off by eight percent. But avoid it when actual values can be zero.",
-     "caption": "Use it for business people: we're off by 8%. But avoid it when actual values can be zero.",
+     "text": "Off by eight percent means the same for marks and for house prices.",
+     "caption": "Off by 8% means the same for marks and for house prices.",
+     "pause": 0.4
+    },
+    {
+     "text": "Use it for business people. But avoid it when actual values can be zero.",
+     "caption": "Use it for business people. But avoid it when actual values can be zero.",
      "pause": 0.4
     }
    ]
@@ -102,6 +122,11 @@
     {
      "text": "R squared tells you how much of the variation your model explains.",
      "caption": "R\u00b2 tells you how much of the variation your model explains.",
+     "pause": 0.4
+    },
+    {
+     "text": "Zero point eight five for marks, zero point eight five for house prices. No units, so it means the same in both.",
+     "caption": "0.85 for marks, 0.85 for house prices. No units, so it means the same in both.",
      "pause": 0.4
     },
     {
@@ -123,6 +148,11 @@
      "pause": 0.4
     },
     {
+     "text": "Add shoe size to the marks model, or the house's paint colour to the price model. R squared still goes up. Adjusted R squared goes down.",
+     "caption": "Add shoe size to the marks model, or the house's paint colour to the price model. R\u00b2 still goes up. Adjusted R\u00b2 goes down.",
+     "pause": 0.4
+    },
+    {
      "text": "Use it to compare models with different numbers of features.",
      "caption": "Use it to compare models with different numbers of features.",
      "pause": 0.4
@@ -136,13 +166,8 @@
    "hold": 0.45,
    "segments": [
     {
-     "text": "Now, the big difference. Model A predicts exam marks: M A E is five marks. Model B predicts house prices: M A E is five lakh rupees.",
-     "caption": "Now, the big difference. Model A predicts exam marks: MAE is 5 marks. Model B predicts house prices: MAE is Rs 5 lakh.",
-     "pause": 0.4
-    },
-    {
-     "text": "Same five, different units. M A E, M S E and R M S E can be any size, so you can't compare them across problems.",
-     "caption": "Same 5, different units. MAE, MSE and RMSE can be any size, so you can't compare them across problems.",
+     "text": "So remember: M. A. E., M S E and R M S E carry units. You can't compare them across problems.",
+     "caption": "So remember: MAE, MSE and RMSE carry units. You can't compare them across problems.",
      "pause": 0.4
     },
     {
@@ -151,7 +176,7 @@
      "pause": 0.4
     },
     {
-     "text": "Quick rule: report M A E or R M S E for the size of the error, and R squared for how much you explain.",
+     "text": "Quick rule: report M. A. E. or R M S E for the size of the error, and R squared for how much you explain.",
      "caption": "Quick rule: report MAE or RMSE for the size of the error, and R\u00b2 for how much you explain.",
      "pause": 0.4
     }

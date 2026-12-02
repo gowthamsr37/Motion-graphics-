@@ -87,78 +87,83 @@ export const S1: React.FC = () => {
   );
 };
 
-// one metric per screen: name · what it tells you · a tiny visual · use it when
-const MetricScene: React.FC<{ id: `s${number}`; i: number; what: React.ReactNode; use: React.ReactNode; visual: React.ReactNode }> = ({ id, i, what, use, visual }) => {
+// one metric per screen: name · what it tells you · the two examples (📚 exam marks vs 🏠 house prices) · use it when
+const MetricScene: React.FC<{ id: `s${number}`; i: number; what: React.ReactNode; a: React.ReactNode; b: React.ReactNode; bw: string; use: React.ReactNode; note?: React.ReactNode }> = ({ id, i, what, a, b, bw, use, note }) => {
   const s = useScene(id);
   const m = M[i];
+  const ex = (icon: string, task: string, v: React.ReactNode, at: number) => (
+    <Side at={at}>
+      <div style={{ width: 470, height: 270, boxSizing: "border-box", borderRadius: 26, background: "rgba(14,24,64,0.88)", border: `3px solid ${alpha(m.c, 0.7)}`, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 8 }}>
+        <div style={{ fontSize: 64 }}>{icon}</div>
+        <Txt size={30} font="body" color={C.dim}>{task}</Txt>
+        <div style={{ fontFamily: F, fontWeight: 800, fontSize: 48, color: m.c, textShadow: glowText(m.c, 0.4), whiteSpace: "nowrap" }}>{v}</div>
+      </div>
+    </Side>
+  );
+  let bAt = s.sent(1).from + 30;
+  try { bAt = s.cueS(1, bw) - 4; } catch { /* keep default */ }
   return (
     <AbsoluteFill>
       <div style={{ position: "absolute", left: 0, right: 0, top: 200, display: "flex", justifyContent: "center", gap: 14 }}>
         {M.map((x, j) => <div key={j} style={{ width: j === i ? 60 : 22, height: 22, borderRadius: 11, background: j === i ? m.c : j < i ? alpha(C.text, 0.5) : alpha(C.text, 0.15) }} />)}
       </div>
-      <Pop x={540} y={340} at={0}>
+      <Pop x={540} y={330} at={0}>
         <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
-          <span style={{ fontSize: 100 }}>{m.icon}</span>
-          <span style={{ fontFamily: F, fontWeight: 800, fontSize: m.k.length > 4 ? 120 : 140, color: m.c, textShadow: glowText(m.c, 0.5), whiteSpace: "nowrap" }}>{m.k}</span>
+          <span style={{ fontSize: 90 }}>{m.icon}</span>
+          <span style={{ fontFamily: F, fontWeight: 800, fontSize: m.k.length > 4 ? 110 : 128, color: m.c, textShadow: glowText(m.c, 0.5), whiteSpace: "nowrap" }}>{m.k}</span>
         </div>
       </Pop>
-      <Pop x={540} y={540} at={s.sent(0).from + 4}>
-        <Txt size={46} font="body" style={{ textAlign: "center", whiteSpace: "normal", width: 940, lineHeight: 1.3 }}>{what}</Txt>
+      <Pop x={540} y={500} at={s.sent(0).from + 4}>
+        <Txt size={44} font="body" style={{ textAlign: "center", whiteSpace: "normal", width: 960, lineHeight: 1.3 }}>{what}</Txt>
       </Pop>
-      <Pop x={540} y={790} at={s.sent(0).from + 14}>{visual}</Pop>
-      <Pop x={540} y={1080} at={s.sent(1).from - 4}>
-        <Panel w={1000} h={230} color={m.c} style={{ gap: 12 }}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 600, display: "flex", justifyContent: "center", gap: 30 }}>
+        {ex("📚", "exam marks", a, s.sent(1).from - 4)}
+        {ex("🏠", "house prices", b, bAt)}
+      </div>
+      {note ? <Pop x={540} y={925} at={s.sent(1).to - 10}>{note}</Pop> : null}
+      <Pop x={540} y={1100} at={s.sent(2).from - 4}>
+        <Panel w={1000} h={210} color={m.c} style={{ gap: 12 }}>
           <div style={{ padding: "6px 22px", borderRadius: 999, background: m.c, fontFamily: theme.fonts.body, fontWeight: 800, fontSize: 26, letterSpacing: "0.14em", color: C.ink }}>USE IT WHEN</div>
-          <Txt size={42} style={{ textAlign: "center", whiteSpace: "normal", width: 920, lineHeight: 1.25 }}>{use}</Txt>
+          <Txt size={40} style={{ textAlign: "center", whiteSpace: "normal", width: 920, lineHeight: 1.25 }}>{use}</Txt>
         </Panel>
       </Pop>
     </AbsoluteFill>
   );
 };
-const Bars: React.FC<{ v: number[]; c: string; hi?: number; at: number }> = ({ v, c, hi, at }) => {
-  const frame = useCurrentFrame();
-  const mx = Math.max(...v);
-  return (
-    <div style={{ display: "flex", alignItems: "flex-end", gap: 22, height: 200 }}>
-      {v.map((x, i) => <div key={i} style={{ width: 110, height: Math.max(10, (x / mx) * 190 * ease(frame, [at + i * 4, at + 14 + i * 4], [0, 1])), borderRadius: 12, background: i === hi ? C.red : c, boxShadow: i === hi ? `0 0 24px ${C.red}` : undefined }} />)}
-    </div>
-  );
-};
+const N: React.FC<{ children: React.ReactNode; c?: string }> = ({ children, c = C.yellow }) => <Txt size={36} font="body" color={c}>{children}</Txt>;
 
-export const S2: React.FC = () => {
-  const s = useScene("s2");
-  return <MetricScene id="s2" i={0} what={<>the <span style={{ color: C.cyan }}>average miss</span>, in your target's units</>}
-    visual={<div style={{ fontFamily: F, fontWeight: 800, fontSize: 80, color: C.text, whiteSpace: "nowrap" }}>off by <span style={{ color: C.cyan }}>5 marks</span></div>}
-    use={<>you want a number <span style={{ color: C.cyan }}>anyone understands</span> · outliers shouldn't dominate</>} />;
-};
-export const S3: React.FC = () => {
-  const s = useScene("s3");
-  return <MetricScene id="s3" i={1} what={<>punishes <span style={{ color: C.red }}>big misses</span> heavily</>}
-    visual={<Bars v={[4, 9, 16, 121]} c={C.orange} hi={3} at={s.sent(0).from + 14} />}
-    use={<>it's the <span style={{ color: C.orange }}>loss while training</span> · not for reports</>} />;
-};
-export const S4: React.FC = () => {
-  const s = useScene("s4");
-  return <MetricScene id="s4" i={2} what={<>punishes big misses, but stays in <span style={{ color: "#FB7185" }}>real units</span></>}
-    visual={<div style={{ display: "flex", alignItems: "center", gap: 30 }}><Bars v={[2, 3, 4, 11]} c={"#FB7185"} hi={3} at={s.sent(0).from + 14} /><div style={{ fontFamily: F, fontWeight: 800, fontSize: 64, color: C.text, whiteSpace: "nowrap" }}>6.1 marks</div></div>}
-    use={<><span style={{ color: "#FB7185" }}>big errors are costly</span> (a very wrong forecast hurts)</>} />;
-};
+export const S2: React.FC = () => (
+  <MetricScene id="s2" i={0} what={<>the <span style={{ color: C.cyan }}>average miss</span>, in your target's units</>}
+    a="off by 5 marks" b="off by Rs 5 lakh" bw="house"
+    use={<>you want a number <span style={{ color: C.cyan }}>anyone understands</span> · outliers shouldn't dominate</>} />
+);
+export const S3: React.FC = () => (
+  <MetricScene id="s3" i={1} what={<>punishes <span style={{ color: C.red }}>big misses</span> heavily</>}
+    a="25 marks²" b="25 lakh²" bw="25"
+    note={<N c={C.red}>squared units: nobody can read that 🤯</N>}
+    use={<>it's the <span style={{ color: C.orange }}>loss while training</span> · not for reports</>} />
+);
+export const S4: React.FC = () => (
+  <MetricScene id="s4" i={2} what={<>punishes big misses, but stays in <span style={{ color: "#FB7185" }}>real units</span></>}
+    a="≈ 6 marks" b="≈ Rs 6 lakh" bw="house"
+    use={<><span style={{ color: "#FB7185" }}>big errors are costly</span></>} />
+);
 export const S5: React.FC = () => (
   <MetricScene id="s5" i={3} what={<>the error in <span style={{ color: C.yellow }}>percent</span></>}
-    visual={<div style={{ fontFamily: F, fontWeight: 800, fontSize: 90, color: C.text, whiteSpace: "nowrap" }}>“off by <span style={{ color: C.yellow }}>8%</span>”</div>}
+    a="off by 8%" b="off by 8%" bw="house"
+    note={<N>same meaning in both ✓</N>}
     use={<>explaining to <span style={{ color: C.yellow }}>business people</span> · ✗ avoid if actuals can be 0</>} />
 );
-export const S6: React.FC = () => {
-  const frame = useCurrentFrame();
-  const s = useScene("s6");
-  const p = ease(frame, [s.sent(0).from + 14, s.sent(0).from + 40], [0, 0.85]);
-  return <MetricScene id="s6" i={4} what={<>how much of the variation your model <span style={{ color: C.green }}>explains</span></>}
-    visual={<div style={{ width: 820, display: "flex", flexDirection: "column", gap: 12 }}><div style={{ height: 60, borderRadius: 30, background: alpha(C.text, 0.12), overflow: "hidden" }}><div style={{ width: `${p * 100}%`, height: "100%", background: C.green }} /></div><Txt size={44} style={{ textAlign: "center" }}>explains <span style={{ color: C.green }}>{Math.round(p * 100)}%</span></Txt></div>}
-    use={<>judging the <span style={{ color: C.green }}>fit</span> · but never use it alone</>} />;
-};
+export const S6: React.FC = () => (
+  <MetricScene id="s6" i={4} what={<>how much of the variation your model <span style={{ color: C.green }}>explains</span></>}
+    a="R² = 0.85" b="R² = 0.85" bw="house"
+    note={<N c={C.green}>no units: same meaning in both ✓</N>}
+    use={<>judging the <span style={{ color: C.green }}>fit</span> · but never use it alone</>} />
+);
 export const S7: React.FC = () => (
   <MetricScene id="s7" i={5} what={<>R² that <span style={{ color: C.violet }}>punishes useless features</span></>}
-    visual={<div style={{ display: "flex", gap: 34, fontFamily: F, fontWeight: 800, fontSize: 48, whiteSpace: "nowrap" }}><span style={{ color: C.text }}>+ 👟 useless feature</span><span style={{ color: C.red }}>R² ↑</span><span style={{ color: C.green }}>adj ↓</span></div>}
+    a={<span style={{ fontSize: 40 }}>+ 👟 shoe size</span>} b={<span style={{ fontSize: 40 }}>+ 🎨 paint colour</span>} bw="paint"
+    note={<div style={{ display: "flex", gap: 40, fontFamily: F, fontWeight: 800, fontSize: 42, whiteSpace: "nowrap" }}><span style={{ color: C.red }}>R² ↑ fooled</span><span style={{ color: C.green }}>adj R² ↓ caught</span></div>}
     use={<>comparing models with <span style={{ color: C.violet }}>different numbers of features</span></>} />
 );
 
@@ -166,22 +171,11 @@ export const S7: React.FC = () => (
 export const S8: React.FC = () => {
   const frame = useCurrentFrame();
   const s = useScene("s8");
-  const P2 = s.sent(2).from;
-  const P3 = s.sent(3).from;
+  const P2 = s.sent(1).from;
+  const P3 = s.sent(2).from;
   const ph1 = 1 - ease(frame, [P2 - 8, P2], [0, 1]);
   const ph2 = ease(frame, [P2 - 8, P2], [0, 1]) * (1 - ease(frame, [P3 - 8, P3], [0, 1]));
   const ph3 = ease(frame, [P3 - 8, P3], [0, 1]);
-  const card = (tag: string, icon: string, task: string, mae: string, c: string, at: number) => (
-    <Side at={at}>
-      <Panel w={480} h={430} color={c} style={{ gap: 10 }}>
-        <Txt size={30} font="body" color={C.dim}>{tag}</Txt>
-        <div style={{ fontSize: 80 }}>{icon}</div>
-        <Txt size={38}>{task}</Txt>
-        <Txt size={30} font="body" color={C.dim}>MAE</Txt>
-        <Txt size={64} color={c} glow>{mae}</Txt>
-      </Panel>
-    </Side>
-  );
   const X = (v: number) => 60 + ((v + 1) / 2) * 780; // −1 … 1 on screen, arrow continues left
   return (
     <AbsoluteFill>
@@ -190,16 +184,15 @@ export const S8: React.FC = () => {
       </Pop>
       {ph1 > 0 ? (
         <AbsoluteFill style={{ opacity: ph1 }}>
-          <div style={{ position: "absolute", left: 0, right: 0, top: 380, display: "flex", justifyContent: "center", gap: 30 }}>
-            {card("MODEL A", "📚", "exam marks", "5 marks", C.cyan, s.cueS(0, "A") - 4)}
-            {card("MODEL B", "🏠", "house prices", "Rs 5 lakh", C.orange, s.cueS(0, "B") - 4)}
-          </div>
-          <Pop x={540} y={930} at={s.sent(1).from - 4}>
-            <Txt size={46}>same <span style={{ color: C.yellow }}>5</span>, different <span style={{ color: C.yellow }}>units</span></Txt>
+          <Pop x={540} y={520} at={2}>
+            <div style={{ display: "flex", alignItems: "center", gap: 30, fontFamily: F, fontWeight: 800, fontSize: 64, whiteSpace: "nowrap" }}>
+              <span style={{ color: C.cyan }}>5 marks</span><span style={{ color: C.red }}>≠</span><span style={{ color: C.orange }}>Rs 5 lakh</span>
+            </div>
           </Pop>
-          <Pop x={540} y={1060} at={s.cueS(1, "size,") - 4}>
-            <Panel w={1000} h={150} color={C.red}>
-              <Txt size={36}>MAE · MSE · RMSE: any size → <span style={{ color: C.red }}>can't compare across problems</span></Txt>
+          <Pop x={540} y={760} at={s.cueS(0, "units.") - 4}>
+            <Panel w={1000} h={220} color={C.red} style={{ gap: 10 }}>
+              <Txt size={40}>MAE · MSE · RMSE carry <span style={{ color: C.yellow }}>units</span></Txt>
+              <Txt size={36} color={C.red}>can't compare them across problems</Txt>
             </Panel>
           </Pop>
         </AbsoluteFill>
@@ -212,36 +205,36 @@ export const S8: React.FC = () => {
           <Pop x={540} y={720} at={P2 + 6}>
             <Panel w={1000} h={380} color={C.green}>
               <svg width={920} height={300} viewBox="0 0 920 300">
-                <rect x={X(0)} y={110} width={X(1) - X(0)} height={60} rx={12} fill={alpha(C.green, 0.35)} opacity={ease(frame, [s.cueS(2, "usually") - 4, s.cueS(2, "usually") + 6], [0, 1])} />
-                <rect x={20} y={110} width={X(0) - 20} height={60} rx={12} fill={alpha(C.red, 0.3)} opacity={ease(frame, [s.cueS(2, "below") - 4, s.cueS(2, "below") + 6], [0, 1])} />
+                <rect x={X(0)} y={110} width={X(1) - X(0)} height={60} rx={12} fill={alpha(C.green, 0.35)} opacity={ease(frame, [s.cueS(1, "usually") - 4, s.cueS(1, "usually") + 6], [0, 1])} />
+                <rect x={20} y={110} width={X(0) - 20} height={60} rx={12} fill={alpha(C.red, 0.3)} opacity={ease(frame, [s.cueS(1, "below") - 4, s.cueS(1, "below") + 6], [0, 1])} />
                 <line x1={20} y1={140} x2={X(1)} y2={140} stroke={C.text} strokeWidth={5} />
                 <path d="M34 124 L14 140 L34 156" stroke={C.text} strokeWidth={5} fill="none" />
                 {[{ v: 0, l: "0" }, { v: 1, l: "1" }].map((t) => (
                   <g key={t.l}><line x1={X(t.v)} y1={120} x2={X(t.v)} y2={160} stroke={C.text} strokeWidth={5} /><text x={X(t.v)} y={215} textAnchor="middle" fontFamily={F} fontWeight={800} fontSize={44} fill={C.text}>{t.l}</text></g>
                 ))}
-                <g opacity={ease(frame, [s.cueS(2, "most") - 4, s.cueS(2, "most") + 6], [0, 1])}>
+                <g opacity={ease(frame, [s.cueS(1, "most") - 4, s.cueS(1, "most") + 6], [0, 1])}>
                   <line x1={X(1) + 6} y1={70} x2={X(1) + 6} y2={210} stroke={C.yellow} strokeWidth={8} />
                   <text x={X(1) - 6} y={58} textAnchor="end" fontFamily={F} fontWeight={800} fontSize={32} fill={C.yellow}>max = 1 (perfect)</text>
                 </g>
-                <text x={X(0.5)} y={265} textAnchor="middle" fontFamily={theme.fonts.body} fontWeight={800} fontSize={28} fill={C.green} opacity={ease(frame, [s.cueS(2, "usually") - 4, s.cueS(2, "usually") + 6], [0, 1])}>usual range</text>
-                <text x={X(-0.5)} y={265} textAnchor="middle" fontFamily={theme.fonts.body} fontWeight={800} fontSize={28} fill={C.red} opacity={ease(frame, [s.cueS(2, "below") - 4, s.cueS(2, "below") + 6], [0, 1])}>worse than the average</text>
+                <text x={X(0.5)} y={265} textAnchor="middle" fontFamily={theme.fonts.body} fontWeight={800} fontSize={28} fill={C.green} opacity={ease(frame, [s.cueS(1, "usually") - 4, s.cueS(1, "usually") + 6], [0, 1])}>usual range</text>
+                <text x={X(-0.5)} y={265} textAnchor="middle" fontFamily={theme.fonts.body} fontWeight={800} fontSize={28} fill={C.red} opacity={ease(frame, [s.cueS(1, "below") - 4, s.cueS(1, "below") + 6], [0, 1])}>worse than the average</text>
               </svg>
             </Panel>
           </Pop>
-          <Pop x={540} y={1040} at={s.cueS(2, "below") + 6}>
+          <Pop x={540} y={1040} at={s.cueS(1, "below") + 6}>
             <Txt size={38} font="body">0.85 means the same for marks and house prices ✓</Txt>
           </Pop>
         </AbsoluteFill>
       ) : null}
       {ph3 > 0 ? (
         <AbsoluteFill style={{ opacity: ph3 }}>
-          <Pop x={540} y={540} at={s.cueS(3, "size") - 4}>
+          <Pop x={540} y={540} at={s.cueS(2, "size") - 4}>
             <Panel w={1000} h={300} color={C.cyan} style={{ gap: 16 }}>
               <Txt size={40} font="body" color={C.dim}>size of the error?</Txt>
               <div style={{ display: "flex", gap: 24 }}><Chip t="MAE" c={C.cyan} size={60} /><Chip t="RMSE" c={"#FB7185"} size={60} /></div>
             </Panel>
           </Pop>
-          <Pop x={540} y={900} at={s.cueS(3, "how") - 4}>
+          <Pop x={540} y={900} at={s.cueS(2, "how") - 4}>
             <Panel w={1000} h={300} color={C.green} style={{ gap: 16 }}>
               <Txt size={40} font="body" color={C.dim}>how much do you explain?</Txt>
               <Chip t="R²" c={C.green} size={60} />
