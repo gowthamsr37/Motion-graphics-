@@ -2,12 +2,14 @@
 
 **Caption**
 
-MAE, MSE, RMSE, MAPE, R², adjusted R²… which regression metric should you use? 🤔 Save this cheat sheet 👇
+Interviewer: "Your regression model has an error of 5. Is that good?"
+You: "Yes, 5 is small." ❌ REJECTED. 5 marks… or Rs 5 lakh?
+Here's every regression metric and when to use it. Save this cheat sheet 👇
 
-📏 MAE: the average miss, in your target's units → easy to explain, outliers don't dominate
-🔨 MSE: punishes big misses heavily → the training loss, not for reports
-🚨 RMSE: punishes big misses, in real units → when big errors are costly
-💼 MAPE: error in % → for business people (avoid if actuals can be 0)
+📏 MAE (Mean Absolute Error): the average miss, in your target's units → easy to explain, outliers don't dominate
+🔨 MSE (Mean Squared Error): punishes big misses heavily → the training loss, not for reports
+🚨 RMSE (Root Mean Squared Error): punishes big misses, in real units → when big errors are costly
+💼 MAPE (Mean Absolute Percentage Error): error in % → for business people (avoid if actuals can be 0)
 📊 R²: how much variation you explain → judge the fit, never alone
 ⚖️ Adjusted R²: R² that punishes useless features → compare models
 

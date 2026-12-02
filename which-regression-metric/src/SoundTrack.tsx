@@ -41,9 +41,12 @@ const useHits = (): Hit[] => {
   { // S1 hook + cheat sheet
     const s = T("s1"), h = at("s1");
     h(0, "impact.wav", 0.35);
-    for (let k = 0; k < 6; k++) h(2 + k * 2, "tick.wav", 0.14);
-    h(s.sent(1).from - 4, "whoosh.wav", 0.18);
-    h(s.cueS(1, "Save") - 4, "sparkle.wav", 0.22);
+    h(s.cueS(0, "5.") - 2, "pop.wav", 0.24);
+    h(s.sent(1).from - 4, "pop.wav", 0.22);
+    h(s.cueS(1, "Rejected.") - 3, "stamp.wav", 0.45);
+    h(s.sent(2).from, "whoosh.wav", 0.22);
+    for (let k = 0; k < 6; k++) h(s.cueS(2, "every") - 4 + k * 3, "tick.wav", 0.14);
+    h(s.cueS(2, "Save") - 4, "sparkle.wav", 0.22);
   }
   for (const id of ["s2", "s3", "s4", "s5", "s6", "s7"] as const) {
     const s = T(id), h = at(id);
@@ -62,14 +65,10 @@ const useHits = (): Hit[] => {
     h(s.cueS(2, "size") - 4, "pop.wav", 0.22);
     h(s.cueS(2, "how") - 4, "pop.wav", 0.22);
   }
-  { // S9 quiz + end card
+  { // S9 end card
     const s = T("s9"), h = at("s9");
-    h(s.sent(0).from - 6, "stamp.wav", 0.35);
-    for (let i = 0; i < 4; i++) h(s.cueS(0, "metric?") + 2 + i * 4, "tap.wav", 0.18);
-    h(s.cueS(0, "Vote") - 6, "pop.wav", 0.28);
-    h(s.cueS(0, "Vote") + 6, "sparkle.wav", 0.18);
-    const FOLW = s.cueS(1, "follow"), SIMPLE = s.cueS(1, "questions!");
-    h(s.sent(1).from - 4, "scribble-short.wav", 0.16);
+    const FOLW = s.cueS(0, "follow"), SIMPLE = s.cueS(0, "questions!");
+    h(s.sent(0).from - 4, "scribble-short.wav", 0.16);
     h(FOLW - 4, "pop.wav", 0.3);
     h(FOLW + 10, "click.wav", 0.3);
     h(FOLW + 14, "button.wav", 0.45);

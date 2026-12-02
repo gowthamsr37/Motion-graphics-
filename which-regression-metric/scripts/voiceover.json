@@ -1,23 +1,28 @@
 {
  "voice": "af_heart",
  "lang": "en-us",
- "speed": 1.05,
+ "speed": 0.97,
  "scenes": [
   {
    "id": "s1",
    "title": "Hook + cheat sheet (frame 0)",
    "lead": 0.15,
-   "hold": 0.45,
+   "hold": 0.7,
    "segments": [
     {
-     "text": "Look: M. A. E., M S E, R M S E, MAPE, R squared, adjusted R squared.",
-     "caption": "Look: MAE, MSE, RMSE, MAPE, R\u00b2, adjusted R\u00b2.",
-     "pause": 0.4
+     "text": "The interviewer asks: your regression model has an error of five. Is that good?",
+     "caption": "The interviewer asks: your regression model has an error of 5. Is that good?",
+     "pause": 0.6
     },
     {
-     "text": "Which regression metric should you use? Here's the cheat sheet. Save it.",
-     "caption": "Which regression metric should you use? Here's the cheat sheet. Save it.",
-     "pause": 0.4
+     "text": "You say: yes, five is small. Rejected.",
+     "caption": "You say: yes, 5 is small. Rejected.",
+     "pause": 0.6
+    },
+    {
+     "text": "Five marks, or five lakh rupees? Here's every regression metric, and when to use which. Save this.",
+     "caption": "5 marks, or Rs 5 lakh? Here's every regression metric, and when to use which. Save this.",
+     "pause": 0.6
     }
    ]
   },
@@ -25,22 +30,22 @@
    "id": "s2",
    "title": "MAE",
    "lead": 0.3,
-   "hold": 0.45,
+   "hold": 0.7,
    "segments": [
     {
-     "text": "M. A. E. tells you the average miss, in the same units as your target.",
-     "caption": "MAE tells you the average miss, in the same units as your target.",
-     "pause": 0.4
+     "text": "Mean absolute error tells you the average miss, in the same units as your target.",
+     "caption": "Mean absolute error tells you the average miss, in the same units as your target.",
+     "pause": 0.6
     },
     {
-     "text": "Predicting exam marks? An M. A. E. of five means you're off by five marks. Predicting house prices? Off by five lakh rupees.",
-     "caption": "Predicting exam marks? An MAE of 5 means you're off by 5 marks. Predicting house prices? Off by Rs 5 lakh.",
-     "pause": 0.4
+     "text": "Predicting exam marks? A mean absolute error of five means you're off by five marks. Predicting house prices? Off by five lakh rupees.",
+     "caption": "Predicting exam marks? A mean absolute error of 5 means you're off by 5 marks. Predicting house prices? Off by Rs 5 lakh.",
+     "pause": 0.6
     },
     {
      "text": "Use it when you want a number anyone understands, and outliers shouldn't dominate.",
      "caption": "Use it when you want a number anyone understands, and outliers shouldn't dominate.",
-     "pause": 0.4
+     "pause": 0.6
     }
    ]
   },
@@ -48,22 +53,22 @@
    "id": "s3",
    "title": "MSE",
    "lead": 0.3,
-   "hold": 0.45,
+   "hold": 0.7,
    "segments": [
     {
-     "text": "M S E punishes big misses heavily.",
-     "caption": "MSE punishes big misses heavily.",
-     "pause": 0.4
+     "text": "Mean squared error punishes big misses heavily.",
+     "caption": "Mean squared error punishes big misses heavily.",
+     "pause": 0.6
     },
     {
      "text": "But its units get squared. Twenty five marks squared, or twenty five lakh squared. Nobody can read that.",
      "caption": "But its units get squared. 25 marks\u00b2, or 25 lakh\u00b2. Nobody can read that.",
-     "pause": 0.4
+     "pause": 0.6
     },
     {
      "text": "Use it as the loss when training models. Not for reports.",
      "caption": "Use it as the loss when training models. Not for reports.",
-     "pause": 0.4
+     "pause": 0.6
     }
    ]
   },
@@ -71,22 +76,22 @@
    "id": "s4",
    "title": "RMSE",
    "lead": 0.3,
-   "hold": 0.45,
+   "hold": 0.7,
    "segments": [
     {
-     "text": "R M S E also punishes big misses, but stays in real units.",
-     "caption": "RMSE also punishes big misses, but stays in real units.",
-     "pause": 0.4
+     "text": "Root mean squared error also punishes big misses, but stays in real units.",
+     "caption": "Root mean squared error also punishes big misses, but stays in real units.",
+     "pause": 0.6
     },
     {
      "text": "About six marks for the exam model. About six lakh rupees for the house model.",
      "caption": "About 6 marks for the exam model. About Rs 6 lakh for the house model.",
-     "pause": 0.4
+     "pause": 0.6
     },
     {
      "text": "Use it when big errors are costly.",
      "caption": "Use it when big errors are costly.",
-     "pause": 0.4
+     "pause": 0.6
     }
    ]
   },
@@ -94,22 +99,22 @@
    "id": "s5",
    "title": "MAPE",
    "lead": 0.3,
-   "hold": 0.45,
+   "hold": 0.7,
    "segments": [
     {
-     "text": "MAPE gives the error in percent.",
-     "caption": "MAPE gives the error in percent.",
-     "pause": 0.4
+     "text": "Mean absolute percentage error gives the error in percent.",
+     "caption": "Mean absolute percentage error gives the error in percent.",
+     "pause": 0.6
     },
     {
      "text": "Off by eight percent means the same for marks and for house prices.",
      "caption": "Off by 8% means the same for marks and for house prices.",
-     "pause": 0.4
+     "pause": 0.6
     },
     {
      "text": "Use it for business people. But avoid it when actual values can be zero.",
      "caption": "Use it for business people. But avoid it when actual values can be zero.",
-     "pause": 0.4
+     "pause": 0.6
     }
    ]
   },
@@ -117,22 +122,22 @@
    "id": "s6",
    "title": "R squared",
    "lead": 0.3,
-   "hold": 0.45,
+   "hold": 0.7,
    "segments": [
     {
      "text": "R squared tells you how much of the variation your model explains.",
      "caption": "R\u00b2 tells you how much of the variation your model explains.",
-     "pause": 0.4
+     "pause": 0.6
     },
     {
      "text": "Zero point eight five for marks, zero point eight five for house prices. No units, so it means the same in both.",
      "caption": "0.85 for marks, 0.85 for house prices. No units, so it means the same in both.",
-     "pause": 0.4
+     "pause": 0.6
     },
     {
      "text": "Use it to judge the fit, but never alone.",
      "caption": "Use it to judge the fit, but never alone.",
-     "pause": 0.4
+     "pause": 0.6
     }
    ]
   },
@@ -140,22 +145,22 @@
    "id": "s7",
    "title": "Adjusted R squared",
    "lead": 0.3,
-   "hold": 0.45,
+   "hold": 0.7,
    "segments": [
     {
      "text": "Adjusted R squared is R squared that punishes useless features.",
      "caption": "Adjusted R\u00b2 is R\u00b2 that punishes useless features.",
-     "pause": 0.4
+     "pause": 0.6
     },
     {
      "text": "Add shoe size to the marks model, or the house's paint colour to the price model. R squared still goes up. Adjusted R squared goes down.",
      "caption": "Add shoe size to the marks model, or the house's paint colour to the price model. R\u00b2 still goes up. Adjusted R\u00b2 goes down.",
-     "pause": 0.4
+     "pause": 0.6
     },
     {
      "text": "Use it to compare models with different numbers of features.",
      "caption": "Use it to compare models with different numbers of features.",
-     "pause": 0.4
+     "pause": 0.6
     }
    ]
   },
@@ -163,40 +168,35 @@
    "id": "s8",
    "title": "Units + quick rule",
    "lead": 0.3,
-   "hold": 0.45,
+   "hold": 0.7,
    "segments": [
     {
-     "text": "So remember: M. A. E., M S E and R M S E carry units. You can't compare them across problems.",
-     "caption": "So remember: MAE, MSE and RMSE carry units. You can't compare them across problems.",
-     "pause": 0.4
+     "text": "So remember: mean absolute error, mean squared error and root mean squared error carry units. You can't compare them across problems.",
+     "caption": "So remember: mean absolute error, mean squared error and root mean squared error carry units. You can't compare them across problems.",
+     "pause": 0.6
     },
     {
      "text": "R squared has no units. It's at most one, usually between zero and one, and below zero if your model is worse than guessing the average.",
      "caption": "R\u00b2 has no units. It's at most 1, usually between 0 and 1, and below 0 if your model is worse than guessing the average.",
-     "pause": 0.4
+     "pause": 0.6
     },
     {
-     "text": "Quick rule: report M. A. E. or R M S E for the size of the error, and R squared for how much you explain.",
-     "caption": "Quick rule: report MAE or RMSE for the size of the error, and R\u00b2 for how much you explain.",
-     "pause": 0.4
+     "text": "Quick rule: report mean absolute error or root mean squared error for the size of the error, and R squared for how much you explain.",
+     "caption": "Quick rule: report mean absolute error or root mean squared error for the size of the error, and R\u00b2 for how much you explain.",
+     "pause": 0.6
     }
    ]
   },
   {
    "id": "s9",
-   "title": "Quiz + CTA",
+   "title": "CTA",
    "lead": 0.3,
    "hold": 0.3,
    "segments": [
     {
-     "text": "Quick question! Your data has a few huge outliers you don't want to dominate. Which metric? Vote in the caption poll!",
-     "caption": "Quick question! Your data has a few huge outliers you don't want to dominate. Which metric? Vote in the caption poll!",
-     "pause": 0.4
-    },
-    {
      "text": "Share this with a friend preparing for interviews, and follow for more interview questions!",
      "caption": "Share this with a friend preparing for interviews, and follow for more interview questions!",
-     "pause": 0.4
+     "pause": 0.6
     }
    ]
   }

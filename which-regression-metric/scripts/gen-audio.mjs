@@ -32,9 +32,9 @@ const ev = {
   allData: 0.05, // the title card lands at frame 0
   sameType: sent("s1", 1),
   quiz: sent("s9", 0), // the poll prompt
-  follow: sent("s9", 1),
-  acc1: sent("s1", 1), // the hook lands
-  acc2: sent("s1", 1) + 1.5, // the title
+  follow: sent("s9", 0),
+  acc1: cueS("s1", 1, "Rejected."), // the hook lands
+  acc2: sent("s1", 2), // the title
   acc3: sent("s8", 2), // save this
 };
 
