@@ -43,6 +43,15 @@ const Chip: React.FC<{ t: string; c: string; size?: number }> = ({ t, c, size = 
 const Side: React.FC<{ at: number; children: React.ReactNode }> = ({ at, children }) => (
   <Pop x={0} y={0} at={at} anchor="left" style={{ position: "relative", transform: "none" }}>{children}</Pop>
 );
+// x̄ / ȳ drawn with a real bar (the combining macron renders badly in the display font)
+const Bar: React.FC<{ ch: string }> = ({ ch }) => (
+  <span style={{ position: "relative", display: "inline-block", padding: "0 0.04em" }}>
+    <span style={{ position: "absolute", left: "0.06em", right: "0.06em", top: "0.08em", height: "0.08em", borderRadius: "0.04em", background: "currentColor" }} />
+    {ch}
+  </span>
+);
+const XB: React.FC = () => <Bar ch="x" />;
+const YB: React.FC = () => <Bar ch="y" />;
 const HRS = [1, 2, 3, 4];
 const MKS = [50, 70, 60, 80];
 const DX = [-1.5, -0.5, 0.5, 1.5];
@@ -132,9 +141,9 @@ export const S1: React.FC = () => {
       <div style={{ ...pop(40), position: "absolute", left: 40, right: 40, top: 790, height: 210, borderRadius: 26, background: alpha(C.yellow, 0.12), border: `4px solid ${C.yellow}`, display: "flex", alignItems: "center", justifyContent: "center", gap: 24, boxShadow: `0 0 ${20 + 8 * Math.sin(frame * 0.1)}px ${alpha(C.yellow, 0.4)}` }}>
         <span style={{ fontFamily: F, fontWeight: 800, fontSize: 64, color: C.yellow }}>r =</span>
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
-          <div style={{ fontFamily: F, fontWeight: 800, fontSize: 44, color: C.text }}>Σ(x − x̄)(y − ȳ)</div>
+          <div style={{ fontFamily: F, fontWeight: 800, fontSize: 44, color: C.text }}>Σ(x − <XB />)(y − <YB />)</div>
           <div style={{ width: 520, height: 6, borderRadius: 3, background: C.text, margin: "6px 0" }} />
-          <div style={{ fontFamily: F, fontWeight: 800, fontSize: 44, color: C.text }}>√( Σ(x − x̄)² · Σ(y − ȳ)² )</div>
+          <div style={{ fontFamily: F, fontWeight: 800, fontSize: 44, color: C.text }}>√( Σ(x − <XB />)² · Σ(y − <YB />)² )</div>
         </div>
       </div>
       <div style={{ position: "absolute", left: 40, right: 40, top: 1030, display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
@@ -260,9 +269,9 @@ export const S3: React.FC = () => {
               <div style={{ display: "flex", alignItems: "center", gap: 26 }}>
                 <span style={{ fontFamily: F, fontWeight: 800, fontSize: 90, color: C.yellow, textShadow: glowText(C.yellow, 0.5) }}>r =</span>
                 <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
-                  <div style={{ fontFamily: F, fontWeight: 800, fontSize: 52, color: C.green, opacity: 0.3 + 0.7 * lit(TOP) }}>Σ(x − x̄)(y − ȳ)</div>
+                  <div style={{ fontFamily: F, fontWeight: 800, fontSize: 52, color: C.green, opacity: 0.3 + 0.7 * lit(TOP) }}>Σ(x − <XB />)(y − <YB />)</div>
                   <div style={{ width: 600, height: 7, borderRadius: 4, background: C.text, margin: "8px 0" }} />
-                  <div style={{ fontFamily: F, fontWeight: 800, fontSize: 52, color: C.violet, opacity: 0.3 + 0.7 * lit(BOT) }}>√( Σ(x − x̄)² · Σ(y − ȳ)² )</div>
+                  <div style={{ fontFamily: F, fontWeight: 800, fontSize: 52, color: C.violet, opacity: 0.3 + 0.7 * lit(BOT) }}>√( Σ(x − <XB />)² · Σ(y − <YB />)² )</div>
                 </div>
               </div>
               <div style={{ display: "flex", gap: 30 }}>
