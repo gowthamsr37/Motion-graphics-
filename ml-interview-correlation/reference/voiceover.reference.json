@@ -1,0 +1,237 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 0.97,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "Hook + cheat sheet (frame 0)",
+   "lead": 0.15,
+   "hold": 0.7,
+   "segments": [
+    {
+     "text": "The most loved interview question: precision or recall, when do you use which?",
+     "caption": "The most loved interview question: precision or recall, when do you use which?",
+     "pause": 0.55
+    },
+    {
+     "text": "Here's how you should tackle it: what each one means, the calculation side by side, and five examples each. Save this.",
+     "caption": "Here's how you should tackle it: what each one means, the calculation side by side, and 5 examples each. Save this.",
+     "pause": 0.55
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "The setup",
+   "lead": 0.3,
+   "hold": 0.7,
+   "segments": [
+    {
+     "text": "First, the setup. A spam filter checks two hundred emails.",
+     "caption": "First, the setup. A spam filter checks 200 emails.",
+     "pause": 0.55
+    },
+    {
+     "text": "It catches thirty real spam emails. But it wrongly flags twenty good emails as spam. And it misses ten spam emails.",
+     "caption": "It catches 30 real spam emails. But it wrongly flags 20 good emails as spam. And it misses 10 spam emails.",
+     "pause": 0.55
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "What each one asks",
+   "lead": 0.3,
+   "hold": 0.7,
+   "segments": [
+    {
+     "text": "Precision asks: of everything I flagged, how many were really spam?",
+     "caption": "Precision asks: of everything I flagged, how many were really spam?",
+     "pause": 0.55
+    },
+    {
+     "text": "Recall asks: of all the real spam, how many did I catch?",
+     "caption": "Recall asks: of all the real spam, how many did I catch?",
+     "pause": 0.55
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Calculation on the confusion matrix",
+   "lead": 0.3,
+   "hold": 0.7,
+   "segments": [
+    {
+     "text": "Here's the confusion matrix for our spam filter.",
+     "caption": "Here's the confusion matrix for our spam filter.",
+     "pause": 0.55
+    },
+    {
+     "text": "Precision looks only at the emails we flagged as spam. Thirty right, plus twenty wrong. That's fifty flagged.",
+     "caption": "Precision looks only at the emails we flagged as spam. 30 right, plus 20 wrong. That's 50 flagged.",
+     "pause": 0.55
+    },
+    {
+     "text": "So precision is thirty divided by fifty: zero point six. Six out of ten flags were correct.",
+     "caption": "So precision is 30 divided by 50: 0.6. 6 out of 10 flags were correct.",
+     "pause": 0.55
+    },
+    {
+     "text": "Recall looks only at the real spam. Thirty caught, plus ten missed. That's forty real spam emails.",
+     "caption": "Recall looks only at the real spam. 30 caught, plus 10 missed. That's 40 real spam emails.",
+     "pause": 0.55
+    },
+    {
+     "text": "So recall is thirty divided by forty: zero point seven five. We caught three out of four spam emails.",
+     "caption": "So recall is 30 divided by 40: 0.75. We caught 3 out of 4 spam emails.",
+     "pause": 0.55
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "The rule",
+   "lead": 0.3,
+   "hold": 0.7,
+   "segments": [
+    {
+     "text": "So here's the rule.",
+     "caption": "So here's the rule.",
+     "pause": 0.55
+    },
+    {
+     "text": "Use precision when a false alarm is costly. Use recall when missing one is costly.",
+     "caption": "Use precision when a false alarm is costly. Use recall when missing one is costly.",
+     "pause": 0.55
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Five precision examples",
+   "lead": 0.3,
+   "hold": 0.7,
+   "segments": [
+    {
+     "text": "Precision first. One: spam filters. Losing an important email to the spam folder hurts.",
+     "caption": "Precision first. 1: spam filters. Losing an important email to the spam folder hurts.",
+     "pause": 0.55
+    },
+    {
+     "text": "Two: YouTube recommendations. Bad suggestions make people leave.",
+     "caption": "2: YouTube recommendations. Bad suggestions make people leave.",
+     "pause": 0.55
+    },
+    {
+     "text": "Three: search results. The top results must be relevant.",
+     "caption": "3: search results. The top results must be relevant.",
+     "pause": 0.55
+    },
+    {
+     "text": "Four: stock buy signals. A false signal loses real money.",
+     "caption": "4: stock buy signals. A false signal loses real money.",
+     "pause": 0.55
+    },
+    {
+     "text": "Five: convicting someone in court. Punishing an innocent person is the worst mistake.",
+     "caption": "5: convicting someone in court. Punishing an innocent person is the worst mistake.",
+     "pause": 0.55
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "Five recall examples",
+   "lead": 0.3,
+   "hold": 0.7,
+   "segments": [
+    {
+     "text": "Now recall. One: cancer screening. Missing a patient can cost a life.",
+     "caption": "Now recall. 1: cancer screening. Missing a patient can cost a life.",
+     "pause": 0.55
+    },
+    {
+     "text": "Two: fraud detection. One missed fraud can cost lakhs.",
+     "caption": "2: fraud detection. One missed fraud can cost lakhs.",
+     "pause": 0.55
+    },
+    {
+     "text": "Three: airport security. You can't miss a single weapon.",
+     "caption": "3: airport security. You can't miss a single weapon.",
+     "pause": 0.55
+    },
+    {
+     "text": "Four: faulty car brakes in a factory. Every defect must be caught.",
+     "caption": "4: faulty car brakes in a factory. Every defect must be caught.",
+     "pause": 0.55
+    },
+    {
+     "text": "Five: COVID testing. A missed case spreads the virus.",
+     "caption": "5: COVID testing. A missed case spreads the virus.",
+     "pause": 0.55
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "Trade-off + F1",
+   "lead": 0.3,
+   "hold": 0.7,
+   "segments": [
+    {
+     "text": "But you can't max out both. Make the model stricter, and precision goes up, but recall goes down.",
+     "caption": "But you can't max out both. Make the model stricter, and precision goes up, but recall goes down.",
+     "pause": 0.55
+    },
+    {
+     "text": "When both matter, use the F1 score. It balances the two.",
+     "caption": "When both matter, use the F1 score. It balances the two.",
+     "pause": 0.55
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "The perfect answer",
+   "lead": 0.3,
+   "hold": 0.7,
+   "segments": [
+    {
+     "text": "So in the interview, say this.",
+     "caption": "So in the interview, say this.",
+     "pause": 0.55
+    },
+    {
+     "text": "Precision is how many of my positive predictions were right. Recall is how many of the real positives I caught. I pick precision when false alarms are costly, like spam filters, and recall when misses are costly, like cancer screening. When both matter, I use F1.",
+     "caption": "Precision is how many of my positive predictions were right. Recall is how many of the real positives I caught. I pick precision when false alarms are costly, like spam filters, and recall when misses are costly, like cancer screening. When both matter, I use F1.",
+     "pause": 0.55
+    },
+    {
+     "text": "That's the answer that gets you selected. Save this.",
+     "caption": "That's the answer that gets you selected. Save this.",
+     "pause": 0.55
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "title": "Quiz + CTA",
+   "lead": 0.3,
+   "hold": 0.3,
+   "segments": [
+    {
+     "text": "Quick question! A model detects weapons at airports. Precision or recall? Vote in the caption poll!",
+     "caption": "Quick question! A model detects weapons at airports. Precision or recall? Vote in the caption poll!",
+     "pause": 0.55
+    },
+    {
+     "text": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "caption": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "pause": 0.55
+    }
+   ]
+  }
+ ]
+}
