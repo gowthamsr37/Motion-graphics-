@@ -69,32 +69,51 @@ const Dots: React.FC<{ g: number; r: number; gr?: number; at: number; cols?: num
   );
 };
 
-// SCENE 1 — HOOK: ❤️ most loved interview question + the whole precision | recall cheat sheet at frame 0
+// SCENE 1 — HOOK: ❤️ most loved interview question + the whole precision | recall cheat sheet, visible at frame 0 and alive:
+// columns float in opposite phase, a spinning VS badge, examples light up one by one (scanner), a shine sweeps each card
 export const S1: React.FC = () => {
+  const frame = useCurrentFrame();
   const s = useScene("s1");
-  const col = (k: string, c: string, f: string, when: string, ex: typeof PEX) => (
-    <div style={{ width: 480, height: 820, boxSizing: "border-box", borderRadius: 30, background: alpha(c, 0.12), border: `4px solid ${c}`, boxShadow: `0 0 26px ${alpha(c, 0.35)}`, display: "flex", flexDirection: "column", alignItems: "center", padding: "26px 20px", gap: 12 }}>
-      <div style={{ fontFamily: F, fontWeight: 800, fontSize: 66, color: c, textShadow: glowText(c, 0.5) }}>{k}</div>
-      <div style={{ fontFamily: F, fontWeight: 800, fontSize: 36, color: C.text }}>{f}</div>
-      <div style={{ padding: "8px 18px", borderRadius: 999, background: c, fontFamily: theme.fonts.body, fontWeight: 800, fontSize: 26, color: C.ink }}>{when}</div>
-      <div style={{ display: "flex", flexDirection: "column", gap: 12, marginTop: 8, width: "100%" }}>
-        {ex.map((e) => <div key={e.t} style={{ display: "flex", alignItems: "center", gap: 14, padding: "10px 16px", borderRadius: 16, background: "rgba(10,14,40,0.6)" }}><span style={{ fontSize: 40 }}>{e.i}</span><Txt size={e.t.length > 18 ? 25 : 30} font="body">{e.t}</Txt></div>)}
+  const T2 = s.sent(1).from;
+  const pulse = frame >= T2 - 4 && frame < T2 + 30 ? 1 + 0.025 * Math.sin(((frame - T2 + 4) / 34) * Math.PI) : 1;
+  const scan = Math.floor(frame / 14) % 5; // which example row is lit
+  const col = (k: string, c: string, f: string, when: string, ex: typeof PEX, phase: number, side: number) => {
+    const bob = Math.sin(frame * 0.07 + phase) * 8;
+    const shine = ((frame * 9 + phase * 300) % 1400) - 300;
+    return (
+      <div style={{ position: "relative", overflow: "hidden", width: 490, height: 930, boxSizing: "border-box", borderRadius: 32, background: alpha(c, 0.12), border: `4px solid ${c}`, boxShadow: `0 0 ${26 + 10 * Math.sin(frame * 0.1 + phase)}px ${alpha(c, 0.45)}`, display: "flex", flexDirection: "column", alignItems: "center", padding: "30px 20px", gap: 14, transform: `translateY(${bob}px)` }}>
+        <div style={{ position: "absolute", top: shine, left: -60, width: 620, height: 90, background: `linear-gradient(180deg, transparent, ${alpha("#FFFFFF", 0.07)}, transparent)`, transform: "rotate(-12deg)", pointerEvents: "none" }} />
+        <div style={{ fontFamily: F, fontWeight: 800, fontSize: 70, color: c, textShadow: glowText(c, 0.5) }}>{k}</div>
+        <div style={{ fontFamily: F, fontWeight: 800, fontSize: 38, color: C.text }}>{f}</div>
+        <div style={{ padding: "8px 20px", borderRadius: 999, background: c, fontFamily: theme.fonts.body, fontWeight: 800, fontSize: 28, color: C.ink }}>{when}</div>
+        <div style={{ display: "flex", flexDirection: "column", gap: 14, marginTop: 10, width: "100%" }}>
+          {ex.map((e, i) => {
+            const on = i === scan && (frame / 14) % 2 >= 0;
+            return (
+              <div key={e.t} style={{ display: "flex", alignItems: "center", gap: 14, height: 100, boxSizing: "border-box", padding: "0 16px", borderRadius: 18, background: on ? alpha(c, 0.28) : "rgba(10,14,40,0.6)", border: `3px solid ${on ? c : "transparent"}`, transform: `translateX(${on ? side * 6 : 0}px) scale(${on ? 1.03 : 1})` }}>
+                <span style={{ fontSize: 46 }}>{e.i}</span>
+                <Txt size={e.t.length > 18 ? 27 : 32} font="body">{e.t}</Txt>
+              </div>
+            );
+          })}
+        </div>
       </div>
-    </div>
-  );
+    );
+  };
   return (
     <AbsoluteFill>
       <Pop x={540} y={210} at={-30}>
         <Pill color={C.red} size={32} solid>❤️ MOST LOVED INTERVIEW QUESTION</Pill>
       </Pop>
       <Pop x={540} y={320} at={-30}>
-        <div style={{ fontFamily: F, fontWeight: 800, fontSize: 70, whiteSpace: "nowrap" }}><span style={{ color: PC }}>PRECISION</span> <span style={{ color: C.dim, fontSize: 50 }}>or</span> <span style={{ color: RC }}>RECALL</span>?</div>
+        <div style={{ fontFamily: F, fontWeight: 800, fontSize: 74, whiteSpace: "nowrap", transform: `scale(${1 + 0.02 * Math.sin(frame * 0.12)})` }}><span style={{ color: PC }}>PRECISION</span> <span style={{ color: C.dim, fontSize: 52 }}>or</span> <span style={{ color: RC }}>RECALL</span>?</div>
       </Pop>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 400, display: "flex", justifyContent: "center", gap: 24 }}>
-        {col("PRECISION", PC, "TP / (TP + FP)", "false alarms costly", PEX)}
-        {col("RECALL", RC, "TP / (TP + FN)", "misses costly", REX)}
+      <div style={{ position: "absolute", left: 0, right: 0, top: 410, display: "flex", justifyContent: "center", gap: 30, transform: `scale(${pulse})`, transformOrigin: "540px 450px" }}>
+        {col("PRECISION", PC, "TP / (TP + FP)", "false alarms costly", PEX, 0, -1)}
+        {col("RECALL", RC, "TP / (TP + FN)", "misses costly", REX, Math.PI, 1)}
       </div>
-      <Pop x={540} y={1265} at={s.cueS(1, "Save") - 4}>
+      <div style={{ position: "absolute", left: 540, top: 1300, transform: `translate(-50%, -50%) rotate(${Math.sin(frame * 0.08) * 12}deg) scale(${1 + 0.08 * Math.sin(frame * 0.16)})`, width: 90, height: 90, borderRadius: 45, background: C.yellow, boxShadow: `0 0 30px ${C.yellow}`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: F, fontWeight: 800, fontSize: 40, color: C.ink, zIndex: 3 }}>VS</div>
+      <Pop x={540} y={1395} at={s.cueS(1, "Save") - 4}>
         <Pill color={C.green} size={34}>
           <Bookmark size={34} color={C.green} />
           SAVE THIS CHEAT SHEET
