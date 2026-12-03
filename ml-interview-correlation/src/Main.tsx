@@ -49,7 +49,7 @@ export const MLIQCorr: React.FC = () => {
   const look = useLook();
   const col = (k: { input: number[]; out: string[] }, f: number) => (k.input.length > 1 ? interpolateColors(f, k.input, k.out) : k.out[0]);
   const total = totalFrames(fps);
-  const fadeIn = ease(frame, [0, 5], [1, 0]);
+  const fadeIn = 0; // cheat sheet visible at frame 0
   const fadeOut = ease(frame, [total - 14, total - 1], [0, 1], theme.ease.in);
   return (
     <AbsoluteFill style={{ background: C.bg, fontFamily: theme.fonts.body }}>

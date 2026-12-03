@@ -38,25 +38,30 @@ const useHits = (): Hit[] => {
   // page turns
   SCENE_IDS.slice(1).forEach((id) => at(id)(2, "page.wav", 0.32));
 
-  { // S1 hook
+  { // S1 hook: cheat sheet builds within 4 s
     const s = T("s1"), h = at("s1");
     h(0, "impact.wav", 0.32);
-    h(4, "whoosh.wav", 0.2);
-    h(s.cueS(0, "0.67.") - 4, "sparkle.wav", 0.22);
-    h(s.sent(1).from - 4, "pop.wav", 0.22);
-    h(s.cueS(1, "You") - 4, "pop.wav", 0.2);
-    h(s.cueS(1, "Rejected.") - 3, "stamp.wav", 0.45);
-    h(s.sent(2).from, "whoosh.wav", 0.22);
-    ["what", "calculate", "machine", "trap."].forEach((w) => h(s.cueS(2, w) - 4, "tap.wav", 0.2));
-    h(s.cueS(2, "Save") - 4, "sparkle.wav", 0.2);
+    [10, 18, 26].forEach((f, k) => h(f, `step${k + 1}.wav`, 0.18));
+    h(40, "whoosh.wav", 0.2);
+    for (let i = 0; i < 4; i++) h(56 + i * 10, "tick.wav", 0.14);
+    h(100, "pop.wav", 0.22);
+    h(s.sent(1).from - 4, "whoosh.wav", 0.2);
+    h(s.cueS(1, "Save") - 4, "sparkle.wav", 0.22);
   }
-  { // S2 what
+  { // S2 what (one plot per sentence)
     const s = T("s2"), h = at("s2");
     h(2, "stamp.wav", 0.2);
-    h(s.cueS(0, "goes") - 4, "whoosh.wav", 0.18);
-    ["+1:", "−1:", "0:"].forEach((w, k) => { try { h(s.cueS(1, w) - 4, `step${k + 1}.wav`, 0.2); } catch { /* */ } });
+    h(s.cueS(0, "from") - 4, "whoosh.wav", 0.18);
+    for (let i = 1; i <= 3; i++) { h(s.sent(i).from - 4, `step${i}.wav`, 0.2); h(s.cueS(i, "Like") - 4, "pop.wav", 0.18); }
   }
-  for (const id of ["s3", "s4", "s5", "s6"] as const) {
+  { // S3 formula + step 1
+    const s = T("s3"), h = at("s3");
+    h(s.cueS(0, "top:") - 2, "tap.wav", 0.22);
+    h(s.cueS(0, "bottom:") - 2, "tap.wav", 0.22);
+    h(s.sent(1).from, "whoosh.wav", 0.2);
+    for (let k = 0; k < 4; k++) h(s.sent(1).from + 8 + k * 10, "tick.wav", 0.14);
+  }
+  for (const id of ["s4", "s5", "s6"] as const) {
     const s = T(id), h = at(id);
     h(2, "stamp.wav", 0.2);
     for (let k = 0; k < 4; k++) h(s.sent(id === "s6" ? 0 : 1).from + 8 + k * 10, "tick.wav", 0.14);

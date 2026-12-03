@@ -10,18 +10,13 @@
    "hold": 0.5,
    "segments": [
     {
-     "text": "In the years Nicolas Cage made more movies, more people drowned in swimming pools. The correlation is zero point six seven.",
-     "caption": "In the years Nicolas Cage made more movies, more people drowned in swimming pools. The correlation is 0.67.",
+     "text": "The most loved interview question: what is correlation, and how do you calculate it?",
+     "caption": "The most loved interview question: what is correlation, and how do you calculate it?",
      "pause": 0.42
     },
     {
-     "text": "The interviewer asks: should we ban his movies? You say: yes, they're correlated. Rejected.",
-     "caption": "The interviewer asks: should we ban his movies? You say: yes, they're correlated. Rejected.",
-     "pause": 0.42
-    },
-    {
-     "text": "Here's the answer that gets you selected: what correlation is, how to calculate it, how it helps machine learning, and the trap. Save this.",
-     "caption": "Here's the answer that gets you selected: what correlation is, how to calculate it, how it helps machine learning, and the trap. Save this.",
+     "text": "Here's how you should tackle it: what it means, the formula, a step by step calculation, how it helps machine learning, and the trap. Save this.",
+     "caption": "Here's how you should tackle it: what it means, the formula, a step by step calculation, how it helps machine learning, and the trap. Save this.",
      "pause": 0.42
     }
    ]
@@ -33,18 +28,23 @@
    "hold": 0.5,
    "segments": [
     {
-     "text": "Correlation measures how strongly two things move together. It goes from minus one to plus one.",
-     "caption": "Correlation measures how strongly two things move together. It goes from \u22121 to +1.",
+     "text": "Correlation measures how strongly two things move together, from minus one to plus one.",
+     "caption": "Correlation measures how strongly two things move together, from \u22121 to +1.",
      "pause": 0.42
     },
     {
-     "text": "Plus one: they rise together. Minus one: one rises, the other falls. Zero: no straight-line relationship.",
-     "caption": "+1: they rise together. \u22121: one rises, the other falls. 0: no straight-line relationship.",
+     "text": "Plus one: they rise together. Like study hours and marks.",
+     "caption": "+1: they rise together. Like study hours and marks.",
      "pause": 0.42
     },
     {
-     "text": "Like study hours and marks, car age and price, or shoe size and IQ.",
-     "caption": "Like study hours and marks, car age and price, or shoe size and IQ.",
+     "text": "Minus one: one rises, the other falls. Like car age and price.",
+     "caption": "\u22121: one rises, the other falls. Like car age and price.",
+     "pause": 0.42
+    },
+    {
+     "text": "Zero: no straight-line relationship. Like shoe size and IQ.",
+     "caption": "0: no straight-line relationship. Like shoe size and IQ.",
      "pause": 0.42
     }
    ]
@@ -55,6 +55,11 @@
    "lead": 0.3,
    "hold": 0.5,
    "segments": [
+    {
+     "text": "First, the formula. The top: multiply the distances from the average, and add them up. The bottom: the square root of the squared distances, multiplied together.",
+     "caption": "First, the formula. The top: multiply the distances from the average, and add them up. The bottom: the square root of the squared distances, multiplied together.",
+     "pause": 0.42
+    },
     {
      "text": "Let's calculate it in a table. Four students. Study hours: one, two, three, four. Marks: fifty, seventy, sixty, eighty.",
      "caption": "Let's calculate it in a table. 4 students. Study hours: 1, 2, 3, 4. Marks: 50, 70, 60, 80.",
@@ -146,8 +151,8 @@
    "hold": 0.5,
    "segments": [
     {
-     "text": "So how does it help machine learning? Four ways.",
-     "caption": "So how does it help machine learning? Four ways.",
+     "text": "How does it help machine learning?",
+     "caption": "How does it help machine learning?",
      "pause": 0.42
     },
     {
@@ -179,8 +184,8 @@
    "hold": 0.5,
    "segments": [
     {
-     "text": "And the trap: correlation is not causation. Nicolas Cage and drownings? Pure coincidence. Ice cream and drowning? The hidden cause is hot weather.",
-     "caption": "And the trap: correlation is not causation. Nicolas Cage and drownings? Pure coincidence. Ice cream and drowning? The hidden cause is hot weather.",
+     "text": "And the trap: correlation is not causation. More chocolate, more Nobel prizes? Pure coincidence. Ice cream and drowning? The hidden cause is hot weather.",
+     "caption": "And the trap: correlation is not causation. More chocolate, more Nobel prizes? Pure coincidence. Ice cream and drowning? The hidden cause is hot weather.",
      "pause": 0.42
     },
     {
