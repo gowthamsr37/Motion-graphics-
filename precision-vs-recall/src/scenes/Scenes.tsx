@@ -84,7 +84,6 @@ export const S1: React.FC = () => {
       <div style={{ position: "relative", overflow: "hidden", width: 490, height: 930, boxSizing: "border-box", borderRadius: 32, background: alpha(c, 0.12), border: `4px solid ${c}`, boxShadow: `0 0 ${26 + 10 * Math.sin(frame * 0.1 + phase)}px ${alpha(c, 0.45)}`, display: "flex", flexDirection: "column", alignItems: "center", padding: "30px 20px", gap: 14, transform: `translateY(${bob}px)` }}>
         <div style={{ position: "absolute", top: shine, left: -60, width: 620, height: 90, background: `linear-gradient(180deg, transparent, ${alpha("#FFFFFF", 0.07)}, transparent)`, transform: "rotate(-12deg)", pointerEvents: "none" }} />
         <div style={{ fontFamily: F, fontWeight: 800, fontSize: 70, color: c, textShadow: glowText(c, 0.5) }}>{k}</div>
-        <div style={{ fontFamily: F, fontWeight: 800, fontSize: 38, color: C.text }}>{f}</div>
         <div style={{ padding: "8px 20px", borderRadius: 999, background: c, fontFamily: theme.fonts.body, fontWeight: 800, fontSize: 28, color: C.ink }}>{when}</div>
         <div style={{ display: "flex", flexDirection: "column", gap: 14, marginTop: 10, width: "100%" }}>
           {ex.map((e, i) => {
@@ -113,6 +112,18 @@ export const S1: React.FC = () => {
         {col("RECALL", RC, "TP / (TP + FN)", "misses costly", REX, Math.PI, 1)}
       </div>
       <div style={{ position: "absolute", left: 540, top: 1300, transform: `translate(-50%, -50%) rotate(${Math.sin(frame * 0.08) * 12}deg) scale(${1 + 0.08 * Math.sin(frame * 0.16)})`, width: 90, height: 90, borderRadius: 45, background: C.yellow, boxShadow: `0 0 30px ${C.yellow}`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: F, fontWeight: 800, fontSize: 40, color: C.ink, zIndex: 3 }}>VS</div>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 1560, display: "flex", justifyContent: "center", gap: 30 }}>
+        {[{ k: "PRECISION", c: PC, bot: "TP + FP", ph: 0 }, { k: "RECALL", c: RC, bot: "TP + FN", ph: Math.PI }].map((x) => (
+          <div key={x.k} style={{ width: 490, height: 230, boxSizing: "border-box", borderRadius: 28, background: "rgba(10,14,40,0.92)", border: `4px solid ${x.c}`, boxShadow: `0 0 ${22 + 10 * Math.sin(frame * 0.1 + x.ph)}px ${alpha(x.c, 0.5)}`, display: "flex", alignItems: "center", justifyContent: "center", gap: 18 }}>
+            <div style={{ fontFamily: F, fontWeight: 800, fontSize: 40, color: x.c, writingMode: "horizontal-tb" }}>{x.k === "PRECISION" ? "P =" : "R ="}</div>
+            <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
+              <div style={{ fontFamily: F, fontWeight: 800, fontSize: 64, color: C.green }}>TP</div>
+              <div style={{ width: 250, height: 7, borderRadius: 4, background: C.text, margin: "4px 0" }} />
+              <div style={{ fontFamily: F, fontWeight: 800, fontSize: 60, color: C.text }}>TP + <span style={{ color: x.k === "PRECISION" ? C.red : C.orange }}>{x.bot.slice(5)}</span></div>
+            </div>
+          </div>
+        ))}
+      </div>
       <Pop x={540} y={1395} at={s.cueS(1, "Save") - 4}>
         <Pill color={C.green} size={34}>
           <Bookmark size={34} color={C.green} />
