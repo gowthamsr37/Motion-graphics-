@@ -76,20 +76,24 @@ export const S1: React.FC = () => {
   const s = useScene("s1");
   const T2 = s.sent(1).from;
   const pulse = frame >= T2 - 4 && frame < T2 + 30 ? 1 + 0.025 * Math.sin(((frame - T2 + 4) / 34) * Math.PI) : 1;
-  const scan = Math.floor(frame / 14) % 5; // which example row is lit
-  const col = (k: string, c: string, f: string, when: string, ex: typeof PEX, phase: number, side: number) => {
+  const scan = frame < 120 ? -1 : Math.floor(frame / 14) % 5; // scanner starts once everything is on screen
+  // build-up: everything lands one after the other within 4 s (120 frames)
+  const rv = (t: number) => ease(frame, [t, t + 7], [0, 1]);
+  const pop = (t: number) => ({ opacity: rv(t), transform: `scale(${0.6 + 0.4 * rv(t)})` });
+  const col = (k: string, c: string, f: string, when: string, ex: typeof PEX, phase: number, side: number, t0: number) => {
     const bob = Math.sin(frame * 0.07 + phase) * 8;
     const shine = ((frame * 9 + phase * 300) % 1400) - 300;
     return (
-      <div style={{ position: "relative", overflow: "hidden", width: 490, height: 930, boxSizing: "border-box", borderRadius: 32, background: alpha(c, 0.12), border: `4px solid ${c}`, boxShadow: `0 0 ${26 + 10 * Math.sin(frame * 0.1 + phase)}px ${alpha(c, 0.45)}`, display: "flex", flexDirection: "column", alignItems: "center", padding: "30px 20px", gap: 14, transform: `translateY(${bob}px)` }}>
+      <div style={{ opacity: rv(t0), position: "relative", overflow: "hidden", width: 490, height: 930, boxSizing: "border-box", borderRadius: 32, background: alpha(c, 0.12), border: `4px solid ${c}`, boxShadow: `0 0 ${26 + 10 * Math.sin(frame * 0.1 + phase)}px ${alpha(c, 0.45)}`, display: "flex", flexDirection: "column", alignItems: "center", padding: "30px 20px", gap: 14, transform: `translateY(${bob}px)` }}>
         <div style={{ position: "absolute", top: shine, left: -60, width: 620, height: 90, background: `linear-gradient(180deg, transparent, ${alpha("#FFFFFF", 0.07)}, transparent)`, transform: "rotate(-12deg)", pointerEvents: "none" }} />
-        <div style={{ fontFamily: F, fontWeight: 800, fontSize: 70, color: c, textShadow: glowText(c, 0.5) }}>{k}</div>
-        <div style={{ padding: "8px 20px", borderRadius: 999, background: c, fontFamily: theme.fonts.body, fontWeight: 800, fontSize: 28, color: C.ink }}>{when}</div>
+        <div style={{ ...pop(t0 + 4), fontFamily: F, fontWeight: 800, fontSize: 70, color: c, textShadow: glowText(c, 0.5) }}>{k}</div>
+        <div style={{ ...pop(t0 + 10), padding: "8px 20px", borderRadius: 999, background: c, fontFamily: theme.fonts.body, fontWeight: 800, fontSize: 28, color: C.ink }}>{when}</div>
         <div style={{ display: "flex", flexDirection: "column", gap: 14, marginTop: 10, width: "100%" }}>
           {ex.map((e, i) => {
-            const on = i === scan && (frame / 14) % 2 >= 0;
+            const on = i === scan;
+            const tt = 30 + i * 14 + (side > 0 ? 7 : 0);
             return (
-              <div key={e.t} style={{ display: "flex", alignItems: "center", gap: 14, height: 100, boxSizing: "border-box", padding: "0 16px", borderRadius: 18, background: on ? alpha(c, 0.28) : "rgba(10,14,40,0.6)", border: `3px solid ${on ? c : "transparent"}`, transform: `translateX(${on ? side * 6 : 0}px) scale(${on ? 1.03 : 1})` }}>
+              <div key={e.t} style={{ opacity: rv(tt), display: "flex", alignItems: "center", gap: 14, height: 100, boxSizing: "border-box", padding: "0 16px", borderRadius: 18, background: on ? alpha(c, 0.28) : "rgba(10,14,40,0.6)", border: `3px solid ${on ? c : "transparent"}`, transform: `translateX(${on ? side * 6 : (1 - rv(tt)) * side * 60}px) scale(${on ? 1.03 : 1})` }}>
                 <span style={{ fontSize: 46 }}>{e.i}</span>
                 <Txt size={e.t.length > 18 ? 27 : 32} font="body">{e.t}</Txt>
               </div>
@@ -108,13 +112,13 @@ export const S1: React.FC = () => {
         <div style={{ fontFamily: F, fontWeight: 800, fontSize: 74, whiteSpace: "nowrap", transform: `scale(${1 + 0.02 * Math.sin(frame * 0.12)})` }}><span style={{ color: PC }}>PRECISION</span> <span style={{ color: C.dim, fontSize: 52 }}>or</span> <span style={{ color: RC }}>RECALL</span>?</div>
       </Pop>
       <div style={{ position: "absolute", left: 0, right: 0, top: 410, display: "flex", justifyContent: "center", gap: 30, transform: `scale(${pulse})`, transformOrigin: "540px 450px" }}>
-        {col("PRECISION", PC, "TP / (TP + FP)", "false alarms costly", PEX, 0, -1)}
-        {col("RECALL", RC, "TP / (TP + FN)", "misses costly", REX, Math.PI, 1)}
+        {col("PRECISION", PC, "TP / (TP + FP)", "false alarms costly", PEX, 0, -1, 6)}
+        {col("RECALL", RC, "TP / (TP + FN)", "misses costly", REX, Math.PI, 1, 12)}
       </div>
-      <div style={{ position: "absolute", left: 540, top: 1300, transform: `translate(-50%, -50%) rotate(${Math.sin(frame * 0.08) * 12}deg) scale(${1 + 0.08 * Math.sin(frame * 0.16)})`, width: 90, height: 90, borderRadius: 45, background: C.yellow, boxShadow: `0 0 30px ${C.yellow}`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: F, fontWeight: 800, fontSize: 40, color: C.ink, zIndex: 3 }}>VS</div>
+      <div style={{ opacity: rv(100), position: "absolute", left: 540, top: 1300, transform: `translate(-50%, -50%) rotate(${Math.sin(frame * 0.08) * 12}deg) scale(${1 + 0.08 * Math.sin(frame * 0.16)})`, width: 90, height: 90, borderRadius: 45, background: C.yellow, boxShadow: `0 0 30px ${C.yellow}`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: F, fontWeight: 800, fontSize: 40, color: C.ink, zIndex: 3 }}>VS</div>
       <div style={{ position: "absolute", left: 0, right: 0, top: 1560, display: "flex", justifyContent: "center", gap: 30 }}>
-        {[{ k: "PRECISION", c: PC, bot: "TP + FP", ph: 0 }, { k: "RECALL", c: RC, bot: "TP + FN", ph: Math.PI }].map((x) => (
-          <div key={x.k} style={{ width: 490, height: 230, boxSizing: "border-box", borderRadius: 28, background: "rgba(10,14,40,0.92)", border: `4px solid ${x.c}`, boxShadow: `0 0 ${22 + 10 * Math.sin(frame * 0.1 + x.ph)}px ${alpha(x.c, 0.5)}`, display: "flex", alignItems: "center", justifyContent: "center", gap: 18 }}>
+        {[{ k: "PRECISION", c: PC, bot: "TP + FP", ph: 0, t: 104 }, { k: "RECALL", c: RC, bot: "TP + FN", ph: Math.PI, t: 112 }].map((x) => (
+          <div key={x.k} style={{ ...pop(x.t), width: 490, height: 230, boxSizing: "border-box", borderRadius: 28, background: "rgba(10,14,40,0.92)", border: `4px solid ${x.c}`, boxShadow: `0 0 ${22 + 10 * Math.sin(frame * 0.1 + x.ph)}px ${alpha(x.c, 0.5)}`, display: "flex", alignItems: "center", justifyContent: "center", gap: 18 }}>
             <div style={{ fontFamily: F, fontWeight: 800, fontSize: 40, color: x.c, writingMode: "horizontal-tb" }}>{x.k === "PRECISION" ? "P =" : "R ="}</div>
             <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
               <div style={{ fontFamily: F, fontWeight: 800, fontSize: 64, color: C.green }}>TP</div>

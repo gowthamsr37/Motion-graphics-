@@ -41,6 +41,12 @@ const useHits = (): Hit[] => {
   { // S1 hook + cheat sheet at frame 0
     const s = T("s1"), h = at("s1");
     h(0, "impact.wav", 0.35);
+    h(6, "whoosh.wav", 0.18);
+    h(12, "whoosh.wav", 0.18);
+    for (let i = 0; i < 5; i++) { h(30 + i * 14, "tick.wav", 0.14); h(37 + i * 14, "tick.wav", 0.14); }
+    h(100, "pop.wav", 0.22);
+    h(104, "step1.wav", 0.2);
+    h(112, "step2.wav", 0.2);
     h(s.sent(1).from - 4, "whoosh.wav", 0.2);
     h(s.cueS(1, "Save") - 4, "sparkle.wav", 0.22);
   }
