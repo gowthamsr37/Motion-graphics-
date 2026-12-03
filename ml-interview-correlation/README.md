@@ -1,13 +1,13 @@
 # Correlation (ML Interview Series, unnumbered)
 
-1080×1920, 30 fps, 171 s, statistics house style, interview-template hook (ice cream & drowning → "yes, correlated" → REJECTED).
+1080×1920, 30 fps, 177 s (v2: Nicolas Cage / pool-drownings hook, r = 0.67; calculation as one growing table; EDA spoken in full), statistics house style.
 Voice 0.97×, slow step-by-step calculation (the user's preference), no quiz.
 
 **Deliverables** (`out/`, gitignored): `Correlation_Explained.mp4`, `Correlation_Explained_Cover.png`, `.srt`. Caption: `CAPTION.md`.
 
 | # | Scene |
 |---|---|
-| s1 | Hook: interviewer (🍦 ↗ 🏊 ↗) → REJECTED → SELECTED (what · calculate · ML · trap) |
+| s1 | Hook: Cage films vs pool drownings (1999–2009, r = 0.67) → "ban his movies?" → REJECTED → SELECTED |
 | s2 | What it is: −1 … +1 + three scatter plots with examples |
 | s3 | Step 1: 4 students (hours 1–4, marks 50, 70, 60, 80) → averages 2.5 / 65 |
 | s4 | Step 2: distances (−1.5 … 1.5; −15, 5, −5, 15) |
@@ -19,6 +19,6 @@ Voice 0.97×, slow step-by-step calculation (the user's preference), no quiz.
 | s10 | The perfect interview answer (save) |
 | s11 | End card |
 
-Accuracy: Pearson r computed exactly (Σdxdy = 40, Σdx² = 5, Σdy² = 500).
+Accuracy: the Cage/drownings series is the well-known spurious correlation (Tyler Vigen, r ≈ 0.666); the plotted lines are an approximate sketch. Pearson r computed exactly (Σdxdy = 40, Σdx² = 5, Σdy² = 500).
 
 Rebuild: `BROWSER=<chrome-headless-shell> bash scripts/build.sh`

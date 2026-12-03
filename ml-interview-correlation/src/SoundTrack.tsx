@@ -40,9 +40,11 @@ const useHits = (): Hit[] => {
 
   { // S1 hook
     const s = T("s1"), h = at("s1");
-    h(2, "impact.wav", 0.3);
-    h(6, "whoosh.wav", 0.16);
+    h(0, "impact.wav", 0.32);
+    h(4, "whoosh.wav", 0.2);
+    h(s.cueS(0, "0.67.") - 4, "sparkle.wav", 0.22);
     h(s.sent(1).from - 4, "pop.wav", 0.22);
+    h(s.cueS(1, "You") - 4, "pop.wav", 0.2);
     h(s.cueS(1, "Rejected.") - 3, "stamp.wav", 0.45);
     h(s.sent(2).from, "whoosh.wav", 0.22);
     ["what", "calculate", "machine", "trap."].forEach((w) => h(s.cueS(2, w) - 4, "tap.wav", 0.2));

@@ -98,10 +98,15 @@ const Scatter: React.FC<{ kind: "pos" | "neg" | "zero" | "u"; c: string; at: num
   );
 };
 
-// SCENE 1 — HOOK: interviewer card (🍦 ↗ + 🏊 ↗) → "Yes, they're correlated! 😎" → REJECTED → SELECTED + 4 parts → save
+// SCENE 1 — HOOK: 🎬 Nicolas Cage films vs 🏊 pool drownings move together (r = 0.67) → "Should we ban his movies?" →
+// "Yes, they're correlated! 😎" → REJECTED → SELECTED + 4 parts → save
+const CAGE = [2, 2, 2, 3, 1, 1, 2, 3, 4, 1, 4];
+const DROWN = [109, 102, 102, 98, 85, 95, 96, 98, 123, 94, 102];
 export const S1: React.FC = () => {
   const frame = useCurrentFrame();
   const s = useScene("s1");
+  const Q = s.sent(1).from;
+  const YES = s.cueS(1, "You");
   const REJ = s.cueS(1, "Rejected.");
   const ANS = s.sent(2).from;
   const top = 1 - ease(frame, [ANS - 8, ANS], [0, 1]);
@@ -111,39 +116,47 @@ export const S1: React.FC = () => {
     { t: "HOW IT HELPS ML", w: "machine", c: C.green },
     { t: "THE TRAP", w: "trap.", c: C.red },
   ];
-  const line = (c: string, d: number) => {
-    const p = ease(frame, [4 + d, 40 + d], [0, 1]);
-    return <path d="M10 150 C 70 140, 120 90, 250 20" stroke={c} strokeWidth={8} fill="none" strokeDasharray={300} strokeDashoffset={300 * (1 - p)} strokeLinecap="round" />;
-  };
+  const draw = ease(frame, [2, 60], [0, 1]);
+  const pathOf = (v: number[], lo: number, hi: number) => v.map((y, i) => `${i ? "L" : "M"}${30 + i * 82} ${230 - ((y - lo) / (hi - lo)) * 190}`).join(" ");
   return (
     <AbsoluteFill>
-      <Pop x={540} y={250} at={0}>
-        <Pill color={C.red} size={30} solid>ML INTERVIEW QUESTION</Pill>
-      </Pop>
       <div style={{ position: "absolute", inset: 0, opacity: top }}>
-        <Pop x={540} y={560} at={0}>
-          <Panel w={1000} h={480} color={C.cyan} style={{ gap: 10 }}>
-            <Txt size={32} font="body" color={C.dim}>INTERVIEWER</Txt>
-            <div style={{ display: "flex", alignItems: "center", gap: 30 }}>
-              <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-                <div style={{ display: "flex", alignItems: "center", gap: 12 }}><span style={{ fontSize: 56 }}>🍦</span><Txt size={34} color={C.yellow}>ice cream sales</Txt></div>
-                <div style={{ display: "flex", alignItems: "center", gap: 12 }}><span style={{ fontSize: 56 }}>🏊</span><Txt size={34} color={C.cyan}>drowning deaths</Txt></div>
-              </div>
-              <svg width={260} height={170} viewBox="0 0 260 170">{line(C.yellow, 0)}<g transform="translate(0 18)">{line(C.cyan, 8)}</g></svg>
+        <Pop x={540} y={250} at={0}>
+          <Pill color={C.red} size={30} solid>CORRELATION = 0.67 🤯</Pill>
+        </Pop>
+        <Pop x={540} y={520} at={0}>
+          <Panel w={1000} h={400} color={C.yellow} style={{ gap: 8 }}>
+            <div style={{ display: "flex", gap: 40 }}>
+              <Txt size={34} color={C.yellow}>🎬 Nicolas Cage films</Txt>
+              <Txt size={34} color={C.cyan}>🏊 pool drownings</Txt>
             </div>
-            <div style={{ fontFamily: F, fontWeight: 800, fontSize: 52, color: C.text, textAlign: "center" }}>“Does ice cream <span style={{ color: C.red }}>cause</span> drowning?”</div>
+            <svg width={900} height={250} viewBox="0 0 900 250">
+              <path d={pathOf(CAGE, 0, 4.5)} stroke={C.yellow} strokeWidth={7} fill="none" strokeDasharray={1400} strokeDashoffset={1400 * (1 - draw)} strokeLinejoin="round" />
+              <path d={pathOf(DROWN, 80, 128)} stroke={C.cyan} strokeWidth={7} fill="none" strokeDasharray={1400} strokeDashoffset={1400 * (1 - draw)} strokeLinejoin="round" />
+              <text x={30} y={248} fontFamily={theme.fonts.body} fontWeight={800} fontSize={22} fill={C.dim}>1999</text>
+              <text x={850} y={248} textAnchor="end" fontFamily={theme.fonts.body} fontWeight={800} fontSize={22} fill={C.dim}>2009</text>
+            </svg>
+            <Txt size={30} font="body" color={C.dim}>they rise and fall together</Txt>
           </Panel>
         </Pop>
-        <Pop x={540} y={1010} at={s.sent(1).from - 4}>
+        <Pop x={540} y={830} at={Q - 4}>
+          <Panel w={1000} h={170} color={C.cyan} style={{ gap: 4 }}>
+            <Txt size={28} font="body" color={C.dim}>INTERVIEWER</Txt>
+            <div style={{ fontFamily: F, fontWeight: 800, fontSize: 56, color: C.text }}>“Should we <span style={{ color: C.red }}>ban</span> his movies?”</div>
+          </Panel>
+        </Pop>
+        <Pop x={540} y={1060} at={YES - 4}>
           <div style={{ position: "relative" }}>
-            <div style={{ padding: "26px 40px", borderRadius: 34, background: "#F8FAFC", boxShadow: "0 16px 40px rgba(0,0,0,0.5)", fontFamily: F, fontWeight: 800, fontSize: 50, color: "#0A1A3A", whiteSpace: "nowrap" }}>Yes! They're correlated 😎</div>
-            <svg style={{ position: "absolute", left: 60, top: "100%" }} width={70} height={50} viewBox="0 0 70 50"><path d="M0 0 H60 L10 50 Z" fill="#F8FAFC" /></svg>
+            <div style={{ padding: "22px 36px", borderRadius: 30, background: "#F8FAFC", boxShadow: "0 16px 40px rgba(0,0,0,0.5)", fontFamily: F, fontWeight: 800, fontSize: 46, color: "#0A1A3A", whiteSpace: "nowrap" }}>Yes! They're correlated 😎</div>
           </div>
         </Pop>
-        <Stamp at={REJ} text="REJECTED" y={1020} size={110} />
+        <Stamp at={REJ} text="REJECTED" y={1060} size={104} />
       </div>
       {frame >= ANS - 8 ? (
         <AbsoluteFill style={{ opacity: 1 - top }}>
+          <Pop x={540} y={250} at={ANS}>
+            <Pill color={C.red} size={30} solid>ML INTERVIEW QUESTION</Pill>
+          </Pop>
           <Pop x={540} y={480} at={ANS}>
             <div style={{ textAlign: "center", fontFamily: F, fontWeight: 800, lineHeight: 1.05, whiteSpace: "nowrap" }}>
               <div style={{ fontSize: 50, color: C.text }}>the answer that gets you</div>
@@ -213,87 +226,102 @@ export const S2: React.FC = () => {
   );
 };
 
-// SCENE 3 — STEP 1: 4 students (hours, marks) → averages 2.5 hours, 65 marks
+// THE TABLE: one table that grows column by column across steps 1–4; each column reveals row by row on its cue
+const COLS = [
+  { h: "hours (x)", v: HRS.map(String), c: C.cyan, foot: "avg 2.5" },
+  { h: "marks (y)", v: MKS.map(String), c: C.orange, foot: "avg 65" },
+  { h: "x − 2.5", v: DX.map(f1), c: C.cyan, foot: "" },
+  { h: "y − 65", v: DY.map(f1), c: C.orange, foot: "" },
+  { h: "multiply", v: DX.map((d, i) => f1(d * DY[i])), c: C.green, foot: "Σ = 40" },
+  { h: "(x − 2.5)²", v: DX.map((d) => `${d * d}`), c: C.cyan, foot: "Σ = 5" },
+  { h: "(y − 65)²", v: DY.map((d) => `${d * d}`), c: C.orange, foot: "Σ = 500" },
+];
+const CW = [118, 128, 128, 128, 150, 158, 158];
+const CorrTable: React.FC<{ show: number; at: (number | undefined)[]; footAt: (number | undefined)[]; hl?: number[] }> = ({ show, at, footAt, hl = [] }) => {
+  const frame = useCurrentFrame();
+  return (
+    <div style={{ position: "absolute", left: 0, right: 0, top: 380, display: "flex", justifyContent: "center" }}>
+      <div style={{ padding: "16px 10px", borderRadius: 26, background: "rgba(14,24,64,0.92)", border: `3px solid ${alpha(C.yellow, 0.45)}` }}>
+        <div style={{ display: "flex" }}>
+          {COLS.map((c, k) => {
+            const vis = k < show;
+            const t0 = at[k] ?? -100;
+            const hp = vis ? ease(frame, [t0 - 6, t0 + 2], [0, 1]) : 0;
+            const on = hl.includes(k);
+            return (
+              <div key={k} style={{ width: CW[k], display: "flex", flexDirection: "column", alignItems: "center", borderRadius: 16, background: on ? alpha(c.c, 0.16) : "transparent", padding: "6px 0" }}>
+                <div style={{ height: 60, display: "flex", alignItems: "center", textAlign: "center", fontFamily: theme.fonts.body, fontWeight: 800, fontSize: 21, color: on ? c.c : C.dim, opacity: hp }}>{c.h}</div>
+                {c.v.map((v, r) => {
+                  const p = vis ? ease(frame, [t0 + r * 8 - 2, t0 + r * 8 + 6], [0, 1]) : 0;
+                  return <div key={r} style={{ height: 78, display: "flex", alignItems: "center", fontFamily: F, fontWeight: 800, fontSize: 40, color: c.c, opacity: p, transform: `scale(${0.7 + 0.3 * p})` }}>{v}</div>;
+                })}
+                <div style={{ width: "90%", height: 3, background: alpha(C.text, 0.15), margin: "4px 0", opacity: hp }} />
+                <div style={{ height: 58, display: "flex", alignItems: "center", fontFamily: F, fontWeight: 800, fontSize: 28, color: C.yellow, opacity: vis && c.foot && footAt[k] !== undefined ? ease(frame, [(footAt[k] as number) - 2, (footAt[k] as number) + 8], [0, 1]) : 0 }}>{c.foot}</div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+};
+const ALL = [-100, -100, -100, -100, -100, -100, -100];
+
+// SCENE 3 — STEP 1: hours + marks columns → averages
 export const S3: React.FC = () => {
   const s = useScene("s3");
-  const H = s.cueS(0, "Study"), M = s.cueS(0, "Marks:");
+  const A = s.sent(1).from;
   return (
     <AbsoluteFill>
       <Pop x={540} y={240} at={0}>
-        <Head tag="2 · CALCULATE · STEP 1" c={C.yellow} t={<>study <span style={{ color: C.cyan }}>hours</span> vs <span style={{ color: C.orange }}>marks</span></>} />
+        <Head tag="2 · CALCULATE · STEP 1" c={C.yellow} t={<>the <span style={{ color: C.yellow }}>averages</span></>} />
       </Pop>
-      <Cards at={[H - 4, H + 2, H + 8, H + 14]} rows={(i) => [
-        { l: "hours", v: `${HRS[i]}`, c: C.cyan, at: H + i * 6 },
-        { l: "marks", v: `${MKS[i]}`, c: C.orange, at: M + i * 8 },
-      ]} />
-      <SumBox at={s.sent(1).from - 4} c={C.violet} y={960} text={<>average: <span style={{ color: C.cyan }}>2.5 hrs</span> · <span style={{ color: C.orange }}>65 marks</span></>} tag="STEP 1 · THE AVERAGES" />
+      <CorrTable show={2} at={[s.cueS(0, "Study"), s.cueS(0, "Marks:")]} footAt={[A + 8, A + 30]} hl={[0, 1]} />
+      <SumBox at={A + 30} c={C.violet} y={1120} text={<>avg hours <span style={{ color: C.cyan }}>2.5</span> · avg marks <span style={{ color: C.orange }}>65</span></>} tag="STEP 1" />
     </AbsoluteFill>
   );
 };
-
-// SCENE 4 — STEP 2: distance from the average (hours − 2.5, marks − 65)
+// SCENE 4 — STEP 2: subtract the averages → two distance columns
 export const S4: React.FC = () => {
   const s = useScene("s4");
-  const H = s.cueS(1, "Hours:"), M = s.cueS(1, "Marks:");
   return (
     <AbsoluteFill>
       <Pop x={540} y={240} at={0}>
-        <Head tag="STEP 2" c={C.yellow} t={<>distance from the <span style={{ color: C.violet }}>average</span></>} />
+        <Head tag="STEP 2" c={C.yellow} t={<>subtract the <span style={{ color: C.violet }}>average</span></>} />
       </Pop>
-      <Cards rows={(i) => [
-        { l: "hours", v: `${HRS[i]}`, c: alpha(C.cyan, 0.6), at: -10 },
-        { l: "marks", v: `${MKS[i]}`, c: alpha(C.orange, 0.6), at: -10 },
-        { l: "hours − 2.5", v: f1(DX[i]), c: C.cyan, at: H + 6 + i * 10 },
-        { l: "marks − 65", v: f1(DY[i]), c: C.orange, at: M + 6 + i * 10 },
-      ]} />
+      <CorrTable show={4} at={[-100, -100, s.cueS(1, "Hours") + 10, s.cueS(1, "Marks") + 10]} footAt={[-100, -100]} hl={[2, 3]} />
     </AbsoluteFill>
   );
 };
-
-// SCENE 5 — STEP 3: multiply the two distances → 22.5, −2.5, −2.5, 22.5 → sum 40 (TOP)
+// SCENE 5 — STEP 3: multiply → Σ = 40 (TOP)
 export const S5: React.FC = () => {
   const s = useScene("s5");
-  const P = s.sent(1).from;
+  const T = s.cueS(1, "40.");
   return (
     <AbsoluteFill>
       <Pop x={540} y={240} at={0}>
-        <Head tag="STEP 3" c={C.yellow} t={<>multiply the two <span style={{ color: C.green }}>distances</span></>} />
+        <Head tag="STEP 3" c={C.yellow} t={<>multiply, row by row → <span style={{ color: C.green }}>add</span></>} />
       </Pop>
-      <Cards rows={(i) => [
-        { l: "hours dist.", v: f1(DX[i]), c: C.cyan, at: -10 },
-        { l: "marks dist.", v: f1(DY[i]), c: C.orange, at: -10 },
-        { l: "multiply", v: f1(DX[i] * DY[i]), c: C.green, at: P + 4 + i * 16, big: true },
-      ]} />
-      <SumBox at={s.cueS(1, "40.") - 4} c={C.green} text={<>22.5 − 2.5 − 2.5 + 22.5 = <span style={{ color: C.green }}>40</span></>} tag="TOP OF THE FORMULA" />
+      <CorrTable show={5} at={[...ALL.slice(0, 4), s.sent(1).from]} footAt={[-100, -100, undefined, undefined, T - 4]} hl={[2, 3, 4]} />
+      <SumBox at={T + 6} c={C.green} y={1120} text={<>Σ multiply = <span style={{ color: C.green }}>40</span></>} tag="TOP OF THE FORMULA" />
     </AbsoluteFill>
   );
 };
-
-// SCENE 6 — STEP 4: square & add → 5 (hours), 500 (marks) → √(5 × 500) = √2,500 = 50 (BOTTOM)
+// SCENE 6 — STEP 4: square both distance columns → Σ 5 and 500 → √(5 × 500) = 50 (BOTTOM)
 export const S6: React.FC = () => {
   const s = useScene("s6");
   const Q = s.cueS(0, "square");
   return (
     <AbsoluteFill>
       <Pop x={540} y={240} at={0}>
-        <Head tag="STEP 4" c={C.yellow} t={<>square the distances and <span style={{ color: C.violet }}>add</span></>} />
+        <Head tag="STEP 4" c={C.yellow} t={<>square both distances → <span style={{ color: C.violet }}>add</span></>} />
       </Pop>
-      <Cards rows={(i) => [
-        { l: "hours dist.²", v: `${DX[i] * DX[i]}`, c: C.cyan, at: Q + 6 + i * 6 },
-        { l: "marks dist.²", v: `${DY[i] * DY[i]}`, c: C.orange, at: Q + 30 + i * 6 },
-      ]} />
-      <Pop x={540} y={880} at={s.cueS(0, "5.") - 4}>
-        <div style={{ display: "flex", gap: 40, fontFamily: F, fontWeight: 800, fontSize: 50, padding: "14px 34px", borderRadius: 22, background: "rgba(14,24,64,0.92)", border: `3px solid ${alpha(C.violet, 0.6)}` }}>
-          <span>hours: <span style={{ color: C.cyan }}>5</span></span>
-          <span style={{ opacity: 1 }}>marks: <span style={{ color: C.orange }}>500</span></span>
-        </div>
-      </Pop>
-      <SumBox at={s.sent(1).from - 4} c={C.violet} text={<>√(5 × 500) = √2,500 = <span style={{ color: C.violet }}>50</span></>} tag="BOTTOM OF THE FORMULA" />
+      <CorrTable show={7} at={[...ALL.slice(0, 5), Q + 6, Q + 40]} footAt={[-100, -100, undefined, undefined, -100, s.cueS(0, "5.") - 4, s.cueS(0, "500.") - 4]} hl={[5, 6]} />
+      <SumBox at={s.sent(1).from - 4} c={C.violet} y={1120} text={<>√(5 × 500) = √2,500 = <span style={{ color: C.violet }}>50</span></>} tag="BOTTOM OF THE FORMULA" />
     </AbsoluteFill>
   );
 };
-
-// SCENE 7 — STEP 5: r = 40 / 50 = 0.8 → strong positive (needle on the −1 … +1 scale)
+// SCENE 7 — STEP 5: the full table + the formula plugged in → r = 0.8
 export const S7: React.FC = () => {
   const frame = useCurrentFrame();
   const s = useScene("s7");
@@ -302,24 +330,24 @@ export const S7: React.FC = () => {
   return (
     <AbsoluteFill>
       <Pop x={540} y={240} at={0}>
-        <Head tag="STEP 5" c={C.yellow} t={<>correlation = <span style={{ color: C.green }}>top</span> / <span style={{ color: C.violet }}>bottom</span></>} />
+        <Head tag="STEP 5" c={C.yellow} t={<>r = <span style={{ color: C.green }}>top</span> / <span style={{ color: C.violet }}>bottom</span></>} />
       </Pop>
-      <Pop x={540} y={480} at={s.sent(0).from + 6}>
-        <Txt size={80}>r = <span style={{ color: C.green }}>40</span> / <span style={{ color: C.violet }}>50</span></Txt>
+      <div style={{ transform: "scale(0.82)", transformOrigin: "540px 380px", position: "absolute", inset: 0, opacity: 0.55 }}>
+        <CorrTable show={7} at={ALL} footAt={[-100, -100, undefined, undefined, -100, -100, -100]} hl={[4]} />
+      </div>
+      <Pop x={540} y={930} at={s.sent(0).from + 4}>
+        <Panel w={1000} h={230} color={C.green} style={{ flexDirection: "row", gap: 40 }}>
+          <Txt size={74}>r = <span style={{ color: C.green }}>40</span> / <span style={{ color: C.violet }}>50</span></Txt>
+          <div style={{ opacity: ease(frame, [R - 4, R + 4], [0, 1]), fontFamily: F, fontWeight: 800, fontSize: 130, color: C.green, textShadow: glowText(C.green, 0.6) }}>= 0.8</div>
+        </Panel>
       </Pop>
-      <Pop x={540} y={660} at={R - 4}>
-        <div style={{ fontFamily: F, fontWeight: 800, fontSize: 160, color: C.green, textShadow: glowText(C.green, 0.6) }}>= 0.8</div>
-      </Pop>
-      <Pop x={540} y={900} at={R}>
+      <Pop x={540} y={1120} at={s.sent(1).from - 4}>
         <div style={{ width: 900 }}>
-          <div style={{ position: "relative", height: 34, borderRadius: 17, background: `linear-gradient(90deg, ${C.red}, ${alpha(C.text, 0.3)}, ${C.green})` }}>
-            <div style={{ position: "absolute", left: `${(n + 1) * 50}%`, top: -20, width: 16, height: 74, marginLeft: -8, borderRadius: 8, background: C.text, boxShadow: "0 0 16px #fff" }} />
+          <div style={{ position: "relative", height: 26, borderRadius: 13, background: `linear-gradient(90deg, ${C.red}, ${alpha(C.text, 0.3)}, ${C.green})` }}>
+            <div style={{ position: "absolute", left: `${(n + 1) * 50}%`, top: -16, width: 14, height: 58, marginLeft: -7, borderRadius: 7, background: C.text, boxShadow: "0 0 16px #fff" }} />
           </div>
-          <div style={{ display: "flex", justifyContent: "space-between", marginTop: 14 }}><Txt size={36} color={C.red}>−1</Txt><Txt size={36} color={C.dim}>0</Txt><Txt size={36} color={C.green}>+1</Txt></div>
+          <div style={{ textAlign: "center", marginTop: 10 }}><Txt size={34} color={C.green}>strong positive: more hours → more marks</Txt></div>
         </div>
-      </Pop>
-      <Pop x={540} y={1100} at={s.sent(1).from - 4}>
-        <Pill color={C.green} size={42} solid>STRONG POSITIVE 📚 ↑ → MARKS ↑</Pill>
       </Pop>
     </AbsoluteFill>
   );
@@ -388,6 +416,9 @@ export const S9: React.FC = () => {
         </Pop>
         <Pop x={540} y={1100} at={HOT + 10}>
           <Pill color={C.yellow} size={36} solid>THE HIDDEN CAUSE: HOT WEATHER</Pill>
+        </Pop>
+        <Pop x={540} y={400} at={s.cueS(0, "Cage") - 4} out={HOT - 20}>
+          <Pill color={C.red} size={30} solid>🎬 CAGE + 🏊 DROWNINGS = COINCIDENCE</Pill>
         </Pop>
       </div>
       {frame >= U2 - 8 ? (
