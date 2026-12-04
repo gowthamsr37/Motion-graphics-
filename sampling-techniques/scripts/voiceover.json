@@ -1,0 +1,207 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 0.97,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "Hook + cheat sheet (frame 0)",
+   "lead": 0.15,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "The most loved interview question: random, stratified, cluster, or systematic sampling. Which one would you use?",
+     "caption": "The most loved interview question: random, stratified, cluster, or systematic sampling. Which one would you use?",
+     "pause": 0.42
+    },
+    {
+     "text": "Here's how you should tackle it: what each one does, a real example, and when to pick it. Save this.",
+     "caption": "Here's how you should tackle it: what each one does, a real example, and when to pick it. Save this.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Why sample",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "First, why sample at all? You can't survey ten lakh voters, or test every bulb in a factory.",
+     "caption": "First, why sample at all? You can't survey ten lakh voters, or test every bulb in a factory.",
+     "pause": 0.42
+    },
+    {
+     "text": "So you pick a smaller group that represents everyone. How you pick it decides if your answer is right.",
+     "caption": "So you pick a smaller group that represents everyone. How you pick it decides if your answer is right.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Simple random",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "One: simple random sampling. Everyone has an equal chance, like a lottery draw.",
+     "caption": "1: simple random sampling. Everyone has an equal chance, like a lottery draw.",
+     "pause": 0.42
+    },
+    {
+     "text": "Example: pick a hundred customers at random from your database.",
+     "caption": "Example: pick 100 customers at random from your database.",
+     "pause": 0.42
+    },
+    {
+     "text": "Use it when the population is similar throughout, and you have a full list.",
+     "caption": "Use it when the population is similar throughout, and you have a full list.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Stratified",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "Two: stratified sampling. Split people into groups, then sample from every group, in proportion.",
+     "caption": "2: stratified sampling. Split people into groups, then sample from every group, in proportion.",
+     "pause": 0.42
+    },
+    {
+     "text": "Example: a college is seventy percent engineering and thirty percent arts. Your sample keeps the same seventy, thirty split.",
+     "caption": "Example: a college is 70% engineering and 30% arts. Your sample keeps the same 70, 30 split.",
+     "pause": 0.42
+    },
+    {
+     "text": "Use it when groups differ, and every group must be represented.",
+     "caption": "Use it when groups differ, and every group must be represented.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Cluster",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "Three: cluster sampling. Split into natural clusters, like schools or cities. Pick a few clusters at random, and survey everyone inside them.",
+     "caption": "3: cluster sampling. Split into natural clusters, like schools or cities. Pick a few clusters at random, and survey everyone inside them.",
+     "pause": 0.42
+    },
+    {
+     "text": "Example: pick five schools out of a hundred, and survey every student there.",
+     "caption": "Example: pick 5 schools out of 100, and survey every student there.",
+     "pause": 0.42
+    },
+    {
+     "text": "Use it when people are spread out, and reaching everyone is expensive.",
+     "caption": "Use it when people are spread out, and reaching everyone is expensive.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Systematic",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "Four: systematic sampling. Pick every tenth person from a list.",
+     "caption": "4: systematic sampling. Pick every 10th person from a list.",
+     "pause": 0.42
+    },
+    {
+     "text": "Example: check every tenth bulb coming off a production line.",
+     "caption": "Example: check every 10th bulb coming off a production line.",
+     "pause": 0.42
+    },
+    {
+     "text": "Use it when items come in order. But watch out for repeating patterns.",
+     "caption": "Use it when items come in order. But watch out for repeating patterns.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "Convenience (avoid)",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "And the one to avoid: convenience sampling. You ask whoever is easiest, like your friends.",
+     "caption": "And the one to avoid: convenience sampling. You ask whoever is easiest, like your friends.",
+     "pause": 0.42
+    },
+    {
+     "text": "It's fast, but it's biased. Your friends don't represent the whole country.",
+     "caption": "It's fast, but it's biased. Your friends don't represent the whole country.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "Stratified vs cluster",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "Interviewers love this twist: stratified or cluster?",
+     "caption": "Interviewers love this twist: stratified or cluster?",
+     "pause": 0.42
+    },
+    {
+     "text": "In stratified, you sample a few people from every group. In cluster, you take whole groups, and skip the rest.",
+     "caption": "In stratified, you sample a few people from every group. In cluster, you take whole groups, and skip the rest.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "The perfect answer",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "So in the interview, say this.",
+     "caption": "So in the interview, say this.",
+     "pause": 0.42
+    },
+    {
+     "text": "Random sampling gives everyone an equal chance. Stratified keeps every group's share, when groups differ. Cluster picks whole groups to save cost, when people are spread out. Systematic picks every tenth item from an ordered list. And I avoid convenience sampling, because it's biased.",
+     "caption": "Random sampling gives everyone an equal chance. Stratified keeps every group's share, when groups differ. Cluster picks whole groups to save cost, when people are spread out. Systematic picks every 10th item from an ordered list. And I avoid convenience sampling, because it's biased.",
+     "pause": 0.42
+    },
+    {
+     "text": "That's the answer that gets you selected. Save this.",
+     "caption": "That's the answer that gets you selected. Save this.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "title": "CTA",
+   "lead": 0.3,
+   "hold": 0.3,
+   "segments": [
+    {
+     "text": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "caption": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "pause": 0.42
+    }
+   ]
+  }
+ ]
+}
