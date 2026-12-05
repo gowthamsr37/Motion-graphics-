@@ -41,10 +41,10 @@ const useHits = (): Hit[] => {
   { // S1 hook
     const s = T("s1"), h = at("s1");
     h(0, "impact.wav", 0.32);
-    for (let k = 0; k < 5; k++) { h(s.cueS(1, "A") + k * 5, "tick.wav", 0.14); h(s.cueS(1, "B") + k * 5, "tick.wav", 0.14); }
-    h(s.sent(2).from - 4, "glitch.wav", 0.2);
-    h(s.cueS(2, "standard") - 4, "sparkle.wav", 0.26);
-    h(s.cueS(2, "Save") - 4, "pop.wav", 0.18);
+    for (let k = 0; k < 5; k++) { h(s.cueS(1, "Look") + k * 5, "tick.wav", 0.14); h(s.cueS(1, "Look") + 24 + k * 5, "tick.wav", 0.14); }
+    h(s.cueS(1, "Same") - 4, "glitch.wav", 0.2);
+    h(s.cueS(1, "standard") - 4, "sparkle.wav", 0.26);
+    h(s.cueS(1, "Save") - 4, "pop.wav", 0.18);
   }
   { // S2
     const s = T("s2"), h = at("s2");
@@ -60,7 +60,7 @@ const useHits = (): Hit[] => {
   { // S4 batter A
     const s = T("s4"), h = at("s4");
     h(2, "stamp.wav", 0.2);
-    for (const b of [s.cueS(0, "Scores:"), s.sent(1).from + 10, s.sent(2).from + 10]) for (let k = 0; k < 5; k++) h(b + k * 6, "tick.wav", 0.12);
+    for (const b of [s.sent(1).from + 10, s.sent(2).from + 6]) for (let k = 0; k < 5; k++) h(b + k * 6, "tick.wav", 0.12);
     h(s.cueS(2, "10.") - 4, "pop.wav", 0.22);
     h(s.cueS(3, "2.") - 4, "pop.wav", 0.2);
     h(s.cueS(3, "1.4.") - 4, "sparkle.wav", 0.24);
@@ -68,8 +68,8 @@ const useHits = (): Hit[] => {
   { // S5 batter B
     const s = T("s5"), h = at("s5");
     h(2, "stamp.wav", 0.2);
-    for (const b of [s.cueS(0, "Distances:"), s.sent(1).from]) for (let k = 0; k < 5; k++) h(b + k * 6, "tick.wav", 0.12);
-    h(s.cueS(1, "9,050.") - 4, "pop.wav", 0.22);
+    for (const b of [s.sent(0).from + 10, s.sent(1).from]) for (let k = 0; k < 5; k++) h(b + k * 6, "tick.wav", 0.12);
+    h(s.sent(1).from + 20, "pop.wav", 0.22);
     h(s.cueS(1, "42.5.") - 4, "glitch.wav", 0.24);
   }
   { // S6 verdict

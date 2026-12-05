@@ -1,6 +1,6 @@
 # Standard Deviation Explained (Data Science Made Simple)
 
-1080×1920, 30 fps, 171 s, statistics house style. Hook: two batters both average 50 (A: 48 52 49 51 50 · B: 0 100 5 95 50).
+1080×1920, 30 fps, 149 s (v2: leaner narration, numbers on screen only; Data Science Made Simple cover label), statistics house style. Hook: two batters both average 50 (A: 48 52 49 51 50 · B: 0 100 5 95 50).
 Voice 0.97×, no quiz. Uses the population SD (÷ n) for the worked example.
 
 **Deliverables** (`out/`, gitignored): `Standard_Deviation.mp4`, `Standard_Deviation_Cover.png`, `.srt`. Caption: `CAPTION.md`.

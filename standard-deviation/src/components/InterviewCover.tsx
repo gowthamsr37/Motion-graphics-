@@ -26,20 +26,22 @@ const BIcon: React.FC<{ n: BenefitIcon; c: string }> = ({ n, c }) => {
 
 export const InterviewCover: React.FC<{
   q?: number;
+  series?: string;
+  kicker?: string;
   lines: [string, React.ReactNode, React.ReactNode]; // white / cyan / violet
   sizes?: [number, number, number]; // font size per line (fit each line within ~960 px)
   sub: React.ReactNode; // one line; wrap the key words in <Hi>
   diagram: React.ReactNode; // inside a 900×~880 panel
   benefits: { a: string; b: string; i: BenefitIcon; c: string }[];
-}> = ({ q, lines, sizes = [112, 112, 112], sub, diagram, benefits }) => (
+}> = ({ q, series = "ML INTERVIEW SERIES", kicker, lines, sizes = [112, 112, 112], sub, diagram, benefits }) => (
   <AbsoluteFill style={{ background: "radial-gradient(120% 80% at 50% 20%, #1B1E5E 0%, #0D1240 45%, #070A26 100%)", alignItems: "center", fontFamily: B, color: IC.ink }}>
     <div style={{ position: "absolute", left: -200, top: 300, width: 700, height: 700, borderRadius: "50%", background: "radial-gradient(circle, rgba(34,211,238,0.14), transparent 65%)" }} />
     <div style={{ position: "absolute", right: -220, bottom: 200, width: 760, height: 760, borderRadius: "50%", background: "radial-gradient(circle, rgba(192,132,252,0.16), transparent 65%)" }} />
     {/* series pill */}
-    <div style={{ marginTop: 70, padding: "16px 64px", borderRadius: 999, border: `5px solid ${IC.cyan}`, boxShadow: `0 0 26px rgba(34,211,238,0.6), inset 0 0 14px rgba(34,211,238,0.3)`, fontFamily: F, fontWeight: 800, fontSize: 52, letterSpacing: "0.08em", whiteSpace: "nowrap" }}>ML INTERVIEW SERIES</div>
+    <div style={{ marginTop: 70, padding: "16px 64px", borderRadius: 999, border: `5px solid ${IC.cyan}`, boxShadow: `0 0 26px rgba(34,211,238,0.6), inset 0 0 14px rgba(34,211,238,0.3)`, fontFamily: F, fontWeight: 800, fontSize: 52, letterSpacing: "0.08em", whiteSpace: "nowrap" }}>{series}</div>
     <div style={{ marginTop: 26, display: "flex", alignItems: "center", gap: 30 }}>
       <div style={{ width: 90, height: 4, background: IC.violet, borderRadius: 2 }} />
-      <div style={{ fontFamily: F, fontWeight: 800, fontSize: 52, letterSpacing: "0.04em", color: IC.cyan }}>{q ? `QUESTION #${q}` : "INTERVIEW QUESTION"}</div>
+      <div style={{ fontFamily: F, fontWeight: 800, fontSize: 52, letterSpacing: "0.04em", color: IC.cyan }}>{kicker ?? (q ? `QUESTION #${q}` : "INTERVIEW QUESTION")}</div>
       <div style={{ width: 90, height: 4, background: IC.violet, borderRadius: 2 }} />
     </div>
     {/* the question */}

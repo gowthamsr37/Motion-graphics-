@@ -120,8 +120,8 @@ const Bell: React.FC<{ s1At: number; s2At: number; out?: number; outAt?: number;
 export const S1: React.FC = () => {
   const frame = useCurrentFrame();
   const s = useScene("s1");
-  const SA = s.cueS(1, "A"), SB = s.cueS(1, "B");
-  const T = s.sent(2).from;
+  const SA = s.cueS(1, "Look"), SB = SA + 24;
+  const T = s.cueS(1, "Same");
   const card = (n: string, c: string, v: number[], at: number) => (
     <Panel w={1000} h={300} color={c} style={{ gap: 6 }}>
       <div style={{ display: "flex", alignItems: "center", gap: 20 }}><span style={{ fontSize: 50 }}>🏏</span><Txt size={44} color={c}>{n}</Txt><div style={{ padding: "6px 18px", borderRadius: 999, background: alpha(C.yellow, 0.2), border: `2px solid ${C.yellow}` }}><Txt size={30} color={C.yellow}>avg 50</Txt></div></div>
@@ -139,10 +139,10 @@ export const S1: React.FC = () => {
       <Pop x={540} y={1060} at={T - 4}>
         <Txt size={46}>same average · <span style={{ color: C.red }}>totally different players</span></Txt>
       </Pop>
-      <Pop x={540} y={1180} at={s.cueS(2, "standard") - 4}>
+      <Pop x={540} y={1180} at={s.cueS(1, "standard") - 4}>
         <div style={{ fontFamily: F, fontWeight: 800, fontSize: 84, color: C.green, textShadow: glowText(C.green, 0.6), whiteSpace: "nowrap" }}>STANDARD DEVIATION</div>
       </Pop>
-      <Pop x={540} y={1300} at={s.cueS(2, "Save") - 4}>
+      <Pop x={540} y={1300} at={s.cueS(1, "Save") - 4}>
         <Pill color={C.green} size={32}>
           <Bookmark size={32} color={C.green} />
           SAVE THIS
@@ -229,7 +229,7 @@ export const S4: React.FC = () => {
         <Head tag="CALCULATE · BATTER A" c={AC} t={<>average = <span style={{ color: C.yellow }}>50</span></>} />
       </Pop>
       <Pop x={540} y={640} at={2}>
-        <CalcTable v={A} c={AC} colAt={[s.cueS(0, "Scores:"), s.sent(1).from + 10, s.sent(2).from + 10]} totAt={s.cueS(2, "10.") - 4} total="10" />
+        <CalcTable v={A} c={AC} colAt={[6, s.sent(1).from + 10, s.sent(2).from + 6]} totAt={s.cueS(2, "10.") - 4} total="10" />
       </Pop>
       <div style={{ position: "absolute", left: 0, right: 0, top: 1030, display: "flex", justifyContent: "center", gap: 24 }}>
         <div style={{ opacity: ease(frame, [V - 6, V + 4], [0, 1]) }}><Panel w={470} h={170} color={C.violet} style={{ gap: 4 }}><Txt size={28} font="body" color={C.dim}>variance</Txt><Txt size={52}>10 ÷ 5 = <span style={{ color: C.violet }}>2</span></Txt></Panel></div>
@@ -243,14 +243,14 @@ export const S4: React.FC = () => {
 export const S5: React.FC = () => {
   const frame = useCurrentFrame();
   const s = useScene("s5");
-  const T = s.cueS(1, "9,050."), V = s.cueS(1, "1,810."), R = s.cueS(1, "42.5.");
+  const T = s.sent(1).from + 24, V = s.cueS(1, "standard") - 6, R = s.cueS(1, "42.5.");
   return (
     <AbsoluteFill>
       <Pop x={540} y={230} at={0}>
         <Head tag="CALCULATE · BATTER B" c={BC} t={<>same steps, same average <span style={{ color: C.yellow }}>50</span></>} />
       </Pop>
       <Pop x={540} y={640} at={2}>
-        <CalcTable v={B} c={BC} colAt={[-100, s.cueS(0, "Distances:"), s.sent(1).from]} totAt={T - 4} total="9,050" />
+        <CalcTable v={B} c={BC} colAt={[-100, s.sent(0).from + 10, s.sent(1).from]} totAt={T - 4} total="9,050" />
       </Pop>
       <div style={{ position: "absolute", left: 0, right: 0, top: 1030, display: "flex", justifyContent: "center", gap: 24 }}>
         <div style={{ opacity: ease(frame, [V - 6, V + 4], [0, 1]) }}><Panel w={470} h={170} color={C.violet} style={{ gap: 4 }}><Txt size={28} font="body" color={C.dim}>variance</Txt><Txt size={48}>9,050 ÷ 5 = <span style={{ color: C.violet }}>1,810</span></Txt></Panel></div>

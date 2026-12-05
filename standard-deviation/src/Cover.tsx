@@ -31,6 +31,8 @@ const Diagram: React.FC = () => (
 );
 export const Cover: React.FC = () => (
   <InterviewCover
+    series="DATA SCIENCE MADE SIMPLE"
+    kicker="STATISTICS EXPLAINED"
     lines={["STANDARD", "DEVIATION", "EXPLAINED"]}
     sizes={[124, 120, 116]}
     sub={<>Both average 50. <Hi>Who do you pick?</Hi></>}

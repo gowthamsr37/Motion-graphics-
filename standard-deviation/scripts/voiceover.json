@@ -15,13 +15,8 @@
      "pause": 0.42
     },
     {
-     "text": "Batter A scores forty eight, fifty two, forty nine, fifty one, fifty. Batter B scores zero, a hundred, five, ninety five, fifty.",
-     "caption": "Batter A scores 48, 52, 49, 51, 50. Batter B scores 0, 100, 5, 95, 50.",
-     "pause": 0.42
-    },
-    {
-     "text": "Same average. Totally different players. The number that tells them apart is standard deviation. Save this.",
-     "caption": "Same average. Totally different players. The number that tells them apart is standard deviation. Save this.",
+     "text": "Look at their scores. Same average, totally different players. The number that tells them apart is standard deviation. Save this.",
+     "caption": "Look at their scores. Same average, totally different players. The number that tells them apart is standard deviation. Save this.",
      "pause": 0.42
     }
    ]
@@ -64,23 +59,23 @@
    "hold": 0.5,
    "segments": [
     {
-     "text": "Let's calculate it for Batter A. Scores: forty eight, fifty two, forty nine, fifty one, fifty. The average is fifty.",
-     "caption": "Let's calculate it for Batter A. Scores: 48, 52, 49, 51, 50. The average is 50.",
+     "text": "Let's calculate it for Batter A. The average is fifty.",
+     "caption": "Let's calculate it for Batter A. The average is 50.",
      "pause": 0.42
     },
     {
-     "text": "Distance from fifty: minus two, two, minus one, one, zero.",
-     "caption": "Distance from 50: \u22122, 2, \u22121, 1, 0.",
+     "text": "Step one: find each score's distance from the average.",
+     "caption": "Step 1: find each score's distance from the average.",
      "pause": 0.42
     },
     {
-     "text": "Squared: four, four, one, one, zero. The total is ten.",
-     "caption": "Squared: 4, 4, 1, 1, 0. The total is 10.",
+     "text": "Step two: square them, and add them up. We get ten.",
+     "caption": "Step 2: square them, and add them up. We get 10.",
      "pause": 0.42
     },
     {
-     "text": "Average of the squares: ten divided by five is two. That's called the variance. Square root of two: one point four.",
-     "caption": "Average of the squares: 10 divided by 5 is 2. That's called the variance. Square root of 2: 1.4.",
+     "text": "Step three: divide by five. That's the variance, two. Then take the square root: one point four.",
+     "caption": "Step 3: divide by 5. That's the variance, 2. Then take the square root: 1.4.",
      "pause": 0.42
     }
    ]
@@ -92,13 +87,13 @@
    "hold": 0.5,
    "segments": [
     {
-     "text": "Now Batter B. Distances: minus fifty, fifty, minus forty five, forty five, zero.",
-     "caption": "Now Batter B. Distances: \u221250, 50, \u221245, 45, 0.",
+     "text": "Now Batter B. Same steps.",
+     "caption": "Now Batter B. Same steps.",
      "pause": 0.42
     },
     {
-     "text": "Squared, they add up to nine thousand and fifty. Divided by five: one thousand eight hundred and ten. Square root: forty two point five.",
-     "caption": "Squared, they add up to 9,050. Divided by 5: 1,810. Square root: 42.5.",
+     "text": "The squares add up to a much bigger number. And the standard deviation comes out to forty two point five.",
+     "caption": "The squares add up to a much bigger number. And the standard deviation comes out to 42.5.",
      "pause": 0.42
     }
    ]

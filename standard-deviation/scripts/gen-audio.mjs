@@ -33,8 +33,8 @@ const ev = {
   sameType: sent("s1", 1),
   quiz: sent("s11", 0), // the poll prompt
   follow: sent("s11", 0),
-  acc1: sent("s1", 2), // the hook lands
-  acc2: cueS("s1", 2, "Save"), // the title
+  acc1: cueS("s1", 1, "Same"), // the hook lands
+  acc2: cueS("s1", 1, "Save"), // the title
   acc3: cueS("s10", 1, "Save"), // save this
 };
 
