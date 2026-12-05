@@ -1,0 +1,225 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 0.97,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "Hook (frame 0)",
+   "lead": 0.15,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "Two batters both average fifty runs. Who do you pick for the World Cup final?",
+     "caption": "Two batters both average 50 runs. Who do you pick for the World Cup final?",
+     "pause": 0.42
+    },
+    {
+     "text": "Batter A scores forty eight, fifty two, forty nine, fifty one, fifty. Batter B scores zero, a hundred, five, ninety five, fifty.",
+     "caption": "Batter A scores 48, 52, 49, 51, 50. Batter B scores 0, 100, 5, 95, 50.",
+     "pause": 0.42
+    },
+    {
+     "text": "Same average. Totally different players. The number that tells them apart is standard deviation. Save this.",
+     "caption": "Same average. Totally different players. The number that tells them apart is standard deviation. Save this.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "What it is",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "Standard deviation tells you how spread out the values are, around the average.",
+     "caption": "Standard deviation tells you how spread out the values are, around the average.",
+     "pause": 0.42
+    },
+    {
+     "text": "Small standard deviation: consistent. Big standard deviation: all over the place.",
+     "caption": "Small standard deviation: consistent. Big standard deviation: all over the place.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "The formula",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "Here's the formula, in four steps. Find each value's distance from the average. Square it. Take the average of those squares. Then take the square root.",
+     "caption": "Here's the formula, in four steps. Find each value's distance from the average. Square it. Take the average of those squares. Then take the square root.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Batter A table",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "Let's calculate it for Batter A. Scores: forty eight, fifty two, forty nine, fifty one, fifty. The average is fifty.",
+     "caption": "Let's calculate it for Batter A. Scores: 48, 52, 49, 51, 50. The average is 50.",
+     "pause": 0.42
+    },
+    {
+     "text": "Distance from fifty: minus two, two, minus one, one, zero.",
+     "caption": "Distance from 50: \u22122, 2, \u22121, 1, 0.",
+     "pause": 0.42
+    },
+    {
+     "text": "Squared: four, four, one, one, zero. The total is ten.",
+     "caption": "Squared: 4, 4, 1, 1, 0. The total is 10.",
+     "pause": 0.42
+    },
+    {
+     "text": "Average of the squares: ten divided by five is two. That's called the variance. Square root of two: one point four.",
+     "caption": "Average of the squares: 10 divided by 5 is 2. That's called the variance. Square root of 2: 1.4.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Batter B table",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "Now Batter B. Distances: minus fifty, fifty, minus forty five, forty five, zero.",
+     "caption": "Now Batter B. Distances: \u221250, 50, \u221245, 45, 0.",
+     "pause": 0.42
+    },
+    {
+     "text": "Squared, they add up to nine thousand and fifty. Divided by five: one thousand eight hundred and ten. Square root: forty two point five.",
+     "caption": "Squared, they add up to 9,050. Divided by 5: 1,810. Square root: 42.5.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "The verdict",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "So Batter A is fifty, give or take one point four. Batter B is fifty, give or take forty two point five.",
+     "caption": "So Batter A is 50, give or take 1.4. Batter B is 50, give or take 42.5.",
+     "pause": 0.42
+    },
+    {
+     "text": "For a World Cup final, you pick the consistent one. The average hid the real story.",
+     "caption": "For a World Cup final, you pick the consistent one. The average hid the real story.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "Everyday examples",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "You see standard deviation everywhere.",
+     "caption": "You see standard deviation everywhere.",
+     "pause": 0.42
+    },
+    {
+     "text": "Stocks: two funds both give ten percent on average. The one with the bigger standard deviation is riskier.",
+     "caption": "Stocks: two funds both give 10% on average. The one with the bigger standard deviation is riskier.",
+     "pause": 0.42
+    },
+    {
+     "text": "Food delivery: thirty minutes, plus or minus two, beats thirty minutes, plus or minus fifteen.",
+     "caption": "Food delivery: 30 minutes, plus or minus 2, beats 30 minutes, plus or minus 15.",
+     "pause": 0.42
+    },
+    {
+     "text": "A bottling plant: five hundred millilitres, plus or minus one, is quality. Plus or minus thirty means angry customers.",
+     "caption": "A bottling plant: 500 ml, plus or minus 1, is quality. Plus or minus 30 means angry customers.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "68-95 rule",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "And for bell-shaped data, there's a handy rule.",
+     "caption": "And for bell-shaped data, there's a handy rule.",
+     "pause": 0.42
+    },
+    {
+     "text": "About sixty eight percent of values fall within one standard deviation of the average. About ninety five percent within two.",
+     "caption": "About 68% of values fall within one standard deviation of the average. About 95% within two.",
+     "pause": 0.42
+    },
+    {
+     "text": "So with deliveries at thirty, plus or minus two, about sixty eight percent arrive between twenty eight and thirty two minutes.",
+     "caption": "So with deliveries at 30, plus or minus 2, about 68% arrive between 28 and 32 minutes.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "In ML",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "In machine learning, standard deviation powers standardization: subtract the average, divide by the standard deviation.",
+     "caption": "In machine learning, standard deviation powers standardization: subtract the average, divide by the standard deviation.",
+     "pause": 0.42
+    },
+    {
+     "text": "And it flags outliers. Anything beyond three standard deviations from the average is suspicious.",
+     "caption": "And it flags outliers. Anything beyond three standard deviations from the average is suspicious.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "title": "Summary",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "So remember: the average tells you the center. Standard deviation tells you how much you can trust it.",
+     "caption": "So remember: the average tells you the center. Standard deviation tells you how much you can trust it.",
+     "pause": 0.42
+    },
+    {
+     "text": "Small means consistent. Big means unpredictable. Save this.",
+     "caption": "Small means consistent. Big means unpredictable. Save this.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "title": "CTA",
+   "lead": 0.3,
+   "hold": 0.3,
+   "segments": [
+    {
+     "text": "Share this with a friend who finds statistics confusing, and follow for more data science made simple!",
+     "caption": "Share this with a friend who finds statistics confusing, and follow for more data science made simple!",
+     "pause": 0.42
+    }
+   ]
+  }
+ ]
+}

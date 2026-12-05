@@ -1,0 +1,235 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 0.97,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "Hook (frame 0)",
+   "lead": 0.15,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "The most loved interview question: what is correlation, and how do you calculate it?",
+     "caption": "The most loved interview question: what is correlation, and how do you calculate it?",
+     "pause": 0.42
+    },
+    {
+     "text": "Here's how you should tackle it: what it means, the formula, a step by step calculation, how it helps machine learning, and the trap. Save this.",
+     "caption": "Here's how you should tackle it: what it means, the formula, a step by step calculation, how it helps machine learning, and the trap. Save this.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "What it is",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "Correlation measures how strongly two things move together, from minus one to plus one.",
+     "caption": "Correlation measures how strongly two things move together, from \u22121 to +1.",
+     "pause": 0.42
+    },
+    {
+     "text": "Plus one: they rise together. Like study hours and marks.",
+     "caption": "+1: they rise together. Like study hours and marks.",
+     "pause": 0.42
+    },
+    {
+     "text": "Minus one: one rises, the other falls. Like car age and price.",
+     "caption": "\u22121: one rises, the other falls. Like car age and price.",
+     "pause": 0.42
+    },
+    {
+     "text": "Zero: no straight-line relationship. Like shoe size and IQ.",
+     "caption": "0: no straight-line relationship. Like shoe size and IQ.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Step 1: the data and the averages",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "First, the formula. The top: multiply the distances from the average, and add them up. The bottom: the square root of the squared distances, multiplied together.",
+     "caption": "First, the formula. The top: multiply the distances from the average, and add them up. The bottom: the square root of the squared distances, multiplied together.",
+     "pause": 0.42
+    },
+    {
+     "text": "Let's calculate it in a table. Four students. Study hours: one, two, three, four. Marks: fifty, seventy, sixty, eighty.",
+     "caption": "Let's calculate it in a table. 4 students. Study hours: 1, 2, 3, 4. Marks: 50, 70, 60, 80.",
+     "pause": 0.42
+    },
+    {
+     "text": "Step one: the averages. Two point five hours, and sixty five marks.",
+     "caption": "Step 1: the averages. 2.5 hours, and 65 marks.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Step 2: distance from the average",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "Step two: subtract the average from every value.",
+     "caption": "Step 2: subtract the average from every value.",
+     "pause": 0.42
+    },
+    {
+     "text": "Hours minus two point five: minus one point five, minus zero point five, zero point five, one point five. Marks minus sixty five: minus fifteen, five, minus five, fifteen.",
+     "caption": "Hours \u2212 2.5: \u22121.5, \u22120.5, 0.5, 1.5. Marks \u2212 65: \u221215, 5, \u22125, 15.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Step 3: multiply and add",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "Step three: multiply those two columns, row by row.",
+     "caption": "Step 3: multiply those two columns, row by row.",
+     "pause": 0.42
+    },
+    {
+     "text": "Twenty two point five, minus two point five, minus two point five, twenty two point five. The total is forty. That's the top of the formula.",
+     "caption": "22.5, \u22122.5, \u22122.5, 22.5. The total is 40. That's the top of the formula.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Step 4: the bottom",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "Step four: square both distance columns, and add them up. The hours column gives five. The marks column gives five hundred.",
+     "caption": "Step 4: square both distance columns, and add them up. The hours column gives 5. The marks column gives 500.",
+     "pause": 0.42
+    },
+    {
+     "text": "Multiply five by five hundred: two thousand five hundred. The square root is fifty. That's the bottom.",
+     "caption": "Multiply 5 by 500: 2,500. The square root is 50. That's the bottom.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "Step 5: the answer",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "Step five: forty divided by fifty. Correlation is zero point eight.",
+     "caption": "Step 5: 40 divided by 50. Correlation is 0.8.",
+     "pause": 0.42
+    },
+    {
+     "text": "A strong positive relationship. More study hours, more marks.",
+     "caption": "A strong positive relationship. More study hours, more marks.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "How it helps ML",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "How does it help machine learning?",
+     "caption": "How does it help machine learning?",
+     "pause": 0.42
+    },
+    {
+     "text": "One: feature selection. Keep features strongly linked to the target.",
+     "caption": "1: feature selection. Keep features strongly linked to the target.",
+     "pause": 0.42
+    },
+    {
+     "text": "Two: multicollinearity. Two features too correlated? Drop one.",
+     "caption": "2: multicollinearity. Two features too correlated? Drop one.",
+     "pause": 0.42
+    },
+    {
+     "text": "Three: a correlation heatmap, in exploratory data analysis.",
+     "caption": "3: a correlation heatmap, in exploratory data analysis.",
+     "pause": 0.42
+    },
+    {
+     "text": "Four: data leakage. Near-perfect correlation with the target is suspicious.",
+     "caption": "4: data leakage. Near-perfect correlation with the target is suspicious.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "The trap",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "And the trap: correlation is not causation. More chocolate, more Nobel prizes? Pure coincidence. Ice cream and drowning? The hidden cause is hot weather.",
+     "caption": "And the trap: correlation is not causation. More chocolate, more Nobel prizes? Pure coincidence. Ice cream and drowning? The hidden cause is hot weather.",
+     "pause": 0.42
+    },
+    {
+     "text": "Also, correlation only sees straight lines. A U shape can have zero correlation, and still a strong relationship.",
+     "caption": "Also, correlation only sees straight lines. A U shape can have zero correlation, and still a strong relationship.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "title": "The perfect answer",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "So in the interview, say this.",
+     "caption": "So in the interview, say this.",
+     "pause": 0.42
+    },
+    {
+     "text": "Correlation measures how strongly two variables move together, from minus one to plus one. I use it for feature selection, multicollinearity and leakage. But it's not causation, and it only captures linear relationships.",
+     "caption": "Correlation measures how strongly two variables move together, from \u22121 to +1. I use it for feature selection, multicollinearity and leakage. But it's not causation, and it only captures linear relationships.",
+     "pause": 0.42
+    },
+    {
+     "text": "That's the answer that gets you selected. Save this.",
+     "caption": "That's the answer that gets you selected. Save this.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "title": "CTA",
+   "lead": 0.3,
+   "hold": 0.3,
+   "segments": [
+    {
+     "text": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "caption": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "pause": 0.42
+    }
+   ]
+  }
+ ]
+}
