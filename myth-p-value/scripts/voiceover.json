@@ -1,0 +1,187 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 0.97,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "Hook (frame 0)",
+   "lead": 0.15,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "p equals zero point zero three. So there's a three percent chance you're wrong, right?",
+     "caption": "p = 0.03. So there's a 3% chance you're wrong, right?",
+     "pause": 0.42
+    },
+    {
+     "text": "Wrong. Most people, even researchers, misread the p-value. Let's burst five myths.",
+     "caption": "Wrong. Most people, even researchers, misread the p-value. Let's burst 5 myths.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "What it really is",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "First, what a p-value really is. Your friend's coin lands heads nine times out of ten. Is it rigged?",
+     "caption": "First, what a p-value really is. Your friend's coin lands heads 9 times out of 10. Is it rigged?",
+     "pause": 0.42
+    },
+    {
+     "text": "Assume the coin is fair. Then nine or more heads happens only about one percent of the time. That one percent is the p-value.",
+     "caption": "Assume the coin is fair. Then 9 or more heads happens only about 1% of the time. That 1% is the p-value.",
+     "pause": 0.42
+    },
+    {
+     "text": "In plain words: if nothing special is going on, how surprising is your data?",
+     "caption": "In plain words: if nothing special is going on, how surprising is your data?",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Myth 1",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "Myth one: p of zero point zero three means a three percent chance the null hypothesis is true.",
+     "caption": "Myth 1: p of 0.03 means a 3% chance the null hypothesis is true.",
+     "pause": 0.42
+    },
+    {
+     "text": "Wrong. The p-value assumes the null is true. So it can't tell you the chance that it's true.",
+     "caption": "Wrong. The p-value assumes the null is true. So it can't tell you the chance that it's true.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Myth 2",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "Myth two: p of zero point zero three means a ninety seven percent chance your result is real.",
+     "caption": "Myth 2: p of 0.03 means a 97% chance your result is real.",
+     "pause": 0.42
+    },
+    {
+     "text": "Also wrong. It's the same mistake, just flipped.",
+     "caption": "Also wrong. It's the same mistake, just flipped.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Myth 3",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "Myth three: a smaller p-value means a bigger effect.",
+     "caption": "Myth 3: a smaller p-value means a bigger effect.",
+     "pause": 0.42
+    },
+    {
+     "text": "Wrong. Test a new button on a million users. It adds just zero point one percent more sign-ups, and still gets a tiny p-value. Tiny effect, tiny p.",
+     "caption": "Wrong. Test a new button on a million users. It adds just 0.1% more sign-ups, and still gets a tiny p-value. Tiny effect, tiny p.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Myth 4",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "Myth four: a p-value above zero point zero five proves there's no effect.",
+     "caption": "Myth 4: a p-value above 0.05 proves there's no effect.",
+     "pause": 0.42
+    },
+    {
+     "text": "Wrong. It only means you didn't find enough evidence. Maybe your sample was just too small.",
+     "caption": "Wrong. It only means you didn't find enough evidence. Maybe your sample was just too small.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "Myth 5",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "Myth five: zero point zero five is a magic line.",
+     "caption": "Myth 5: 0.05 is a magic line.",
+     "pause": 0.42
+    },
+    {
+     "text": "Wrong. A p of zero point zero four nine and zero point zero five one are almost the same evidence. The line is just a convention.",
+     "caption": "Wrong. A p of 0.049 and 0.051 are almost the same evidence. The line is just a convention.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "How to use it",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "So how should you use it? Report the p-value together with the effect size, and a confidence interval.",
+     "caption": "So how should you use it? Report the p-value together with the effect size, and a confidence interval.",
+     "pause": 0.42
+    },
+    {
+     "text": "And always ask: is this effect big enough to matter in real life?",
+     "caption": "And always ask: is this effect big enough to matter in real life?",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "Summary",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "So remember: the p-value tells you how surprising your data is, if nothing special were going on.",
+     "caption": "So remember: the p-value tells you how surprising your data is, if nothing special were going on.",
+     "pause": 0.42
+    },
+    {
+     "text": "Not the chance you're wrong. Not the size of the effect. Save this.",
+     "caption": "Not the chance you're wrong. Not the size of the effect. Save this.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "title": "CTA",
+   "lead": 0.3,
+   "hold": 0.3,
+   "segments": [
+    {
+     "text": "Share this with a friend who still misreads p-values, and follow for more data science made simple!",
+     "caption": "Share this with a friend who still misreads p-values, and follow for more data science made simple!",
+     "pause": 0.42
+    }
+   ]
+  }
+ ]
+}
