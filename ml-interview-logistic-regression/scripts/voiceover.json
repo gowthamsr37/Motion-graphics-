@@ -1,0 +1,192 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 0.97,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "Hook (frame 0)",
+   "lead": 0.15,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "The interviewer asks: logistic regression does classification. So why is it called regression?",
+     "caption": "The interviewer asks: logistic regression does classification. So why is it called regression?",
+     "pause": 0.42
+    },
+    {
+     "text": "You say: it's just a confusing name. Rejected.",
+     "caption": "You say: it's just a confusing name. Rejected.",
+     "pause": 0.42
+    },
+    {
+     "text": "Here's the answer that gets you selected: what it really predicts, the sigmoid, the threshold, and why not plain linear regression. Save this.",
+     "caption": "Here's the answer that gets you selected: what it really predicts, the sigmoid, the threshold, and why not plain linear regression. Save this.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "The truth",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "Here's the truth. Logistic regression doesn't predict a class. It predicts a number: a probability between zero and one.",
+     "caption": "Here's the truth. Logistic regression doesn't predict a class. It predicts a number: a probability between 0 and 1.",
+     "pause": 0.42
+    },
+    {
+     "text": "Predicting a continuous number is regression. Turning it into yes or no is a separate last step.",
+     "caption": "Predicting a continuous number is regression. Turning it into yes or no is a separate last step.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "The example",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "Let's see it. We predict if a student passes an exam, from study hours.",
+     "caption": "Let's see it. We predict if a student passes an exam, from study hours.",
+     "pause": 0.42
+    },
+    {
+     "text": "Fail is zero, and pass is one.",
+     "caption": "Fail is 0, and pass is 1.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Why not linear regression",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "Why not just use linear regression? A straight line doesn't stop at zero and one.",
+     "caption": "Why not just use linear regression? A straight line doesn't stop at 0 and 1.",
+     "pause": 0.42
+    },
+    {
+     "text": "At ten hours it predicts one point four. A hundred and forty percent chance of passing? Nonsense.",
+     "caption": "At 10 hours it predicts 1.4. A 140% chance of passing? Nonsense.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Step 1: the linear score",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "So logistic regression starts exactly like linear regression. It computes a score: minus four, plus one times the hours.",
+     "caption": "So logistic regression starts exactly like linear regression. It computes a score: \u22124, plus 1 times the hours.",
+     "pause": 0.42
+    },
+    {
+     "text": "Two hours gives minus two. Six hours gives plus two. This score can be any number.",
+     "caption": "2 hours gives \u22122. 6 hours gives +2. This score can be any number.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Step 2: the sigmoid",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "Step two: the sigmoid function squashes that score into a probability between zero and one.",
+     "caption": "Step 2: the sigmoid function squashes that score into a probability between 0 and 1.",
+     "pause": 0.42
+    },
+    {
+     "text": "Minus two becomes zero point one two. Plus two becomes zero point eight eight. It never goes below zero, or above one.",
+     "caption": "\u22122 becomes 0.12. +2 becomes 0.88. It never goes below 0, or above 1.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "Step 3: the threshold",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "Step three: a threshold. Above zero point five, predict pass. Below it, predict fail.",
+     "caption": "Step 3: a threshold. Above 0.5, predict pass. Below it, predict fail.",
+     "pause": 0.42
+    },
+    {
+     "text": "Two hours: twelve percent, fail. Six hours: eighty eight percent, pass.",
+     "caption": "2 hours: 12%, fail. 6 hours: 88%, pass.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "Where the regression is",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "So where's the regression? The linear score inside, and the probability it outputs. Classification only happens at the very end, with the threshold.",
+     "caption": "So where's the regression? The linear score inside, and the probability it outputs. Classification only happens at the very end, with the threshold.",
+     "pause": 0.42
+    },
+    {
+     "text": "Technically, the linear part predicts the log of the odds. That's the quantity being regressed.",
+     "caption": "Technically, the linear part predicts the log of the odds. That's the quantity being regressed.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "The perfect answer",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "So in the interview, say this.",
+     "caption": "So in the interview, say this.",
+     "pause": 0.42
+    },
+    {
+     "text": "Logistic regression is called regression because it models a continuous value. A linear equation predicts the log odds, and the sigmoid turns it into a probability between zero and one. It becomes a classifier only when we apply a threshold, like zero point five.",
+     "caption": "Logistic regression is called regression because it models a continuous value. A linear equation predicts the log odds, and the sigmoid turns it into a probability between 0 and 1. It becomes a classifier only when we apply a threshold, like 0.5.",
+     "pause": 0.42
+    },
+    {
+     "text": "That's the answer that gets you selected. Save this.",
+     "caption": "That's the answer that gets you selected. Save this.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "title": "CTA",
+   "lead": 0.3,
+   "hold": 0.3,
+   "segments": [
+    {
+     "text": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "caption": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "pause": 0.42
+    }
+   ]
+  }
+ ]
+}

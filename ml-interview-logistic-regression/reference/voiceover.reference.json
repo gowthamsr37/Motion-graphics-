@@ -1,0 +1,217 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 0.97,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "Hook (frame 0)",
+   "lead": 0.15,
+   "hold": 0.6,
+   "segments": [
+    {
+     "text": "The interviewer asks: your model scores ninety nine percent in training, but sixty percent in testing. High bias, or high variance?",
+     "caption": "The interviewer asks: your model scores 99% in training, but 60% in testing. High bias, or high variance?",
+     "pause": 0.5
+    },
+    {
+     "text": "You say: high bias. Rejected.",
+     "caption": "You say: high bias. Rejected.",
+     "pause": 0.5
+    },
+    {
+     "text": "Here's the answer that gets you selected: what bias and variance are, how to spot them, the trade-off, and how to fix each one. Save this.",
+     "caption": "Here's the answer that gets you selected: what bias and variance are, how to spot them, the trade-off, and how to fix each one. Save this.",
+     "pause": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Dartboard",
+   "lead": 0.3,
+   "hold": 0.6,
+   "segments": [
+    {
+     "text": "Think of a dartboard. Bias is how far your darts land from the bullseye, on average.",
+     "caption": "Think of a dartboard. Bias is how far your darts land from the bullseye, on average.",
+     "pause": 0.5
+    },
+    {
+     "text": "Variance is how spread out your darts are.",
+     "caption": "Variance is how spread out your darts are.",
+     "pause": 0.5
+    },
+    {
+     "text": "You want low bias and low variance: tight, and right on target.",
+     "caption": "You want low bias and low variance: tight, and right on target.",
+     "pause": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "High bias",
+   "lead": 0.3,
+   "hold": 0.6,
+   "segments": [
+    {
+     "text": "In machine learning, high bias means the model is too simple. It underfits.",
+     "caption": "In machine learning, high bias means the model is too simple. It underfits.",
+     "pause": 0.5
+    },
+    {
+     "text": "Like drawing a straight line through a curve. It's bad on training data, and bad on test data.",
+     "caption": "Like drawing a straight line through a curve. It's bad on training data, and bad on test data.",
+     "pause": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "High variance",
+   "lead": 0.3,
+   "hold": 0.6,
+   "segments": [
+    {
+     "text": "High variance means the model is too complex. It overfits.",
+     "caption": "High variance means the model is too complex. It overfits.",
+     "pause": 0.5
+    },
+    {
+     "text": "It wiggles through every point, and memorizes the noise. It's great on training data, but bad on test data.",
+     "caption": "It wiggles through every point, and memorizes the noise. It's great on training data, but bad on test data.",
+     "pause": 0.5
+    },
+    {
+     "text": "The sweet spot follows the real pattern, and ignores the noise.",
+     "caption": "The sweet spot follows the real pattern, and ignores the noise.",
+     "pause": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Student analogy",
+   "lead": 0.3,
+   "hold": 0.6,
+   "segments": [
+    {
+     "text": "Think of two students before an exam.",
+     "caption": "Think of two students before an exam.",
+     "pause": 0.5
+    },
+    {
+     "text": "One barely studies. He gets everything a little wrong. That's high bias.",
+     "caption": "One barely studies. He gets everything a little wrong. That's high bias.",
+     "pause": 0.5
+    },
+    {
+     "text": "The other memorizes last year's paper. Perfect on old questions, but fails new ones. That's high variance.",
+     "caption": "The other memorizes last year's paper. Perfect on old questions, but fails new ones. That's high variance.",
+     "pause": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Diagnose",
+   "lead": 0.3,
+   "hold": 0.6,
+   "segments": [
+    {
+     "text": "So how do you spot them? Compare training and test scores.",
+     "caption": "So how do you spot them? Compare training and test scores.",
+     "pause": 0.5
+    },
+    {
+     "text": "Train sixty, test fifty eight: both low. High bias.",
+     "caption": "Train 60, test 58: both low. High bias.",
+     "pause": 0.5
+    },
+    {
+     "text": "Train ninety nine, test sixty: a big gap. High variance.",
+     "caption": "Train 99, test 60: a big gap. High variance.",
+     "pause": 0.5
+    },
+    {
+     "text": "Train ninety two, test ninety: just right.",
+     "caption": "Train 92, test 90: just right.",
+     "pause": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "Trade-off",
+   "lead": 0.3,
+   "hold": 0.6,
+   "segments": [
+    {
+     "text": "This is the trade-off. As the model gets more complex, bias goes down, but variance goes up.",
+     "caption": "This is the trade-off. As the model gets more complex, bias goes down, but variance goes up.",
+     "pause": 0.5
+    },
+    {
+     "text": "The total error is lowest in the middle. That's the model you want.",
+     "caption": "The total error is lowest in the middle. That's the model you want.",
+     "pause": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "Fixes",
+   "lead": 0.3,
+   "hold": 0.6,
+   "segments": [
+    {
+     "text": "How do you fix them? For high bias: use a more complex model, add more features, or reduce regularization.",
+     "caption": "How do you fix them? For high bias: use a more complex model, add more features, or reduce regularization.",
+     "pause": 0.5
+    },
+    {
+     "text": "For high variance: get more data, add regularization, simplify the model, or use bagging, like random forest.",
+     "caption": "For high variance: get more data, add regularization, simplify the model, or use bagging, like random forest.",
+     "pause": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "The perfect answer",
+   "lead": 0.3,
+   "hold": 0.6,
+   "segments": [
+    {
+     "text": "So in the interview, say this.",
+     "caption": "So in the interview, say this.",
+     "pause": 0.5
+    },
+    {
+     "text": "Bias is error from a model that's too simple, it underfits. Variance is error from a model that's too sensitive to the training data, it overfits. Ninety nine in training and sixty in testing is high variance. I'd fix it with more data, regularization, or a simpler model.",
+     "caption": "Bias is error from a model that's too simple, it underfits. Variance is error from a model that's too sensitive to the training data, it overfits. 99 in training and 60 in testing is high variance. I'd fix it with more data, regularization, or a simpler model.",
+     "pause": 0.5
+    },
+    {
+     "text": "That's the answer that gets you selected. Save this.",
+     "caption": "That's the answer that gets you selected. Save this.",
+     "pause": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "title": "CTA",
+   "lead": 0.3,
+   "hold": 0.3,
+   "segments": [
+    {
+     "text": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "caption": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "pause": 0.5
+    }
+   ]
+  }
+ ]
+}
