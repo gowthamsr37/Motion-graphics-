@@ -1,0 +1,187 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 0.97,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "Hook (frame 0)",
+   "lead": 0.15,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "Your model has an R squared of zero point nine five. So it's ninety five percent accurate, right?",
+     "caption": "Your model has an R\u00b2 of 0.95. So it's 95% accurate, right?",
+     "pause": 0.42
+    },
+    {
+     "text": "Wrong. It's one of the most common myths in data science. Let's burst it.",
+     "caption": "Wrong. It's one of the most common myths in data science. Let's burst it.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "What R squared really means",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "R squared doesn't measure accuracy. It measures how much of the variance your model explains, compared to just predicting the average.",
+     "caption": "R\u00b2 doesn't measure accuracy. It measures how much of the variance your model explains, compared to just predicting the average.",
+     "pause": 0.42
+    },
+    {
+     "text": "Zero point nine five means the model explains ninety five percent of the variance. Not that ninety five percent of predictions are correct.",
+     "caption": "0.95 means the model explains 95% of the variance. Not that 95% of predictions are correct.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Accuracy doesn't apply",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "Accuracy is a classification idea: how many predictions are exactly right, like spam or not spam.",
+     "caption": "Accuracy is a classification idea: how many predictions are exactly right, like spam or not spam.",
+     "pause": 0.42
+    },
+    {
+     "text": "In regression, almost no prediction is exactly right. So accuracy doesn't even apply.",
+     "caption": "In regression, almost no prediction is exactly right. So accuracy doesn't even apply.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "The proof",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "Here's the proof. A model predicts house prices across a city, from twenty lakh to five crore rupees.",
+     "caption": "Here's the proof. A model predicts house prices across a city, from Rs 20 lakh to Rs 5 crore.",
+     "pause": 0.42
+    },
+    {
+     "text": "Prices vary a lot, so R squared comes out at zero point nine five. Looks amazing.",
+     "caption": "Prices vary a lot, so R\u00b2 comes out at 0.95. Looks amazing.",
+     "pause": 0.42
+    },
+    {
+     "text": "But the typical error is still about twenty two lakh rupees.",
+     "caption": "But the typical error is still about Rs 22 lakh.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Same model, two houses",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "On a five crore villa, a twenty two lakh miss is small. Just four percent.",
+     "caption": "On a Rs 5 crore villa, a Rs 22 lakh miss is small. Just 4%.",
+     "pause": 0.42
+    },
+    {
+     "text": "On a thirty lakh flat, it's more than seventy percent off. Same model, same R squared.",
+     "caption": "On a Rs 30 lakh flat, it's more than 70% off. Same model, same R\u00b2.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Why",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "Why does this happen? R squared is relative.",
+     "caption": "Why does this happen? R squared is relative.",
+     "pause": 0.42
+    },
+    {
+     "text": "When the target varies a lot, even big errors look small next to that variation. So R squared stays high.",
+     "caption": "When the target varies a lot, even big errors look small next to that variation. So R\u00b2 stays high.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "Other traps",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "And a high R squared can hide more problems. Overfitting: great on training data, poor on new data. Or data leakage: a feature that secretly contains the answer.",
+     "caption": "And a high R\u00b2 can hide more problems. Overfitting: great on training data, poor on new data. Or data leakage: a feature that secretly contains the answer.",
+     "pause": 0.42
+    },
+    {
+     "text": "So always check it on test data.",
+     "caption": "So always check it on test data.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "What to report",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "So what should you report? R squared, for how much variance you explain.",
+     "caption": "So what should you report? R\u00b2, for how much variance you explain.",
+     "pause": 0.42
+    },
+    {
+     "text": "Plus the error in real units, like mean absolute error, or root mean squared error. And a percentage error, if the business needs it.",
+     "caption": "Plus the error in real units, like mean absolute error, or root mean squared error. And a percentage error, if the business needs it.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "Myth vs fact",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "So, the myth: R squared of zero point nine five means ninety five percent accurate.",
+     "caption": "So, the myth: R\u00b2 of 0.95 means 95% accurate.",
+     "pause": 0.42
+    },
+    {
+     "text": "The fact: it explains ninety five percent of the variance, and your errors can still be huge. Save this.",
+     "caption": "The fact: it explains 95% of the variance, and your errors can still be huge. Save this.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "title": "CTA",
+   "lead": 0.3,
+   "hold": 0.3,
+   "segments": [
+    {
+     "text": "Share this with a friend who believes this myth, and follow for more data science made simple!",
+     "caption": "Share this with a friend who believes this myth, and follow for more data science made simple!",
+     "pause": 0.42
+    }
+   ]
+  }
+ ]
+}
