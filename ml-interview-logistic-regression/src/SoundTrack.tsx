@@ -75,13 +75,15 @@ const useHits = (): Hit[] => {
     h(s.cueS(1, "6") - 4, "step2.wav", 0.2);
     h(s.cueS(1, "any") - 4, "whoosh.wav", 0.18);
   }
-  { // S6 sigmoid
+  { // S6 sigmoid formula + curve
     const s = T("s6"), h = at("s6");
     h(2, "stamp.wav", 0.2);
-    h(s.sent(0).from + 20, "whoosh.wav", 0.2);
+    h(s.cueS(0, "formula:") - 4, "whoosh.wav", 0.2);
+    h(s.sent(1).from - 2, "tap.wav", 0.2);
     h(s.cueS(1, "0.12.") - 4, "pop.wav", 0.22);
-    h(s.cueS(1, "0.88.") - 4, "pop.wav", 0.22);
-    h(s.cueS(1, "never") - 4, "sparkle.wav", 0.2);
+    h(s.cueS(2, "0.88.") - 4, "pop.wav", 0.22);
+    h(s.sent(3).from + 6, "whoosh.wav", 0.2);
+    h(s.cueS(3, "never") - 4, "sparkle.wav", 0.2);
   }
   { // S7 threshold
     const s = T("s7"), h = at("s7");

@@ -256,14 +256,27 @@ export const S5: React.FC = () => {
   );
 };
 
-// SCENE 6 — STEP 2: the sigmoid S-curve squashes the score into 0…1 (−2 → 0.12, +2 → 0.88)
+// SCENE 6 — STEP 2: the sigmoid FORMULA first (σ(z) = 1 / (1 + e^−z), e ≈ 2.718), worked for −2 → 0.12 and +2 → 0.88,
+// then the S-curve with both points
+const Ez: React.FC<{ z: React.ReactNode; c?: string }> = ({ z, c = C.text }) => (
+  <span>e<sup style={{ fontSize: "0.55em", color: c, marginLeft: 2 }}>{z}</sup></span>
+);
+const Frac: React.FC<{ top: React.ReactNode; bot: React.ReactNode; size?: number }> = ({ top, bot, size = 60 }) => (
+  <span style={{ display: "inline-flex", flexDirection: "column", alignItems: "center", verticalAlign: "middle", fontSize: size }}>
+    <span style={{ padding: "0 14px" }}>{top}</span>
+    <span style={{ alignSelf: "stretch", height: 6, borderRadius: 3, background: C.text, margin: "4px 0" }} />
+    <span style={{ padding: "0 14px" }}>{bot}</span>
+  </span>
+);
 export const S6: React.FC = () => {
   const frame = useCurrentFrame();
   const s = useScene("s6");
-  const D = s.sent(0).from + 20;
-  const d = ease(frame, [D, D + 40], [0, 1]);
+  const P = s.sent(3).from;
+  const ph = 1 - ease(frame, [P - 8, P], [0, 1]);
+  const D = P + 6;
+  const d = ease(frame, [D, D + 36], [0, 1]);
   const curve = Array.from({ length: 101 }, (_, i) => i / 10).filter((h) => h <= 10 * d).map((h) => [X(h), Y(sig(h - 4))] as [number, number]);
-  const A = s.cueS(1, "0.12."), B = s.cueS(1, "0.88.");
+  const line = (at: number) => { const p = ease(frame, [at - 2, at + 8], [0, 1]); return { opacity: p, transform: `translateY(${(1 - p) * 14}px)` }; };
   const mark = (h: number, c: string, t: string, at: number) => (
     <g opacity={ease(frame, [at - 4, at + 6], [0, 1])}>
       <line x1={X(h)} y1={Y(0)} x2={X(h)} y2={Y(sig(h - 4))} stroke={c} strokeWidth={4} strokeDasharray="8 6" />
@@ -275,20 +288,53 @@ export const S6: React.FC = () => {
   return (
     <AbsoluteFill>
       <Pop x={540} y={240} at={0}>
-        <Head tag="STEP 2 · THE SIGMOID" c={C.green} t={<>squash the score into <span style={{ color: C.green }}>0 … 1</span></>} />
+        <Head tag="STEP 2 · THE SIGMOID" c={C.green} t={ph > 0.5 ? <>the <span style={{ color: C.green }}>formula</span></> : <>squash the score into <span style={{ color: C.green }}>0 … 1</span></>} />
       </Pop>
-      <Pop x={540} y={720} at={2}>
-        <Panel w={1000} h={660} color={C.green}>
-          <Plot at={-100}>
-            <path d={drawPath(curve)} stroke={C.green} strokeWidth={8} fill="none" strokeLinecap="round" />
-            {mark(2, C.red, "score −2 → 0.12", A)}
-            {mark(6, C.green, "score +2 → 0.88", B)}
-          </Plot>
-        </Panel>
-      </Pop>
-      <Pop x={540} y={1110} at={s.cueS(1, "never") - 4}>
-        <Pill color={C.green} size={34}>never below 0 · never above 1</Pill>
-      </Pop>
+      {ph > 0 ? (
+        <AbsoluteFill style={{ opacity: ph }}>
+          <Pop x={540} y={490} at={s.cueS(0, "formula:") - 4}>
+            <Panel w={1000} h={260} color={C.green} style={{ flexDirection: "row", gap: 24 }}>
+              <div style={{ fontFamily: F, fontWeight: 800, fontSize: 70, color: C.green, textShadow: glowText(C.green, 0.5) }}>σ(score) =</div>
+              <div style={{ fontFamily: F, fontWeight: 800, color: C.text }}><Frac top="1" bot={<>1 + <Ez z="−score" c={C.yellow} /></>} size={64} /></div>
+            </Panel>
+          </Pop>
+          <div style={{ position: "absolute", left: 40, right: 40, top: 660, display: "flex", flexDirection: "column", gap: 22 }}>
+            <div style={{ ...line(s.sent(1).from), alignSelf: "center" }}><Pill color={C.yellow} size={32}>e ≈ 2.718 (a constant)</Pill></div>
+            <div style={{ ...line(s.cueS(1, "score")), padding: "20px 30px", borderRadius: 24, background: alpha(C.red, 0.14), border: `3px solid ${C.red}`, display: "flex", alignItems: "center", gap: 20, fontFamily: F, fontWeight: 800, fontSize: 46, color: C.text, whiteSpace: "nowrap" }}>
+              <span style={{ color: C.red }}>−2:</span>
+              <Frac top="1" bot={<>1 + <Ez z="2" /></>} size={44} />
+              <span>=</span>
+              <Frac top="1" bot="1 + 7.4" size={44} />
+              <span>=</span>
+              <span style={{ color: C.red, fontSize: 66, opacity: ease(frame, [s.cueS(1, "0.12.") - 4, s.cueS(1, "0.12.") + 4], [0, 1]) }}>0.12</span>
+            </div>
+            <div style={{ ...line(s.sent(2).from), padding: "20px 30px", borderRadius: 24, background: alpha(C.green, 0.14), border: `3px solid ${C.green}`, display: "flex", alignItems: "center", gap: 20, fontFamily: F, fontWeight: 800, fontSize: 46, color: C.text, whiteSpace: "nowrap" }}>
+              <span style={{ color: C.green }}>+2:</span>
+              <Frac top="1" bot={<>1 + <Ez z="−2" /></>} size={44} />
+              <span>=</span>
+              <Frac top="1" bot="1 + 0.14" size={44} />
+              <span>=</span>
+              <span style={{ color: C.green, fontSize: 66, opacity: ease(frame, [s.cueS(2, "0.88.") - 4, s.cueS(2, "0.88.") + 4], [0, 1]) }}>0.88</span>
+            </div>
+          </div>
+        </AbsoluteFill>
+      ) : null}
+      {frame >= P - 8 ? (
+        <AbsoluteFill style={{ opacity: 1 - ph }}>
+          <Pop x={540} y={720} at={P}>
+            <Panel w={1000} h={660} color={C.green}>
+              <Plot at={-100}>
+                <path d={drawPath(curve)} stroke={C.green} strokeWidth={8} fill="none" strokeLinecap="round" />
+                {mark(2, C.red, "score −2 → 0.12", D + 20)}
+                {mark(6, C.green, "score +2 → 0.88", D + 30)}
+              </Plot>
+            </Panel>
+          </Pop>
+          <Pop x={540} y={1110} at={s.cueS(3, "never") - 4}>
+            <Pill color={C.green} size={34}>never below 0 · never above 1</Pill>
+          </Pop>
+        </AbsoluteFill>
+      ) : null}
     </AbsoluteFill>
   );
 };
@@ -317,8 +363,8 @@ export const S7: React.FC = () => {
               <text x={X(10.4)} y={Y(0.8)} textAnchor="end" fontFamily={F} fontWeight={800} fontSize={30} fill={C.green}>PASS zone</text>
               <text x={X(10.4)} y={Y(0.2)} textAnchor="end" fontFamily={F} fontWeight={800} fontSize={30} fill={C.red}>FAIL zone</text>
             </g>
-            <g opacity={ease(frame, [A - 4, A + 6], [0, 1])}><circle cx={X(2)} cy={Y(sig(-2))} r={18} fill={C.red} /><text x={X(2)} y={Y(sig(-2)) - 30} textAnchor="middle" fontFamily={F} fontWeight={800} fontSize={34} fill={C.red}>12% → FAIL</text></g>
-            <g opacity={ease(frame, [B - 4, B + 6], [0, 1])}><circle cx={X(6)} cy={Y(sig(2))} r={18} fill={C.green} /><text x={X(6)} y={Y(sig(2)) + 52} textAnchor="middle" fontFamily={F} fontWeight={800} fontSize={34} fill={C.green}>88% → PASS</text></g>
+            <g opacity={ease(frame, [A - 4, A + 6], [0, 1])}><circle cx={X(2)} cy={Y(sig(-2))} r={18} fill={C.red} /><text x={X(2)} y={Y(sig(-2)) - 30} textAnchor="middle" fontFamily={F} fontWeight={800} fontSize={30} fill={C.red}>12% chance to pass → FAIL</text></g>
+            <g opacity={ease(frame, [B - 4, B + 6], [0, 1])}><circle cx={X(6)} cy={Y(sig(2))} r={18} fill={C.green} /><text x={X(6)} y={Y(sig(2)) + 52} textAnchor="middle" fontFamily={F} fontWeight={800} fontSize={30} fill={C.green}>88% chance → PASS</text></g>
           </Plot>
         </Panel>
       </Pop>

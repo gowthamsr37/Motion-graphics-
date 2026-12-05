@@ -105,13 +105,23 @@
    "hold": 0.5,
    "segments": [
     {
-     "text": "Step two: the sigmoid function squashes that score into a probability between zero and one.",
-     "caption": "Step 2: the sigmoid function squashes that score into a probability between 0 and 1.",
+     "text": "Step two: the sigmoid function. Its formula: one, divided by one plus e to the power of minus the score.",
+     "caption": "Step 2: the sigmoid function. Its formula: 1, divided by 1 + e to the power of minus the score.",
      "pause": 0.42
     },
     {
-     "text": "Minus two becomes zero point one two. Plus two becomes zero point eight eight. It never goes below zero, or above one.",
-     "caption": "\u22122 becomes 0.12. +2 becomes 0.88. It never goes below 0, or above 1.",
+     "text": "e is a constant, about two point seven one eight. For a score of minus two: one divided by one plus seven point four. That's zero point one two.",
+     "caption": "e is a constant, about 2.718. For a score of \u22122: 1 divided by 1 + 7.4. That's 0.12.",
+     "pause": 0.42
+    },
+    {
+     "text": "For plus two: one divided by one plus zero point one four. That's zero point eight eight.",
+     "caption": "For +2: 1 divided by 1 + 0.14. That's 0.88.",
+     "pause": 0.42
+    },
+    {
+     "text": "Plot every score, and you get this S-shaped curve. It never goes below zero, or above one.",
+     "caption": "Plot every score, and you get this S-shaped curve. It never goes below 0, or above 1.",
      "pause": 0.42
     }
    ]
@@ -128,8 +138,8 @@
      "pause": 0.42
     },
     {
-     "text": "Two hours: twelve percent, fail. Six hours: eighty eight percent, pass.",
-     "caption": "2 hours: 12%, fail. 6 hours: 88%, pass.",
+     "text": "Two hours: a twelve percent chance of passing, so we predict fail. Six hours: an eighty eight percent chance, so we predict pass.",
+     "caption": "2 hours: a 12% chance of passing, so we predict fail. 6 hours: an 88% chance, so we predict pass.",
      "pause": 0.42
     }
    ]
