@@ -1,0 +1,217 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 0.97,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "Hook (frame 0)",
+   "lead": 0.15,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "The interviewer asks: your model scored ninety eight percent in testing, then failed completely in production. Why?",
+     "caption": "The interviewer asks: your model scored 98% in testing, then failed completely in production. Why?",
+     "pause": 0.42
+    },
+    {
+     "text": "You say: overfitting. Rejected.",
+     "caption": "You say: overfitting. Rejected.",
+     "pause": 0.42
+    },
+    {
+     "text": "Here's the answer that gets you selected: data leakage. What it is, five sneaky ways it happens, and how to stop it. Save this.",
+     "caption": "Here's the answer that gets you selected: data leakage. What it is, 5 sneaky ways it happens, and how to stop it. Save this.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "What it is",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "Data leakage is when information your model won't have in real life sneaks into training. Often, the answer itself.",
+     "caption": "Data leakage is when information your model won't have in real life sneaks into training. Often, the answer itself.",
+     "pause": 0.42
+    },
+    {
+     "text": "It's like a student who saw the answer key before the exam. A perfect score, and nothing learned.",
+     "caption": "It's like a student who saw the answer key before the exam. A perfect score, and nothing learned.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Leak 1: the answer in a feature",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "Leak one: a feature that contains the answer.",
+     "caption": "Leak 1: a feature that contains the answer.",
+     "pause": 0.42
+    },
+    {
+     "text": "You predict loan default, using a column called: collection agency contacted. But that only happens after someone defaults!",
+     "caption": "You predict loan default, using a column called: collection agency contacted. But that only happens after someone defaults!",
+     "pause": 0.42
+    },
+    {
+     "text": "The fix: for every feature, ask: would I know this at prediction time?",
+     "caption": "The fix: for every feature, ask: would I know this at prediction time?",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Leak 2: preprocessing before the split",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "Leak two: preprocessing before the split.",
+     "caption": "Leak 2: preprocessing before the split.",
+     "pause": 0.42
+    },
+    {
+     "text": "You scale the data, or fill missing values, using the whole dataset. Now training has already seen the test set's averages.",
+     "caption": "You scale the data, or fill missing values, using the whole dataset. Now training has already seen the test set's averages.",
+     "pause": 0.42
+    },
+    {
+     "text": "The fix: split first. Then fit the scaler on training data only.",
+     "caption": "The fix: split first. Then fit the scaler on training data only.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Leak 3: time travel",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "Leak three: time travel.",
+     "caption": "Leak 3: time travel.",
+     "pause": 0.42
+    },
+    {
+     "text": "You predict next month's sales, but a random split puts future data into training. The model peeks at the future.",
+     "caption": "You predict next month's sales, but a random split puts future data into training. The model peeks at the future.",
+     "pause": 0.42
+    },
+    {
+     "text": "The fix: split by time. Train on the past, test on the future.",
+     "caption": "The fix: split by time. Train on the past, test on the future.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Leak 4: duplicates",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "Leak four: duplicates.",
+     "caption": "Leak 4: duplicates.",
+     "pause": 0.42
+    },
+    {
+     "text": "The same customer, or the same patient, appears in both train and test. The model just remembers them.",
+     "caption": "The same customer, or the same patient, appears in both train and test. The model just remembers them.",
+     "pause": 0.42
+    },
+    {
+     "text": "The fix: remove duplicates, and split by customer, not by row.",
+     "caption": "The fix: remove duplicates, and split by customer, not by row.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "Leak 5: tuning on the test set",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "Leak five: tuning on the test set.",
+     "caption": "Leak 5: tuning on the test set.",
+     "pause": 0.42
+    },
+    {
+     "text": "You keep tweaking the model until the test score looks great. Now the test set has leaked into your choices.",
+     "caption": "You keep tweaking the model until the test score looks great. Now the test set has leaked into your choices.",
+     "pause": 0.42
+    },
+    {
+     "text": "The fix: tune on a validation set, and touch the test set only once, at the very end.",
+     "caption": "The fix: tune on a validation set, and touch the test set only once, at the very end.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "How to catch it",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "So how do you catch leakage? Three red flags.",
+     "caption": "So how do you catch leakage? Three red flags.",
+     "pause": 0.42
+    },
+    {
+     "text": "A score that's too good to be true. One feature with suspiciously huge importance. And a big drop from testing to production.",
+     "caption": "A score that's too good to be true. One feature with suspiciously huge importance. And a big drop from testing to production.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "The perfect answer",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "So in the interview, say this.",
+     "caption": "So in the interview, say this.",
+     "pause": 0.42
+    },
+    {
+     "text": "A big drop from test to production often means data leakage: information the model won't have at prediction time leaked into training. I check for target leakage, preprocessing before the split, time leaks and duplicates. I prevent it with pipelines, time-based splits, and a test set I touch only once.",
+     "caption": "A big drop from test to production often means data leakage: information the model won't have at prediction time leaked into training. I check for target leakage, preprocessing before the split, time leaks and duplicates. I prevent it with pipelines, time-based splits, and a test set I touch only once.",
+     "pause": 0.42
+    },
+    {
+     "text": "That's the answer that gets you selected. Save this.",
+     "caption": "That's the answer that gets you selected. Save this.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "title": "CTA",
+   "lead": 0.3,
+   "hold": 0.3,
+   "segments": [
+    {
+     "text": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "caption": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "pause": 0.42
+    }
+   ]
+  }
+ ]
+}

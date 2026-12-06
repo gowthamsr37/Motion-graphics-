@@ -1,0 +1,184 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 0.97,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "Hook (frame 0)",
+   "lead": 0.15,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "The interviewer asks: what's the difference between K in K N N, and K in K-means?",
+     "caption": "The interviewer asks: what's the difference between K in KNN, and K in K-means?",
+     "pause": 0.42
+    },
+    {
+     "text": "You say: they're the same. The number of neighbours. Rejected.",
+     "caption": "You say: they're the same. The number of neighbours. Rejected.",
+     "pause": 0.42
+    },
+    {
+     "text": "Same letter, totally different meaning. Here's the answer that gets you selected. Save this.",
+     "caption": "Same letter, totally different meaning. Here's the answer that gets you selected. Save this.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "K in KNN",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "In K N N, K is the number of neighbours that vote.",
+     "caption": "In KNN, K is the number of neighbours that vote.",
+     "pause": 0.42
+    },
+    {
+     "text": "A new fruit appears. With K equals three, we look at its three closest neighbours: two apples, and one orange.",
+     "caption": "A new fruit appears. With K = 3, we look at its 3 closest neighbours: 2 apples, and 1 orange.",
+     "pause": 0.42
+    },
+    {
+     "text": "The majority wins. It's an apple. K N N is supervised: it needs labelled data.",
+     "caption": "The majority wins. It's an apple. KNN is supervised: it needs labelled data.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Choosing K in KNN",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "How do you choose it? A small K, like one, follows the noise. A large K, like fifty, becomes too smooth.",
+     "caption": "How do you choose it? A small K, like 1, follows the noise. A large K, like 50, becomes too smooth.",
+     "pause": 0.42
+    },
+    {
+     "text": "So you test a few values, and often pick an odd number, to avoid ties.",
+     "caption": "So you test a few values, and often pick an odd number, to avoid ties.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "K in K-means",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "In K-means, K is the number of groups you want to create.",
+     "caption": "In K-means, K is the number of groups you want to create.",
+     "pause": 0.42
+    },
+    {
+     "text": "Give it customers with no labels, and K equals three. It finds three groups: budget, regular, and premium shoppers.",
+     "caption": "Give it customers with no labels, and K = 3. It finds 3 groups: budget, regular, and premium shoppers.",
+     "pause": 0.42
+    },
+    {
+     "text": "K-means is unsupervised: no labels at all.",
+     "caption": "K-means is unsupervised: no labels at all.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Choosing K in K-means",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "To choose K here, use the elbow method.",
+     "caption": "To choose K here, use the elbow method.",
+     "pause": 0.42
+    },
+    {
+     "text": "Try different values of K, and pick the point where the error stops dropping fast. That bend is the elbow.",
+     "caption": "Try different values of K, and pick the point where the error stops dropping fast. That bend is the elbow.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Side by side",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "So, side by side.",
+     "caption": "So, side by side.",
+     "pause": 0.42
+    },
+    {
+     "text": "K N N's K: neighbours that vote, to classify one new point. K-means' K: groups to create, to cluster the whole dataset.",
+     "caption": "KNN's K: neighbours that vote, to classify one new point. K-means' K: groups to create, to cluster the whole dataset.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "Analogy",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "Think of a new student joining a school.",
+     "caption": "Think of a new student joining a school.",
+     "pause": 0.42
+    },
+    {
+     "text": "K N N: the student asks their three closest friends which club to join. K-means: the teacher splits the whole class into three teams.",
+     "caption": "KNN: the student asks their 3 closest friends which club to join. K-means: the teacher splits the whole class into 3 teams.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "The perfect answer",
+   "lead": 0.3,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "So in the interview, say this.",
+     "caption": "So in the interview, say this.",
+     "pause": 0.42
+    },
+    {
+     "text": "In K N N, K is the number of nearest neighbours that vote, a supervised method for classifying new points. In K-means, K is the number of clusters to form, an unsupervised method. I pick K N N's K by cross validation, and K-means' K with the elbow method.",
+     "caption": "In KNN, K is the number of nearest neighbours that vote, a supervised method for classifying new points. In K-means, K is the number of clusters to form, an unsupervised method. I pick KNN's K by cross validation, and K-means' K with the elbow method.",
+     "pause": 0.42
+    },
+    {
+     "text": "That's the answer that gets you selected. Save this.",
+     "caption": "That's the answer that gets you selected. Save this.",
+     "pause": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "CTA",
+   "lead": 0.3,
+   "hold": 0.3,
+   "segments": [
+    {
+     "text": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "caption": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "pause": 0.42
+    }
+   ]
+  }
+ ]
+}
