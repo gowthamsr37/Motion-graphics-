@@ -1,0 +1,178 @@
+{
+ "title": "Which hyperparameter tuning? (ML Interview Series, cheat sheet)",
+ "series": "interview",
+ "items": [
+  {
+   "k": "GRID SEARCH",
+   "e": "\ud83d\udd32",
+   "use": "few settings, try all",
+   "c": "cyan"
+  },
+  {
+   "k": "RANDOM SEARCH",
+   "e": "\ud83c\udfb2",
+   "use": "many settings, quick",
+   "c": "orange"
+  },
+  {
+   "k": "BAYESIAN",
+   "e": "\ud83e\udde0",
+   "use": "expensive models",
+   "c": "violet"
+  },
+  {
+   "k": "EARLY STOPPING",
+   "e": "\u23f1\ufe0f",
+   "use": "boosting + deep nets",
+   "c": "green"
+  }
+ ],
+ "cover": {
+  "kicker": "THE CHEAT SHEET",
+  "lines": [
+   "WHICH",
+   "HYPERPARAMETER",
+   "TUNING?"
+  ],
+  "sizes": [
+   130,
+   100,
+   140
+  ],
+  "sub": "Stop wasting hours on **grid search**.",
+  "benefits": [
+   {
+    "a": "4 Methods",
+    "b": "1 Screen",
+    "i": "check"
+   },
+   {
+    "a": "When to",
+    "b": "Use Each",
+    "i": "target"
+   },
+   {
+    "a": "Ace the",
+    "b": "Interview",
+    "i": "shield"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hookGrid",
+   "tag": "\u2764\ufe0f MOST LOVED INTERVIEW QUESTION",
+   "q": "\u201cHow would you **tune**\nhyperparameters?\u201d",
+   "warn": "MOST PEOPLE SAY \u201cGRID SEARCH\u201d AND WAIT 10 HOURS \ud83d\ude2c"
+  },
+  {
+   "type": "item",
+   "i": 0,
+   "ex": {
+    "e": "\ud83d\udd32",
+    "t": "depth 3, 5, 7 \u00d7 trees 100, 200 \u2192 **all 6 combos**"
+   },
+   "good": "tries everything",
+   "bad": "explodes with many settings"
+  },
+  {
+   "type": "item",
+   "i": 1,
+   "ex": {
+    "e": "\ud83c\udfb2",
+    "t": "try **50 random combos** instead of 5,000"
+   },
+   "good": "fast, surprisingly good",
+   "bad": "can miss the best spot"
+  },
+  {
+   "type": "item",
+   "i": 2,
+   "ex": {
+    "e": "\ud83e\udded",
+    "t": "learn from past tries \u2192 **guess the next best** (Optuna)"
+   },
+   "good": "fewest tries",
+   "bad": "more complex setup"
+  },
+  {
+   "type": "item",
+   "i": 3,
+   "ex": {
+    "e": "\ud83d\uded1",
+    "t": "stop adding trees when **validation stops improving**"
+   },
+   "good": "saves time, less overfitting",
+   "bad": "needs a validation set"
+  },
+  {
+   "type": "rule",
+   "title": "ask: how many **settings**? how **slow** is training?",
+   "rows": [
+    {
+     "q": "1\u20132 settings, fast model",
+     "i": 0,
+     "w": "few"
+    },
+    {
+     "q": "many settings",
+     "i": 1,
+     "w": "many"
+    },
+    {
+     "q": "slow, expensive training",
+     "i": 2,
+     "w": "slow"
+    },
+    {
+     "q": "boosting / deep nets",
+     "i": 3,
+     "w": "boosting"
+    }
+   ]
+  },
+  {
+   "type": "answer",
+   "rows": [
+    {
+     "k": "START",
+     "t": "random search to find the region",
+     "c": "orange",
+     "w": "random"
+    },
+    {
+     "k": "REFINE",
+     "t": "Bayesian (Optuna) for expensive models",
+     "c": "violet",
+     "w": "bayesian"
+    },
+    {
+     "k": "ROUNDS",
+     "t": "early stopping for trees / epochs",
+     "c": "green",
+     "w": "early"
+    },
+    {
+     "k": "ALWAYS",
+     "t": "tune with cross-validation, not the test set",
+     "c": "cyan",
+     "w": "crossvalidation"
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "chips": [
+    {
+     "l": "random > grid",
+     "c": "orange"
+    },
+    {
+     "l": "never tune on test",
+     "c": "red"
+    }
+   ]
+  }
+ ],
+ "notes": "- Random search efficiency: Bergstra & Bengio (2012).\n- Bayesian optimisation tools: Optuna (TPE), scikit-optimize, Hyperopt. Successive halving / Hyperband are further options."
+}

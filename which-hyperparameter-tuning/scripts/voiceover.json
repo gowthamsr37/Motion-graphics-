@@ -1,0 +1,181 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 0.97,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "hookGrid",
+   "lead": 0.15,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Grid search, random search, Bayesian optimisation, or early stopping. How would you tune hyperparameters?",
+     "caption": "Grid search, random search, Bayesian optimisation, or early stopping. How would you tune hyperparameters?",
+     "pause": 0.45
+    },
+    {
+     "text": "Most people say grid search, and then wait ten hours.",
+     "caption": "Most people say grid search, and then wait ten hours.",
+     "pause": 0.45
+    },
+    {
+     "text": "Here's the cheat sheet. Save this.",
+     "caption": "Here's the cheat sheet. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Grid search: try every combination.",
+     "caption": "Grid search: try every combination.",
+     "pause": 0.45
+    },
+    {
+     "text": "Depth 3, 5, or 7, with 100 or 200 trees, gives 6 combinations. It tries all of them.",
+     "caption": "Depth 3, 5, or 7, with 100 or 200 trees, gives 6 combinations. It tries all of them.",
+     "pause": 0.45
+    },
+    {
+     "text": "Fine for 2 settings. With 6 settings, it can take days.",
+     "caption": "Fine for 2 settings. With 6 settings, it can take days.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Random search: try random combinations.",
+     "caption": "Random search: try random combinations.",
+     "pause": 0.45
+    },
+    {
+     "text": "50 random tries often find a result as good as 5 thousand grid points.",
+     "caption": "50 random tries often find a result as good as 5 thousand grid points.",
+     "pause": 0.45
+    },
+    {
+     "text": "Because usually only a few settings really matter.",
+     "caption": "Because usually only a few settings really matter.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Bayesian optimisation: learn from past tries.",
+     "caption": "Bayesian optimisation: learn from past tries.",
+     "pause": 0.45
+    },
+    {
+     "text": "It remembers which settings worked, and guesses where the best ones are. Optuna does this.",
+     "caption": "It remembers which settings worked, and guesses where the best ones are. Optuna does this.",
+     "pause": 0.45
+    },
+    {
+     "text": "Best when each training run is slow and expensive.",
+     "caption": "Best when each training run is slow and expensive.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Early stopping: for boosting and neural networks.",
+     "caption": "Early stopping: for boosting and neural networks.",
+     "pause": 0.45
+    },
+    {
+     "text": "Keep adding trees or epochs, and stop when the validation score stops improving.",
+     "caption": "Keep adding trees or epochs, and stop when the validation score stops improving.",
+     "pause": 0.45
+    },
+    {
+     "text": "It tunes the number of rounds for free.",
+     "caption": "It tunes the number of rounds for free.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "rule",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "So here's the rule.",
+     "caption": "So here's the rule.",
+     "pause": 0.45
+    },
+    {
+     "text": "Few settings: grid search. Many settings: random search. Slow, expensive training: Bayesian. Boosting or deep nets: add early stopping.",
+     "caption": "Few settings: grid search. Many settings: random search. Slow, expensive training: Bayesian. Boosting or deep nets: add early stopping.",
+     "pause": 0.45
+    },
+    {
+     "text": "That's the whole cheat sheet. Save this.",
+     "caption": "That's the whole cheat sheet. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "answer",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "So in the interview, say this.",
+     "caption": "So in the interview, say this.",
+     "pause": 0.45
+    },
+    {
+     "text": "I start with random search to find the good region, then Bayesian optimisation with Optuna for expensive models, with early stopping for the number of rounds. And I always tune with cross validation, never on the test set.",
+     "caption": "I start with random search to find the good region, then Bayesian optimisation with Optuna for expensive models, with early stopping for the number of rounds. And I always tune with cross validation, never on the test set.",
+     "pause": 0.45
+    },
+    {
+     "text": "That's the answer that gets you selected. Save this.",
+     "caption": "That's the answer that gets you selected. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "cta",
+   "lead": 0.25,
+   "hold": 2.3,
+   "segments": [
+    {
+     "text": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "caption": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "pause": 0.4
+    }
+   ]
+  }
+ ]
+}

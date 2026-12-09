@@ -1,0 +1,242 @@
+{
+ "folder": "which-imbalance-fix",
+ "comp": "MLWImb",
+ "stem": "Which_Imbalance_Fix",
+ "title": "How to handle imbalanced data (ML Interview Series, cheat sheet)",
+ "series": "interview",
+ "items": [
+  {
+   "k": "RIGHT METRIC",
+   "e": "\ud83c\udfaf",
+   "use": "stop trusting accuracy",
+   "c": "cyan"
+  },
+  {
+   "k": "CLASS WEIGHTS",
+   "e": "\u2696\ufe0f",
+   "use": "the easy first fix",
+   "c": "green"
+  },
+  {
+   "k": "OVERSAMPLE",
+   "e": "\u2795",
+   "use": "copy or SMOTE the rare class",
+   "c": "orange"
+  },
+  {
+   "k": "UNDERSAMPLE",
+   "e": "\u2796",
+   "use": "huge data, cut the big class",
+   "c": "violet"
+  },
+  {
+   "k": "THRESHOLD",
+   "e": "\ud83c\udf9a\ufe0f",
+   "use": "move the 0.5 cut-off",
+   "c": "yellow"
+  }
+ ],
+ "cover": {
+  "kicker": "THE CHEAT SHEET",
+  "lines": [
+   "HOW TO",
+   "HANDLE",
+   "IMBALANCED DATA?"
+  ],
+  "sizes": [
+   130,
+   140,
+   88
+  ],
+  "sub": "99% normal, 1% fraud. **Here's what actually works.**",
+  "benefits": [
+   {
+    "a": "5 Fixes",
+    "b": "1 Screen",
+    "i": "check"
+   },
+   {
+    "a": "When to",
+    "b": "Use Each",
+    "i": "target"
+   },
+   {
+    "a": "Ace the",
+    "b": "Interview",
+    "i": "shield"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hookGrid",
+   "tag": "\u2764\ufe0f MOST LOVED INTERVIEW QUESTION",
+   "q": "\u201cHow would you handle\n**imbalanced data**?\u201d",
+   "warn": "MOST PEOPLE JUST SAY \u201cSMOTE\u201d \ud83d\ude2c",
+   "say": [
+    "Ninety nine percent normal, one percent fraud. How would you handle imbalanced data?",
+    "Most people just say: smote, and stop there.",
+    "Here's the cheat sheet. Save this."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 0,
+   "ex": {
+    "e": "\ud83d\udcca",
+    "t": "accuracy 99% \u274c \u2192 **recall, precision, PR-AUC** \u2705"
+   },
+   "good": "see the real problem",
+   "bad": "doesn't fix the model",
+   "say": [
+    "Step one: use the right metric.",
+    "Accuracy can be 99 percent while catching zero fraud. Track recall, precision, and P R A U C.",
+    "You can't fix what you can't see."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 1,
+   "ex": {
+    "e": "\ud83c\udfcb\ufe0f",
+    "t": "a missed fraud counts **100\u00d7** a normal error"
+   },
+   "good": "1 line of code",
+   "bad": "can overfit the rare class",
+   "say": [
+    "Class weights: the easy first fix.",
+    "Tell the model that a missed fraud costs 100 times more than a normal mistake.",
+    "In sy kit learn, it's just class weight equals balanced."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 2,
+   "ex": {
+    "e": "\ud83e\uddec",
+    "t": "make **new fraud examples** between real ones (SMOTE)"
+   },
+   "good": "more rare examples",
+   "bad": "fake points, leakage risk",
+   "say": [
+    "Oversampling: add more of the rare class.",
+    "Copy fraud rows, or create new ones in between with SMOTE.",
+    "Only on training data, never before the split."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 3,
+   "ex": {
+    "e": "\u2702\ufe0f",
+    "t": "10 million normal rows \u2192 keep **100,000**"
+   },
+   "good": "fast training",
+   "bad": "throws data away",
+   "say": [
+    "Undersampling: cut down the big class.",
+    "With 10 million normal transactions, keep a random 100 thousand.",
+    "Fast, but you throw information away."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 4,
+   "ex": {
+    "e": "\ud83c\udf9a\ufe0f",
+    "t": "flag fraud at **0.2** instead of 0.5"
+   },
+   "good": "catches more",
+   "bad": "more false alarms",
+   "say": [
+    "Threshold tuning: move the cut off.",
+    "Instead of flagging fraud above 0.5, flag it above 0.2.",
+    "You catch more fraud, with a few more false alarms."
+   ]
+  },
+  {
+   "type": "rule",
+   "tag": "THE ORDER",
+   "title": "try them **in this order**",
+   "rows": [
+    {
+     "q": "1 \u00b7 fix how you measure",
+     "i": 0,
+     "w": "measure"
+    },
+    {
+     "q": "2 \u00b7 reweight the classes",
+     "i": 1,
+     "w": "weights"
+    },
+    {
+     "q": "3 \u00b7 tune the threshold",
+     "i": 4,
+     "w": "threshold"
+    },
+    {
+     "q": "4 \u00b7 resample if needed",
+     "i": 2,
+     "w": "resample"
+    }
+   ],
+   "say": [
+    "So here's the order.",
+    "First, measure correctly. Then class weights. Then tune the threshold. And resample only if needed.",
+    "That's the whole cheat sheet. Save this."
+   ]
+  },
+  {
+   "type": "answer",
+   "rows": [
+    {
+     "k": "MEASURE",
+     "t": "recall, precision, PR-AUC, not accuracy",
+     "c": "cyan",
+     "w": "measure"
+    },
+    {
+     "k": "WEIGHTS",
+     "t": "class weights first",
+     "c": "green",
+     "w": "weights"
+    },
+    {
+     "k": "THRESHOLD",
+     "t": "tune to the business cost",
+     "c": "yellow",
+     "w": "threshold"
+    },
+    {
+     "k": "RESAMPLE",
+     "t": "SMOTE or undersample, on train only",
+     "c": "orange",
+     "w": "smote"
+    }
+   ],
+   "say": [
+    "So in the interview, say this.",
+    "First I measure with recall, precision, and P R A U C, not accuracy. Then I try class weights, and tune the threshold to the business cost. If needed, smote or undersampling, on the training data only.",
+    "That's the answer that gets you selected. Save this."
+   ]
+  },
+  {
+   "type": "cta",
+   "chips": [
+    {
+     "l": "never trust accuracy",
+     "c": "red"
+    },
+    {
+     "l": "weights \u2192 threshold",
+     "c": "green"
+    }
+   ],
+   "say": [
+    "Share this with a friend preparing for interviews, and follow for more interview questions!"
+   ]
+  }
+ ],
+ "caption": "\u2764\ufe0f Most loved interview question: \"How would you handle imbalanced data?\"\n99% normal, 1% fraud. Most people just say \"SMOTE\" \ud83d\udc47\n\n\ud83c\udfaf Right metric \u2192 recall, precision, PR-AUC (not accuracy)\n\u2696\ufe0f Class weights \u2192 the easy first fix (class_weight=\"balanced\")\n\u2795 Oversample / SMOTE \u2192 more rare examples \u00b7 train only, after the split\n\u2796 Undersample \u2192 huge data, cut the big class \u00b7 loses information\n\ud83c\udf9a\ufe0f Threshold \u2192 flag at 0.2 instead of 0.5 \u00b7 more catches, more false alarms\n\n\ud83d\udccb Order: measure \u2192 class weights \u2192 threshold \u2192 resample if needed\n\n\ud83d\udcbe Save this cheat sheet, and share it with a friend preparing for interviews!\nFollow @curious_datascientist for more interview questions.\n\n**Poll:** What should you do FIRST with imbalanced data? A) SMOTE B) Change the metric C) Collect more data D) Undersample\n\n**Pinned comment:** Has SMOTE ever actually helped your model? Be honest \ud83d\udc47\n\n#machinelearning #datascience #imbalanceddata #smote #frauddetection #mlinterview #classification #curious_datascientist",
+ "notes": "- Resampling must happen inside the training folds (e.g. imblearn Pipeline) to avoid leakage.\n- Class weights and threshold moving often match resampling performance with less risk.\n- \"Smote\" is spoken as a word; captions show SMOTE."
+}

@@ -1,0 +1,195 @@
+{
+ "title": "How to handle imbalanced data (ML Interview Series, cheat sheet)",
+ "series": "interview",
+ "items": [
+  {
+   "k": "RIGHT METRIC",
+   "e": "\ud83c\udfaf",
+   "use": "stop trusting accuracy",
+   "c": "cyan"
+  },
+  {
+   "k": "CLASS WEIGHTS",
+   "e": "\u2696\ufe0f",
+   "use": "the easy first fix",
+   "c": "green"
+  },
+  {
+   "k": "OVERSAMPLE",
+   "e": "\u2795",
+   "use": "copy or SMOTE the rare class",
+   "c": "orange"
+  },
+  {
+   "k": "UNDERSAMPLE",
+   "e": "\u2796",
+   "use": "huge data, cut the big class",
+   "c": "violet"
+  },
+  {
+   "k": "THRESHOLD",
+   "e": "\ud83c\udf9a\ufe0f",
+   "use": "move the 0.5 cut-off",
+   "c": "yellow"
+  }
+ ],
+ "cover": {
+  "kicker": "THE CHEAT SHEET",
+  "lines": [
+   "HOW TO",
+   "HANDLE",
+   "IMBALANCED DATA?"
+  ],
+  "sizes": [
+   130,
+   140,
+   88
+  ],
+  "sub": "99% normal, 1% fraud. **Here's what actually works.**",
+  "benefits": [
+   {
+    "a": "5 Fixes",
+    "b": "1 Screen",
+    "i": "check"
+   },
+   {
+    "a": "When to",
+    "b": "Use Each",
+    "i": "target"
+   },
+   {
+    "a": "Ace the",
+    "b": "Interview",
+    "i": "shield"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hookGrid",
+   "tag": "\u2764\ufe0f MOST LOVED INTERVIEW QUESTION",
+   "q": "\u201cHow would you handle\n**imbalanced data**?\u201d",
+   "warn": "MOST PEOPLE JUST SAY \u201cSMOTE\u201d \ud83d\ude2c"
+  },
+  {
+   "type": "item",
+   "i": 0,
+   "ex": {
+    "e": "\ud83d\udcca",
+    "t": "accuracy 99% \u274c \u2192 **recall, precision, PR-AUC** \u2705"
+   },
+   "good": "see the real problem",
+   "bad": "doesn't fix the model"
+  },
+  {
+   "type": "item",
+   "i": 1,
+   "ex": {
+    "e": "\ud83c\udfcb\ufe0f",
+    "t": "a missed fraud counts **100\u00d7** a normal error"
+   },
+   "good": "1 line of code",
+   "bad": "can overfit the rare class"
+  },
+  {
+   "type": "item",
+   "i": 2,
+   "ex": {
+    "e": "\ud83e\uddec",
+    "t": "make **new fraud examples** between real ones (SMOTE)"
+   },
+   "good": "more rare examples",
+   "bad": "fake points, leakage risk"
+  },
+  {
+   "type": "item",
+   "i": 3,
+   "ex": {
+    "e": "\u2702\ufe0f",
+    "t": "10 million normal rows \u2192 keep **100,000**"
+   },
+   "good": "fast training",
+   "bad": "throws data away"
+  },
+  {
+   "type": "item",
+   "i": 4,
+   "ex": {
+    "e": "\ud83c\udf9a\ufe0f",
+    "t": "flag fraud at **0.2** instead of 0.5"
+   },
+   "good": "catches more",
+   "bad": "more false alarms"
+  },
+  {
+   "type": "rule",
+   "tag": "THE ORDER",
+   "title": "try them **in this order**",
+   "rows": [
+    {
+     "q": "1 \u00b7 fix how you measure",
+     "i": 0,
+     "w": "measure"
+    },
+    {
+     "q": "2 \u00b7 reweight the classes",
+     "i": 1,
+     "w": "weights"
+    },
+    {
+     "q": "3 \u00b7 tune the threshold",
+     "i": 4,
+     "w": "threshold"
+    },
+    {
+     "q": "4 \u00b7 resample if needed",
+     "i": 2,
+     "w": "resample"
+    }
+   ]
+  },
+  {
+   "type": "answer",
+   "rows": [
+    {
+     "k": "MEASURE",
+     "t": "recall, precision, PR-AUC, not accuracy",
+     "c": "cyan",
+     "w": "measure"
+    },
+    {
+     "k": "WEIGHTS",
+     "t": "class weights first",
+     "c": "green",
+     "w": "weights"
+    },
+    {
+     "k": "THRESHOLD",
+     "t": "tune to the business cost",
+     "c": "yellow",
+     "w": "threshold"
+    },
+    {
+     "k": "RESAMPLE",
+     "t": "SMOTE or undersample, on train only",
+     "c": "orange",
+     "w": "smote"
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "chips": [
+    {
+     "l": "never trust accuracy",
+     "c": "red"
+    },
+    {
+     "l": "weights \u2192 threshold",
+     "c": "green"
+    }
+   ]
+  }
+ ],
+ "notes": "- Resampling must happen inside the training folds (e.g. imblearn Pipeline) to avoid leakage.\n- Class weights and threshold moving often match resampling performance with less risk.\n- \"Smote\" is spoken as a word; captions show SMOTE."
+}

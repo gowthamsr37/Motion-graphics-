@@ -1,0 +1,204 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 0.97,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "hookGrid",
+   "lead": 0.15,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Ninety nine percent normal, one percent fraud. How would you handle imbalanced data?",
+     "caption": "Ninety nine percent normal, one percent fraud. How would you handle imbalanced data?",
+     "pause": 0.45
+    },
+    {
+     "text": "Most people just say: smote, and stop there.",
+     "caption": "Most people just say: smote, and stop there.",
+     "pause": 0.45
+    },
+    {
+     "text": "Here's the cheat sheet. Save this.",
+     "caption": "Here's the cheat sheet. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Step one: use the right metric.",
+     "caption": "Step one: use the right metric.",
+     "pause": 0.45
+    },
+    {
+     "text": "Accuracy can be 99 percent while catching zero fraud. Track recall, precision, and P R A U C.",
+     "caption": "Accuracy can be 99 percent while catching zero fraud. Track recall, precision, and P R A U C.",
+     "pause": 0.45
+    },
+    {
+     "text": "You can't fix what you can't see.",
+     "caption": "You can't fix what you can't see.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Class weights: the easy first fix.",
+     "caption": "Class weights: the easy first fix.",
+     "pause": 0.45
+    },
+    {
+     "text": "Tell the model that a missed fraud costs 100 times more than a normal mistake.",
+     "caption": "Tell the model that a missed fraud costs 100 times more than a normal mistake.",
+     "pause": 0.45
+    },
+    {
+     "text": "In sy kit learn, it's just class weight equals balanced.",
+     "caption": "In sy kit learn, it's just class weight equals balanced.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Oversampling: add more of the rare class.",
+     "caption": "Oversampling: add more of the rare class.",
+     "pause": 0.45
+    },
+    {
+     "text": "Copy fraud rows, or create new ones in between with SMOTE.",
+     "caption": "Copy fraud rows, or create new ones in between with SMOTE.",
+     "pause": 0.45
+    },
+    {
+     "text": "Only on training data, never before the split.",
+     "caption": "Only on training data, never before the split.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Undersampling: cut down the big class.",
+     "caption": "Undersampling: cut down the big class.",
+     "pause": 0.45
+    },
+    {
+     "text": "With 10 million normal transactions, keep a random 100 thousand.",
+     "caption": "With 10 million normal transactions, keep a random 100 thousand.",
+     "pause": 0.45
+    },
+    {
+     "text": "Fast, but you throw information away.",
+     "caption": "Fast, but you throw information away.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Threshold tuning: move the cut off.",
+     "caption": "Threshold tuning: move the cut off.",
+     "pause": 0.45
+    },
+    {
+     "text": "Instead of flagging fraud above 0.5, flag it above 0.2.",
+     "caption": "Instead of flagging fraud above 0.5, flag it above 0.2.",
+     "pause": 0.45
+    },
+    {
+     "text": "You catch more fraud, with a few more false alarms.",
+     "caption": "You catch more fraud, with a few more false alarms.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "rule",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "So here's the order.",
+     "caption": "So here's the order.",
+     "pause": 0.45
+    },
+    {
+     "text": "First, measure correctly. Then class weights. Then tune the threshold. And resample only if needed.",
+     "caption": "First, measure correctly. Then class weights. Then tune the threshold. And resample only if needed.",
+     "pause": 0.45
+    },
+    {
+     "text": "That's the whole cheat sheet. Save this.",
+     "caption": "That's the whole cheat sheet. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "answer",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "So in the interview, say this.",
+     "caption": "So in the interview, say this.",
+     "pause": 0.45
+    },
+    {
+     "text": "First I measure with recall, precision, and P R A U C, not accuracy. Then I try class weights, and tune the threshold to the business cost. If needed, smote or undersampling, on the training data only.",
+     "caption": "First I measure with recall, precision, and P R A U C, not accuracy. Then I try class weights, and tune the threshold to the business cost. If needed, smote or undersampling, on the training data only.",
+     "pause": 0.45
+    },
+    {
+     "text": "That's the answer that gets you selected. Save this.",
+     "caption": "That's the answer that gets you selected. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "cta",
+   "lead": 0.25,
+   "hold": 2.3,
+   "segments": [
+    {
+     "text": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "caption": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "pause": 0.4
+    }
+   ]
+  }
+ ]
+}
