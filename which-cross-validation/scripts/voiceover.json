@@ -1,0 +1,227 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 0.97,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "hookGrid",
+   "lead": 0.15,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Holdout, k-fold, stratified, time series, group, or leave one out. Which cross validation would you use?",
+     "caption": "Holdout, k-fold, stratified, time series, group, or leave one out. Which cross validation would you use?",
+     "pause": 0.45
+    },
+    {
+     "text": "Most people say k-fold for everything, and get a score that lies.",
+     "caption": "Most people say k-fold for everything, and get a score that lies.",
+     "pause": 0.45
+    },
+    {
+     "text": "Here's the cheat sheet. Save this.",
+     "caption": "Here's the cheat sheet. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Holdout: one train test split, for huge data or a quick check.",
+     "caption": "Holdout: one train test split, for huge data or a quick check.",
+     "pause": 0.45
+    },
+    {
+     "text": "With a million rows, 80 percent train and 20 percent test is enough.",
+     "caption": "With a million rows, 80 percent train and 20 percent test is enough.",
+     "pause": 0.45
+    },
+    {
+     "text": "But on small data, one lucky split can fool you.",
+     "caption": "But on small data, one lucky split can fool you.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "K-fold: the default.",
+     "caption": "K-fold: the default.",
+     "pause": 0.45
+    },
+    {
+     "text": "Split the data into 5 folds. Each fold takes a turn as the test set, and you average the 5 scores.",
+     "caption": "Split the data into 5 folds. Each fold takes a turn as the test set, and you average the 5 scores.",
+     "pause": 0.45
+    },
+    {
+     "text": "More reliable, but you train 5 times.",
+     "caption": "More reliable, but you train 5 times.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Stratified k-fold: for imbalanced classes.",
+     "caption": "Stratified k-fold: for imbalanced classes.",
+     "pause": 0.45
+    },
+    {
+     "text": "If only 1 percent is fraud, every fold keeps exactly 1 percent fraud.",
+     "caption": "If only 1 percent is fraud, every fold keeps exactly 1 percent fraud.",
+     "pause": 0.45
+    },
+    {
+     "text": "Otherwise one fold might have no fraud at all.",
+     "caption": "Otherwise one fold might have no fraud at all.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Time series split: for data with dates.",
+     "caption": "Time series split: for data with dates.",
+     "pause": 0.45
+    },
+    {
+     "text": "Train on January to June, and test on July. Then grow the window.",
+     "caption": "Train on January to June, and test on July. Then grow the window.",
+     "pause": 0.45
+    },
+    {
+     "text": "Never train on the future to predict the past.",
+     "caption": "Never train on the future to predict the past.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Group k-fold: when one person has many rows.",
+     "caption": "Group k-fold: when one person has many rows.",
+     "pause": 0.45
+    },
+    {
+     "text": "All visits of the same patient stay together, in one fold.",
+     "caption": "All visits of the same patient stay together, in one fold.",
+     "pause": 0.45
+    },
+    {
+     "text": "Otherwise the model just recognises the patient.",
+     "caption": "Otherwise the model just recognises the patient.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Leave one out: for tiny datasets.",
+     "caption": "Leave one out: for tiny datasets.",
+     "pause": 0.45
+    },
+    {
+     "text": "With 50 rows, train on 49 and test on 1, repeated 50 times.",
+     "caption": "With 50 rows, train on 49 and test on 1, repeated 50 times.",
+     "pause": 0.45
+    },
+    {
+     "text": "It uses every row, but it's slow on anything big.",
+     "caption": "It uses every row, but it's slow on anything big.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "rule",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "So here's the rule.",
+     "caption": "So here's the rule.",
+     "pause": 0.45
+    },
+    {
+     "text": "Huge data: holdout. Normal data: k-fold. Imbalanced: stratified. Dates: time series split. Same person, many rows: group k-fold. Tiny data: leave one out.",
+     "caption": "Huge data: holdout. Normal data: k-fold. Imbalanced: stratified. Dates: time series split. Same person, many rows: group k-fold. Tiny data: leave one out.",
+     "pause": 0.45
+    },
+    {
+     "text": "That's the whole cheat sheet. Save this.",
+     "caption": "That's the whole cheat sheet. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "answer",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "So in the interview, say this.",
+     "caption": "So in the interview, say this.",
+     "pause": 0.45
+    },
+    {
+     "text": "I match the split to how the model will be used. My default is k-fold, stratified for classification. With dates, a time series split, so I never train on the future. And group k-fold when one person has many rows.",
+     "caption": "I match the split to how the model will be used. My default is k-fold, stratified for classification. With dates, a time series split, so I never train on the future. And group k-fold when one person has many rows.",
+     "pause": 0.45
+    },
+    {
+     "text": "That's the answer that gets you selected. Save this.",
+     "caption": "That's the answer that gets you selected. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "title": "cta",
+   "lead": 0.25,
+   "hold": 2.3,
+   "segments": [
+    {
+     "text": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "caption": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "pause": 0.4
+    }
+   ]
+  }
+ ]
+}

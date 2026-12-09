@@ -1,0 +1,216 @@
+{
+ "title": "Which cross-validation? (ML Interview Series, cheat sheet)",
+ "series": "interview",
+ "items": [
+  {
+   "k": "HOLDOUT",
+   "e": "\u2702\ufe0f",
+   "use": "huge data, quick check",
+   "c": "cyan"
+  },
+  {
+   "k": "K-FOLD",
+   "e": "\ud83d\udd01",
+   "use": "the default",
+   "c": "green"
+  },
+  {
+   "k": "STRATIFIED",
+   "e": "\u2696\ufe0f",
+   "use": "imbalanced classes",
+   "c": "orange"
+  },
+  {
+   "k": "TIME SERIES",
+   "e": "\u23f3",
+   "use": "data with dates",
+   "c": "violet"
+  },
+  {
+   "k": "GROUP K-FOLD",
+   "e": "\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67",
+   "use": "same person, many rows",
+   "c": "yellow"
+  },
+  {
+   "k": "LEAVE-ONE-OUT",
+   "e": "\ud83d\udd2c",
+   "use": "tiny datasets",
+   "c": "red"
+  }
+ ],
+ "cover": {
+  "kicker": "THE CHEAT SHEET",
+  "lines": [
+   "WHICH CROSS-",
+   "VALIDATION",
+   "WOULD YOU USE?"
+  ],
+  "sizes": [
+   118,
+   130,
+   100
+  ],
+  "sub": "One wrong split, and your score is a **lie**.",
+  "benefits": [
+   {
+    "a": "6 Methods",
+    "b": "1 Screen",
+    "i": "check"
+   },
+   {
+    "a": "When to",
+    "b": "Use Each",
+    "i": "target"
+   },
+   {
+    "a": "Ace the",
+    "b": "Interview",
+    "i": "shield"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hookGrid",
+   "tag": "\u2764\ufe0f MOST LOVED INTERVIEW QUESTION",
+   "q": "\u201cWhich **cross-validation**\nwould you use?\u201d",
+   "warn": "MOST PEOPLE SAY \u201cK-FOLD\u201d FOR EVERYTHING \ud83d\ude2c"
+  },
+  {
+   "type": "item",
+   "i": 0,
+   "ex": {
+    "e": "\ud83d\uddc2\ufe0f",
+    "t": "1 million rows \u2192 **80% train, 20% test**, once"
+   },
+   "good": "fast",
+   "bad": "one lucky split can fool you"
+  },
+  {
+   "type": "item",
+   "i": 1,
+   "ex": {
+    "e": "\ud83d\udd01",
+    "t": "split into **5 folds**, each fold is the test once"
+   },
+   "good": "stable average score",
+   "bad": "5\u00d7 the training time"
+  },
+  {
+   "type": "item",
+   "i": 2,
+   "ex": {
+    "e": "\ud83d\udcb3",
+    "t": "1% fraud \u2192 **every fold keeps 1% fraud**"
+   },
+   "good": "fair folds",
+   "bad": "only for classification"
+  },
+  {
+   "type": "item",
+   "i": 3,
+   "ex": {
+    "e": "\ud83d\udcc5",
+    "t": "train on **Jan\u2013Jun**, test on **July**. Never the future"
+   },
+   "good": "no time travel",
+   "bad": "fewer training rows early"
+  },
+  {
+   "type": "item",
+   "i": 4,
+   "ex": {
+    "e": "\ud83e\ude7a",
+    "t": "all visits of **one patient** stay in the same fold"
+   },
+   "good": "no person leakage",
+   "bad": "needs a group column"
+  },
+  {
+   "type": "item",
+   "i": 5,
+   "ex": {
+    "e": "\ud83e\uddea",
+    "t": "50 rows \u2192 train on **49**, test on **1**, 50 times"
+   },
+   "good": "uses every row",
+   "bad": "very slow, noisy"
+  },
+  {
+   "type": "rule",
+   "title": "ask: what could **leak** between folds?",
+   "rows": [
+    {
+     "q": "huge data, quick check",
+     "i": 0,
+     "w": "huge"
+    },
+    {
+     "q": "normal tabular data",
+     "i": 1,
+     "w": "normal"
+    },
+    {
+     "q": "imbalanced classes",
+     "i": 2,
+     "w": "imbalanced"
+    },
+    {
+     "q": "dates in the data",
+     "i": 3,
+     "w": "dates"
+    },
+    {
+     "q": "same person, many rows",
+     "i": 4,
+     "w": "person"
+    },
+    {
+     "q": "tiny dataset",
+     "i": 5,
+     "w": "tiny"
+    }
+   ]
+  },
+  {
+   "type": "answer",
+   "lead": "\u201cI match the split to **how the model will be used**.\u201d",
+   "leadW": "match",
+   "rows": [
+    {
+     "k": "DEFAULT",
+     "t": "k-fold, stratified for classification",
+     "c": "green",
+     "w": "default"
+    },
+    {
+     "k": "TIME",
+     "t": "time series split: never train on the future",
+     "c": "violet",
+     "w": "dates,"
+    },
+    {
+     "k": "GROUPS",
+     "t": "group k-fold when a person has many rows",
+     "c": "yellow",
+     "w": "group"
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "chips": [
+    {
+     "l": "dates \u2192 time split",
+     "c": "violet"
+    },
+    {
+     "l": "imbalance \u2192 stratified",
+     "c": "orange"
+    }
+   ]
+  }
+ ],
+ "notes": "- scikit-learn: train_test_split, KFold, StratifiedKFold, TimeSeriesSplit, GroupKFold, LeaveOneOut.\n- Preprocessing (scaling, imputation) must be fit inside each fold (use a Pipeline) to avoid leakage.\n- Keep a final untouched test set even when using cross-validation for model selection."
+}

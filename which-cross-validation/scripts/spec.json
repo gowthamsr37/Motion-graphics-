@@ -1,0 +1,268 @@
+{
+ "folder": "which-cross-validation",
+ "comp": "MLWCV",
+ "stem": "Which_Cross_Validation",
+ "title": "Which cross-validation? (ML Interview Series, cheat sheet)",
+ "series": "interview",
+ "items": [
+  {
+   "k": "HOLDOUT",
+   "e": "\u2702\ufe0f",
+   "use": "huge data, quick check",
+   "c": "cyan"
+  },
+  {
+   "k": "K-FOLD",
+   "e": "\ud83d\udd01",
+   "use": "the default",
+   "c": "green"
+  },
+  {
+   "k": "STRATIFIED",
+   "e": "\u2696\ufe0f",
+   "use": "imbalanced classes",
+   "c": "orange"
+  },
+  {
+   "k": "TIME SERIES",
+   "e": "\u23f3",
+   "use": "data with dates",
+   "c": "violet"
+  },
+  {
+   "k": "GROUP K-FOLD",
+   "e": "\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67",
+   "use": "same person, many rows",
+   "c": "yellow"
+  },
+  {
+   "k": "LEAVE-ONE-OUT",
+   "e": "\ud83d\udd2c",
+   "use": "tiny datasets",
+   "c": "red"
+  }
+ ],
+ "cover": {
+  "kicker": "THE CHEAT SHEET",
+  "lines": [
+   "WHICH CROSS-",
+   "VALIDATION",
+   "WOULD YOU USE?"
+  ],
+  "sizes": [
+   118,
+   130,
+   100
+  ],
+  "sub": "One wrong split, and your score is a **lie**.",
+  "benefits": [
+   {
+    "a": "6 Methods",
+    "b": "1 Screen",
+    "i": "check"
+   },
+   {
+    "a": "When to",
+    "b": "Use Each",
+    "i": "target"
+   },
+   {
+    "a": "Ace the",
+    "b": "Interview",
+    "i": "shield"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hookGrid",
+   "tag": "\u2764\ufe0f MOST LOVED INTERVIEW QUESTION",
+   "q": "\u201cWhich **cross-validation**\nwould you use?\u201d",
+   "warn": "MOST PEOPLE SAY \u201cK-FOLD\u201d FOR EVERYTHING \ud83d\ude2c",
+   "say": [
+    "Holdout, k-fold, stratified, time series, group, or leave one out. Which cross validation would you use?",
+    "Most people say k-fold for everything, and get a score that lies.",
+    "Here's the cheat sheet. Save this."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 0,
+   "ex": {
+    "e": "\ud83d\uddc2\ufe0f",
+    "t": "1 million rows \u2192 **80% train, 20% test**, once"
+   },
+   "good": "fast",
+   "bad": "one lucky split can fool you",
+   "say": [
+    "Holdout: one train test split, for huge data or a quick check.",
+    "With a million rows, 80 percent train and 20 percent test is enough.",
+    "But on small data, one lucky split can fool you."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 1,
+   "ex": {
+    "e": "\ud83d\udd01",
+    "t": "split into **5 folds**, each fold is the test once"
+   },
+   "good": "stable average score",
+   "bad": "5\u00d7 the training time",
+   "say": [
+    "K-fold: the default.",
+    "Split the data into 5 folds. Each fold takes a turn as the test set, and you average the 5 scores.",
+    "More reliable, but you train 5 times."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 2,
+   "ex": {
+    "e": "\ud83d\udcb3",
+    "t": "1% fraud \u2192 **every fold keeps 1% fraud**"
+   },
+   "good": "fair folds",
+   "bad": "only for classification",
+   "say": [
+    "Stratified k-fold: for imbalanced classes.",
+    "If only 1 percent is fraud, every fold keeps exactly 1 percent fraud.",
+    "Otherwise one fold might have no fraud at all."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 3,
+   "ex": {
+    "e": "\ud83d\udcc5",
+    "t": "train on **Jan\u2013Jun**, test on **July**. Never the future"
+   },
+   "good": "no time travel",
+   "bad": "fewer training rows early",
+   "say": [
+    "Time series split: for data with dates.",
+    "Train on January to June, and test on July. Then grow the window.",
+    "Never train on the future to predict the past."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 4,
+   "ex": {
+    "e": "\ud83e\ude7a",
+    "t": "all visits of **one patient** stay in the same fold"
+   },
+   "good": "no person leakage",
+   "bad": "needs a group column",
+   "say": [
+    "Group k-fold: when one person has many rows.",
+    "All visits of the same patient stay together, in one fold.",
+    "Otherwise the model just recognises the patient."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 5,
+   "ex": {
+    "e": "\ud83e\uddea",
+    "t": "50 rows \u2192 train on **49**, test on **1**, 50 times"
+   },
+   "good": "uses every row",
+   "bad": "very slow, noisy",
+   "say": [
+    "Leave one out: for tiny datasets.",
+    "With 50 rows, train on 49 and test on 1, repeated 50 times.",
+    "It uses every row, but it's slow on anything big."
+   ]
+  },
+  {
+   "type": "rule",
+   "title": "ask: what could **leak** between folds?",
+   "rows": [
+    {
+     "q": "huge data, quick check",
+     "i": 0,
+     "w": "huge"
+    },
+    {
+     "q": "normal tabular data",
+     "i": 1,
+     "w": "normal"
+    },
+    {
+     "q": "imbalanced classes",
+     "i": 2,
+     "w": "imbalanced"
+    },
+    {
+     "q": "dates in the data",
+     "i": 3,
+     "w": "dates"
+    },
+    {
+     "q": "same person, many rows",
+     "i": 4,
+     "w": "person"
+    },
+    {
+     "q": "tiny dataset",
+     "i": 5,
+     "w": "tiny"
+    }
+   ],
+   "say": [
+    "So here's the rule.",
+    "Huge data: holdout. Normal data: k-fold. Imbalanced: stratified. Dates: time series split. Same person, many rows: group k-fold. Tiny data: leave one out.",
+    "That's the whole cheat sheet. Save this."
+   ]
+  },
+  {
+   "type": "answer",
+   "lead": "\u201cI match the split to **how the model will be used**.\u201d",
+   "leadW": "match",
+   "rows": [
+    {
+     "k": "DEFAULT",
+     "t": "k-fold, stratified for classification",
+     "c": "green",
+     "w": "default"
+    },
+    {
+     "k": "TIME",
+     "t": "time series split: never train on the future",
+     "c": "violet",
+     "w": "dates,"
+    },
+    {
+     "k": "GROUPS",
+     "t": "group k-fold when a person has many rows",
+     "c": "yellow",
+     "w": "group"
+    }
+   ],
+   "say": [
+    "So in the interview, say this.",
+    "I match the split to how the model will be used. My default is k-fold, stratified for classification. With dates, a time series split, so I never train on the future. And group k-fold when one person has many rows.",
+    "That's the answer that gets you selected. Save this."
+   ]
+  },
+  {
+   "type": "cta",
+   "chips": [
+    {
+     "l": "dates \u2192 time split",
+     "c": "violet"
+    },
+    {
+     "l": "imbalance \u2192 stratified",
+     "c": "orange"
+    }
+   ],
+   "say": [
+    "Share this with a friend preparing for interviews, and follow for more interview questions!"
+   ]
+  }
+ ],
+ "caption": "\u2764\ufe0f Most loved interview question: \"Which cross-validation would you use?\"\nMost people say k-fold for everything, and get a score that lies \ud83d\udc47\n\n\u2702\ufe0f Holdout \u2192 huge data, quick check (80/20 once) \u00b7 one lucky split fools you on small data\n\ud83d\udd01 K-fold \u2192 the default (5 folds, average the scores)\n\u2696\ufe0f Stratified \u2192 imbalanced classes (every fold keeps 1% fraud)\n\u23f3 Time series split \u2192 data with dates (train Jan\u2013Jun, test July) \u00b7 never train on the future\n\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67 Group k-fold \u2192 one person, many rows (all visits of a patient stay together)\n\ud83d\udd2c Leave-one-out \u2192 tiny datasets (train on 49, test on 1, 50 times)\n\n\u2705 Interview answer: \"I match the split to how the model will be used: k-fold by default, stratified for classification, time-series split with dates, group k-fold when a person has many rows.\"\n\n\ud83d\udcbe Save this cheat sheet, and share it with a friend preparing for interviews!\nFollow @curious_datascientist for more interview questions.\n\n**Poll:** You're forecasting next month's sales. Which split? A) Random k-fold B) Stratified C) Time series split D) Leave-one-out\n\n**Pinned comment:** Have you ever been fooled by a random split on time data? \ud83d\udc47\n\n#machinelearning #datascience #crossvalidation #mlinterview #datascienceinterview #modelevaluation #scikitlearn #curious_datascientist",
+ "notes": "- scikit-learn: train_test_split, KFold, StratifiedKFold, TimeSeriesSplit, GroupKFold, LeaveOneOut.\n- Preprocessing (scaling, imputation) must be fit inside each fold (use a Pipeline) to avoid leakage.\n- Keep a final untouched test set even when using cross-validation for model selection."
+}
