@@ -1,0 +1,204 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 0.97,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "Hook",
+   "lead": 0.15,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Bar, line, scatter, histogram, box plot, or pie. Which chart should you use?",
+     "caption": "Bar, line, scatter, histogram, box plot, or pie. Which chart should you use?",
+     "pause": 0.45
+    },
+    {
+     "text": "Most people pick the wrong one, and the story gets lost.",
+     "caption": "Most people pick the wrong one, and the story gets lost.",
+     "pause": 0.45
+    },
+    {
+     "text": "Here's the cheat sheet. Save this.",
+     "caption": "Here's the cheat sheet. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Bar",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Bar chart: to compare categories.",
+     "caption": "Bar chart: to compare categories.",
+     "pause": 0.45
+    },
+    {
+     "text": "Like sales in Bangalore, Mumbai and Delhi. One look, and you see the winner.",
+     "caption": "Like sales in Bangalore, Mumbai and Delhi. One look, and you see the winner.",
+     "pause": 0.45
+    },
+    {
+     "text": "Tip: always start the axis at zero.",
+     "caption": "Tip: always start the axis at zero.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Line",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Line chart: to show a trend over time.",
+     "caption": "Line chart: to show a trend over time.",
+     "pause": 0.45
+    },
+    {
+     "text": "Like your app's users, month after month. Up, down, or flat, you see it instantly.",
+     "caption": "Like your app's users, month after month. Up, down, or flat, you see it instantly.",
+     "pause": 0.45
+    },
+    {
+     "text": "Time always goes on the x axis.",
+     "caption": "Time always goes on the x axis.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Scatter",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Scatter plot: to see the relationship between two numbers.",
+     "caption": "Scatter plot: to see the relationship between two numbers.",
+     "pause": 0.45
+    },
+    {
+     "text": "Like study hours and exam marks. More hours, higher marks.",
+     "caption": "Like study hours and exam marks. More hours, higher marks.",
+     "pause": 0.45
+    },
+    {
+     "text": "It's the first chart to check correlation.",
+     "caption": "It's the first chart to check correlation.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Histogram",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Histogram: to see the distribution of one number.",
+     "caption": "Histogram: to see the distribution of one number.",
+     "pause": 0.45
+    },
+    {
+     "text": "Like the marks of a whole class. Where most students sit, and how spread out they are.",
+     "caption": "Like the marks of a whole class. Where most students sit, and how spread out they are.",
+     "pause": 0.45
+    },
+    {
+     "text": "Bars touch, because the numbers are continuous.",
+     "caption": "Bars touch, because the numbers are continuous.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Box plot",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Box plot: to compare spread, and catch outliers.",
+     "caption": "Box plot: to compare spread, and catch outliers.",
+     "pause": 0.45
+    },
+    {
+     "text": "Like salaries in two teams. The box is the middle half, and the dots are the outliers.",
+     "caption": "Like salaries in two teams. The box is the middle half, and the dots are the outliers.",
+     "pause": 0.45
+    },
+    {
+     "text": "Perfect for spotting that one crazy value.",
+     "caption": "Perfect for spotting that one crazy value.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "Pie",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Pie chart: to show parts of a whole.",
+     "caption": "Pie chart: to show parts of a whole.",
+     "pause": 0.45
+    },
+    {
+     "text": "Like how you spend your salary: rent, food, and savings.",
+     "caption": "Like how you spend your salary: rent, food, and savings.",
+     "pause": 0.45
+    },
+    {
+     "text": "But only with a few slices. With ten slices, use a bar chart instead.",
+     "caption": "But only with a few slices. With ten slices, use a bar chart instead.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "Rule",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "So before you plot, ask one question: what do I want to show?",
+     "caption": "So before you plot, ask one question: what do I want to show?",
+     "pause": 0.45
+    },
+    {
+     "text": "Compare: bar. Trend: line. Relationship: scatter. Distribution: histogram. Outliers: box plot. Parts of a whole: pie.",
+     "caption": "Compare: bar. Trend: line. Relationship: scatter. Distribution: histogram. Outliers: box plot. Parts of a whole: pie.",
+     "pause": 0.45
+    },
+    {
+     "text": "That's the whole cheat sheet. Save this.",
+     "caption": "That's the whole cheat sheet. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "CTA",
+   "lead": 0.25,
+   "hold": 2.3,
+   "segments": [
+    {
+     "text": "Share this with a friend who makes charts, and follow for more data science made simple!",
+     "caption": "Share this with a friend who makes charts, and follow for more data science made simple!",
+     "pause": 0.4
+    }
+   ]
+  }
+ ]
+}
