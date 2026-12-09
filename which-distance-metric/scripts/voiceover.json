@@ -1,0 +1,204 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 0.97,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "hookGrid",
+   "lead": 0.15,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Euclidean, Manhattan, cosine, Hamming, or Jaccard. Which distance metric would you use?",
+     "caption": "Euclidean, Manhattan, cosine, Hamming, or Jaccard. Which distance metric would you use?",
+     "pause": 0.45
+    },
+    {
+     "text": "K N N, K means, and search engines all depend on it, and most people only know Euclidean.",
+     "caption": "KNN, K means, and search engines all depend on it, and most people only know Euclidean.",
+     "pause": 0.45
+    },
+    {
+     "text": "Here's the cheat sheet. Save this.",
+     "caption": "Here's the cheat sheet. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Euclidean distance: the straight line distance.",
+     "caption": "Euclidean distance: the straight line distance.",
+     "pause": 0.45
+    },
+    {
+     "text": "As the bird flies between two houses, using height and price.",
+     "caption": "As the bird flies between two houses, using height and price.",
+     "pause": 0.45
+    },
+    {
+     "text": "Scale your features first, or the biggest numbers win.",
+     "caption": "Scale your features first, or the biggest numbers win.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Manhattan distance: add up the steps along each axis.",
+     "caption": "Manhattan distance: add up the steps along each axis.",
+     "pause": 0.45
+    },
+    {
+     "text": "Like a taxi driving along city blocks, not through buildings.",
+     "caption": "Like a taxi driving along city blocks, not through buildings.",
+     "pause": 0.45
+    },
+    {
+     "text": "Often works better than Euclidean when you have many features.",
+     "caption": "Often works better than Euclidean when you have many features.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Cosine similarity: compares direction, not size.",
+     "caption": "Cosine similarity: compares direction, not size.",
+     "pause": 0.45
+    },
+    {
+     "text": "A long article and a short tweet about cricket point the same way, so they're similar.",
+     "caption": "A long article and a short tweet about cricket point the same way, so they're similar.",
+     "pause": 0.45
+    },
+    {
+     "text": "The favourite for text, embeddings, and recommendations.",
+     "caption": "The favourite for text, embeddings, and recommendations.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Hamming distance: count the positions that differ.",
+     "caption": "Hamming distance: count the positions that differ.",
+     "pause": 0.45
+    },
+    {
+     "text": "Compare two codes or categories letter by letter. 3 differences means distance 3.",
+     "caption": "Compare two codes or categories letter by letter. 3 differences means distance 3.",
+     "pause": 0.45
+    },
+    {
+     "text": "Great for categories, and binary codes.",
+     "caption": "Great for categories, and binary codes.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Jaccard: for sets, like shopping baskets.",
+     "caption": "Jaccard: for sets, like shopping baskets.",
+     "pause": 0.45
+    },
+    {
+     "text": "Shared items divided by all the items in both baskets.",
+     "caption": "Shared items divided by all the items in both baskets.",
+     "pause": 0.45
+    },
+    {
+     "text": "Used for recommendations and finding duplicate documents.",
+     "caption": "Used for recommendations and finding duplicate documents.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "rule",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "So here's the rule.",
+     "caption": "So here's the rule.",
+     "pause": 0.45
+    },
+    {
+     "text": "Few scaled features: Euclidean. Many features: Manhattan. Text and embeddings: cosine. Categories: Hamming. Sets: Jaccard.",
+     "caption": "Few scaled features: Euclidean. Many features: Manhattan. Text and embeddings: cosine. Categories: Hamming. Sets: Jaccard.",
+     "pause": 0.45
+    },
+    {
+     "text": "That's the whole cheat sheet. Save this.",
+     "caption": "That's the whole cheat sheet. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "answer",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "So in the interview, say this.",
+     "caption": "So in the interview, say this.",
+     "pause": 0.45
+    },
+    {
+     "text": "For numbers, Euclidean after scaling, or Manhattan with many features. For text, cosine similarity on embeddings. For categories and sets, Hamming or Jaccard.",
+     "caption": "For numbers, Euclidean after scaling, or Manhattan with many features. For text, cosine similarity on embeddings. For categories and sets, Hamming or Jaccard.",
+     "pause": 0.45
+    },
+    {
+     "text": "That's the answer that gets you selected. Save this.",
+     "caption": "That's the answer that gets you selected. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "cta",
+   "lead": 0.25,
+   "hold": 2.3,
+   "segments": [
+    {
+     "text": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "caption": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "pause": 0.4
+    }
+   ]
+  }
+ ]
+}

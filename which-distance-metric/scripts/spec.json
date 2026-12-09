@@ -1,0 +1,240 @@
+{
+ "folder": "which-distance-metric",
+ "comp": "MLWDist",
+ "stem": "Which_Distance_Metric",
+ "title": "Which distance metric? (ML Interview Series, cheat sheet)",
+ "series": "interview",
+ "items": [
+  {
+   "k": "EUCLIDEAN",
+   "e": "\ud83d\udccf",
+   "use": "straight-line distance",
+   "c": "cyan"
+  },
+  {
+   "k": "MANHATTAN",
+   "e": "\ud83c\udfd9\ufe0f",
+   "use": "grid, many features",
+   "c": "orange"
+  },
+  {
+   "k": "COSINE",
+   "e": "\ud83e\udded",
+   "use": "direction, text",
+   "c": "violet"
+  },
+  {
+   "k": "HAMMING",
+   "e": "\ud83d\udd24",
+   "use": "categories, strings",
+   "c": "green"
+  },
+  {
+   "k": "JACCARD",
+   "e": "\ud83d\uded2",
+   "use": "sets, baskets",
+   "c": "yellow"
+  }
+ ],
+ "cover": {
+  "kicker": "THE CHEAT SHEET",
+  "lines": [
+   "WHICH",
+   "DISTANCE",
+   "METRIC?"
+  ],
+  "sizes": [
+   130,
+   140,
+   140
+  ],
+  "sub": "KNN, K-means and search all depend on **how you measure close**.",
+  "benefits": [
+   {
+    "a": "5 Metrics",
+    "b": "1 Screen",
+    "i": "check"
+   },
+   {
+    "a": "When to",
+    "b": "Use Each",
+    "i": "target"
+   },
+   {
+    "a": "Ace the",
+    "b": "Interview",
+    "i": "shield"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hookGrid",
+   "tag": "\u2764\ufe0f MOST LOVED INTERVIEW QUESTION",
+   "q": "\u201cWhich **distance metric**\nwould you use?\u201d",
+   "warn": "MOST PEOPLE ONLY KNOW EUCLIDEAN \ud83d\ude2c",
+   "say": [
+    "Euclidean, Manhattan, cosine, Hamming, or Jaccard. Which distance metric would you use?",
+    "K N N, K means, and search engines all depend on it, and most people only know Euclidean.",
+    "Here's the cheat sheet. Save this."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 0,
+   "ex": {
+    "e": "\ud83d\udc26",
+    "t": "as the bird flies: **straight line** between two points"
+   },
+   "good": "intuitive default",
+   "bad": "needs scaling, weak in high dimensions",
+   "say": [
+    "Euclidean distance: the straight line distance.",
+    "As the bird flies between two houses, using height and price.",
+    "Scale your features first, or the biggest numbers win."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 1,
+   "ex": {
+    "e": "\ud83d\ude95",
+    "t": "a taxi in Bangalore drives **along the blocks**"
+   },
+   "good": "robust, many features",
+   "bad": "ignores diagonals",
+   "say": [
+    "Manhattan distance: add up the steps along each axis.",
+    "Like a taxi driving along city blocks, not through buildings.",
+    "Often works better than Euclidean when you have many features."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 2,
+   "ex": {
+    "e": "\ud83d\udcdd",
+    "t": "two articles about cricket, one **long**, one short \u2192 still similar"
+   },
+   "good": "ignores length",
+   "bad": "ignores size",
+   "say": [
+    "Cosine similarity: compares direction, not size.",
+    "A long article and a short tweet about cricket point the same way, so they're similar.",
+    "The favourite for text, embeddings, and recommendations."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 3,
+   "ex": {
+    "e": "\ud83e\uddec",
+    "t": "karolin vs kathrin \u2192 **3 letters** differ"
+   },
+   "good": "simple for categories",
+   "bad": "same length only",
+   "say": [
+    "Hamming distance: count the positions that differ.",
+    "Compare two codes or categories letter by letter. 3 differences means distance 3.",
+    "Great for categories, and binary codes."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 4,
+   "ex": {
+    "e": "\ud83e\uddfa",
+    "t": "shared items \u00f7 all items in **two baskets**"
+   },
+   "good": "perfect for sets",
+   "bad": "ignores quantities",
+   "say": [
+    "Jaccard: for sets, like shopping baskets.",
+    "Shared items divided by all the items in both baskets.",
+    "Used for recommendations and finding duplicate documents."
+   ]
+  },
+  {
+   "type": "rule",
+   "title": "ask: what **kind** of data?",
+   "rows": [
+    {
+     "q": "scaled numbers, few features",
+     "i": 0,
+     "w": "few"
+    },
+    {
+     "q": "many features",
+     "i": 1,
+     "w": "many"
+    },
+    {
+     "q": "text, embeddings",
+     "i": 2,
+     "w": "text"
+    },
+    {
+     "q": "categories, codes",
+     "i": 3,
+     "w": "categories"
+    },
+    {
+     "q": "sets, baskets",
+     "i": 4,
+     "w": "sets"
+    }
+   ],
+   "say": [
+    "So here's the rule.",
+    "Few scaled features: Euclidean. Many features: Manhattan. Text and embeddings: cosine. Categories: Hamming. Sets: Jaccard.",
+    "That's the whole cheat sheet. Save this."
+   ]
+  },
+  {
+   "type": "answer",
+   "rows": [
+    {
+     "k": "NUMBERS",
+     "t": "Euclidean after scaling, Manhattan for many features",
+     "c": "cyan",
+     "w": "numbers"
+    },
+    {
+     "k": "TEXT",
+     "t": "cosine on embeddings",
+     "c": "violet",
+     "w": "text"
+    },
+    {
+     "k": "CATEGORIES / SETS",
+     "t": "Hamming or Jaccard",
+     "c": "green",
+     "w": "categories"
+    }
+   ],
+   "say": [
+    "So in the interview, say this.",
+    "For numbers, Euclidean after scaling, or Manhattan with many features. For text, cosine similarity on embeddings. For categories and sets, Hamming or Jaccard.",
+    "That's the answer that gets you selected. Save this."
+   ]
+  },
+  {
+   "type": "cta",
+   "chips": [
+    {
+     "l": "scale before Euclidean",
+     "c": "cyan"
+    },
+    {
+     "l": "text \u2192 cosine",
+     "c": "violet"
+    }
+   ],
+   "say": [
+    "Share this with a friend preparing for interviews, and follow for more interview questions!"
+   ]
+  }
+ ],
+ "caption": "\u2764\ufe0f Most loved interview question: \"Which distance metric would you use?\"\nKNN, K-means and search engines depend on it, and most people only know Euclidean \ud83d\udc47\n\n\ud83d\udccf Euclidean \u2192 straight line \u00b7 scale first\n\ud83c\udfd9\ufe0f Manhattan \u2192 taxi along blocks \u00b7 better with many features\n\ud83e\udded Cosine \u2192 direction, not size \u00b7 text, embeddings, recommendations\n\ud83d\udd24 Hamming \u2192 count differing positions \u00b7 categories, codes\n\ud83d\uded2 Jaccard \u2192 shared \u00f7 total \u00b7 sets, baskets, duplicates\n\n\u2705 Interview answer: \"Euclidean after scaling or Manhattan for many features, cosine for text embeddings, Hamming or Jaccard for categories and sets.\"\n\n\ud83d\udcbe Save this cheat sheet, and share it with a friend preparing for interviews!\nFollow @curious_datascientist for more interview questions.\n\n**Poll:** You're building \"similar articles\" with sentence embeddings. Which metric? A) Euclidean B) Manhattan C) Cosine D) Hamming\n\n**Pinned comment:** Did you know cosine is a similarity, and 1 \u2212 cosine is the distance? \ud83d\udc47\n\n#machinelearning #datascience #knn #nlp #embeddings #mlinterview #datascienceinterview #curious_datascientist",
+ "notes": "- Cosine similarity is technically a similarity; cosine distance = 1 \u2212 similarity.\n- In high dimensions, distances concentrate; L1 (Manhattan) often degrades less than L2."
+}

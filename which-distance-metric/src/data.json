@@ -1,0 +1,193 @@
+{
+ "title": "Which distance metric? (ML Interview Series, cheat sheet)",
+ "series": "interview",
+ "items": [
+  {
+   "k": "EUCLIDEAN",
+   "e": "\ud83d\udccf",
+   "use": "straight-line distance",
+   "c": "cyan"
+  },
+  {
+   "k": "MANHATTAN",
+   "e": "\ud83c\udfd9\ufe0f",
+   "use": "grid, many features",
+   "c": "orange"
+  },
+  {
+   "k": "COSINE",
+   "e": "\ud83e\udded",
+   "use": "direction, text",
+   "c": "violet"
+  },
+  {
+   "k": "HAMMING",
+   "e": "\ud83d\udd24",
+   "use": "categories, strings",
+   "c": "green"
+  },
+  {
+   "k": "JACCARD",
+   "e": "\ud83d\uded2",
+   "use": "sets, baskets",
+   "c": "yellow"
+  }
+ ],
+ "cover": {
+  "kicker": "THE CHEAT SHEET",
+  "lines": [
+   "WHICH",
+   "DISTANCE",
+   "METRIC?"
+  ],
+  "sizes": [
+   130,
+   140,
+   140
+  ],
+  "sub": "KNN, K-means and search all depend on **how you measure close**.",
+  "benefits": [
+   {
+    "a": "5 Metrics",
+    "b": "1 Screen",
+    "i": "check"
+   },
+   {
+    "a": "When to",
+    "b": "Use Each",
+    "i": "target"
+   },
+   {
+    "a": "Ace the",
+    "b": "Interview",
+    "i": "shield"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hookGrid",
+   "tag": "\u2764\ufe0f MOST LOVED INTERVIEW QUESTION",
+   "q": "\u201cWhich **distance metric**\nwould you use?\u201d",
+   "warn": "MOST PEOPLE ONLY KNOW EUCLIDEAN \ud83d\ude2c"
+  },
+  {
+   "type": "item",
+   "i": 0,
+   "ex": {
+    "e": "\ud83d\udc26",
+    "t": "as the bird flies: **straight line** between two points"
+   },
+   "good": "intuitive default",
+   "bad": "needs scaling, weak in high dimensions"
+  },
+  {
+   "type": "item",
+   "i": 1,
+   "ex": {
+    "e": "\ud83d\ude95",
+    "t": "a taxi in Bangalore drives **along the blocks**"
+   },
+   "good": "robust, many features",
+   "bad": "ignores diagonals"
+  },
+  {
+   "type": "item",
+   "i": 2,
+   "ex": {
+    "e": "\ud83d\udcdd",
+    "t": "two articles about cricket, one **long**, one short \u2192 still similar"
+   },
+   "good": "ignores length",
+   "bad": "ignores size"
+  },
+  {
+   "type": "item",
+   "i": 3,
+   "ex": {
+    "e": "\ud83e\uddec",
+    "t": "karolin vs kathrin \u2192 **3 letters** differ"
+   },
+   "good": "simple for categories",
+   "bad": "same length only"
+  },
+  {
+   "type": "item",
+   "i": 4,
+   "ex": {
+    "e": "\ud83e\uddfa",
+    "t": "shared items \u00f7 all items in **two baskets**"
+   },
+   "good": "perfect for sets",
+   "bad": "ignores quantities"
+  },
+  {
+   "type": "rule",
+   "title": "ask: what **kind** of data?",
+   "rows": [
+    {
+     "q": "scaled numbers, few features",
+     "i": 0,
+     "w": "few"
+    },
+    {
+     "q": "many features",
+     "i": 1,
+     "w": "many"
+    },
+    {
+     "q": "text, embeddings",
+     "i": 2,
+     "w": "text"
+    },
+    {
+     "q": "categories, codes",
+     "i": 3,
+     "w": "categories"
+    },
+    {
+     "q": "sets, baskets",
+     "i": 4,
+     "w": "sets"
+    }
+   ]
+  },
+  {
+   "type": "answer",
+   "rows": [
+    {
+     "k": "NUMBERS",
+     "t": "Euclidean after scaling, Manhattan for many features",
+     "c": "cyan",
+     "w": "numbers"
+    },
+    {
+     "k": "TEXT",
+     "t": "cosine on embeddings",
+     "c": "violet",
+     "w": "text"
+    },
+    {
+     "k": "CATEGORIES / SETS",
+     "t": "Hamming or Jaccard",
+     "c": "green",
+     "w": "categories"
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "chips": [
+    {
+     "l": "scale before Euclidean",
+     "c": "cyan"
+    },
+    {
+     "l": "text \u2192 cosine",
+     "c": "violet"
+    }
+   ]
+  }
+ ],
+ "notes": "- Cosine similarity is technically a similarity; cosine distance = 1 \u2212 similarity.\n- In high dimensions, distances concentrate; L1 (Manhattan) often degrades less than L2."
+}
