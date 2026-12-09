@@ -1,0 +1,246 @@
+{
+ "folder": "which-encoding",
+ "comp": "MLWEnc",
+ "stem": "Which_Encoding",
+ "title": "Which encoding? (ML Interview Series, cheat sheet)",
+ "series": "interview",
+ "items": [
+  {
+   "k": "ONE-HOT",
+   "e": "\ud83c\udf9b\ufe0f",
+   "use": "few categories, no order",
+   "c": "cyan"
+  },
+  {
+   "k": "LABEL",
+   "e": "\ud83d\udd22",
+   "use": "tree models",
+   "c": "green"
+  },
+  {
+   "k": "ORDINAL",
+   "e": "\ud83e\ude9c",
+   "use": "categories with order",
+   "c": "orange"
+  },
+  {
+   "k": "TARGET",
+   "e": "\ud83c\udfaf",
+   "use": "many categories",
+   "c": "violet"
+  },
+  {
+   "k": "FREQUENCY",
+   "e": "\ud83d\udcca",
+   "use": "how common it is",
+   "c": "yellow"
+  }
+ ],
+ "cover": {
+  "kicker": "THE CHEAT SHEET",
+  "lines": [
+   "WHICH",
+   "ENCODING",
+   "WOULD YOU USE?"
+  ],
+  "sizes": [
+   130,
+   140,
+   100
+  ],
+  "sub": "Models can't read words. **Pick the right translator.**",
+  "benefits": [
+   {
+    "a": "5 Encodings",
+    "b": "1 Screen",
+    "i": "check"
+   },
+   {
+    "a": "When to",
+    "b": "Use Each",
+    "i": "target"
+   },
+   {
+    "a": "Ace the",
+    "b": "Interview",
+    "i": "shield"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hookGrid",
+   "tag": "\u2764\ufe0f MOST LOVED INTERVIEW QUESTION",
+   "q": "\u201cWhich **encoding** would you use\nfor categories?\u201d",
+   "warn": "MOST PEOPLE ONE-HOT EVERYTHING \ud83d\ude2c",
+   "say": [
+    "One-hot, label, ordinal, target, or frequency encoding. Which one would you use for categories?",
+    "Models only understand numbers, and most people one-hot encode everything.",
+    "Here's the cheat sheet. Save this."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 0,
+   "ex": {
+    "e": "\ud83c\udfa8",
+    "t": "colour: red, green, blue \u2192 **3 columns** of 0s and 1s"
+   },
+   "good": "no fake order",
+   "bad": "explodes with many values",
+   "say": [
+    "One-hot encoding: for a few categories with no order.",
+    "Colour: red, green, blue becomes 3 columns of zeros and ones.",
+    "But with a thousand cities, you get a thousand columns."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 1,
+   "ex": {
+    "e": "\ud83c\udf33",
+    "t": "city \u2192 0, 1, 2 \u00b7 fine for **decision trees**"
+   },
+   "good": "1 column, fast",
+   "bad": "fake order for linear models",
+   "say": [
+    "Label encoding: each category gets a number. Use it for tree models.",
+    "Bangalore is 0, Mumbai is 1, Delhi is 2. Trees just split on them.",
+    "But a linear model thinks Delhi is twice Mumbai. That's fake."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 2,
+   "ex": {
+    "e": "\ud83d\udc55",
+    "t": "size: S \u2192 1, M \u2192 2, L \u2192 3 \u00b7 **order is real**"
+   },
+   "good": "keeps the order",
+   "bad": "only when order exists",
+   "say": [
+    "Ordinal encoding: for categories with a real order.",
+    "T-shirt sizes: small is 1, medium is 2, large is 3.",
+    "Here the order is true, so the numbers make sense."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 3,
+   "ex": {
+    "e": "\ud83d\udccd",
+    "t": "pincode \u2192 **average house price** of that pincode"
+   },
+   "good": "handles 1000s of values",
+   "bad": "leakage if done wrong",
+   "say": [
+    "Target encoding: for categories with many values.",
+    "Replace each pincode with the average house price in that pincode.",
+    "Powerful, but compute it on training data only, or you leak the answer."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 4,
+   "ex": {
+    "e": "\ud83d\udcf1",
+    "t": "phone brand \u2192 **how often** it appears"
+   },
+   "good": "simple, 1 column",
+   "bad": "different brands can tie",
+   "say": [
+    "Frequency encoding: replace a category with how common it is.",
+    "A phone brand that appears in 30 percent of rows becomes 0.3.",
+    "Simple, but two brands with the same count look identical."
+   ]
+  },
+  {
+   "type": "rule",
+   "title": "ask: is there an **order**? how many **values**?",
+   "rows": [
+    {
+     "q": "few values, no order",
+     "i": 0,
+     "w": "few"
+    },
+    {
+     "q": "tree models",
+     "i": 1,
+     "w": "trees"
+    },
+    {
+     "q": "real order",
+     "i": 2,
+     "w": "order"
+    },
+    {
+     "q": "many values",
+     "i": 3,
+     "w": "many"
+    },
+    {
+     "q": "popularity matters",
+     "i": 4,
+     "w": "popularity"
+    }
+   ],
+   "say": [
+    "So here's the rule.",
+    "Few values, no order: one-hot. Trees: label. Real order: ordinal. Many values: target encoding. Popularity matters: frequency.",
+    "That's the whole cheat sheet. Save this."
+   ]
+  },
+  {
+   "type": "answer",
+   "rows": [
+    {
+     "k": "NO ORDER",
+     "t": "one-hot for a few categories",
+     "c": "cyan",
+     "w": "one-hot"
+    },
+    {
+     "k": "ORDER",
+     "t": "ordinal when the order is real",
+     "c": "orange",
+     "w": "ordinal"
+    },
+    {
+     "k": "MANY VALUES",
+     "t": "target encoding, fit on train only",
+     "c": "violet",
+     "w": "target"
+    },
+    {
+     "k": "TREES",
+     "t": "label encoding works fine",
+     "c": "green",
+     "w": "trees,"
+    }
+   ],
+   "say": [
+    "So in the interview, say this.",
+    "It depends on the category. One-hot for a few values with no order, ordinal when the order is real, target encoding for many values, fit on training data only. And for trees, label encoding works fine.",
+    "That's the answer that gets you selected. Save this."
+   ]
+  },
+  {
+   "type": "cta",
+   "chips": [
+    {
+     "l": "no order \u2192 one-hot",
+     "c": "cyan"
+    },
+    {
+     "l": "order \u2192 ordinal",
+     "c": "orange"
+    }
+   ],
+   "say": [
+    "Share this with a friend preparing for interviews, and follow for more interview questions!"
+   ]
+  }
+ ],
+ "caption": "\u2764\ufe0f Most loved interview question: \"Which encoding would you use for categories?\"\nModels only understand numbers, and most people one-hot encode everything \ud83d\udc47\n\n\ud83c\udf9b\ufe0f One-hot \u2192 few categories, no order (red / green / blue \u2192 3 columns) \u00b7 explodes with 1000 cities\n\ud83d\udd22 Label \u2192 tree models (Bangalore 0, Mumbai 1, Delhi 2) \u00b7 fake order for linear models\n\ud83e\ude9c Ordinal \u2192 real order (S 1, M 2, L 3)\n\ud83c\udfaf Target \u2192 many categories (pincode \u2192 average house price) \u00b7 fit on train only, or you leak\n\ud83d\udcca Frequency \u2192 how common it is (brand in 30% of rows \u2192 0.3)\n\n\u2705 Interview answer: \"One-hot for few values with no order, ordinal when order is real, target encoding for high cardinality (train only), label encoding is fine for trees.\"\n\n\ud83d\udcbe Save this cheat sheet, and share it with a friend preparing for interviews!\nFollow @curious_datascientist for more interview questions.\n\n**Poll:** You have a \"pincode\" column with 19,000 values. Which encoding? A) One-hot B) Ordinal C) Target D) Label for linear regression\n\n**Pinned comment:** Have you ever one-hot encoded a column into thousands of features? \ud83d\ude05 \ud83d\udc47\n\n#machinelearning #datascience #featureengineering #encoding #onehotencoding #mlinterview #pandas #curious_datascientist",
+ "notes": "- Target encoding should use out-of-fold / smoothed means computed on the training split to avoid leakage.\n- Label encoding is acceptable for tree models because splits don't assume linear distance.\n- One-hot with drop_first avoids the dummy-variable trap for linear models."
+}

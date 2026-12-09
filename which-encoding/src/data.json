@@ -1,0 +1,199 @@
+{
+ "title": "Which encoding? (ML Interview Series, cheat sheet)",
+ "series": "interview",
+ "items": [
+  {
+   "k": "ONE-HOT",
+   "e": "\ud83c\udf9b\ufe0f",
+   "use": "few categories, no order",
+   "c": "cyan"
+  },
+  {
+   "k": "LABEL",
+   "e": "\ud83d\udd22",
+   "use": "tree models",
+   "c": "green"
+  },
+  {
+   "k": "ORDINAL",
+   "e": "\ud83e\ude9c",
+   "use": "categories with order",
+   "c": "orange"
+  },
+  {
+   "k": "TARGET",
+   "e": "\ud83c\udfaf",
+   "use": "many categories",
+   "c": "violet"
+  },
+  {
+   "k": "FREQUENCY",
+   "e": "\ud83d\udcca",
+   "use": "how common it is",
+   "c": "yellow"
+  }
+ ],
+ "cover": {
+  "kicker": "THE CHEAT SHEET",
+  "lines": [
+   "WHICH",
+   "ENCODING",
+   "WOULD YOU USE?"
+  ],
+  "sizes": [
+   130,
+   140,
+   100
+  ],
+  "sub": "Models can't read words. **Pick the right translator.**",
+  "benefits": [
+   {
+    "a": "5 Encodings",
+    "b": "1 Screen",
+    "i": "check"
+   },
+   {
+    "a": "When to",
+    "b": "Use Each",
+    "i": "target"
+   },
+   {
+    "a": "Ace the",
+    "b": "Interview",
+    "i": "shield"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hookGrid",
+   "tag": "\u2764\ufe0f MOST LOVED INTERVIEW QUESTION",
+   "q": "\u201cWhich **encoding** would you use\nfor categories?\u201d",
+   "warn": "MOST PEOPLE ONE-HOT EVERYTHING \ud83d\ude2c"
+  },
+  {
+   "type": "item",
+   "i": 0,
+   "ex": {
+    "e": "\ud83c\udfa8",
+    "t": "colour: red, green, blue \u2192 **3 columns** of 0s and 1s"
+   },
+   "good": "no fake order",
+   "bad": "explodes with many values"
+  },
+  {
+   "type": "item",
+   "i": 1,
+   "ex": {
+    "e": "\ud83c\udf33",
+    "t": "city \u2192 0, 1, 2 \u00b7 fine for **decision trees**"
+   },
+   "good": "1 column, fast",
+   "bad": "fake order for linear models"
+  },
+  {
+   "type": "item",
+   "i": 2,
+   "ex": {
+    "e": "\ud83d\udc55",
+    "t": "size: S \u2192 1, M \u2192 2, L \u2192 3 \u00b7 **order is real**"
+   },
+   "good": "keeps the order",
+   "bad": "only when order exists"
+  },
+  {
+   "type": "item",
+   "i": 3,
+   "ex": {
+    "e": "\ud83d\udccd",
+    "t": "pincode \u2192 **average house price** of that pincode"
+   },
+   "good": "handles 1000s of values",
+   "bad": "leakage if done wrong"
+  },
+  {
+   "type": "item",
+   "i": 4,
+   "ex": {
+    "e": "\ud83d\udcf1",
+    "t": "phone brand \u2192 **how often** it appears"
+   },
+   "good": "simple, 1 column",
+   "bad": "different brands can tie"
+  },
+  {
+   "type": "rule",
+   "title": "ask: is there an **order**? how many **values**?",
+   "rows": [
+    {
+     "q": "few values, no order",
+     "i": 0,
+     "w": "few"
+    },
+    {
+     "q": "tree models",
+     "i": 1,
+     "w": "trees"
+    },
+    {
+     "q": "real order",
+     "i": 2,
+     "w": "order"
+    },
+    {
+     "q": "many values",
+     "i": 3,
+     "w": "many"
+    },
+    {
+     "q": "popularity matters",
+     "i": 4,
+     "w": "popularity"
+    }
+   ]
+  },
+  {
+   "type": "answer",
+   "rows": [
+    {
+     "k": "NO ORDER",
+     "t": "one-hot for a few categories",
+     "c": "cyan",
+     "w": "one-hot"
+    },
+    {
+     "k": "ORDER",
+     "t": "ordinal when the order is real",
+     "c": "orange",
+     "w": "ordinal"
+    },
+    {
+     "k": "MANY VALUES",
+     "t": "target encoding, fit on train only",
+     "c": "violet",
+     "w": "target"
+    },
+    {
+     "k": "TREES",
+     "t": "label encoding works fine",
+     "c": "green",
+     "w": "trees,"
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "chips": [
+    {
+     "l": "no order \u2192 one-hot",
+     "c": "cyan"
+    },
+    {
+     "l": "order \u2192 ordinal",
+     "c": "orange"
+    }
+   ]
+  }
+ ],
+ "notes": "- Target encoding should use out-of-fold / smoothed means computed on the training split to avoid leakage.\n- Label encoding is acceptable for tree models because splits don't assume linear distance.\n- One-hot with drop_first avoids the dummy-variable trap for linear models."
+}
