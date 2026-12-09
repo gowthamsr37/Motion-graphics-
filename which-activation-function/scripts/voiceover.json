@@ -1,0 +1,227 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 0.97,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "hookGrid",
+   "lead": 0.15,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Ray loo, leaky ray loo, sigmoid, softmax, tan h, or linear. Which activation function would you use?",
+     "caption": "Ray loo, leaky ray loo, sigmoid, softmax, tan h, or linear. Which activation function would you use?",
+     "pause": 0.45
+    },
+    {
+     "text": "Most people say sigmoid everywhere, and their network learns nothing.",
+     "caption": "Most people say sigmoid everywhere, and their network learns nothing.",
+     "pause": 0.45
+    },
+    {
+     "text": "Here's the cheat sheet. Save this.",
+     "caption": "Here's the cheat sheet. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Ray loo: the default for hidden layers.",
+     "caption": "ReLU: the default for hidden layers.",
+     "pause": 0.45
+    },
+    {
+     "text": "Negative numbers become zero, positive numbers stay the same. Simple and fast.",
+     "caption": "Negative numbers become zero, positive numbers stay the same. Simple and fast.",
+     "pause": 0.45
+    },
+    {
+     "text": "But a neuron stuck at zero can die, and stop learning.",
+     "caption": "But a neuron stuck at zero can die, and stop learning.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Leaky ray loo: when neurons die.",
+     "caption": "Leaky ReLU: when neurons die.",
+     "pause": 0.45
+    },
+    {
+     "text": "Instead of zero, negative numbers keep a tiny slope, like 0.01 times the input.",
+     "caption": "Instead of zero, negative numbers keep a tiny slope, like 0.01 times the input.",
+     "pause": 0.45
+    },
+    {
+     "text": "So every neuron keeps learning.",
+     "caption": "So every neuron keeps learning.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Sigmoid: for a yes or no output.",
+     "caption": "Sigmoid: for a yes or no output.",
+     "pause": 0.45
+    },
+    {
+     "text": "Spam or not spam? It squeezes the output into a probability between 0 and 1.",
+     "caption": "Spam or not spam? It squeezes the output into a probability between 0 and 1.",
+     "pause": 0.45
+    },
+    {
+     "text": "But in hidden layers, it makes gradients vanish.",
+     "caption": "But in hidden layers, it makes gradients vanish.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Softmax: for one class out of many.",
+     "caption": "Softmax: for one class out of many.",
+     "pause": 0.45
+    },
+    {
+     "text": "Cat, dog, or bird? It gives probabilities that add up to 100 percent.",
+     "caption": "Cat, dog, or bird? It gives probabilities that add up to 100 percent.",
+     "pause": 0.45
+    },
+    {
+     "text": "Use it on the last layer for multi class problems.",
+     "caption": "Use it on the last layer for multi class problems.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Tan h: like sigmoid, but centred at zero.",
+     "caption": "Tanh: like sigmoid, but centred at zero.",
+     "pause": 0.45
+    },
+    {
+     "text": "It outputs from minus 1 to plus 1, and is common inside L S T Ms.",
+     "caption": "It outputs from minus 1 to plus 1, and is common inside L S T Ms.",
+     "pause": 0.45
+    },
+    {
+     "text": "Better than sigmoid inside, but ray loo usually wins.",
+     "caption": "Better than sigmoid inside, but ray loo usually wins.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Linear: to predict a number.",
+     "caption": "Linear: to predict a number.",
+     "pause": 0.45
+    },
+    {
+     "text": "House price could be any value, so the last layer just outputs it, with no squeezing.",
+     "caption": "House price could be any value, so the last layer just outputs it, with no squeezing.",
+     "pause": 0.45
+    },
+    {
+     "text": "Use it only on the output layer.",
+     "caption": "Use it only on the output layer.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "rule",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "So here's the rule.",
+     "caption": "So here's the rule.",
+     "pause": 0.45
+    },
+    {
+     "text": "Hidden layers: ray loo. Neurons dying: leaky ray loo. Output yes or no: sigmoid. One of many: softmax. Inside L S T Ms: tan h. Output a number: linear.",
+     "caption": "Hidden layers: ReLU. Neurons dying: leaky ReLU. Output yes or no: sigmoid. One of many: softmax. Inside LSTMs: tanh. Output a number: linear.",
+     "pause": 0.45
+    },
+    {
+     "text": "That's the whole cheat sheet. Save this.",
+     "caption": "That's the whole cheat sheet. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "answer",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "So in the interview, say this.",
+     "caption": "So in the interview, say this.",
+     "pause": 0.45
+    },
+    {
+     "text": "In hidden layers, ray loo, or leaky ray loo if neurons die. On the output: sigmoid for binary, softmax for multi class, and linear for regression.",
+     "caption": "In hidden layers, ReLU, or leaky ReLU if neurons die. On the output: sigmoid for binary, softmax for multi class, and linear for regression.",
+     "pause": 0.45
+    },
+    {
+     "text": "That's the answer that gets you selected. Save this.",
+     "caption": "That's the answer that gets you selected. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "title": "cta",
+   "lead": 0.25,
+   "hold": 2.3,
+   "segments": [
+    {
+     "text": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "caption": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "pause": 0.4
+    }
+   ]
+  }
+ ]
+}

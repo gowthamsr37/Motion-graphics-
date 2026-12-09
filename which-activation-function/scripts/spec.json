@@ -1,0 +1,288 @@
+{
+ "folder": "which-activation-function",
+ "comp": "MLWAct",
+ "stem": "Which_Activation_Function",
+ "title": "Which activation function? (ML Interview Series, cheat sheet)",
+ "series": "interview",
+ "items": [
+  {
+   "k": "ReLU",
+   "e": "\u26a1",
+   "use": "hidden layers (default)",
+   "c": "cyan"
+  },
+  {
+   "k": "LEAKY ReLU",
+   "e": "\ud83d\udca7",
+   "use": "dead neurons",
+   "c": "green"
+  },
+  {
+   "k": "SIGMOID",
+   "e": "\ud83c\udf9a\ufe0f",
+   "use": "yes / no output",
+   "c": "orange"
+  },
+  {
+   "k": "SOFTMAX",
+   "e": "\ud83e\udd67",
+   "use": "one of many classes",
+   "c": "violet"
+  },
+  {
+   "k": "TANH",
+   "e": "\u3030\ufe0f",
+   "use": "centred, RNNs",
+   "c": "yellow"
+  },
+  {
+   "k": "LINEAR",
+   "e": "\ud83d\udccf",
+   "use": "predict a number",
+   "c": "red"
+  }
+ ],
+ "cover": {
+  "kicker": "THE CHEAT SHEET",
+  "lines": [
+   "WHICH",
+   "ACTIVATION",
+   "FUNCTION?"
+  ],
+  "sizes": [
+   130,
+   128,
+   134
+  ],
+  "sub": "Hidden layers and the output need **different ones**.",
+  "benefits": [
+   {
+    "a": "6 Functions",
+    "b": "1 Screen",
+    "i": "check"
+   },
+   {
+    "a": "When to",
+    "b": "Use Each",
+    "i": "target"
+   },
+   {
+    "a": "Ace the",
+    "b": "Interview",
+    "i": "shield"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hookGrid",
+   "tag": "\u2764\ufe0f MOST LOVED INTERVIEW QUESTION",
+   "q": "\u201cWhich **activation function**\nwould you use?\u201d",
+   "warn": "MOST PEOPLE SAY \u201cSIGMOID\u201d EVERYWHERE \ud83d\ude2c",
+   "say": [
+    "Ray loo, leaky ray loo, sigmoid, softmax, tan h, or linear. Which activation function would you use?",
+    "Most people say sigmoid everywhere, and their network learns nothing.",
+    "Here's the cheat sheet. Save this."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 0,
+   "ex": {
+    "e": "\ud83d\udcc9",
+    "t": "negative \u2192 **0**, positive \u2192 stays the same"
+   },
+   "good": "fast, the default",
+   "bad": "neurons can die",
+   "say": [
+    [
+     "Ray loo: the default for hidden layers.",
+     "ReLU: the default for hidden layers."
+    ],
+    "Negative numbers become zero, positive numbers stay the same. Simple and fast.",
+    "But a neuron stuck at zero can die, and stop learning."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 1,
+   "ex": {
+    "e": "\ud83e\ude79",
+    "t": "negatives keep a **tiny slope** (0.01 \u00d7)"
+   },
+   "good": "fixes dead neurons",
+   "bad": "one more setting",
+   "say": [
+    [
+     "Leaky ray loo: when neurons die.",
+     "Leaky ReLU: when neurons die."
+    ],
+    "Instead of zero, negative numbers keep a tiny slope, like 0.01 times the input.",
+    "So every neuron keeps learning."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 2,
+   "ex": {
+    "e": "\u2705",
+    "t": "spam or not? \u2192 a probability **between 0 and 1**"
+   },
+   "good": "perfect for yes / no",
+   "bad": "bad in hidden layers",
+   "say": [
+    "Sigmoid: for a yes or no output.",
+    "Spam or not spam? It squeezes the output into a probability between 0 and 1.",
+    "But in hidden layers, it makes gradients vanish."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 3,
+   "ex": {
+    "e": "\ud83c\udf55",
+    "t": "cat 70% \u00b7 dog 20% \u00b7 bird 10% \u2192 **adds to 100%**"
+   },
+   "good": "many classes",
+   "bad": "only one right answer",
+   "say": [
+    "Softmax: for one class out of many.",
+    "Cat, dog, or bird? It gives probabilities that add up to 100 percent.",
+    "Use it on the last layer for multi class problems."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 4,
+   "ex": {
+    "e": "\ud83d\udd04",
+    "t": "outputs from **\u22121 to +1**, centred at zero"
+   },
+   "good": "centred outputs",
+   "bad": "still vanishes",
+   "say": [
+    [
+     "Tan h: like sigmoid, but centred at zero.",
+     "Tanh: like sigmoid, but centred at zero."
+    ],
+    "It outputs from minus 1 to plus 1, and is common inside L S T Ms.",
+    "Better than sigmoid inside, but ray loo usually wins."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 5,
+   "ex": {
+    "e": "\ud83c\udfe0",
+    "t": "house price \u2192 **any number**, no squeezing"
+   },
+   "good": "any value",
+   "bad": "only on the output",
+   "say": [
+    "Linear: to predict a number.",
+    "House price could be any value, so the last layer just outputs it, with no squeezing.",
+    "Use it only on the output layer."
+   ]
+  },
+  {
+   "type": "rule",
+   "tag": "THE RULE",
+   "title": "hidden layers vs the **output** layer",
+   "rows": [
+    {
+     "q": "hidden layers",
+     "i": 0,
+     "w": "hidden"
+    },
+    {
+     "q": "neurons dying",
+     "i": 1,
+     "w": "dying"
+    },
+    {
+     "q": "output: yes / no",
+     "i": 2,
+     "w": "yes"
+    },
+    {
+     "q": "output: one of many",
+     "i": 3,
+     "w": "many"
+    },
+    {
+     "q": "inside LSTMs",
+     "i": 4,
+     "w": "lstms"
+    },
+    {
+     "q": "output: a number",
+     "i": 5,
+     "w": "number"
+    }
+   ],
+   "say": [
+    "So here's the rule.",
+    [
+     "Hidden layers: ray loo. Neurons dying: leaky ray loo. Output yes or no: sigmoid. One of many: softmax. Inside L S T Ms: tan h. Output a number: linear.",
+     "Hidden layers: ReLU. Neurons dying: leaky ReLU. Output yes or no: sigmoid. One of many: softmax. Inside LSTMs: tanh. Output a number: linear."
+    ],
+    "That's the whole cheat sheet. Save this."
+   ]
+  },
+  {
+   "type": "answer",
+   "rows": [
+    {
+     "k": "HIDDEN",
+     "t": "ReLU, or leaky ReLU if neurons die",
+     "c": "cyan",
+     "w": "hidden"
+    },
+    {
+     "k": "BINARY",
+     "t": "sigmoid on the output",
+     "c": "orange",
+     "w": "sigmoid"
+    },
+    {
+     "k": "MULTI-CLASS",
+     "t": "softmax on the output",
+     "c": "violet",
+     "w": "softmax"
+    },
+    {
+     "k": "REGRESSION",
+     "t": "linear on the output",
+     "c": "red",
+     "w": "linear"
+    }
+   ],
+   "say": [
+    "So in the interview, say this.",
+    [
+     "In hidden layers, ray loo, or leaky ray loo if neurons die. On the output: sigmoid for binary, softmax for multi class, and linear for regression.",
+     "In hidden layers, ReLU, or leaky ReLU if neurons die. On the output: sigmoid for binary, softmax for multi class, and linear for regression."
+    ],
+    "That's the answer that gets you selected. Save this."
+   ]
+  },
+  {
+   "type": "cta",
+   "chips": [
+    {
+     "l": "hidden \u2192 ReLU",
+     "c": "cyan"
+    },
+    {
+     "l": "output depends on task",
+     "c": "violet"
+    }
+   ],
+   "say": [
+    "Share this with a friend preparing for interviews, and follow for more interview questions!"
+   ]
+  }
+ ],
+ "caption": "\u2764\ufe0f Most loved interview question: \"Which activation function would you use?\"\nMost people say sigmoid everywhere, and their network learns nothing \ud83d\udc47\n\n\u26a1 ReLU \u2192 hidden layers, the default (negative \u2192 0)\n\ud83d\udca7 Leaky ReLU \u2192 when neurons die (tiny slope for negatives)\n\ud83c\udf9a\ufe0f Sigmoid \u2192 yes / no output (0 to 1) \u00b7 vanishing gradients in hidden layers\n\ud83e\udd67 Softmax \u2192 one of many classes (adds to 100%)\n\u3030\ufe0f Tanh \u2192 \u22121 to +1, centred, inside LSTMs\n\ud83d\udccf Linear \u2192 predict a number (house price), output layer only\n\n\u2705 Interview answer: \"ReLU (or leaky ReLU) in hidden layers; on the output, sigmoid for binary, softmax for multi-class, linear for regression.\"\n\n\ud83d\udcbe Save this cheat sheet, and share it with a friend preparing for interviews!\nFollow @curious_datascientist for more interview questions.\n\n**Poll:** You're classifying images into 10 classes. Output activation? A) ReLU B) Sigmoid C) Softmax D) Linear\n\n**Pinned comment:** GELU fans, where are you? \ud83d\ude04 \ud83d\udc47\n\n#deeplearning #neuralnetworks #machinelearning #datascience #activationfunction #relu #mlinterview #curious_datascientist",
+ "notes": "- \"ReLU\" and \"tanh\" are spelled phonetically in the narration (\"ray loo\", \"tan h\"); captions show the real names.\n- Transformers commonly use GELU; multi-label outputs use one sigmoid per label."
+}
