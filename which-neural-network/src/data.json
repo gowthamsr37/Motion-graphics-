@@ -1,0 +1,222 @@
+{
+ "title": "Which neural network would you use? (ML Interview Series, cheat sheet)",
+ "series": "interview",
+ "items": [
+  {
+   "k": "MLP",
+   "e": "\ud83e\uddf1",
+   "use": "tables of numbers",
+   "c": "cyan"
+  },
+  {
+   "k": "CNN",
+   "e": "\ud83d\uddbc\ufe0f",
+   "use": "images",
+   "c": "green"
+  },
+  {
+   "k": "RNN / LSTM",
+   "e": "\ud83d\udd17",
+   "use": "sequences in order",
+   "c": "orange"
+  },
+  {
+   "k": "TRANSFORMER",
+   "e": "\ud83e\udd16",
+   "use": "text, long context",
+   "c": "violet"
+  },
+  {
+   "k": "AUTOENCODER",
+   "e": "\ud83d\udddc\ufe0f",
+   "use": "compress + anomalies",
+   "c": "yellow"
+  },
+  {
+   "k": "GAN",
+   "e": "\ud83c\udfa8",
+   "use": "generate new data",
+   "c": "red"
+  }
+ ],
+ "cover": {
+  "kicker": "THE CHEAT SHEET",
+  "lines": [
+   "WHICH",
+   "NEURAL NETWORK",
+   "WOULD YOU USE?"
+  ],
+  "sizes": [
+   130,
+   104,
+   100
+  ],
+  "sub": "Match the network to the **shape of your data**.",
+  "benefits": [
+   {
+    "a": "6 Networks",
+    "b": "1 Screen",
+    "i": "check"
+   },
+   {
+    "a": "When to",
+    "b": "Use Each",
+    "i": "target"
+   },
+   {
+    "a": "Ace the",
+    "b": "Interview",
+    "i": "shield"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hookGrid",
+   "tag": "\u2764\ufe0f MOST LOVED INTERVIEW QUESTION",
+   "q": "\u201cWhich **neural network**\nwould you use?\u201d",
+   "warn": "MOST PEOPLE SAY \u201cA TRANSFORMER\u201d FOR EVERYTHING \ud83d\ude2c"
+  },
+  {
+   "type": "item",
+   "i": 0,
+   "ex": {
+    "e": "\ud83d\udccb",
+    "t": "loan data: income, age, EMI \u2192 **approve?**"
+   },
+   "good": "simple, any numbers",
+   "bad": "XGBoost often beats it"
+  },
+  {
+   "type": "item",
+   "i": 1,
+   "ex": {
+    "e": "\ud83d\udcf8",
+    "t": "spot a **cat**, read an **X-ray**, find a scratch"
+   },
+   "good": "sees local patterns",
+   "bad": "needs many images"
+  },
+  {
+   "type": "item",
+   "i": 2,
+   "ex": {
+    "e": "\ud83d\udcc9",
+    "t": "tomorrow's **stock price** from the last 30 days"
+   },
+   "good": "remembers order",
+   "bad": "slow, forgets long ago"
+  },
+  {
+   "type": "item",
+   "i": 3,
+   "ex": {
+    "e": "\ud83d\udcac",
+    "t": "ChatGPT, translation, **long documents**"
+   },
+   "good": "attention to everything",
+   "bad": "needs huge data + compute"
+  },
+  {
+   "type": "item",
+   "i": 4,
+   "ex": {
+    "e": "\ud83d\udd0d",
+    "t": "learn normal transactions \u2192 flag the **weird** ones"
+   },
+   "good": "finds anomalies",
+   "bad": "not for prediction"
+  },
+  {
+   "type": "item",
+   "i": 5,
+   "ex": {
+    "e": "\ud83d\udd8c\ufe0f",
+    "t": "two networks compete \u2192 **fake faces** look real"
+   },
+   "good": "creates realistic data",
+   "bad": "hard to train"
+  },
+  {
+   "type": "rule",
+   "title": "look at the **shape** of your data",
+   "rows": [
+    {
+     "q": "table of numbers",
+     "i": 0,
+     "w": "table"
+    },
+    {
+     "q": "images",
+     "i": 1,
+     "w": "images"
+    },
+    {
+     "q": "sequence in order",
+     "i": 2,
+     "w": "sequence"
+    },
+    {
+     "q": "text, long context",
+     "i": 3,
+     "w": "text"
+    },
+    {
+     "q": "find anomalies",
+     "i": 4,
+     "w": "anomalies"
+    },
+    {
+     "q": "create new data",
+     "i": 5,
+     "w": "create"
+    }
+   ]
+  },
+  {
+   "type": "answer",
+   "lead": "\u201cIt depends on the **data type**.\u201d",
+   "leadW": "depends",
+   "rows": [
+    {
+     "k": "IMAGES",
+     "t": "CNN",
+     "c": "green",
+     "w": "images"
+    },
+    {
+     "k": "SEQUENCES",
+     "t": "LSTM, or a transformer for long text",
+     "c": "violet",
+     "w": "sequences"
+    },
+    {
+     "k": "TABLES",
+     "t": "try XGBoost first, then an MLP",
+     "c": "cyan",
+     "w": "tables"
+    },
+    {
+     "k": "GENERATE",
+     "t": "GANs or diffusion",
+     "c": "red",
+     "w": "generate"
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "chips": [
+    {
+     "l": "images \u2192 CNN",
+     "c": "green"
+    },
+    {
+     "l": "text \u2192 transformer",
+     "c": "violet"
+    }
+   ]
+  }
+ ],
+ "notes": "- Vision transformers (ViT) also handle images; CNNs remain the standard teaching answer.\n- Gradient-boosted trees usually outperform MLPs on tabular data (Grinsztajn et al., 2022)."
+}

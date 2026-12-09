@@ -1,0 +1,227 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 0.97,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "hookGrid",
+   "lead": 0.15,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "M L P, C N N, R N N, transformer, autoencoder, or GAN. Which neural network would you use?",
+     "caption": "M L P, C N N, R N N, transformer, autoencoder, or GAN. Which neural network would you use?",
+     "pause": 0.45
+    },
+    {
+     "text": "Most people just say: a transformer, for everything.",
+     "caption": "Most people just say: a transformer, for everything.",
+     "pause": 0.45
+    },
+    {
+     "text": "Here's the cheat sheet. Save this.",
+     "caption": "Here's the cheat sheet. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "M L P, the multi layer perceptron: for tables of numbers.",
+     "caption": "M L P, the multi layer perceptron: for tables of numbers.",
+     "pause": 0.45
+    },
+    {
+     "text": "Income, age, and loan amount go in. Approve or reject comes out.",
+     "caption": "Income, age, and loan amount go in. Approve or reject comes out.",
+     "pause": 0.45
+    },
+    {
+     "text": "But on tables, XGBoost often beats it.",
+     "caption": "But on tables, XGBoost often beats it.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "C N N, the convolutional network: for images.",
+     "caption": "C N N, the convolutional network: for images.",
+     "pause": 0.45
+    },
+    {
+     "text": "It slides small filters over the picture, to find edges, then shapes, then a cat.",
+     "caption": "It slides small filters over the picture, to find edges, then shapes, then a cat.",
+     "pause": 0.45
+    },
+    {
+     "text": "Used in X rays, face unlock, and self driving cars.",
+     "caption": "Used in X rays, face unlock, and self driving cars.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "R N N and L S T M: for sequences where order matters.",
+     "caption": "R N N and L S T M: for sequences where order matters.",
+     "pause": 0.45
+    },
+    {
+     "text": "Predict tomorrow from the last 30 days of sales or sensor data.",
+     "caption": "Predict tomorrow from the last 30 days of sales or sensor data.",
+     "pause": 0.45
+    },
+    {
+     "text": "But they're slow, and forget things from long ago.",
+     "caption": "But they're slow, and forget things from long ago.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Transformer: for text, and long context.",
+     "caption": "Transformer: for text, and long context.",
+     "pause": 0.45
+    },
+    {
+     "text": "Attention lets every word look at every other word at once. That's how ChatGPT works.",
+     "caption": "Attention lets every word look at every other word at once. That's how ChatGPT works.",
+     "pause": 0.45
+    },
+    {
+     "text": "Powerful, but it needs huge data and compute.",
+     "caption": "Powerful, but it needs huge data and compute.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Autoencoder: to compress data, and find anomalies.",
+     "caption": "Autoencoder: to compress data, and find anomalies.",
+     "pause": 0.45
+    },
+    {
+     "text": "It learns to rebuild normal transactions. If it can't rebuild one, that one is suspicious.",
+     "caption": "It learns to rebuild normal transactions. If it can't rebuild one, that one is suspicious.",
+     "pause": 0.45
+    },
+    {
+     "text": "Great for fraud and defect detection.",
+     "caption": "Great for fraud and defect detection.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "GAN, the generative adversarial network: to generate new data.",
+     "caption": "GAN, the generative adversarial network: to generate new data.",
+     "pause": 0.45
+    },
+    {
+     "text": "One network creates fakes, the other catches them, until the fakes look real.",
+     "caption": "One network creates fakes, the other catches them, until the fakes look real.",
+     "pause": 0.45
+    },
+    {
+     "text": "Diffusion models now do this job even better.",
+     "caption": "Diffusion models now do this job even better.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "rule",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "So here's the rule.",
+     "caption": "So here's the rule.",
+     "pause": 0.45
+    },
+    {
+     "text": "Table: M L P. Images: C N N. Sequence: L S T M. Text: transformer. Anomalies: autoencoder. Create new data: GAN.",
+     "caption": "Table: M L P. Images: C N N. Sequence: L S T M. Text: transformer. Anomalies: autoencoder. Create new data: GAN.",
+     "pause": 0.45
+    },
+    {
+     "text": "That's the whole cheat sheet. Save this.",
+     "caption": "That's the whole cheat sheet. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "answer",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "So in the interview, say this.",
+     "caption": "So in the interview, say this.",
+     "pause": 0.45
+    },
+    {
+     "text": "It depends on the data type. For images, a C N N. For sequences, an L S T M, or a transformer for long text. For tables, I'd try X G Boost first, then an M L P. And to generate data, GANs or diffusion.",
+     "caption": "It depends on the data type. For images, a C N N. For sequences, an L S T M, or a transformer for long text. For tables, I'd try XGBoost first, then an M L P. And to generate data, GANs or diffusion.",
+     "pause": 0.45
+    },
+    {
+     "text": "That's the answer that gets you selected. Save this.",
+     "caption": "That's the answer that gets you selected. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "title": "cta",
+   "lead": 0.25,
+   "hold": 2.3,
+   "segments": [
+    {
+     "text": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "caption": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "pause": 0.4
+    }
+   ]
+  }
+ ]
+}

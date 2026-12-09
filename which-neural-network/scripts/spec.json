@@ -1,0 +1,274 @@
+{
+ "folder": "which-neural-network",
+ "comp": "MLWNN",
+ "stem": "Which_Neural_Network",
+ "title": "Which neural network would you use? (ML Interview Series, cheat sheet)",
+ "series": "interview",
+ "items": [
+  {
+   "k": "MLP",
+   "e": "\ud83e\uddf1",
+   "use": "tables of numbers",
+   "c": "cyan"
+  },
+  {
+   "k": "CNN",
+   "e": "\ud83d\uddbc\ufe0f",
+   "use": "images",
+   "c": "green"
+  },
+  {
+   "k": "RNN / LSTM",
+   "e": "\ud83d\udd17",
+   "use": "sequences in order",
+   "c": "orange"
+  },
+  {
+   "k": "TRANSFORMER",
+   "e": "\ud83e\udd16",
+   "use": "text, long context",
+   "c": "violet"
+  },
+  {
+   "k": "AUTOENCODER",
+   "e": "\ud83d\udddc\ufe0f",
+   "use": "compress + anomalies",
+   "c": "yellow"
+  },
+  {
+   "k": "GAN",
+   "e": "\ud83c\udfa8",
+   "use": "generate new data",
+   "c": "red"
+  }
+ ],
+ "cover": {
+  "kicker": "THE CHEAT SHEET",
+  "lines": [
+   "WHICH",
+   "NEURAL NETWORK",
+   "WOULD YOU USE?"
+  ],
+  "sizes": [
+   130,
+   104,
+   100
+  ],
+  "sub": "Match the network to the **shape of your data**.",
+  "benefits": [
+   {
+    "a": "6 Networks",
+    "b": "1 Screen",
+    "i": "check"
+   },
+   {
+    "a": "When to",
+    "b": "Use Each",
+    "i": "target"
+   },
+   {
+    "a": "Ace the",
+    "b": "Interview",
+    "i": "shield"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hookGrid",
+   "tag": "\u2764\ufe0f MOST LOVED INTERVIEW QUESTION",
+   "q": "\u201cWhich **neural network**\nwould you use?\u201d",
+   "warn": "MOST PEOPLE SAY \u201cA TRANSFORMER\u201d FOR EVERYTHING \ud83d\ude2c",
+   "say": [
+    "M L P, C N N, R N N, transformer, autoencoder, or GAN. Which neural network would you use?",
+    "Most people just say: a transformer, for everything.",
+    "Here's the cheat sheet. Save this."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 0,
+   "ex": {
+    "e": "\ud83d\udccb",
+    "t": "loan data: income, age, EMI \u2192 **approve?**"
+   },
+   "good": "simple, any numbers",
+   "bad": "XGBoost often beats it",
+   "say": [
+    "M L P, the multi layer perceptron: for tables of numbers.",
+    "Income, age, and loan amount go in. Approve or reject comes out.",
+    "But on tables, XGBoost often beats it."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 1,
+   "ex": {
+    "e": "\ud83d\udcf8",
+    "t": "spot a **cat**, read an **X-ray**, find a scratch"
+   },
+   "good": "sees local patterns",
+   "bad": "needs many images",
+   "say": [
+    "C N N, the convolutional network: for images.",
+    "It slides small filters over the picture, to find edges, then shapes, then a cat.",
+    "Used in X rays, face unlock, and self driving cars."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 2,
+   "ex": {
+    "e": "\ud83d\udcc9",
+    "t": "tomorrow's **stock price** from the last 30 days"
+   },
+   "good": "remembers order",
+   "bad": "slow, forgets long ago",
+   "say": [
+    "R N N and L S T M: for sequences where order matters.",
+    "Predict tomorrow from the last 30 days of sales or sensor data.",
+    "But they're slow, and forget things from long ago."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 3,
+   "ex": {
+    "e": "\ud83d\udcac",
+    "t": "ChatGPT, translation, **long documents**"
+   },
+   "good": "attention to everything",
+   "bad": "needs huge data + compute",
+   "say": [
+    "Transformer: for text, and long context.",
+    "Attention lets every word look at every other word at once. That's how ChatGPT works.",
+    "Powerful, but it needs huge data and compute."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 4,
+   "ex": {
+    "e": "\ud83d\udd0d",
+    "t": "learn normal transactions \u2192 flag the **weird** ones"
+   },
+   "good": "finds anomalies",
+   "bad": "not for prediction",
+   "say": [
+    "Autoencoder: to compress data, and find anomalies.",
+    "It learns to rebuild normal transactions. If it can't rebuild one, that one is suspicious.",
+    "Great for fraud and defect detection."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 5,
+   "ex": {
+    "e": "\ud83d\udd8c\ufe0f",
+    "t": "two networks compete \u2192 **fake faces** look real"
+   },
+   "good": "creates realistic data",
+   "bad": "hard to train",
+   "say": [
+    "GAN, the generative adversarial network: to generate new data.",
+    "One network creates fakes, the other catches them, until the fakes look real.",
+    "Diffusion models now do this job even better."
+   ]
+  },
+  {
+   "type": "rule",
+   "title": "look at the **shape** of your data",
+   "rows": [
+    {
+     "q": "table of numbers",
+     "i": 0,
+     "w": "table"
+    },
+    {
+     "q": "images",
+     "i": 1,
+     "w": "images"
+    },
+    {
+     "q": "sequence in order",
+     "i": 2,
+     "w": "sequence"
+    },
+    {
+     "q": "text, long context",
+     "i": 3,
+     "w": "text"
+    },
+    {
+     "q": "find anomalies",
+     "i": 4,
+     "w": "anomalies"
+    },
+    {
+     "q": "create new data",
+     "i": 5,
+     "w": "create"
+    }
+   ],
+   "say": [
+    "So here's the rule.",
+    "Table: M L P. Images: C N N. Sequence: L S T M. Text: transformer. Anomalies: autoencoder. Create new data: GAN.",
+    "That's the whole cheat sheet. Save this."
+   ]
+  },
+  {
+   "type": "answer",
+   "lead": "\u201cIt depends on the **data type**.\u201d",
+   "leadW": "depends",
+   "rows": [
+    {
+     "k": "IMAGES",
+     "t": "CNN",
+     "c": "green",
+     "w": "images"
+    },
+    {
+     "k": "SEQUENCES",
+     "t": "LSTM, or a transformer for long text",
+     "c": "violet",
+     "w": "sequences"
+    },
+    {
+     "k": "TABLES",
+     "t": "try XGBoost first, then an MLP",
+     "c": "cyan",
+     "w": "tables"
+    },
+    {
+     "k": "GENERATE",
+     "t": "GANs or diffusion",
+     "c": "red",
+     "w": "generate"
+    }
+   ],
+   "say": [
+    "So in the interview, say this.",
+    "It depends on the data type. For images, a C N N. For sequences, an L S T M, or a transformer for long text. For tables, I'd try X G Boost first, then an M L P. And to generate data, GANs or diffusion.",
+    "That's the answer that gets you selected. Save this."
+   ]
+  },
+  {
+   "type": "cta",
+   "chips": [
+    {
+     "l": "images \u2192 CNN",
+     "c": "green"
+    },
+    {
+     "l": "text \u2192 transformer",
+     "c": "violet"
+    }
+   ],
+   "say": [
+    "Share this with a friend preparing for interviews, and follow for more interview questions!"
+   ]
+  }
+ ],
+ "caption": "\u2764\ufe0f Most loved interview question: \"Which neural network would you use?\"\nMost people just say \"a transformer\" for everything \ud83d\udc47\n\n\ud83e\uddf1 MLP \u2192 tables of numbers (loan approval) \u00b7 XGBoost often beats it\n\ud83d\uddbc\ufe0f CNN \u2192 images (X-rays, face unlock)\n\ud83d\udd17 RNN / LSTM \u2192 sequences in order (last 30 days \u2192 tomorrow)\n\ud83e\udd16 Transformer \u2192 text, long context (ChatGPT, translation)\n\ud83d\udddc\ufe0f Autoencoder \u2192 compress + anomalies (fraud, defects)\n\ud83c\udfa8 GAN \u2192 generate new data (now often diffusion)\n\n\u2705 Interview answer: \"It depends on the data type: CNN for images, LSTM or transformer for sequences, XGBoost then MLP for tables, GANs or diffusion to generate.\"\n\n\ud83d\udcbe Save this cheat sheet, and share it with a friend preparing for interviews!\nFollow @curious_datascientist for more interview questions.\n\n**Poll:** You need to detect defects in factory photos. Which network? A) MLP B) CNN C) LSTM D) GAN\n\n**Pinned comment:** Which network do you want explained next? \ud83d\udc47\n\n#deeplearning #neuralnetworks #machinelearning #datascience #cnn #transformers #mlinterview #curious_datascientist",
+ "notes": "- Vision transformers (ViT) also handle images; CNNs remain the standard teaching answer.\n- Gradient-boosted trees usually outperform MLPs on tabular data (Grinsztajn et al., 2022)."
+}
