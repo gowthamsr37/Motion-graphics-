@@ -1,0 +1,204 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 0.97,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "hookGrid",
+   "lead": 0.15,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "P C A, t SNE, U MAP, L D A, or feature selection. Which dimensionality reduction would you use?",
+     "caption": "PCA, t-SNE, UMAP, LDA, or feature selection. Which dimensionality reduction would you use?",
+     "pause": 0.45
+    },
+    {
+     "text": "Most people just say P C A, and stop there.",
+     "caption": "Most people just say PCA, and stop there.",
+     "pause": 0.45
+    },
+    {
+     "text": "Here's the cheat sheet. Save this.",
+     "caption": "Here's the cheat sheet. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "P C A: to cut many features into a few, fast.",
+     "caption": "PCA: to cut many features into a few, fast.",
+     "pause": 0.45
+    },
+    {
+     "text": "50 house features become 10 components that keep 95 percent of the variance.",
+     "caption": "50 house features become 10 components that keep 95 percent of the variance.",
+     "pause": 0.45
+    },
+    {
+     "text": "But the new components are hard to explain.",
+     "caption": "But the new components are hard to explain.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "t SNE: to see clusters in a 2D picture.",
+     "caption": "t-SNE: to see clusters in a 2D picture.",
+     "pause": 0.45
+    },
+    {
+     "text": "Thousands of customers become a map where similar ones sit together.",
+     "caption": "Thousands of customers become a map where similar ones sit together.",
+     "pause": 0.45
+    },
+    {
+     "text": "Use it only for plots, not as model input. Distances between clusters mean nothing.",
+     "caption": "Use it only for plots, not as model input. Distances between clusters mean nothing.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "U MAP: like t SNE, but much faster.",
+     "caption": "UMAP: like t-SNE, but much faster.",
+     "pause": 0.45
+    },
+    {
+     "text": "It keeps both the local neighbours and more of the big picture.",
+     "caption": "It keeps both the local neighbours and more of the big picture.",
+     "pause": 0.45
+    },
+    {
+     "text": "Great for large datasets.",
+     "caption": "Great for large datasets.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "L D A, linear discriminant analysis: to separate known classes.",
+     "caption": "LDA, linear discriminant analysis: to separate known classes.",
+     "pause": 0.45
+    },
+    {
+     "text": "Unlike P C A, it uses the labels, and finds the direction that best separates spam from not spam.",
+     "caption": "Unlike PCA, it uses the labels, and finds the direction that best separates spam from not spam.",
+     "pause": 0.45
+    },
+    {
+     "text": "It needs labelled data.",
+     "caption": "It needs labelled data.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Feature selection: simply keep the useful columns.",
+     "caption": "Feature selection: simply keep the useful columns.",
+     "pause": 0.45
+    },
+    {
+     "text": "Drop features like customer I D, and keep the ones that matter, using importance or correlation.",
+     "caption": "Drop features like customer I D, and keep the ones that matter, using importance or correlation.",
+     "pause": 0.45
+    },
+    {
+     "text": "Easiest to explain to your manager.",
+     "caption": "Easiest to explain to your manager.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "rule",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "So here's the rule.",
+     "caption": "So here's the rule.",
+     "pause": 0.45
+    },
+    {
+     "text": "Fewer features for a model: P C A. A cluster plot: t SNE. Big data plot: U MAP. Labels to separate: L D A. Must explain: feature selection.",
+     "caption": "Fewer features for a model: PCA. A cluster plot: t-SNE. Big data plot: UMAP. Labels to separate: LDA. Must explain: feature selection.",
+     "pause": 0.45
+    },
+    {
+     "text": "That's the whole cheat sheet. Save this.",
+     "caption": "That's the whole cheat sheet. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "answer",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "So in the interview, say this.",
+     "caption": "So in the interview, say this.",
+     "pause": 0.45
+    },
+    {
+     "text": "For model input, P C A, after scaling. To visualise clusters, t SNE or U MAP, for plots only. With labels, L D A. And when I must explain, feature selection.",
+     "caption": "For model input, PCA, after scaling. To visualise clusters, t-SNE or UMAP, for plots only. With labels, LDA. And when I must explain, feature selection.",
+     "pause": 0.45
+    },
+    {
+     "text": "That's the answer that gets you selected. Save this.",
+     "caption": "That's the answer that gets you selected. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "cta",
+   "lead": 0.25,
+   "hold": 2.3,
+   "segments": [
+    {
+     "text": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "caption": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "pause": 0.4
+    }
+   ]
+  }
+ ]
+}

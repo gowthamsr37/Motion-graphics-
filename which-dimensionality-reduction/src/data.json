@@ -1,0 +1,199 @@
+{
+ "title": "Which dimensionality reduction? (ML Interview Series, cheat sheet)",
+ "series": "interview",
+ "items": [
+  {
+   "k": "PCA",
+   "e": "\ud83d\udcd0",
+   "use": "fewer features, fast",
+   "c": "cyan"
+  },
+  {
+   "k": "t-SNE",
+   "e": "\ud83c\udf0c",
+   "use": "see clusters in 2D",
+   "c": "violet"
+  },
+  {
+   "k": "UMAP",
+   "e": "\ud83d\uddfa\ufe0f",
+   "use": "faster t-SNE, keeps more",
+   "c": "green"
+  },
+  {
+   "k": "LDA",
+   "e": "\ud83c\udfaf",
+   "use": "separate known classes",
+   "c": "orange"
+  },
+  {
+   "k": "FEATURE SELECTION",
+   "e": "\u2702\ufe0f",
+   "use": "keep the useful columns",
+   "c": "yellow"
+  }
+ ],
+ "cover": {
+  "kicker": "THE CHEAT SHEET",
+  "lines": [
+   "WHICH",
+   "DIMENSIONALITY",
+   "REDUCTION?"
+  ],
+  "sizes": [
+   130,
+   104,
+   128
+  ],
+  "sub": "100 features \u2192 2. **Pick the right squeeze.**",
+  "benefits": [
+   {
+    "a": "5 Methods",
+    "b": "1 Screen",
+    "i": "check"
+   },
+   {
+    "a": "When to",
+    "b": "Use Each",
+    "i": "target"
+   },
+   {
+    "a": "Ace the",
+    "b": "Interview",
+    "i": "shield"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hookGrid",
+   "tag": "\u2764\ufe0f MOST LOVED INTERVIEW QUESTION",
+   "q": "\u201cWhich **dimensionality reduction**\nwould you use?\u201d",
+   "warn": "MOST PEOPLE JUST SAY \u201cPCA\u201d \ud83d\ude2c"
+  },
+  {
+   "type": "item",
+   "i": 0,
+   "ex": {
+    "e": "\ud83c\udfe0",
+    "t": "50 house features \u2192 **10 components** keep 95% of the variance"
+   },
+   "good": "fast, keeps most info",
+   "bad": "components are hard to explain"
+  },
+  {
+   "type": "item",
+   "i": 1,
+   "ex": {
+    "e": "\ud83d\udd2c",
+    "t": "10,000 cells \u2192 a 2D map where **clusters pop out**"
+   },
+   "good": "beautiful clusters",
+   "bad": "only for plots, slow"
+  },
+  {
+   "type": "item",
+   "i": 2,
+   "ex": {
+    "e": "\u26a1",
+    "t": "same idea as t-SNE, **much faster**, keeps the big picture"
+   },
+   "good": "fast, scales well",
+   "bad": "settings change the look"
+  },
+  {
+   "type": "item",
+   "i": 3,
+   "ex": {
+    "e": "\ud83c\udfaf",
+    "t": "squeeze features so **spam vs not spam** separate best"
+   },
+   "good": "uses the labels",
+   "bad": "needs labels"
+  },
+  {
+   "type": "item",
+   "i": 4,
+   "ex": {
+    "e": "\u2702\ufe0f",
+    "t": "drop columns like **customer ID** that add nothing"
+   },
+   "good": "easy to explain",
+   "bad": "may miss combinations"
+  },
+  {
+   "type": "rule",
+   "title": "ask: **plot**, **model**, or **explain**?",
+   "rows": [
+    {
+     "q": "fewer features for a model",
+     "i": 0,
+     "w": "model"
+    },
+    {
+     "q": "a 2D plot of clusters",
+     "i": 1,
+     "w": "plot"
+    },
+    {
+     "q": "big data plot",
+     "i": 2,
+     "w": "big"
+    },
+    {
+     "q": "labels to separate",
+     "i": 3,
+     "w": "labels"
+    },
+    {
+     "q": "must explain",
+     "i": 4,
+     "w": "explain"
+    }
+   ]
+  },
+  {
+   "type": "answer",
+   "rows": [
+    {
+     "k": "MODEL INPUT",
+     "t": "PCA, after scaling",
+     "c": "cyan",
+     "w": "pca"
+    },
+    {
+     "k": "VISUALISE",
+     "t": "t-SNE or UMAP, plots only",
+     "c": "violet",
+     "w": "visualise"
+    },
+    {
+     "k": "LABELS",
+     "t": "LDA to separate classes",
+     "c": "orange",
+     "w": "lda"
+    },
+    {
+     "k": "EXPLAIN",
+     "t": "feature selection",
+     "c": "yellow",
+     "w": "explain"
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "chips": [
+    {
+     "l": "PCA: model input",
+     "c": "cyan"
+    },
+    {
+     "l": "t-SNE: plots only",
+     "c": "violet"
+    }
+   ]
+  }
+ ],
+ "notes": "- PCA is unsupervised and sensitive to feature scale; standardise first.\n- LDA here = Linear Discriminant Analysis (not Latent Dirichlet Allocation); it gives at most (classes \u2212 1) components.\n- t-SNE / UMAP embeddings are non-linear and stochastic; use them for visualisation, not as features without care."
+}

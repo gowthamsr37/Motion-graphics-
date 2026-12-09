@@ -1,0 +1,246 @@
+{
+ "folder": "which-dimensionality-reduction",
+ "comp": "MLWDR",
+ "stem": "Which_Dimensionality_Reduction",
+ "title": "Which dimensionality reduction? (ML Interview Series, cheat sheet)",
+ "series": "interview",
+ "items": [
+  {
+   "k": "PCA",
+   "e": "\ud83d\udcd0",
+   "use": "fewer features, fast",
+   "c": "cyan"
+  },
+  {
+   "k": "t-SNE",
+   "e": "\ud83c\udf0c",
+   "use": "see clusters in 2D",
+   "c": "violet"
+  },
+  {
+   "k": "UMAP",
+   "e": "\ud83d\uddfa\ufe0f",
+   "use": "faster t-SNE, keeps more",
+   "c": "green"
+  },
+  {
+   "k": "LDA",
+   "e": "\ud83c\udfaf",
+   "use": "separate known classes",
+   "c": "orange"
+  },
+  {
+   "k": "FEATURE SELECTION",
+   "e": "\u2702\ufe0f",
+   "use": "keep the useful columns",
+   "c": "yellow"
+  }
+ ],
+ "cover": {
+  "kicker": "THE CHEAT SHEET",
+  "lines": [
+   "WHICH",
+   "DIMENSIONALITY",
+   "REDUCTION?"
+  ],
+  "sizes": [
+   130,
+   104,
+   128
+  ],
+  "sub": "100 features \u2192 2. **Pick the right squeeze.**",
+  "benefits": [
+   {
+    "a": "5 Methods",
+    "b": "1 Screen",
+    "i": "check"
+   },
+   {
+    "a": "When to",
+    "b": "Use Each",
+    "i": "target"
+   },
+   {
+    "a": "Ace the",
+    "b": "Interview",
+    "i": "shield"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hookGrid",
+   "tag": "\u2764\ufe0f MOST LOVED INTERVIEW QUESTION",
+   "q": "\u201cWhich **dimensionality reduction**\nwould you use?\u201d",
+   "warn": "MOST PEOPLE JUST SAY \u201cPCA\u201d \ud83d\ude2c",
+   "say": [
+    "P C A, t SNE, U MAP, L D A, or feature selection. Which dimensionality reduction would you use?",
+    "Most people just say P C A, and stop there.",
+    "Here's the cheat sheet. Save this."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 0,
+   "ex": {
+    "e": "\ud83c\udfe0",
+    "t": "50 house features \u2192 **10 components** keep 95% of the variance"
+   },
+   "good": "fast, keeps most info",
+   "bad": "components are hard to explain",
+   "say": [
+    "P C A: to cut many features into a few, fast.",
+    "50 house features become 10 components that keep 95 percent of the variance.",
+    "But the new components are hard to explain."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 1,
+   "ex": {
+    "e": "\ud83d\udd2c",
+    "t": "10,000 cells \u2192 a 2D map where **clusters pop out**"
+   },
+   "good": "beautiful clusters",
+   "bad": "only for plots, slow",
+   "say": [
+    "t SNE: to see clusters in a 2D picture.",
+    "Thousands of customers become a map where similar ones sit together.",
+    "Use it only for plots, not as model input. Distances between clusters mean nothing."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 2,
+   "ex": {
+    "e": "\u26a1",
+    "t": "same idea as t-SNE, **much faster**, keeps the big picture"
+   },
+   "good": "fast, scales well",
+   "bad": "settings change the look",
+   "say": [
+    "U MAP: like t SNE, but much faster.",
+    "It keeps both the local neighbours and more of the big picture.",
+    "Great for large datasets."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 3,
+   "ex": {
+    "e": "\ud83c\udfaf",
+    "t": "squeeze features so **spam vs not spam** separate best"
+   },
+   "good": "uses the labels",
+   "bad": "needs labels",
+   "say": [
+    "L D A, linear discriminant analysis: to separate known classes.",
+    "Unlike P C A, it uses the labels, and finds the direction that best separates spam from not spam.",
+    "It needs labelled data."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 4,
+   "ex": {
+    "e": "\u2702\ufe0f",
+    "t": "drop columns like **customer ID** that add nothing"
+   },
+   "good": "easy to explain",
+   "bad": "may miss combinations",
+   "say": [
+    "Feature selection: simply keep the useful columns.",
+    "Drop features like customer I D, and keep the ones that matter, using importance or correlation.",
+    "Easiest to explain to your manager."
+   ]
+  },
+  {
+   "type": "rule",
+   "title": "ask: **plot**, **model**, or **explain**?",
+   "rows": [
+    {
+     "q": "fewer features for a model",
+     "i": 0,
+     "w": "model"
+    },
+    {
+     "q": "a 2D plot of clusters",
+     "i": 1,
+     "w": "plot"
+    },
+    {
+     "q": "big data plot",
+     "i": 2,
+     "w": "big"
+    },
+    {
+     "q": "labels to separate",
+     "i": 3,
+     "w": "labels"
+    },
+    {
+     "q": "must explain",
+     "i": 4,
+     "w": "explain"
+    }
+   ],
+   "say": [
+    "So here's the rule.",
+    "Fewer features for a model: P C A. A cluster plot: t SNE. Big data plot: U MAP. Labels to separate: L D A. Must explain: feature selection.",
+    "That's the whole cheat sheet. Save this."
+   ]
+  },
+  {
+   "type": "answer",
+   "rows": [
+    {
+     "k": "MODEL INPUT",
+     "t": "PCA, after scaling",
+     "c": "cyan",
+     "w": "pca"
+    },
+    {
+     "k": "VISUALISE",
+     "t": "t-SNE or UMAP, plots only",
+     "c": "violet",
+     "w": "visualise"
+    },
+    {
+     "k": "LABELS",
+     "t": "LDA to separate classes",
+     "c": "orange",
+     "w": "lda"
+    },
+    {
+     "k": "EXPLAIN",
+     "t": "feature selection",
+     "c": "yellow",
+     "w": "explain"
+    }
+   ],
+   "say": [
+    "So in the interview, say this.",
+    "For model input, P C A, after scaling. To visualise clusters, t SNE or U MAP, for plots only. With labels, L D A. And when I must explain, feature selection.",
+    "That's the answer that gets you selected. Save this."
+   ]
+  },
+  {
+   "type": "cta",
+   "chips": [
+    {
+     "l": "PCA: model input",
+     "c": "cyan"
+    },
+    {
+     "l": "t-SNE: plots only",
+     "c": "violet"
+    }
+   ],
+   "say": [
+    "Share this with a friend preparing for interviews, and follow for more interview questions!"
+   ]
+  }
+ ],
+ "caption": "\u2764\ufe0f Most loved interview question: \"Which dimensionality reduction would you use?\"\nMost people just say PCA \ud83d\udc47\n\n\ud83d\udcd0 PCA \u2192 fewer features, fast (50 features \u2192 10 components, 95% variance) \u00b7 scale first\n\ud83c\udf0c t-SNE \u2192 see clusters in 2D \u00b7 plots only, cluster distances mean nothing\n\ud83d\uddfa\ufe0f UMAP \u2192 faster t-SNE, keeps more of the big picture\n\ud83c\udfaf LDA \u2192 separate known classes (uses labels)\n\u2702\ufe0f Feature selection \u2192 keep the useful columns \u00b7 easiest to explain\n\n\u2705 Interview answer: \"PCA (after scaling) for model input, t-SNE or UMAP for visualisation only, LDA when I have labels, feature selection when I must explain.\"\n\n\ud83d\udcbe Save this cheat sheet, and share it with a friend preparing for interviews!\nFollow @curious_datascientist for more interview questions.\n\n**Poll:** You want a 2D picture of customer clusters. Which one? A) PCA B) t-SNE / UMAP C) LDA D) Feature selection\n\n**Pinned comment:** PCA or UMAP: which do you reach for first? \ud83d\udc47\n\n#machinelearning #datascience #pca #dimensionalityreduction #umap #mlinterview #datavisualization #curious_datascientist",
+ "notes": "- PCA is unsupervised and sensitive to feature scale; standardise first.\n- LDA here = Linear Discriminant Analysis (not Latent Dirichlet Allocation); it gives at most (classes \u2212 1) components.\n- t-SNE / UMAP embeddings are non-linear and stochastic; use them for visualisation, not as features without care."
+}
