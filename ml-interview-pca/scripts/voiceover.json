@@ -1,0 +1,158 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 0.97,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "hookMyth",
+   "lead": 0.15,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "The interviewer asks: what does P C A actually do?",
+     "caption": "The interviewer asks: what does PCA actually do?",
+     "pause": 0.45
+    },
+    {
+     "text": "You say: it picks the best features. Rejected.",
+     "caption": "You say: it picks the best features. Rejected.",
+     "pause": 0.45
+    },
+    {
+     "text": "P C A creates new features. Here's the answer that gets you selected. Save this.",
+     "caption": "PCA creates new features. Here's the answer that gets you selected. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "points",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Take height and weight. They rise together, so the points form a long, thin cloud.",
+     "caption": "Take height and weight. They rise together, so the points form a long, thin cloud.",
+     "pause": 0.45
+    },
+    {
+     "text": "P C A draws a new axis along that cloud. Call it body size.",
+     "caption": "PCA draws a new axis along that cloud. Call it body size.",
+     "pause": 0.45
+    },
+    {
+     "text": "The second axis goes across it, with tiny spread, so you can drop it. Two features became one.",
+     "caption": "The second axis goes across it, with tiny spread, so you can drop it. Two features became one.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "points",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "So P C A doesn't keep height and drop weight.",
+     "caption": "So PCA doesn't keep height and drop weight.",
+     "pause": 0.45
+    },
+    {
+     "text": "Each new component is a mix of all the old features, like 0.7 times height, plus 0.7 times weight.",
+     "caption": "Each new component is a mix of all the old features, like 0.7 times height, plus 0.7 times weight.",
+     "pause": 0.45
+    },
+    {
+     "text": "That's why components are hard to explain to a business.",
+     "caption": "That's why components are hard to explain to a business.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "points",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Think of taking a photo of a 3D object. You go from 3 dimensions to 2.",
+     "caption": "Think of taking a photo of a 3D object. You go from 3 dimensions to 2.",
+     "pause": 0.45
+    },
+    {
+     "text": "A good photographer picks the angle that shows the most.",
+     "caption": "A good photographer picks the angle that shows the most.",
+     "pause": 0.45
+    },
+    {
+     "text": "You lose a little, but keep most of the story. That's P C A.",
+     "caption": "You lose a little, but keep most of the story. That's PCA.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "points",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "In practice, always scale your features first, or big numbers dominate.",
+     "caption": "In practice, always scale your features first, or big numbers dominate.",
+     "pause": 0.45
+    },
+    {
+     "text": "Keep enough components to explain about 95 percent of the variance.",
+     "caption": "Keep enough components to explain about 95 percent of the variance.",
+     "pause": 0.45
+    },
+    {
+     "text": "Great for speed, noise, and plots. But if you need explainability, use feature selection instead.",
+     "caption": "Great for speed, noise, and plots. But if you need explainability, use feature selection instead.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "answer",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "So in the interview, say this.",
+     "caption": "So in the interview, say this.",
+     "pause": 0.45
+    },
+    {
+     "text": "P C A creates new, uncorrelated axes, ordered by how much variance they capture. It isn't feature selection: each component is a mix of all features. I scale first, and keep enough components for about 95 percent of the variance.",
+     "caption": "PCA creates new, uncorrelated axes, ordered by how much variance they capture. It isn't feature selection: each component is a mix of all features. I scale first, and keep enough components for about 95 percent of the variance.",
+     "pause": 0.45
+    },
+    {
+     "text": "That's the answer that gets you selected. Save this.",
+     "caption": "That's the answer that gets you selected. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "cta",
+   "lead": 0.25,
+   "hold": 2.3,
+   "segments": [
+    {
+     "text": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "caption": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "pause": 0.4
+    }
+   ]
+  }
+ ]
+}

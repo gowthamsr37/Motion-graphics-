@@ -1,0 +1,240 @@
+{
+ "folder": "which-sampling-method",
+ "comp": "DSSamp",
+ "stem": "Which_Sampling_Method",
+ "title": "Which sampling method? (Data Science Made Simple, cheat sheet)",
+ "series": "dsms",
+ "items": [
+  {
+   "k": "RANDOM",
+   "e": "\ud83c\udfb2",
+   "use": "everyone has an equal chance",
+   "c": "cyan"
+  },
+  {
+   "k": "STRATIFIED",
+   "e": "\ud83c\udf70",
+   "use": "keep group proportions",
+   "c": "green"
+  },
+  {
+   "k": "CLUSTER",
+   "e": "\ud83c\udfd8\ufe0f",
+   "use": "pick whole groups",
+   "c": "orange"
+  },
+  {
+   "k": "SYSTEMATIC",
+   "e": "\ud83d\udd22",
+   "use": "every k-th person",
+   "c": "violet"
+  },
+  {
+   "k": "BOOTSTRAP",
+   "e": "\ud83d\udd01",
+   "use": "resample with replacement",
+   "c": "yellow"
+  }
+ ],
+ "cover": {
+  "kicker": "THE CHEAT SHEET",
+  "lines": [
+   "WHICH",
+   "SAMPLING",
+   "METHOD?"
+  ],
+  "sizes": [
+   130,
+   130,
+   130
+  ],
+  "sub": "A bad sample gives **a confident wrong answer**.",
+  "benefits": [
+   {
+    "a": "5 Methods",
+    "b": "1 Screen",
+    "i": "check"
+   },
+   {
+    "a": "When to",
+    "b": "Use Each",
+    "i": "target"
+   },
+   {
+    "a": "Ace the",
+    "b": "Interview",
+    "i": "shield"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hookGrid",
+   "tag": "\u2764\ufe0f MOST ASKED QUESTION",
+   "q": "\u201cWhich **sampling method**\nshould you use?\u201d",
+   "warn": "MOST PEOPLE ONLY KNOW \u201cRANDOM\u201d \ud83d\ude2c",
+   "say": [
+    "Random, stratified, cluster, systematic, or bootstrap. Which sampling method should you use?",
+    "A bad sample gives you a confident, wrong answer, and most people only know random.",
+    "Here's the cheat sheet. Save this."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 0,
+   "ex": {
+    "e": "\ud83c\udfb2",
+    "t": "pick **1,000** names from all Bangalore voters, like a lottery"
+   },
+   "good": "simple, unbiased",
+   "bad": "can miss small groups",
+   "say": [
+    "Simple random sampling: everyone has an equal chance.",
+    "Like a lottery: pick 1,000 names from all voters.",
+    "Simple and fair, but small groups can get missed by bad luck."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 1,
+   "ex": {
+    "e": "\ud83c\udf70",
+    "t": "college is **70% boys, 30% girls** \u2192 sample the same 70 : 30"
+   },
+   "good": "every group represented",
+   "bad": "need group info first",
+   "say": [
+    "Stratified sampling: keep the group proportions.",
+    "If a college is 70 percent boys and 30 percent girls, your sample keeps the same 70 to 30.",
+    "Every group is represented. It's also how we split imbalanced data for training."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 2,
+   "ex": {
+    "e": "\ud83c\udfd8\ufe0f",
+    "t": "survey **10 random apartments**, everyone inside"
+   },
+   "good": "cheap, fast",
+   "bad": "groups can be alike",
+   "say": [
+    "Cluster sampling: pick whole groups.",
+    "Choose 10 random apartment complexes, and survey everyone inside them.",
+    "Cheap and fast, but people in one complex can be very alike."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 3,
+   "ex": {
+    "e": "\ud83d\udd22",
+    "t": "quality check: test **every 50th** phone on the line"
+   },
+   "good": "easy to run",
+   "bad": "hidden patterns bias it",
+   "say": [
+    "Systematic sampling: every k-th item.",
+    "In a factory, test every 50th phone coming off the line.",
+    "Easy to run, but if the line has a repeating pattern, you get bias."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 4,
+   "ex": {
+    "e": "\ud83d\udd01",
+    "t": "draw **with replacement** to see how stable a number is"
+   },
+   "good": "error bars without formulas",
+   "bad": "slow on big data",
+   "say": [
+    "Bootstrap: resample your own data, with replacement.",
+    "Draw from your sample again and again, to see how much a number moves.",
+    "It gives you error bars without formulas. It's also the bagging in random forest."
+   ]
+  },
+  {
+   "type": "rule",
+   "title": "ask: **what do you need?**",
+   "rows": [
+    {
+     "q": "simple and fair",
+     "i": 0,
+     "w": "fair"
+    },
+    {
+     "q": "every group represented",
+     "i": 1,
+     "w": "groups"
+    },
+    {
+     "q": "cheap, spread-out people",
+     "i": 2,
+     "w": "cheap"
+    },
+    {
+     "q": "items in a line",
+     "i": 3,
+     "w": "line"
+    },
+    {
+     "q": "how stable is my number?",
+     "i": 4,
+     "w": "stable"
+    }
+   ],
+   "say": [
+    "So here's the rule.",
+    "Simple and fair: random. Need all groups: stratified. Cheap and spread out: cluster. Items in a line: systematic. How stable is my number: bootstrap.",
+    "That's the whole cheat sheet. Save this."
+   ]
+  },
+  {
+   "type": "answer",
+   "rows": [
+    {
+     "k": "DEFAULT",
+     "t": "random, if everyone is reachable",
+     "c": "cyan",
+     "w": "random"
+    },
+    {
+     "k": "GROUPS",
+     "t": "stratified when groups matter or classes are imbalanced",
+     "c": "green",
+     "w": "stratified"
+    },
+    {
+     "k": "UNCERTAINTY",
+     "t": "bootstrap for confidence intervals",
+     "c": "yellow",
+     "w": "bootstrap"
+    }
+   ],
+   "say": [
+    "So remember this.",
+    "Use random when everyone is reachable. Use stratified when groups matter, or classes are imbalanced. And use bootstrap to measure uncertainty.",
+    "Save this, so you never pick the wrong sample."
+   ]
+  },
+  {
+   "type": "cta",
+   "chips": [
+    {
+     "l": "groups \u2192 stratified",
+     "c": "green"
+    },
+    {
+     "l": "uncertainty \u2192 bootstrap",
+     "c": "yellow"
+    }
+   ],
+   "say": [
+    "Share this with a friend, and follow for more data science made simple!"
+   ]
+  }
+ ],
+ "caption": "\"Which sampling method should you use?\" \ud83e\udd14\nA bad sample gives a confident, WRONG answer \ud83d\udc47\n\n\ud83c\udfb2 Random \u2192 everyone has an equal chance \u00b7 small groups can get missed\n\ud83c\udf70 Stratified \u2192 keep group proportions (70 : 30) \u00b7 also how we split imbalanced data\n\ud83c\udfd8\ufe0f Cluster \u2192 pick whole groups (apartments) \u00b7 cheap, but groups can be alike\n\ud83d\udd22 Systematic \u2192 every k-th item (every 50th phone) \u00b7 watch for repeating patterns\n\ud83d\udd01 Bootstrap \u2192 resample with replacement \u00b7 error bars without formulas, the \"bagging\" in random forest\n\n\ud83d\udcbe Save this cheat sheet, and share it with a friend!\nFollow @curious_datascientist for more data science made simple.\n\n**Poll:** Your dataset is 95% normal, 5% fraud. How should you split train and test? A) Random B) Stratified C) Cluster D) Systematic\n\n**Pinned comment:** Have you ever seen a survey with a biased sample? \ud83d\udc47\n\n#statistics #datascience #sampling #machinelearning #datascienceinterview #learnstatistics #curious_datascientist",
+ "notes": "- Stratified train/test splitting (e.g. stratify=y) keeps class ratios.\n- Cluster sampling has a design effect: within-cluster similarity increases variance.\n- Bootstrap: Efron (1979); bagging = bootstrap aggregating (Breiman 1996)."
+}

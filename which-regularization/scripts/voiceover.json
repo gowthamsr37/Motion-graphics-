@@ -1,0 +1,204 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 0.97,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "hookGrid",
+   "lead": 0.15,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "L 1, L 2, elastic net, dropout, or early stopping. How would you stop overfitting?",
+     "caption": "L1, L2, elastic net, dropout, or early stopping. How would you stop overfitting?",
+     "pause": 0.45
+    },
+    {
+     "text": "An overfit model memorises the training data, and most people just say get more data.",
+     "caption": "An overfit model memorises the training data, and most people just say get more data.",
+     "pause": 0.45
+    },
+    {
+     "text": "Here's the cheat sheet. Save this.",
+     "caption": "Here's the cheat sheet. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "L 1, or Lasso: it pushes useless weights to exactly zero.",
+     "caption": "L1, or Lasso: it pushes useless weights to exactly zero.",
+     "pause": 0.45
+    },
+    {
+     "text": "Give it 100 features, and maybe only 15 survive.",
+     "caption": "Give it 100 features, and maybe only 15 survive.",
+     "pause": 0.45
+    },
+    {
+     "text": "So it also selects features for you.",
+     "caption": "So it also selects features for you.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "L 2, or Ridge: it shrinks every weight a little.",
+     "caption": "L2, or Ridge: it shrinks every weight a little.",
+     "pause": 0.45
+    },
+    {
+     "text": "Big weights get punished, so no single feature can dominate.",
+     "caption": "Big weights get punished, so no single feature can dominate.",
+     "pause": 0.45
+    },
+    {
+     "text": "Stable, and calm with correlated features. The default choice.",
+     "caption": "Stable, and calm with correlated features. The default choice.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Elastic net: L 1 plus L 2.",
+     "caption": "Elastic net: L1 plus L2.",
+     "pause": 0.45
+    },
+    {
+     "text": "When features come in correlated groups, it keeps the group instead of picking one at random.",
+     "caption": "When features come in correlated groups, it keeps the group instead of picking one at random.",
+     "pause": 0.45
+    },
+    {
+     "text": "Two settings to tune, but often the best of both.",
+     "caption": "Two settings to tune, but often the best of both.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Dropout: randomly switch off neurons while training.",
+     "caption": "Dropout: randomly switch off neurons while training.",
+     "pause": 0.45
+    },
+    {
+     "text": "Each step, 20 to 50 percent of neurons rest, so no neuron can rely on another.",
+     "caption": "Each step, 20 to 50 percent of neurons rest, so no neuron can rely on another.",
+     "pause": 0.45
+    },
+    {
+     "text": "Simple and powerful, for neural networks.",
+     "caption": "Simple and powerful, for neural networks.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Early stopping: stop before the model memorises.",
+     "caption": "Early stopping: stop before the model memorises.",
+     "pause": 0.45
+    },
+    {
+     "text": "Watch the validation loss. When it starts going up, stop.",
+     "caption": "Watch the validation loss. When it starts going up, stop.",
+     "pause": 0.45
+    },
+    {
+     "text": "Free, and it works for neural networks and boosting.",
+     "caption": "Free, and it works for neural networks and boosting.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "rule",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "So here's the rule.",
+     "caption": "So here's the rule.",
+     "pause": 0.45
+    },
+    {
+     "text": "Want feature selection: L 1. Keep all features: L 2. Correlated groups: elastic net. Neural network: dropout. Any iterative training: early stopping.",
+     "caption": "Want feature selection: L1. Keep all features: L2. Correlated groups: elastic net. Neural network: dropout. Any iterative training: early stopping.",
+     "pause": 0.45
+    },
+    {
+     "text": "That's the whole cheat sheet. Save this.",
+     "caption": "That's the whole cheat sheet. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "answer",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "So in the interview, say this.",
+     "caption": "So in the interview, say this.",
+     "pause": 0.45
+    },
+    {
+     "text": "For linear models, L 2 by default, and L 1 or elastic net when I want feature selection. For deep learning, dropout, weight decay, and early stopping. And I tune the strength with cross validation.",
+     "caption": "For linear models, L2 by default, and L1 or elastic net when I want feature selection. For deep learning, dropout, weight decay, and early stopping. And I tune the strength with cross validation.",
+     "pause": 0.45
+    },
+    {
+     "text": "That's the answer that gets you selected. Save this.",
+     "caption": "That's the answer that gets you selected. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "cta",
+   "lead": 0.25,
+   "hold": 2.3,
+   "segments": [
+    {
+     "text": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "caption": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "pause": 0.4
+    }
+   ]
+  }
+ ]
+}

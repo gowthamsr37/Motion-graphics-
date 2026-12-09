@@ -1,0 +1,193 @@
+{
+ "title": "Which pandas function? (Data Science Made Simple, cheat sheet)",
+ "series": "dsms",
+ "items": [
+  {
+   "k": "concat",
+   "e": "\ud83e\uddf1",
+   "use": "stack tables",
+   "c": "cyan"
+  },
+  {
+   "k": "merge",
+   "e": "\ud83d\udd17",
+   "use": "SQL-style join on columns",
+   "c": "green"
+  },
+  {
+   "k": "join",
+   "e": "\ud83d\udddd\ufe0f",
+   "use": "join on the index",
+   "c": "orange"
+  },
+  {
+   "k": "groupby",
+   "e": "\ud83d\udce6",
+   "use": "summary per group",
+   "c": "violet"
+  },
+  {
+   "k": "pivot_table",
+   "e": "\ud83d\udd04",
+   "use": "reshape to a grid",
+   "c": "yellow"
+  }
+ ],
+ "cover": {
+  "kicker": "THE CHEAT SHEET",
+  "lines": [
+   "WHICH",
+   "PANDAS",
+   "FUNCTION?"
+  ],
+  "sizes": [
+   130,
+   140,
+   120
+  ],
+  "sub": "Combine and reshape tables **without the confusion**.",
+  "benefits": [
+   {
+    "a": "5 Functions",
+    "b": "1 Screen",
+    "i": "check"
+   },
+   {
+    "a": "When to",
+    "b": "Use Each",
+    "i": "target"
+   },
+   {
+    "a": "Ace the",
+    "b": "Interview",
+    "i": "shield"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hookGrid",
+   "tag": "\u2764\ufe0f MOST ASKED QUESTION",
+   "q": "\u201cWhich **pandas function**\nshould you use?\u201d",
+   "warn": "MOST PEOPLE MIX UP MERGE AND JOIN \ud83d\ude2c"
+  },
+  {
+   "type": "item",
+   "i": 0,
+   "ex": {
+    "e": "\ud83e\uddf1",
+    "t": "January sales **+** February sales \u2192 one long table"
+   },
+   "good": "simple stacking",
+   "bad": "doesn't match keys"
+  },
+  {
+   "type": "item",
+   "i": 1,
+   "ex": {
+    "e": "\ud83d\udd17",
+    "t": "orders **+** customers, matched on **customer_id**"
+   },
+   "good": "most flexible",
+   "bad": "watch for duplicates"
+  },
+  {
+   "type": "item",
+   "i": 2,
+   "ex": {
+    "e": "\ud83d\udddd\ufe0f",
+    "t": "two tables that share the **same index**"
+   },
+   "good": "short and quick",
+   "bad": "index only by default"
+  },
+  {
+   "type": "item",
+   "i": 3,
+   "ex": {
+    "e": "\ud83d\udce6",
+    "t": "total sales **per city**"
+   },
+   "good": "the summary workhorse",
+   "bad": "returns a new shape"
+  },
+  {
+   "type": "item",
+   "i": 4,
+   "ex": {
+    "e": "\ud83d\udd04",
+    "t": "cities as rows, months as columns, **sales inside**"
+   },
+   "good": "report-ready grids",
+   "bad": "can hide detail"
+  },
+  {
+   "type": "rule",
+   "title": "ask: **what do you want?**",
+   "rows": [
+    {
+     "q": "stack similar tables",
+     "i": 0,
+     "w": "stack"
+    },
+    {
+     "q": "match on a column",
+     "i": 1,
+     "w": "column"
+    },
+    {
+     "q": "match on the index",
+     "i": 2,
+     "w": "index"
+    },
+    {
+     "q": "one number per group",
+     "i": 3,
+     "w": "group"
+    },
+    {
+     "q": "a grid for a report",
+     "i": 4,
+     "w": "grid"
+    }
+   ]
+  },
+  {
+   "type": "answer",
+   "rows": [
+    {
+     "k": "COMBINE",
+     "t": "concat stacks \u00b7 merge / join match keys",
+     "c": "green",
+     "w": "combine"
+    },
+    {
+     "k": "SUMMARISE",
+     "t": "groupby for one number per group",
+     "c": "violet",
+     "w": "summarise"
+    },
+    {
+     "k": "RESHAPE",
+     "t": "pivot_table for a grid",
+     "c": "yellow",
+     "w": "reshape"
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "chips": [
+    {
+     "l": "match keys \u2192 merge",
+     "c": "green"
+    },
+    {
+     "l": "per group \u2192 groupby",
+     "c": "violet"
+    }
+   ]
+  }
+ ],
+ "notes": "- DataFrame.join defaults to a left join on the index; pd.merge defaults to an inner join on common columns.\n- DataFrame.append was removed in pandas 2.0; use pd.concat.\n- Use validate=\"one_to_one\" in merge to catch duplicate keys."
+}

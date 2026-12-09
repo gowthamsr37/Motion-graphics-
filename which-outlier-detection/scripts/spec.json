@@ -1,0 +1,240 @@
+{
+ "folder": "which-outlier-detection",
+ "comp": "MLWOut",
+ "stem": "Which_Outlier_Detection",
+ "title": "Which outlier detection method? (ML Interview Series, cheat sheet)",
+ "series": "interview",
+ "items": [
+  {
+   "k": "Z-SCORE",
+   "e": "\ud83d\udccf",
+   "use": "bell-shaped data",
+   "c": "cyan"
+  },
+  {
+   "k": "IQR",
+   "e": "\ud83d\udce6",
+   "use": "skewed data, box plot",
+   "c": "green"
+  },
+  {
+   "k": "ISOLATION FOREST",
+   "e": "\ud83c\udf32",
+   "use": "many features, big data",
+   "c": "orange"
+  },
+  {
+   "k": "DBSCAN",
+   "e": "\ud83e\udee7",
+   "use": "points far from crowds",
+   "c": "violet"
+  },
+  {
+   "k": "LOF",
+   "e": "\ud83c\udfd8\ufe0f",
+   "use": "local density outliers",
+   "c": "yellow"
+  }
+ ],
+ "cover": {
+  "kicker": "THE CHEAT SHEET",
+  "lines": [
+   "WHICH",
+   "OUTLIER",
+   "DETECTION?"
+  ],
+  "sizes": [
+   130,
+   130,
+   120
+  ],
+  "sub": "Find the weird ones **before they fool your model**.",
+  "benefits": [
+   {
+    "a": "5 Methods",
+    "b": "1 Screen",
+    "i": "check"
+   },
+   {
+    "a": "When to",
+    "b": "Use Each",
+    "i": "target"
+   },
+   {
+    "a": "Ace the",
+    "b": "Interview",
+    "i": "shield"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hookGrid",
+   "tag": "\u2764\ufe0f MOST LOVED INTERVIEW QUESTION",
+   "q": "\u201cHow would you\n**detect outliers**?\u201d",
+   "warn": "MOST PEOPLE ONLY KNOW THE Z-SCORE \ud83d\ude2c",
+   "say": [
+    "Z score, I Q R, isolation forest, D B SCAN, or L O F. How would you detect outliers?",
+    "One weird value can fool your whole model, and most people only know the z score.",
+    "Here's the cheat sheet. Save this."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 0,
+   "ex": {
+    "e": "\ud83d\udc68\u200d\ud83c\udf93",
+    "t": "heights: anyone more than **3 SDs** from the mean"
+   },
+   "good": "simple, fast",
+   "bad": "breaks on skewed data",
+   "say": [
+    "Z score: how many standard deviations from the mean.",
+    "Flag anything more than 3 standard deviations away.",
+    "Simple and fast, but only for bell shaped data. The outliers themselves pull the mean."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 1,
+   "ex": {
+    "e": "\ud83c\udfe0",
+    "t": "Bangalore rents: beyond **1.5 \u00d7 IQR** from the box"
+   },
+   "good": "robust, works on skew",
+   "bad": "one column at a time",
+   "say": [
+    "I Q R: the box plot rule.",
+    "Anything beyond 1.5 times the I Q R, outside the middle 50 percent, is flagged.",
+    "Robust, and works on skewed data like rents. But one column at a time."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 2,
+   "ex": {
+    "e": "\ud83d\udcb3",
+    "t": "fraud: weird transactions get **isolated in few splits**"
+   },
+   "good": "fast, many features",
+   "bad": "needs a contamination guess",
+   "say": [
+    "Isolation forest: outliers are easy to isolate.",
+    "Random splits cut off a weird transaction in just a few steps, while normal ones take many.",
+    "Fast, and great with many features. Used a lot for fraud."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 3,
+   "ex": {
+    "e": "\ud83e\udee7",
+    "t": "customers far from **every crowd** = noise"
+   },
+   "good": "any cluster shape",
+   "bad": "sensitive to settings",
+   "say": [
+    "D B SCAN: points that belong to no crowd.",
+    "It finds dense groups, and anything far from every group is labelled noise.",
+    "Works with any cluster shape, but it's sensitive to its settings."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 4,
+   "ex": {
+    "e": "\ud83c\udfd8\ufe0f",
+    "t": "normal in a busy area, **odd for its neighbourhood**"
+   },
+   "good": "catches local outliers",
+   "bad": "slow on huge data",
+   "say": [
+    "Local outlier factor, L O F: odd compared to its neighbours.",
+    "A point can look normal globally, but strange compared to its own neighbourhood.",
+    "It catches these local outliers, but it's slow on huge data."
+   ]
+  },
+  {
+   "type": "rule",
+   "title": "ask: **what does your data look like?**",
+   "rows": [
+    {
+     "q": "one column, bell-shaped",
+     "i": 0,
+     "w": "bell"
+    },
+    {
+     "q": "one column, skewed",
+     "i": 1,
+     "w": "skewed"
+    },
+    {
+     "q": "many features, big data",
+     "i": 2,
+     "w": "many"
+    },
+    {
+     "q": "clusters of any shape",
+     "i": 3,
+     "w": "clusters"
+    },
+    {
+     "q": "density varies by area",
+     "i": 4,
+     "w": "density"
+    }
+   ],
+   "say": [
+    "So here's the rule.",
+    "One column, bell shaped: z score. Skewed: I Q R. Many features: isolation forest. Clusters: D B SCAN. Density varies: L O F.",
+    "That's the whole cheat sheet. Save this."
+   ]
+  },
+  {
+   "type": "answer",
+   "rows": [
+    {
+     "k": "ONE COLUMN",
+     "t": "IQR, or z-score if it's bell-shaped",
+     "c": "green",
+     "w": "column"
+    },
+    {
+     "k": "MANY FEATURES",
+     "t": "isolation forest or LOF",
+     "c": "orange",
+     "w": "isolation"
+    },
+    {
+     "k": "THEN",
+     "t": "investigate before deleting: error or real?",
+     "c": "yellow",
+     "w": "investigate"
+    }
+   ],
+   "say": [
+    "So in the interview, say this.",
+    "For one column, I use I Q R, or the z score if it's bell shaped. With many features, isolation forest or L O F. And I always investigate before deleting, because an outlier can be real.",
+    "That's the answer that gets you selected. Save this."
+   ]
+  },
+  {
+   "type": "cta",
+   "chips": [
+    {
+     "l": "skewed \u2192 IQR",
+     "c": "green"
+    },
+    {
+     "l": "many features \u2192 isolation forest",
+     "c": "orange"
+    }
+   ],
+   "say": [
+    "Share this with a friend preparing for interviews, and follow for more interview questions!"
+   ]
+  }
+ ],
+ "caption": "\u2764\ufe0f Most loved interview question: \"How would you detect outliers?\"\nOne weird value can fool your whole model \ud83d\udc47\n\n\ud83d\udccf Z-score \u2192 beyond 3 SDs \u00b7 only for bell-shaped data\n\ud83d\udce6 IQR \u2192 beyond 1.5 \u00d7 IQR \u00b7 robust, works on skewed data\n\ud83c\udf32 Isolation forest \u2192 outliers get isolated in few splits \u00b7 fast, many features, fraud\n\ud83e\udee7 DBSCAN \u2192 points far from every crowd = noise\n\ud83c\udfd8\ufe0f LOF \u2192 odd compared to its own neighbourhood \u00b7 local outliers\n\n\u2705 Interview answer: \"IQR for one column (z-score if bell-shaped), isolation forest or LOF with many features, and I investigate before deleting.\"\n\n\ud83d\udcbe Save this cheat sheet, and share it with a friend preparing for interviews!\nFollow @curious_datascientist for more interview questions.\n\n**Poll:** Income data is very right-skewed. Which rule is safer? A) Z-score B) IQR C) Mean \u00b1 1 D) Delete the max\n\n**Pinned comment:** Delete, cap or keep: what do you do with outliers? \ud83d\udc47\n\n#machinelearning #datascience #outliers #anomalydetection #statistics #mlinterview #datascienceinterview #curious_datascientist",
+ "notes": "- Isolation forest: Liu, Ting & Zhou (2008). LOF: Breunig et al. (2000).\n- The z-score is not robust because outliers inflate the mean and SD; a robust alternative is the modified z-score with the median and MAD.\n- Tukey's fences use 1.5 \u00d7 IQR."
+}

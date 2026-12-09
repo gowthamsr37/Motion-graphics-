@@ -1,0 +1,240 @@
+{
+ "folder": "which-optimizer",
+ "comp": "MLWOpt",
+ "stem": "Which_Optimizer",
+ "title": "Which optimizer? (ML Interview Series, cheat sheet)",
+ "series": "interview",
+ "items": [
+  {
+   "k": "SGD",
+   "e": "\ud83d\udeb6",
+   "use": "simple, generalises well",
+   "c": "cyan"
+  },
+  {
+   "k": "MOMENTUM",
+   "e": "\ud83c\udfb3",
+   "use": "rolls past bumps",
+   "c": "orange"
+  },
+  {
+   "k": "RMSPROP",
+   "e": "\ud83d\udd01",
+   "use": "RNNs, noisy gradients",
+   "c": "violet"
+  },
+  {
+   "k": "ADAM",
+   "e": "\ud83d\ude80",
+   "use": "the safe default",
+   "c": "green"
+  },
+  {
+   "k": "ADAMW",
+   "e": "\ud83c\udfc6",
+   "use": "transformers, fine-tuning",
+   "c": "yellow"
+  }
+ ],
+ "cover": {
+  "kicker": "THE CHEAT SHEET",
+  "lines": [
+   "WHICH",
+   "OPTIMIZER",
+   "WOULD YOU USE?"
+  ],
+  "sizes": [
+   130,
+   120,
+   100
+  ],
+  "sub": "How your model **walks downhill**.",
+  "benefits": [
+   {
+    "a": "5 Optimizers",
+    "b": "1 Screen",
+    "i": "check"
+   },
+   {
+    "a": "When to",
+    "b": "Use Each",
+    "i": "target"
+   },
+   {
+    "a": "Ace the",
+    "b": "Interview",
+    "i": "shield"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hookGrid",
+   "tag": "\u2764\ufe0f MOST LOVED INTERVIEW QUESTION",
+   "q": "\u201cWhich **optimizer**\nwould you use?\u201d",
+   "warn": "MOST SAY \u201cADAM\u201d WITHOUT KNOWING WHY \ud83d\ude2c",
+   "say": [
+    "S G D, momentum, R M S prop, Adam, or Adam W. Which optimizer would you use?",
+    "The optimizer decides how your model walks downhill, and most people say Adam without knowing why.",
+    "Here's the cheat sheet. Save this."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 0,
+   "ex": {
+    "e": "\ud83d\udeb6",
+    "t": "walk downhill using a **small batch** each step"
+   },
+   "good": "simple, generalises well",
+   "bad": "slow, needs tuning",
+   "say": [
+    "Stochastic gradient descent, S G D: the simplest one.",
+    "Each step, it looks at a small batch, and walks a little downhill.",
+    "It's slow and needs a good learning rate, but often generalises very well."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 1,
+   "ex": {
+    "e": "\ud83c\udfb3",
+    "t": "a ball rolling downhill keeps its **speed** past small bumps"
+   },
+   "good": "faster, smoother",
+   "bad": "one more setting",
+   "say": [
+    "Momentum: S G D with speed.",
+    "Like a ball rolling downhill, it keeps moving through small bumps and flat areas.",
+    "Faster and smoother. Computer vision models often use it."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 2,
+   "ex": {
+    "e": "\ud83d\udd01",
+    "t": "big steps on **quiet** directions, small steps on **noisy** ones"
+   },
+   "good": "handles noisy gradients",
+   "bad": "mostly replaced by Adam",
+   "say": [
+    "R M S prop: a separate step size for every weight.",
+    "It takes small steps where gradients are noisy, and bigger steps where they're quiet.",
+    "Great for recurrent networks. Today, Adam mostly replaced it."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 3,
+   "ex": {
+    "e": "\ud83d\ude80",
+    "t": "momentum **+** RMSprop, works out of the box"
+   },
+   "good": "safe default, little tuning",
+   "bad": "can generalise a bit worse",
+   "say": [
+    "Adam: momentum plus R M S prop.",
+    "It works well out of the box, with a learning rate around 0.001.",
+    "The safe default for most deep learning."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 4,
+   "ex": {
+    "e": "\ud83c\udfc6",
+    "t": "Adam with **weight decay done right**"
+   },
+   "good": "best for transformers",
+   "bad": "one more setting",
+   "say": [
+    "Adam W: Adam, with weight decay done correctly.",
+    "It's what B E R T, G P T, and most fine-tuning use today.",
+    "If you train transformers, this is your pick."
+   ]
+  },
+  {
+   "type": "rule",
+   "title": "ask: **what are you training?**",
+   "rows": [
+    {
+     "q": "not sure, first try",
+     "i": 3,
+     "w": "sure"
+    },
+    {
+     "q": "transformers, fine-tuning",
+     "i": 4,
+     "w": "transformers"
+    },
+    {
+     "q": "CNNs, best final accuracy",
+     "i": 1,
+     "w": "accuracy"
+    },
+    {
+     "q": "older RNNs",
+     "i": 2,
+     "w": "older"
+    },
+    {
+     "q": "small, simple models",
+     "i": 0,
+     "w": "simple"
+    }
+   ],
+   "say": [
+    "So here's the rule.",
+    "Not sure: Adam. Transformers: Adam W. Best final accuracy on images: momentum. Older recurrent networks: R M S prop. Small, simple models: S G D.",
+    "That's the whole cheat sheet. Save this."
+   ]
+  },
+  {
+   "type": "answer",
+   "rows": [
+    {
+     "k": "DEFAULT",
+     "t": "Adam, learning rate around 0.001",
+     "c": "green",
+     "w": "adam"
+    },
+    {
+     "k": "TRANSFORMERS",
+     "t": "AdamW with a warm-up schedule",
+     "c": "yellow",
+     "w": "transformers"
+    },
+    {
+     "k": "FINAL ACCURACY",
+     "t": "SGD + momentum often generalises better",
+     "c": "orange",
+     "w": "momentum"
+    }
+   ],
+   "say": [
+    "So in the interview, say this.",
+    "I start with Adam, learning rate around 0.001. For transformers, I use Adam W with a warm up schedule. And for the best final accuracy, S G D with momentum often generalises better.",
+    "That's the answer that gets you selected. Save this."
+   ]
+  },
+  {
+   "type": "cta",
+   "chips": [
+    {
+     "l": "default \u2192 Adam",
+     "c": "green"
+    },
+    {
+     "l": "transformers \u2192 AdamW",
+     "c": "yellow"
+    }
+   ],
+   "say": [
+    "Share this with a friend preparing for interviews, and follow for more interview questions!"
+   ]
+  }
+ ],
+ "caption": "\u2764\ufe0f Most loved interview question: \"Which optimizer would you use?\"\nThe optimizer decides how your model walks downhill \ud83d\udc47\n\n\ud83d\udeb6 SGD \u2192 simple, generalises well \u00b7 slow, needs tuning\n\ud83c\udfb3 Momentum \u2192 a ball rolling past bumps \u00b7 faster, CNN favourite\n\ud83d\udd01 RMSprop \u2192 separate step size per weight \u00b7 RNNs, noisy gradients\n\ud83d\ude80 Adam \u2192 momentum + RMSprop \u00b7 the safe default (lr \u2248 0.001)\n\ud83c\udfc6 AdamW \u2192 Adam with weight decay done right \u00b7 transformers, fine-tuning\n\n\u2705 Interview answer: \"Adam to start, AdamW with warm-up for transformers, and SGD with momentum when I want the best final generalisation.\"\n\n\ud83d\udcbe Save this cheat sheet, and share it with a friend preparing for interviews!\nFollow @curious_datascientist for more interview questions.\n\n**Poll:** You're fine-tuning BERT. Which optimizer? A) SGD B) RMSprop C) AdamW D) Momentum\n\n**Pinned comment:** Adam or SGD: which one do you trust? \ud83d\udc47\n\n#deeplearning #machinelearning #optimizer #adam #neuralnetworks #mlinterview #datascienceinterview #curious_datascientist",
+ "notes": "- Adam: Kingma & Ba (2014), default lr 1e-3. AdamW: Loshchilov & Hutter (2017), decoupled weight decay.\n- Wilson et al. (2017) observed adaptive methods can generalise worse than SGD on some tasks.\n- RMSprop was proposed by Hinton in his Coursera lectures."
+}

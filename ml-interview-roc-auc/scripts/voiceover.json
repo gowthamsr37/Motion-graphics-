@@ -1,0 +1,158 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 0.97,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "hookMyth",
+   "lead": 0.15,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "The interviewer asks: your model has an A U C of 0.8. What does that mean?",
+     "caption": "The interviewer asks: your model has an AUC of 0.8. What does that mean?",
+     "pause": 0.45
+    },
+    {
+     "text": "You say: it's 80 percent accurate. Rejected.",
+     "caption": "You say: it's 80 percent accurate. Rejected.",
+     "pause": 0.45
+    },
+    {
+     "text": "A U C is a ranking score. Here's the answer that gets you selected. Save this.",
+     "caption": "AUC is a ranking score. Here's the answer that gets you selected. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "points",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Say a bank predicts loan defaults. Pick one customer who defaulted, and one who paid back.",
+     "caption": "Say a bank predicts loan defaults. Pick one customer who defaulted, and one who paid back.",
+     "pause": 0.45
+    },
+    {
+     "text": "The model gives each of them a risk score.",
+     "caption": "The model gives each of them a risk score.",
+     "pause": 0.45
+    },
+    {
+     "text": "An A U C of 0.8 means: 80 percent of the time, the defaulter gets the higher score.",
+     "caption": "An AUC of 0.8 means: 80 percent of the time, the defaulter gets the higher score.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "points",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Where does the name come from? Slide the threshold from 0 to 1.",
+     "caption": "Where does the name come from? Slide the threshold from 0 to 1.",
+     "pause": 0.45
+    },
+    {
+     "text": "Each threshold gives a point: recall, against the false alarm rate. Join them, and you get the R O C curve.",
+     "caption": "Each threshold gives a point: recall, against the false alarm rate. Join them, and you get the ROC curve.",
+     "pause": 0.45
+    },
+    {
+     "text": "A U C is just the area under that curve.",
+     "caption": "AUC is just the area under that curve.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "points",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "0.5 is a coin flip.",
+     "caption": "0.5 is a coin flip.",
+     "pause": 0.45
+    },
+    {
+     "text": "0.7 to 0.8 is decent, 0.8 to 0.9 is good, and 1 is a perfect ranking.",
+     "caption": "0.7 to 0.8 is decent, 0.8 to 0.9 is good, and 1 is a perfect ranking.",
+     "pause": 0.45
+    },
+    {
+     "text": "And below 0.5? Your predictions are flipped.",
+     "caption": "And below 0.5? Your predictions are flipped.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "vs",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "So A U C is about ranking, and it doesn't need any threshold.",
+     "caption": "So AUC is about ranking, and it doesn't need any threshold.",
+     "pause": 0.45
+    },
+    {
+     "text": "Accuracy counts right and wrong answers at one threshold, and imbalance can fool it.",
+     "caption": "Accuracy counts right and wrong answers at one threshold, and imbalance can fool it.",
+     "pause": 0.45
+    },
+    {
+     "text": "When positives are very rare, also check the precision recall A U C.",
+     "caption": "When positives are very rare, also check the precision recall AUC.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "answer",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "So in the interview, say this.",
+     "caption": "So in the interview, say this.",
+     "pause": 0.45
+    },
+    {
+     "text": "An A U C of 0.8 means: if I pick a random positive and a random negative, the model ranks the positive higher 80 percent of the time. It's the area under the R O C curve, across all thresholds. For a rare class, I also report P R A U C.",
+     "caption": "An AUC of 0.8 means: if I pick a random positive and a random negative, the model ranks the positive higher 80 percent of the time. It's the area under the ROC curve, across all thresholds. For a rare class, I also report PR-AUC.",
+     "pause": 0.45
+    },
+    {
+     "text": "That's the answer that gets you selected. Save this.",
+     "caption": "That's the answer that gets you selected. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "cta",
+   "lead": 0.25,
+   "hold": 2.3,
+   "segments": [
+    {
+     "text": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "caption": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "pause": 0.4
+    }
+   ]
+  }
+ ]
+}

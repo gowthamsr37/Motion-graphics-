@@ -1,0 +1,245 @@
+{
+ "folder": "ml-interview-choose-k",
+ "comp": "MLIQK",
+ "stem": "How_To_Choose_K",
+ "title": "How do you choose K in K-means? (ML Interview Series)",
+ "series": "interview",
+ "items": [],
+ "cover": {
+  "lines": [
+   "HOW DO YOU",
+   "CHOOSE K IN",
+   "K-MEANS?"
+  ],
+  "sizes": [
+   120,
+   120,
+   140
+  ],
+  "sub": "Two charts and **one business question**.",
+  "wrong": "\"just pick 3\"",
+  "right": "elbow + silhouette + business sense",
+  "rightE": "\ud83d\udcc9\ud83d\udcca\ud83d\udcbc",
+  "benefits": [
+   {
+    "a": "Elbow &",
+    "b": "Silhouette",
+    "i": "check"
+   },
+   {
+    "a": "Customer",
+    "b": "Example",
+    "i": "target"
+   },
+   {
+    "a": "Ace the",
+    "b": "Interview",
+    "i": "shield"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hookMyth",
+   "q": "\u201cHow do you choose **K**\nin K-means?\u201d",
+   "qSize": 62,
+   "wrong": "I just pick 3,\nit usually works \ud83d\ude0e",
+   "reveal": "**elbow** + **silhouette** + business",
+   "chips": [
+    {
+     "e": "\ud83d\udcc9",
+     "t": "**elbow**: where adding clusters stops helping",
+     "c": "cyan"
+    },
+    {
+     "e": "\ud83d\udcca",
+     "t": "**silhouette**: how well each point fits its cluster",
+     "c": "green"
+    },
+    {
+     "e": "\ud83d\udcbc",
+     "t": "**business**: can the team act on K groups?",
+     "c": "yellow"
+    }
+   ],
+   "say": [
+    "The interviewer asks: how do you choose K, in K means?",
+    "You say: I just pick 3, it usually works. Rejected.",
+    "Use the elbow, the silhouette, and the business. Here's the answer that gets you selected. Save this."
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "THE EXAMPLE",
+   "c": "cyan",
+   "title": "group **Swiggy customers**",
+   "e": "\ud83d\udef5",
+   "pts": [
+    {
+     "e": "\ud83d\udc65",
+     "t": "1 lakh customers: order count, spend, time of day",
+     "s": 0,
+     "w": "customers"
+    },
+    {
+     "e": "\u2753",
+     "t": "2 groups? 4? 10?",
+     "s": 1,
+     "w": "groups"
+    },
+    {
+     "e": "\u26a0\ufe0f",
+     "t": "K-means **always** gives you K groups, even bad ones",
+     "s": 2,
+     "w": "always"
+    }
+   ],
+   "say": [
+    "Say you want to group 1 lakh Swiggy customers, by how often they order, and how much they spend.",
+    "Should it be 2 groups? 4? 10?",
+    "The catch: K means always gives you K groups, even if they make no sense."
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "METHOD 1",
+   "c": "cyan",
+   "title": "the **elbow** method",
+   "e": "\ud83d\udcc9",
+   "pts": [
+    {
+     "e": "\ud83d\udd01",
+     "t": "run K = 1 to 10, note the **inertia** (total spread)",
+     "s": 0,
+     "w": "inertia"
+    },
+    {
+     "e": "\ud83d\udcc9",
+     "t": "more clusters \u2192 less spread, always",
+     "s": 1,
+     "w": "always"
+    },
+    {
+     "e": "\ud83d\udcaa",
+     "t": "pick the **bend**, where gains slow down",
+     "s": 2,
+     "w": "bend"
+    }
+   ],
+   "say": [
+    "Method one: the elbow. Run K from 1 to 10, and note the total spread inside clusters, called inertia.",
+    "More clusters always means less spread.",
+    "So pick the bend, where adding clusters stops helping much. Like an elbow."
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "METHOD 2",
+   "c": "green",
+   "title": "the **silhouette** score",
+   "e": "\ud83d\udcca",
+   "pts": [
+    {
+     "e": "\ud83c\udfaf",
+     "t": "close to its own cluster, far from others?",
+     "s": 0,
+     "w": "close"
+    },
+    {
+     "e": "\ud83d\udccf",
+     "t": "score from **\u22121** to **+1**, higher is better",
+     "s": 1,
+     "w": "higher"
+    },
+    {
+     "e": "\ud83c\udfc6",
+     "t": "pick the K with the **highest** average",
+     "s": 2,
+     "w": "highest"
+    }
+   ],
+   "say": [
+    "Method two: the silhouette score. Is each point close to its own cluster, and far from the others?",
+    "It goes from minus 1 to plus 1. Higher is better.",
+    "Pick the K with the highest average silhouette."
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "METHOD 3",
+   "c": "yellow",
+   "title": "the **business** check",
+   "e": "\ud83d\udcbc",
+   "pts": [
+    {
+     "e": "\ud83d\udce3",
+     "t": "marketing can run **4** campaigns, not 12",
+     "s": 0,
+     "w": "campaigns"
+    },
+    {
+     "e": "\ud83c\udff7\ufe0f",
+     "t": "can you **name** each group?",
+     "s": 1,
+     "w": "name"
+    },
+    {
+     "e": "\u2705",
+     "t": "\"late-night snackers\", \"weekend families\"\u2026",
+     "s": 1,
+     "w": "snackers"
+    }
+   ],
+   "say": [
+    "Method three: the business. If marketing can only run 4 campaigns, 12 clusters are useless.",
+    "And can you name each group? Late night snackers, weekend families. If you can't name it, it's not a real segment."
+   ]
+  },
+  {
+   "type": "answer",
+   "rows": [
+    {
+     "k": "ELBOW",
+     "t": "inertia vs K, pick the bend",
+     "c": "cyan",
+     "w": "elbow"
+    },
+    {
+     "k": "SILHOUETTE",
+     "t": "pick the K with the highest score",
+     "c": "green",
+     "w": "silhouette"
+    },
+    {
+     "k": "BUSINESS",
+     "t": "groups must be explainable and actionable",
+     "c": "yellow",
+     "w": "business"
+    }
+   ],
+   "say": [
+    "So in the interview, say this.",
+    "I plot the elbow curve, and pick the bend. I confirm with the silhouette score. And I check with the business, that the groups are explainable and actionable.",
+    "That's the answer that gets you selected. Save this."
+   ]
+  },
+  {
+   "type": "cta",
+   "chips": [
+    {
+     "l": "elbow = the bend",
+     "c": "cyan"
+    },
+    {
+     "l": "silhouette: higher = better",
+     "c": "green"
+    }
+   ],
+   "say": [
+    "Share this with a friend preparing for interviews, and follow for more interview questions!"
+   ]
+  }
+ ],
+ "caption": "Interviewer: \"How do you choose K in K-means?\"\nYou: \"I just pick 3, it usually works.\" \u274c REJECTED.\nUse 2 charts and 1 business question \ud83d\udc47\n\n\ud83d\udef5 Grouping 1 lakh Swiggy customers: 2 groups? 4? 10? K-means ALWAYS gives you K groups, even bad ones\n\ud83d\udcc9 Elbow: run K = 1\u201310, plot inertia, pick the bend where gains slow down\n\ud83d\udcca Silhouette: \u22121 to +1, close to own cluster & far from others \u00b7 pick the highest\n\ud83d\udcbc Business: can marketing act on K groups? Can you name each one?\n\n\u2705 Interview answer: \"Elbow curve to find the bend, silhouette score to confirm, and a business check that the groups are explainable and actionable.\"\n\n\ud83d\udcbe Save this for your interview, and share it with a friend preparing for interviews!\nFollow @curious_datascientist for more interview questions.\n\n**Poll:** Silhouette scores: K=3 \u2192 0.62, K=5 \u2192 0.41. Which K? A) 3 B) 5 C) 10 D) Can't say\n\n**Pinned comment:** Elbow or silhouette: which do you trust more? \ud83d\udc47\n\n#machinelearning #datascience #kmeans #clustering #unsupervisedlearning #mlinterview #datascienceinterview #curious_datascientist",
+ "notes": "- Inertia = within-cluster sum of squares; it always decreases with K.\n- Silhouette (Rousseeuw 1987): s = (b \u2212 a) / max(a, b), range \u22121 to 1.\n- Other options: gap statistic, Davies\u2013Bouldin, Calinski\u2013Harabasz.\n- Scale features before K-means."
+}

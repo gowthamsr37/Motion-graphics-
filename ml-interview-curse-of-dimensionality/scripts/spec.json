@@ -1,0 +1,251 @@
+{
+ "folder": "ml-interview-curse-of-dimensionality",
+ "comp": "MLIQCurse",
+ "stem": "Curse_Of_Dimensionality",
+ "title": "What is the curse of dimensionality? (ML Interview Series)",
+ "series": "interview",
+ "items": [],
+ "cover": {
+  "lines": [
+   "WHAT IS THE",
+   "CURSE OF",
+   "DIMENSIONALITY?"
+  ],
+  "sizes": [
+   110,
+   140,
+   84
+  ],
+  "sub": "More features can make your model **worse**.",
+  "wrong": "\"more features = better model\"",
+  "right": "data gets sparse, distances stop meaning anything",
+  "rightE": "\ud83d\udce6\u27a1\ufe0f\ud83c\udf0c",
+  "benefits": [
+   {
+    "a": "The Real",
+    "b": "Meaning",
+    "i": "check"
+   },
+   {
+    "a": "Simple",
+    "b": "Example",
+    "i": "target"
+   },
+   {
+    "a": "Ace the",
+    "b": "Interview",
+    "i": "shield"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hookMyth",
+   "q": "\u201cWhat is the\n**curse of dimensionality**?\u201d",
+   "qSize": 58,
+   "wrong": "More features always\nmean a better model \ud83d\ude0e",
+   "reveal": "more features \u2192 **sparse** data",
+   "chips": [
+    {
+     "e": "\ud83c\udf0c",
+     "t": "each new feature spreads data **thinner**",
+     "c": "violet"
+    },
+    {
+     "e": "\ud83d\udccf",
+     "t": "**distances** stop meaning anything",
+     "c": "cyan"
+    },
+    {
+     "e": "\ud83e\udde0",
+     "t": "models **overfit** the empty space",
+     "c": "orange"
+    }
+   ],
+   "say": [
+    "The interviewer asks: what is the curse of dimensionality?",
+    "You say: more features always mean a better model. Rejected.",
+    "More features make your data sparse. Here's the answer that gets you selected. Save this."
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "THE IDEA",
+   "c": "violet",
+   "title": "data spreads **thinner**",
+   "e": "\ud83c\udf0c",
+   "pts": [
+    {
+     "e": "\ud83d\udccf",
+     "t": "1 feature, 10 slots \u2192 **10** points fill it",
+     "s": 0,
+     "w": "10"
+    },
+    {
+     "e": "\u2b1c",
+     "t": "2 features \u2192 **100** slots to fill",
+     "s": 1,
+     "w": "100"
+    },
+    {
+     "e": "\ud83e\uddca",
+     "t": "10 features \u2192 **10 billion** slots",
+     "s": 2,
+     "w": "billion"
+    }
+   ],
+   "say": [
+    "Imagine one feature, split into 10 slots. 10 points can fill it.",
+    "Add a second feature, and now there are 100 slots.",
+    "With 10 features, there are 10 billion slots. Your data is now almost empty space."
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "WHY IT HURTS",
+   "c": "cyan",
+   "title": "**distances** stop working",
+   "e": "\ud83d\udccf",
+   "pts": [
+    {
+     "e": "\ud83d\udc65",
+     "t": "in high dimensions, every point is **far** from every other",
+     "s": 0,
+     "w": "far"
+    },
+    {
+     "e": "\ud83e\udd37",
+     "t": "nearest and farthest neighbour look **almost the same**",
+     "s": 1,
+     "w": "nearest"
+    },
+    {
+     "e": "\ud83d\udca5",
+     "t": "KNN, K-means, SVM **struggle**",
+     "s": 2,
+     "w": "struggle"
+    }
+   ],
+   "say": [
+    "In high dimensions, every point ends up far from every other point.",
+    "The nearest neighbour and the farthest one look almost the same distance away.",
+    "So distance based models, like K N N and K means, struggle."
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "THE EXAMPLE",
+   "c": "orange",
+   "title": "a **house price** model",
+   "e": "\ud83c\udfe0",
+   "pts": [
+    {
+     "e": "\ud83c\udfe0",
+     "t": "500 houses, **5** features \u2192 works well",
+     "s": 0,
+     "w": "5"
+    },
+    {
+     "e": "\ud83d\udcc8",
+     "t": "add **200** features: paint colour, door count\u2026",
+     "s": 1,
+     "w": "200"
+    },
+    {
+     "e": "\u274c",
+     "t": "test error **goes up**: it memorised noise",
+     "s": 2,
+     "w": "memorised"
+    }
+   ],
+   "say": [
+    "Say you have 500 houses, and 5 good features. The model works well.",
+    "Now add 200 more features, like paint colour and number of doors.",
+    "The test error goes up. With so few points per feature, it memorised noise."
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "THE FIX",
+   "c": "green",
+   "title": "beat the **curse**",
+   "pts": [
+    {
+     "e": "\u2702\ufe0f",
+     "t": "**feature selection**: keep what matters",
+     "s": 0,
+     "w": "selection"
+    },
+    {
+     "e": "\ud83d\udddc\ufe0f",
+     "t": "**PCA**: squeeze into fewer dimensions",
+     "s": 1,
+     "w": "squeeze"
+    },
+    {
+     "e": "\ud83e\uddf2",
+     "t": "**regularization**: punish complexity",
+     "s": 1,
+     "w": "regularization"
+    },
+    {
+     "e": "\ud83d\udcda",
+     "t": "**more data**, if you can get it",
+     "s": 2,
+     "w": "data"
+    }
+   ],
+   "say": [
+    "How do you fix it? Feature selection, to keep only what matters.",
+    "P C A, to squeeze the data into fewer dimensions, and regularization, to punish complexity.",
+    "Or more data, if you can get it."
+   ]
+  },
+  {
+   "type": "answer",
+   "rows": [
+    {
+     "k": "WHAT",
+     "t": "data needed grows exponentially with features",
+     "c": "violet",
+     "w": "exponentially"
+    },
+    {
+     "k": "EFFECT",
+     "t": "data gets sparse, distances lose meaning, overfitting",
+     "c": "cyan",
+     "w": "sparse"
+    },
+    {
+     "k": "FIX",
+     "t": "feature selection, PCA, regularization",
+     "c": "green",
+     "w": "selection"
+    }
+   ],
+   "say": [
+    "So in the interview, say this.",
+    "As features grow, the data needed grows exponentially. The data becomes sparse, distances lose meaning, and models overfit. I fix it with feature selection, P C A, or regularization.",
+    "That's the answer that gets you selected. Save this."
+   ]
+  },
+  {
+   "type": "cta",
+   "chips": [
+    {
+     "l": "more features \u2260 better",
+     "c": "orange"
+    },
+    {
+     "l": "fix: PCA / selection",
+     "c": "green"
+    }
+   ],
+   "say": [
+    "Share this with a friend preparing for interviews, and follow for more interview questions!"
+   ]
+  }
+ ],
+ "caption": "Interviewer: \"What is the curse of dimensionality?\"\nYou: \"More features always mean a better model.\" \u274c REJECTED.\nMore features make your data SPARSE \ud83d\udc47\n\n\ud83c\udf0c 1 feature, 10 slots \u2192 10 points fill it \u00b7 2 features \u2192 100 slots \u00b7 10 features \u2192 10 billion slots\n\ud83d\udccf In high dimensions, everything is far from everything \u00b7 nearest \u2248 farthest \u00b7 KNN, K-means struggle\n\ud83c\udfe0 500 houses + 5 good features works \u00b7 add 200 junk features \u2192 test error goes up\n\u2705 Fix: feature selection, PCA, regularization, more data\n\n\u2705 Interview answer: \"The data needed grows exponentially with features, so data gets sparse, distances lose meaning, and models overfit. I fix it with feature selection, PCA or regularization.\"\n\n\ud83d\udcbe Save this for your interview, and share it with a friend preparing for interviews!\nFollow @curious_datascientist for more interview questions.\n\n**Poll:** Which model suffers MOST from the curse of dimensionality? A) KNN B) Decision tree C) Lasso D) Naive Bayes\n\n**Pinned comment:** What's the most features you've ever worked with? \ud83d\udc47\n\n#machinelearning #datascience #curseofdimensionality #featureselection #pca #mlinterview #datascienceinterview #curious_datascientist",
+ "notes": "- Term coined by Richard Bellman (1957).\n- Distance concentration: in high dimensions, the ratio of nearest to farthest distance approaches 1 (Beyer et al. 1999).\n- The slot example is illustrative: grid cells grow as 10^d."
+}

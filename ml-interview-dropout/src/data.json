@@ -1,0 +1,209 @@
+{
+ "title": "Why does dropout work? (ML Interview Series)",
+ "series": "interview",
+ "items": [],
+ "cover": {
+  "lines": [
+   "WHY DOES",
+   "DROPOUT",
+   "WORK?"
+  ],
+  "sizes": [
+   130,
+   150,
+   150
+  ],
+  "sub": "It stops neurons **leaning on each other**.",
+  "wrong": "\"it deletes neurons to make it faster\"",
+  "right": "no neuron can rely on another",
+  "rightE": "\ud83e\udde0\ud83c\udfb2",
+  "benefits": [
+   {
+    "a": "The Real",
+    "b": "Reason",
+    "i": "check"
+   },
+   {
+    "a": "Cricket Team",
+    "b": "Analogy",
+    "i": "target"
+   },
+   {
+    "a": "Ace the",
+    "b": "Interview",
+    "i": "shield"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hookMyth",
+   "q": "\u201cWhy does **dropout**\nprevent overfitting?\u201d",
+   "qSize": 62,
+   "wrong": "It deletes neurons\nto make it faster \ud83d\ude0e",
+   "reveal": "no neuron can **rely on another**",
+   "chips": [
+    {
+     "e": "\ud83c\udfb2",
+     "t": "random neurons switched off **each step**",
+     "c": "violet"
+    },
+    {
+     "e": "\ud83e\udd1d",
+     "t": "no neuron can **rely** on a partner",
+     "c": "green"
+    },
+    {
+     "e": "\ud83d\udc65",
+     "t": "like training **many** smaller networks",
+     "c": "cyan"
+    }
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "WHAT IT DOES",
+   "c": "violet",
+   "title": "switch off neurons **at random**",
+   "e": "\ud83c\udfb2",
+   "pts": [
+    {
+     "e": "\ud83c\udfb2",
+     "t": "each training step: **30%** of neurons rest",
+     "s": 0,
+     "w": "rest"
+    },
+    {
+     "e": "\ud83d\udd04",
+     "t": "a **different** random set every step",
+     "s": 1,
+     "w": "different"
+    },
+    {
+     "e": "\ud83e\uddea",
+     "t": "at test time: **all** neurons work",
+     "s": 2,
+     "w": "test"
+    }
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "WHY IT WORKS",
+   "c": "green",
+   "title": "no **lazy teamwork**",
+   "e": "\ud83e\udd1d",
+   "pts": [
+    {
+     "e": "\ud83d\ude34",
+     "t": "without it, neurons **co-adapt**: one fixes another's mistakes",
+     "s": 0,
+     "w": "co"
+    },
+    {
+     "e": "\ud83d\udcaa",
+     "t": "with it, each neuron must be **useful alone**",
+     "s": 1,
+     "w": "alone"
+    },
+    {
+     "e": "\ud83c\udf0d",
+     "t": "useful features **generalise** to new data",
+     "s": 2,
+     "w": "generalise"
+    }
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "THE ANALOGY",
+   "c": "yellow",
+   "title": "a **cricket team** \ud83c\udfcf",
+   "e": "\ud83c\udfcf",
+   "pts": [
+    {
+     "e": "\u2b50",
+     "t": "a team that **always** depends on one star",
+     "s": 0,
+     "w": "star"
+    },
+    {
+     "e": "\ud83d\udd00",
+     "t": "coach rests random players **every match**",
+     "s": 1,
+     "w": "rests"
+    },
+    {
+     "e": "\ud83c\udfc6",
+     "t": "everyone learns to play \u2192 the team is **stronger**",
+     "s": 2,
+     "w": "stronger"
+    }
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "BONUS",
+   "c": "cyan",
+   "title": "it's a **free ensemble**",
+   "e": "\ud83d\udc65",
+   "pts": [
+    {
+     "e": "\ud83e\udde9",
+     "t": "every step trains a **different sub-network**",
+     "s": 0,
+     "w": "sub"
+    },
+    {
+     "e": "\u2797",
+     "t": "at test time: all neurons, outputs **scaled**",
+     "s": 1,
+     "w": "scaled"
+    },
+    {
+     "e": "\ud83d\uddf3\ufe0f",
+     "t": "\u2248 averaging **thousands** of networks",
+     "s": 2,
+     "w": "averaging"
+    }
+   ]
+  },
+  {
+   "type": "answer",
+   "rows": [
+    {
+     "k": "WHAT",
+     "t": "randomly zero neurons during training only",
+     "c": "violet",
+     "w": "training"
+    },
+    {
+     "k": "WHY",
+     "t": "stops co-adaptation, so features generalise",
+     "c": "green",
+     "w": "adaptation"
+    },
+    {
+     "k": "BONUS",
+     "t": "acts like an ensemble of sub-networks",
+     "c": "cyan",
+     "w": "ensemble"
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "chips": [
+    {
+     "l": "training only",
+     "c": "violet"
+    },
+    {
+     "l": "no co-adaptation",
+     "c": "green"
+    }
+   ]
+  }
+ ],
+ "notes": "- Srivastava, Hinton et al. (2014). Typical rates 0.1\u20130.5.\n- Modern frameworks use inverted dropout: scale kept activations by 1/(1\u2212p) during training, so no scaling at test time.\n- Dropout approximates averaging an exponential number of thinned networks."
+}

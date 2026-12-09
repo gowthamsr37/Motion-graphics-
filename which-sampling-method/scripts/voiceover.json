@@ -1,0 +1,204 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 0.97,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "hookGrid",
+   "lead": 0.15,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Random, stratified, cluster, systematic, or bootstrap. Which sampling method should you use?",
+     "caption": "Random, stratified, cluster, systematic, or bootstrap. Which sampling method should you use?",
+     "pause": 0.45
+    },
+    {
+     "text": "A bad sample gives you a confident, wrong answer, and most people only know random.",
+     "caption": "A bad sample gives you a confident, wrong answer, and most people only know random.",
+     "pause": 0.45
+    },
+    {
+     "text": "Here's the cheat sheet. Save this.",
+     "caption": "Here's the cheat sheet. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Simple random sampling: everyone has an equal chance.",
+     "caption": "Simple random sampling: everyone has an equal chance.",
+     "pause": 0.45
+    },
+    {
+     "text": "Like a lottery: pick 1,000 names from all voters.",
+     "caption": "Like a lottery: pick 1,000 names from all voters.",
+     "pause": 0.45
+    },
+    {
+     "text": "Simple and fair, but small groups can get missed by bad luck.",
+     "caption": "Simple and fair, but small groups can get missed by bad luck.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Stratified sampling: keep the group proportions.",
+     "caption": "Stratified sampling: keep the group proportions.",
+     "pause": 0.45
+    },
+    {
+     "text": "If a college is 70 percent boys and 30 percent girls, your sample keeps the same 70 to 30.",
+     "caption": "If a college is 70 percent boys and 30 percent girls, your sample keeps the same 70 to 30.",
+     "pause": 0.45
+    },
+    {
+     "text": "Every group is represented. It's also how we split imbalanced data for training.",
+     "caption": "Every group is represented. It's also how we split imbalanced data for training.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Cluster sampling: pick whole groups.",
+     "caption": "Cluster sampling: pick whole groups.",
+     "pause": 0.45
+    },
+    {
+     "text": "Choose 10 random apartment complexes, and survey everyone inside them.",
+     "caption": "Choose 10 random apartment complexes, and survey everyone inside them.",
+     "pause": 0.45
+    },
+    {
+     "text": "Cheap and fast, but people in one complex can be very alike.",
+     "caption": "Cheap and fast, but people in one complex can be very alike.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Systematic sampling: every k-th item.",
+     "caption": "Systematic sampling: every k-th item.",
+     "pause": 0.45
+    },
+    {
+     "text": "In a factory, test every 50th phone coming off the line.",
+     "caption": "In a factory, test every 50th phone coming off the line.",
+     "pause": 0.45
+    },
+    {
+     "text": "Easy to run, but if the line has a repeating pattern, you get bias.",
+     "caption": "Easy to run, but if the line has a repeating pattern, you get bias.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Bootstrap: resample your own data, with replacement.",
+     "caption": "Bootstrap: resample your own data, with replacement.",
+     "pause": 0.45
+    },
+    {
+     "text": "Draw from your sample again and again, to see how much a number moves.",
+     "caption": "Draw from your sample again and again, to see how much a number moves.",
+     "pause": 0.45
+    },
+    {
+     "text": "It gives you error bars without formulas. It's also the bagging in random forest.",
+     "caption": "It gives you error bars without formulas. It's also the bagging in random forest.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "rule",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "So here's the rule.",
+     "caption": "So here's the rule.",
+     "pause": 0.45
+    },
+    {
+     "text": "Simple and fair: random. Need all groups: stratified. Cheap and spread out: cluster. Items in a line: systematic. How stable is my number: bootstrap.",
+     "caption": "Simple and fair: random. Need all groups: stratified. Cheap and spread out: cluster. Items in a line: systematic. How stable is my number: bootstrap.",
+     "pause": 0.45
+    },
+    {
+     "text": "That's the whole cheat sheet. Save this.",
+     "caption": "That's the whole cheat sheet. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "answer",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "So remember this.",
+     "caption": "So remember this.",
+     "pause": 0.45
+    },
+    {
+     "text": "Use random when everyone is reachable. Use stratified when groups matter, or classes are imbalanced. And use bootstrap to measure uncertainty.",
+     "caption": "Use random when everyone is reachable. Use stratified when groups matter, or classes are imbalanced. And use bootstrap to measure uncertainty.",
+     "pause": 0.45
+    },
+    {
+     "text": "Save this, so you never pick the wrong sample.",
+     "caption": "Save this, so you never pick the wrong sample.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "cta",
+   "lead": 0.25,
+   "hold": 2.3,
+   "segments": [
+    {
+     "text": "Share this with a friend, and follow for more data science made simple!",
+     "caption": "Share this with a friend, and follow for more data science made simple!",
+     "pause": 0.4
+    }
+   ]
+  }
+ ]
+}

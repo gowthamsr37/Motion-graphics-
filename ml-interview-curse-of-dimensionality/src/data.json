@@ -1,0 +1,214 @@
+{
+ "title": "What is the curse of dimensionality? (ML Interview Series)",
+ "series": "interview",
+ "items": [],
+ "cover": {
+  "lines": [
+   "WHAT IS THE",
+   "CURSE OF",
+   "DIMENSIONALITY?"
+  ],
+  "sizes": [
+   110,
+   140,
+   84
+  ],
+  "sub": "More features can make your model **worse**.",
+  "wrong": "\"more features = better model\"",
+  "right": "data gets sparse, distances stop meaning anything",
+  "rightE": "\ud83d\udce6\u27a1\ufe0f\ud83c\udf0c",
+  "benefits": [
+   {
+    "a": "The Real",
+    "b": "Meaning",
+    "i": "check"
+   },
+   {
+    "a": "Simple",
+    "b": "Example",
+    "i": "target"
+   },
+   {
+    "a": "Ace the",
+    "b": "Interview",
+    "i": "shield"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hookMyth",
+   "q": "\u201cWhat is the\n**curse of dimensionality**?\u201d",
+   "qSize": 58,
+   "wrong": "More features always\nmean a better model \ud83d\ude0e",
+   "reveal": "more features \u2192 **sparse** data",
+   "chips": [
+    {
+     "e": "\ud83c\udf0c",
+     "t": "each new feature spreads data **thinner**",
+     "c": "violet"
+    },
+    {
+     "e": "\ud83d\udccf",
+     "t": "**distances** stop meaning anything",
+     "c": "cyan"
+    },
+    {
+     "e": "\ud83e\udde0",
+     "t": "models **overfit** the empty space",
+     "c": "orange"
+    }
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "THE IDEA",
+   "c": "violet",
+   "title": "data spreads **thinner**",
+   "e": "\ud83c\udf0c",
+   "pts": [
+    {
+     "e": "\ud83d\udccf",
+     "t": "1 feature, 10 slots \u2192 **10** points fill it",
+     "s": 0,
+     "w": "10"
+    },
+    {
+     "e": "\u2b1c",
+     "t": "2 features \u2192 **100** slots to fill",
+     "s": 1,
+     "w": "100"
+    },
+    {
+     "e": "\ud83e\uddca",
+     "t": "10 features \u2192 **10 billion** slots",
+     "s": 2,
+     "w": "billion"
+    }
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "WHY IT HURTS",
+   "c": "cyan",
+   "title": "**distances** stop working",
+   "e": "\ud83d\udccf",
+   "pts": [
+    {
+     "e": "\ud83d\udc65",
+     "t": "in high dimensions, every point is **far** from every other",
+     "s": 0,
+     "w": "far"
+    },
+    {
+     "e": "\ud83e\udd37",
+     "t": "nearest and farthest neighbour look **almost the same**",
+     "s": 1,
+     "w": "nearest"
+    },
+    {
+     "e": "\ud83d\udca5",
+     "t": "KNN, K-means, SVM **struggle**",
+     "s": 2,
+     "w": "struggle"
+    }
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "THE EXAMPLE",
+   "c": "orange",
+   "title": "a **house price** model",
+   "e": "\ud83c\udfe0",
+   "pts": [
+    {
+     "e": "\ud83c\udfe0",
+     "t": "500 houses, **5** features \u2192 works well",
+     "s": 0,
+     "w": "5"
+    },
+    {
+     "e": "\ud83d\udcc8",
+     "t": "add **200** features: paint colour, door count\u2026",
+     "s": 1,
+     "w": "200"
+    },
+    {
+     "e": "\u274c",
+     "t": "test error **goes up**: it memorised noise",
+     "s": 2,
+     "w": "memorised"
+    }
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "THE FIX",
+   "c": "green",
+   "title": "beat the **curse**",
+   "pts": [
+    {
+     "e": "\u2702\ufe0f",
+     "t": "**feature selection**: keep what matters",
+     "s": 0,
+     "w": "selection"
+    },
+    {
+     "e": "\ud83d\udddc\ufe0f",
+     "t": "**PCA**: squeeze into fewer dimensions",
+     "s": 1,
+     "w": "squeeze"
+    },
+    {
+     "e": "\ud83e\uddf2",
+     "t": "**regularization**: punish complexity",
+     "s": 1,
+     "w": "regularization"
+    },
+    {
+     "e": "\ud83d\udcda",
+     "t": "**more data**, if you can get it",
+     "s": 2,
+     "w": "data"
+    }
+   ]
+  },
+  {
+   "type": "answer",
+   "rows": [
+    {
+     "k": "WHAT",
+     "t": "data needed grows exponentially with features",
+     "c": "violet",
+     "w": "exponentially"
+    },
+    {
+     "k": "EFFECT",
+     "t": "data gets sparse, distances lose meaning, overfitting",
+     "c": "cyan",
+     "w": "sparse"
+    },
+    {
+     "k": "FIX",
+     "t": "feature selection, PCA, regularization",
+     "c": "green",
+     "w": "selection"
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "chips": [
+    {
+     "l": "more features \u2260 better",
+     "c": "orange"
+    },
+    {
+     "l": "fix: PCA / selection",
+     "c": "green"
+    }
+   ]
+  }
+ ],
+ "notes": "- Term coined by Richard Bellman (1957).\n- Distance concentration: in high dimensions, the ratio of nearest to farthest distance approaches 1 (Beyer et al. 1999).\n- The slot example is illustrative: grid cells grow as 10^d."
+}

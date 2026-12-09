@@ -1,0 +1,240 @@
+{
+ "folder": "which-regularization",
+ "comp": "MLWReg",
+ "stem": "Which_Regularization",
+ "title": "Which regularization? (ML Interview Series, cheat sheet)",
+ "series": "interview",
+ "items": [
+  {
+   "k": "L1 (LASSO)",
+   "e": "\u2702\ufe0f",
+   "use": "drop useless features",
+   "c": "orange"
+  },
+  {
+   "k": "L2 (RIDGE)",
+   "e": "\ud83e\uddf2",
+   "use": "shrink all weights",
+   "c": "cyan"
+  },
+  {
+   "k": "ELASTIC NET",
+   "e": "\ud83e\udd1d",
+   "use": "correlated features",
+   "c": "green"
+  },
+  {
+   "k": "DROPOUT",
+   "e": "\ud83c\udfb2",
+   "use": "deep neural networks",
+   "c": "violet"
+  },
+  {
+   "k": "EARLY STOPPING",
+   "e": "\u23f1\ufe0f",
+   "use": "stop before it memorises",
+   "c": "yellow"
+  }
+ ],
+ "cover": {
+  "kicker": "THE CHEAT SHEET",
+  "lines": [
+   "WHICH",
+   "REGULARIZATION",
+   "WOULD YOU USE?"
+  ],
+  "sizes": [
+   130,
+   92,
+   100
+  ],
+  "sub": "Stop your model **memorising the training data**.",
+  "benefits": [
+   {
+    "a": "5 Methods",
+    "b": "1 Screen",
+    "i": "check"
+   },
+   {
+    "a": "When to",
+    "b": "Use Each",
+    "i": "target"
+   },
+   {
+    "a": "Ace the",
+    "b": "Interview",
+    "i": "shield"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hookGrid",
+   "tag": "\u2764\ufe0f MOST LOVED INTERVIEW QUESTION",
+   "q": "\u201cHow would you\n**stop overfitting**?\u201d",
+   "warn": "MOST SAY \u201cGET MORE DATA\u201d AND STOP \ud83d\ude2c",
+   "say": [
+    "L 1, L 2, elastic net, dropout, or early stopping. How would you stop overfitting?",
+    "An overfit model memorises the training data, and most people just say get more data.",
+    "Here's the cheat sheet. Save this."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 0,
+   "ex": {
+    "e": "\u2702\ufe0f",
+    "t": "100 features in \u2192 **only 15** survive, the rest become zero"
+   },
+   "good": "picks features for you",
+   "bad": "drops one of twins",
+   "say": [
+    "L 1, or Lasso: it pushes useless weights to exactly zero.",
+    "Give it 100 features, and maybe only 15 survive.",
+    "So it also selects features for you."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 1,
+   "ex": {
+    "e": "\ud83e\uddf2",
+    "t": "every weight gets **smaller**, none become zero"
+   },
+   "good": "stable, handles correlation",
+   "bad": "keeps every feature",
+   "say": [
+    "L 2, or Ridge: it shrinks every weight a little.",
+    "Big weights get punished, so no single feature can dominate.",
+    "Stable, and calm with correlated features. The default choice."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 2,
+   "ex": {
+    "e": "\ud83e\udd1d",
+    "t": "L1 **+** L2 mixed together"
+   },
+   "good": "best of both",
+   "bad": "two settings to tune",
+   "say": [
+    "Elastic net: L 1 plus L 2.",
+    "When features come in correlated groups, it keeps the group instead of picking one at random.",
+    "Two settings to tune, but often the best of both."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 3,
+   "ex": {
+    "e": "\ud83c\udfb2",
+    "t": "randomly switch off **20\u201350%** of neurons while training"
+   },
+   "good": "simple, very effective",
+   "bad": "only for neural nets",
+   "say": [
+    "Dropout: randomly switch off neurons while training.",
+    "Each step, 20 to 50 percent of neurons rest, so no neuron can rely on another.",
+    "Simple and powerful, for neural networks."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 4,
+   "ex": {
+    "e": "\u23f1\ufe0f",
+    "t": "validation loss starts rising \u2192 **stop training**"
+   },
+   "good": "free, works everywhere",
+   "bad": "needs a validation set",
+   "say": [
+    "Early stopping: stop before the model memorises.",
+    "Watch the validation loss. When it starts going up, stop.",
+    "Free, and it works for neural networks and boosting."
+   ]
+  },
+  {
+   "type": "rule",
+   "title": "ask: **which model?**",
+   "rows": [
+    {
+     "q": "linear, want feature selection",
+     "i": 0,
+     "w": "selection"
+    },
+    {
+     "q": "linear, keep all features",
+     "i": 1,
+     "w": "keep"
+    },
+    {
+     "q": "correlated groups",
+     "i": 2,
+     "w": "groups"
+    },
+    {
+     "q": "neural network",
+     "i": 3,
+     "w": "neural"
+    },
+    {
+     "q": "any iterative training",
+     "i": 4,
+     "w": "iterative"
+    }
+   ],
+   "say": [
+    "So here's the rule.",
+    "Want feature selection: L 1. Keep all features: L 2. Correlated groups: elastic net. Neural network: dropout. Any iterative training: early stopping.",
+    "That's the whole cheat sheet. Save this."
+   ]
+  },
+  {
+   "type": "answer",
+   "rows": [
+    {
+     "k": "LINEAR",
+     "t": "L2 by default, L1 or elastic net to select features",
+     "c": "cyan",
+     "w": "linear"
+    },
+    {
+     "k": "DEEP",
+     "t": "dropout + weight decay + early stopping",
+     "c": "violet",
+     "w": "dropout"
+    },
+    {
+     "k": "TUNE",
+     "t": "pick the strength with cross-validation",
+     "c": "yellow",
+     "w": "cross"
+    }
+   ],
+   "say": [
+    "So in the interview, say this.",
+    "For linear models, L 2 by default, and L 1 or elastic net when I want feature selection. For deep learning, dropout, weight decay, and early stopping. And I tune the strength with cross validation.",
+    "That's the answer that gets you selected. Save this."
+   ]
+  },
+  {
+   "type": "cta",
+   "chips": [
+    {
+     "l": "select \u2192 L1",
+     "c": "orange"
+    },
+    {
+     "l": "deep \u2192 dropout",
+     "c": "violet"
+    }
+   ],
+   "say": [
+    "Share this with a friend preparing for interviews, and follow for more interview questions!"
+   ]
+  }
+ ],
+ "caption": "\u2764\ufe0f Most loved interview question: \"How would you stop overfitting?\"\nRegularization stops your model memorising \ud83d\udc47\n\n\u2702\ufe0f L1 (Lasso) \u2192 useless weights become exactly 0 \u00b7 selects features\n\ud83e\uddf2 L2 (Ridge) \u2192 shrinks every weight \u00b7 stable, the default\n\ud83e\udd1d Elastic net \u2192 L1 + L2 \u00b7 keeps correlated groups together\n\ud83c\udfb2 Dropout \u2192 randomly switch off 20\u201350% of neurons while training\n\u23f1\ufe0f Early stopping \u2192 stop when validation loss rises \u00b7 NNs and boosting\n\n\u2705 Interview answer: \"L2 by default, L1 or elastic net to select features, dropout + weight decay + early stopping for deep learning, and I tune the strength with cross-validation.\"\n\n\ud83d\udcbe Save this cheat sheet, and share it with a friend preparing for interviews!\nFollow @curious_datascientist for more interview questions.\n\n**Poll:** You want a linear model that automatically drops useless features. Which? A) L2 B) L1 C) Dropout D) Early stopping\n\n**Pinned comment:** What's your go-to fix for overfitting? \ud83d\udc47\n\n#machinelearning #datascience #regularization #overfitting #deeplearning #mlinterview #datascienceinterview #curious_datascientist",
+ "notes": "- Dropout: Srivastava et al. (2014); inverted dropout scales activations at training time.\n- L1 gives sparse solutions because its penalty has corners at zero.\n- Weight decay in AdamW is the decoupled L2-style regularizer."
+}

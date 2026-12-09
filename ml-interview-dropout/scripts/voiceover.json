@@ -1,0 +1,158 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 0.97,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "hookMyth",
+   "lead": 0.15,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "The interviewer asks: why does dropout prevent overfitting?",
+     "caption": "The interviewer asks: why does dropout prevent overfitting?",
+     "pause": 0.45
+    },
+    {
+     "text": "You say: it deletes neurons, to make it faster. Rejected.",
+     "caption": "You say: it deletes neurons, to make it faster. Rejected.",
+     "pause": 0.45
+    },
+    {
+     "text": "No neuron can rely on another. Here's the answer that gets you selected. Save this.",
+     "caption": "No neuron can rely on another. Here's the answer that gets you selected. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "points",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Dropout switches off random neurons while training. With a rate of 0.3, about 30 percent rest each step.",
+     "caption": "Dropout switches off random neurons while training. With a rate of 0.3, about 30 percent rest each step.",
+     "pause": 0.45
+    },
+    {
+     "text": "And it's a different random set every step.",
+     "caption": "And it's a different random set every step.",
+     "pause": 0.45
+    },
+    {
+     "text": "At test time, nothing is dropped. All neurons work.",
+     "caption": "At test time, nothing is dropped. All neurons work.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "points",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Without dropout, neurons can co adapt. One neuron just fixes another's mistakes, and together they memorise noise.",
+     "caption": "Without dropout, neurons can co adapt. One neuron just fixes another's mistakes, and together they memorise noise.",
+     "pause": 0.45
+    },
+    {
+     "text": "With dropout, a partner can disappear any time, so each neuron must be useful on its own.",
+     "caption": "With dropout, a partner can disappear any time, so each neuron must be useful on its own.",
+     "pause": 0.45
+    },
+    {
+     "text": "And features that are useful on their own generalise to new data.",
+     "caption": "And features that are useful on their own generalise to new data.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "points",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Think of a cricket team that always depends on one star batsman.",
+     "caption": "Think of a cricket team that always depends on one star batsman.",
+     "pause": 0.45
+    },
+    {
+     "text": "Now the coach rests random players, every match.",
+     "caption": "Now the coach rests random players, every match.",
+     "pause": 0.45
+    },
+    {
+     "text": "Everyone learns to play their part, and the team becomes stronger.",
+     "caption": "Everyone learns to play their part, and the team becomes stronger.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "points",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Bonus: each step trains a different smaller sub network.",
+     "caption": "Bonus: each step trains a different smaller sub network.",
+     "pause": 0.45
+    },
+    {
+     "text": "At test time, all neurons are used, with outputs scaled to match.",
+     "caption": "At test time, all neurons are used, with outputs scaled to match.",
+     "pause": 0.45
+    },
+    {
+     "text": "So it's roughly like averaging thousands of networks, for free.",
+     "caption": "So it's roughly like averaging thousands of networks, for free.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "answer",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "So in the interview, say this.",
+     "caption": "So in the interview, say this.",
+     "pause": 0.45
+    },
+    {
+     "text": "Dropout randomly zeros neurons, during training only. That stops co adaptation, so each neuron learns features that generalise. And it acts like an ensemble of many sub networks.",
+     "caption": "Dropout randomly zeros neurons, during training only. That stops co adaptation, so each neuron learns features that generalise. And it acts like an ensemble of many sub networks.",
+     "pause": 0.45
+    },
+    {
+     "text": "That's the answer that gets you selected. Save this.",
+     "caption": "That's the answer that gets you selected. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "cta",
+   "lead": 0.25,
+   "hold": 2.3,
+   "segments": [
+    {
+     "text": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "caption": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "pause": 0.4
+    }
+   ]
+  }
+ ]
+}

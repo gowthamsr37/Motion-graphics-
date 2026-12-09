@@ -1,0 +1,240 @@
+{
+ "folder": "which-ensemble",
+ "comp": "MLWEns",
+ "stem": "Which_Ensemble_Method",
+ "title": "Which ensemble method? (ML Interview Series, cheat sheet)",
+ "series": "interview",
+ "items": [
+  {
+   "k": "BAGGING",
+   "e": "\ud83d\udecd\ufe0f",
+   "use": "reduce variance",
+   "c": "cyan"
+  },
+  {
+   "k": "RANDOM FOREST",
+   "e": "\ud83c\udf32",
+   "use": "bagging + random features",
+   "c": "green"
+  },
+  {
+   "k": "BOOSTING",
+   "e": "\ud83c\udfc3",
+   "use": "reduce bias, top accuracy",
+   "c": "orange"
+  },
+  {
+   "k": "VOTING",
+   "e": "\ud83d\uddf3\ufe0f",
+   "use": "mix different models",
+   "c": "violet"
+  },
+  {
+   "k": "STACKING",
+   "e": "\ud83e\uddf1",
+   "use": "a model on top of models",
+   "c": "yellow"
+  }
+ ],
+ "cover": {
+  "kicker": "THE CHEAT SHEET",
+  "lines": [
+   "WHICH",
+   "ENSEMBLE",
+   "METHOD?"
+  ],
+  "sizes": [
+   130,
+   130,
+   130
+  ],
+  "sub": "Many weak models, **one strong team**.",
+  "benefits": [
+   {
+    "a": "5 Methods",
+    "b": "1 Screen",
+    "i": "check"
+   },
+   {
+    "a": "When to",
+    "b": "Use Each",
+    "i": "target"
+   },
+   {
+    "a": "Ace the",
+    "b": "Interview",
+    "i": "shield"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hookGrid",
+   "tag": "\u2764\ufe0f MOST LOVED INTERVIEW QUESTION",
+   "q": "\u201cWhich **ensemble method**\nwould you use?\u201d",
+   "warn": "MOST PEOPLE THINK THEY'RE ALL THE SAME \ud83d\ude2c",
+   "say": [
+    "Bagging, random forest, boosting, voting, or stacking. Which ensemble method would you use?",
+    "Ensembles win most competitions, and most people think they're all the same.",
+    "Here's the cheat sheet. Save this."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 0,
+   "ex": {
+    "e": "\ud83d\udecd\ufe0f",
+    "t": "train **100 trees** on random samples, average their answers"
+   },
+   "good": "cuts overfitting",
+   "bad": "doesn't fix bias",
+   "say": [
+    "Bagging: many models on random samples, then average.",
+    "Train 100 trees, each on a different random sample of the data, and average their answers.",
+    "It cuts variance, so a jumpy model becomes stable."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 1,
+   "ex": {
+    "e": "\ud83c\udf32",
+    "t": "bagging **+** each split sees only some features"
+   },
+   "good": "strong, little tuning",
+   "bad": "big, slower to predict",
+   "say": [
+    "Random forest: bagging, plus random features at every split.",
+    "So the trees don't all copy each other, and the team gets stronger.",
+    "A great first model for tabular data."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 2,
+   "ex": {
+    "e": "\ud83c\udfc3",
+    "t": "each new tree **fixes the mistakes** of the last"
+   },
+   "good": "top accuracy on tables",
+   "bad": "can overfit, needs tuning",
+   "say": [
+    "Boosting: models built one after another.",
+    "Each new tree fixes the mistakes of the previous ones. X G Boost, LightGBM, and CatBoost.",
+    "It cuts bias, and usually wins on tabular data. But tune it carefully."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 3,
+   "ex": {
+    "e": "\ud83d\uddf3\ufe0f",
+    "t": "logistic + random forest + KNN \u2192 **majority vote**"
+   },
+   "good": "easy, robust",
+   "bad": "only as good as its members",
+   "say": [
+    "Voting: different models vote.",
+    "Logistic regression, a random forest, and K N N each predict, and the majority wins.",
+    "Easy and robust, when the models make different mistakes."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 4,
+   "ex": {
+    "e": "\ud83e\uddf1",
+    "t": "a final model **learns** how much to trust each model"
+   },
+   "good": "squeezes out the last %",
+   "bad": "complex, leakage risk",
+   "say": [
+    "Stacking: a model on top of models.",
+    "A final model learns how much to trust each base model.",
+    "It squeezes out the last bit of accuracy, but it's complex. Use out of fold predictions."
+   ]
+  },
+  {
+   "type": "rule",
+   "title": "ask: **what's the problem?**",
+   "rows": [
+    {
+     "q": "model overfits (high variance)",
+     "i": 0,
+     "w": "overfits"
+    },
+    {
+     "q": "strong first model",
+     "i": 1,
+     "w": "first"
+    },
+    {
+     "q": "model underfits, need accuracy",
+     "i": 2,
+     "w": "underfits"
+    },
+    {
+     "q": "different models, easy mix",
+     "i": 3,
+     "w": "mix"
+    },
+    {
+     "q": "competition, last 1%",
+     "i": 4,
+     "w": "competition"
+    }
+   ],
+   "say": [
+    "So here's the rule.",
+    "Model overfits: bagging. Strong first model: random forest. Model underfits: boosting. Easy mix: voting. Competition: stacking.",
+    "That's the whole cheat sheet. Save this."
+   ]
+  },
+  {
+   "type": "answer",
+   "rows": [
+    {
+     "k": "VARIANCE",
+     "t": "bagging / random forest reduce overfitting",
+     "c": "green",
+     "w": "variance"
+    },
+    {
+     "k": "BIAS",
+     "t": "boosting reduces underfitting",
+     "c": "orange",
+     "w": "bias"
+    },
+    {
+     "k": "MIX",
+     "t": "voting or stacking diverse models",
+     "c": "yellow",
+     "w": "stacking"
+    }
+   ],
+   "say": [
+    "So in the interview, say this.",
+    "Bagging and random forest reduce variance, so they fix overfitting. Boosting reduces bias, so it fixes underfitting. And voting or stacking combine diverse models.",
+    "That's the answer that gets you selected. Save this."
+   ]
+  },
+  {
+   "type": "cta",
+   "chips": [
+    {
+     "l": "overfit \u2192 bagging",
+     "c": "green"
+    },
+    {
+     "l": "underfit \u2192 boosting",
+     "c": "orange"
+    }
+   ],
+   "say": [
+    "Share this with a friend preparing for interviews, and follow for more interview questions!"
+   ]
+  }
+ ],
+ "caption": "\u2764\ufe0f Most loved interview question: \"Which ensemble method would you use?\"\nMany weak models, one strong team \ud83d\udc47\n\n\ud83d\udecd\ufe0f Bagging \u2192 many models on random samples, averaged \u00b7 reduces variance\n\ud83c\udf32 Random forest \u2192 bagging + random features per split \u00b7 great first model\n\ud83c\udfc3 Boosting (XGBoost, LightGBM, CatBoost) \u2192 each model fixes the last \u00b7 reduces bias\n\ud83d\uddf3\ufe0f Voting \u2192 different models, majority wins\n\ud83e\uddf1 Stacking \u2192 a model learns how to combine models \u00b7 use out-of-fold predictions\n\n\u2705 Interview answer: \"Bagging / random forest reduce variance, boosting reduces bias, and voting or stacking combine diverse models.\"\n\n\ud83d\udcbe Save this cheat sheet, and share it with a friend preparing for interviews!\nFollow @curious_datascientist for more interview questions.\n\n**Poll:** Your decision tree overfits badly. Which helps most? A) Boosting B) Bagging C) Fewer trees D) Stacking\n\n**Pinned comment:** XGBoost or random forest: what's your first model? \ud83d\udc47\n\n#machinelearning #datascience #ensemblelearning #randomforest #xgboost #mlinterview #datascienceinterview #curious_datascientist",
+ "notes": "- Bagging: Breiman (1996). Random forest: Breiman (2001). Stacking: Wolpert (1992).\n- Bagging mainly reduces variance; boosting mainly reduces bias (and can reduce variance).\n- Stacking needs out-of-fold base predictions to avoid leakage."
+}

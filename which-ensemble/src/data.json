@@ -1,0 +1,193 @@
+{
+ "title": "Which ensemble method? (ML Interview Series, cheat sheet)",
+ "series": "interview",
+ "items": [
+  {
+   "k": "BAGGING",
+   "e": "\ud83d\udecd\ufe0f",
+   "use": "reduce variance",
+   "c": "cyan"
+  },
+  {
+   "k": "RANDOM FOREST",
+   "e": "\ud83c\udf32",
+   "use": "bagging + random features",
+   "c": "green"
+  },
+  {
+   "k": "BOOSTING",
+   "e": "\ud83c\udfc3",
+   "use": "reduce bias, top accuracy",
+   "c": "orange"
+  },
+  {
+   "k": "VOTING",
+   "e": "\ud83d\uddf3\ufe0f",
+   "use": "mix different models",
+   "c": "violet"
+  },
+  {
+   "k": "STACKING",
+   "e": "\ud83e\uddf1",
+   "use": "a model on top of models",
+   "c": "yellow"
+  }
+ ],
+ "cover": {
+  "kicker": "THE CHEAT SHEET",
+  "lines": [
+   "WHICH",
+   "ENSEMBLE",
+   "METHOD?"
+  ],
+  "sizes": [
+   130,
+   130,
+   130
+  ],
+  "sub": "Many weak models, **one strong team**.",
+  "benefits": [
+   {
+    "a": "5 Methods",
+    "b": "1 Screen",
+    "i": "check"
+   },
+   {
+    "a": "When to",
+    "b": "Use Each",
+    "i": "target"
+   },
+   {
+    "a": "Ace the",
+    "b": "Interview",
+    "i": "shield"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hookGrid",
+   "tag": "\u2764\ufe0f MOST LOVED INTERVIEW QUESTION",
+   "q": "\u201cWhich **ensemble method**\nwould you use?\u201d",
+   "warn": "MOST PEOPLE THINK THEY'RE ALL THE SAME \ud83d\ude2c"
+  },
+  {
+   "type": "item",
+   "i": 0,
+   "ex": {
+    "e": "\ud83d\udecd\ufe0f",
+    "t": "train **100 trees** on random samples, average their answers"
+   },
+   "good": "cuts overfitting",
+   "bad": "doesn't fix bias"
+  },
+  {
+   "type": "item",
+   "i": 1,
+   "ex": {
+    "e": "\ud83c\udf32",
+    "t": "bagging **+** each split sees only some features"
+   },
+   "good": "strong, little tuning",
+   "bad": "big, slower to predict"
+  },
+  {
+   "type": "item",
+   "i": 2,
+   "ex": {
+    "e": "\ud83c\udfc3",
+    "t": "each new tree **fixes the mistakes** of the last"
+   },
+   "good": "top accuracy on tables",
+   "bad": "can overfit, needs tuning"
+  },
+  {
+   "type": "item",
+   "i": 3,
+   "ex": {
+    "e": "\ud83d\uddf3\ufe0f",
+    "t": "logistic + random forest + KNN \u2192 **majority vote**"
+   },
+   "good": "easy, robust",
+   "bad": "only as good as its members"
+  },
+  {
+   "type": "item",
+   "i": 4,
+   "ex": {
+    "e": "\ud83e\uddf1",
+    "t": "a final model **learns** how much to trust each model"
+   },
+   "good": "squeezes out the last %",
+   "bad": "complex, leakage risk"
+  },
+  {
+   "type": "rule",
+   "title": "ask: **what's the problem?**",
+   "rows": [
+    {
+     "q": "model overfits (high variance)",
+     "i": 0,
+     "w": "overfits"
+    },
+    {
+     "q": "strong first model",
+     "i": 1,
+     "w": "first"
+    },
+    {
+     "q": "model underfits, need accuracy",
+     "i": 2,
+     "w": "underfits"
+    },
+    {
+     "q": "different models, easy mix",
+     "i": 3,
+     "w": "mix"
+    },
+    {
+     "q": "competition, last 1%",
+     "i": 4,
+     "w": "competition"
+    }
+   ]
+  },
+  {
+   "type": "answer",
+   "rows": [
+    {
+     "k": "VARIANCE",
+     "t": "bagging / random forest reduce overfitting",
+     "c": "green",
+     "w": "variance"
+    },
+    {
+     "k": "BIAS",
+     "t": "boosting reduces underfitting",
+     "c": "orange",
+     "w": "bias"
+    },
+    {
+     "k": "MIX",
+     "t": "voting or stacking diverse models",
+     "c": "yellow",
+     "w": "stacking"
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "chips": [
+    {
+     "l": "overfit \u2192 bagging",
+     "c": "green"
+    },
+    {
+     "l": "underfit \u2192 boosting",
+     "c": "orange"
+    }
+   ]
+  }
+ ],
+ "notes": "- Bagging: Breiman (1996). Random forest: Breiman (2001). Stacking: Wolpert (1992).\n- Bagging mainly reduces variance; boosting mainly reduces bias (and can reduce variance).\n- Stacking needs out-of-fold base predictions to avoid leakage."
+}

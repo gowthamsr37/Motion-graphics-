@@ -1,0 +1,193 @@
+{
+ "title": "Which regularization? (ML Interview Series, cheat sheet)",
+ "series": "interview",
+ "items": [
+  {
+   "k": "L1 (LASSO)",
+   "e": "\u2702\ufe0f",
+   "use": "drop useless features",
+   "c": "orange"
+  },
+  {
+   "k": "L2 (RIDGE)",
+   "e": "\ud83e\uddf2",
+   "use": "shrink all weights",
+   "c": "cyan"
+  },
+  {
+   "k": "ELASTIC NET",
+   "e": "\ud83e\udd1d",
+   "use": "correlated features",
+   "c": "green"
+  },
+  {
+   "k": "DROPOUT",
+   "e": "\ud83c\udfb2",
+   "use": "deep neural networks",
+   "c": "violet"
+  },
+  {
+   "k": "EARLY STOPPING",
+   "e": "\u23f1\ufe0f",
+   "use": "stop before it memorises",
+   "c": "yellow"
+  }
+ ],
+ "cover": {
+  "kicker": "THE CHEAT SHEET",
+  "lines": [
+   "WHICH",
+   "REGULARIZATION",
+   "WOULD YOU USE?"
+  ],
+  "sizes": [
+   130,
+   92,
+   100
+  ],
+  "sub": "Stop your model **memorising the training data**.",
+  "benefits": [
+   {
+    "a": "5 Methods",
+    "b": "1 Screen",
+    "i": "check"
+   },
+   {
+    "a": "When to",
+    "b": "Use Each",
+    "i": "target"
+   },
+   {
+    "a": "Ace the",
+    "b": "Interview",
+    "i": "shield"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hookGrid",
+   "tag": "\u2764\ufe0f MOST LOVED INTERVIEW QUESTION",
+   "q": "\u201cHow would you\n**stop overfitting**?\u201d",
+   "warn": "MOST SAY \u201cGET MORE DATA\u201d AND STOP \ud83d\ude2c"
+  },
+  {
+   "type": "item",
+   "i": 0,
+   "ex": {
+    "e": "\u2702\ufe0f",
+    "t": "100 features in \u2192 **only 15** survive, the rest become zero"
+   },
+   "good": "picks features for you",
+   "bad": "drops one of twins"
+  },
+  {
+   "type": "item",
+   "i": 1,
+   "ex": {
+    "e": "\ud83e\uddf2",
+    "t": "every weight gets **smaller**, none become zero"
+   },
+   "good": "stable, handles correlation",
+   "bad": "keeps every feature"
+  },
+  {
+   "type": "item",
+   "i": 2,
+   "ex": {
+    "e": "\ud83e\udd1d",
+    "t": "L1 **+** L2 mixed together"
+   },
+   "good": "best of both",
+   "bad": "two settings to tune"
+  },
+  {
+   "type": "item",
+   "i": 3,
+   "ex": {
+    "e": "\ud83c\udfb2",
+    "t": "randomly switch off **20\u201350%** of neurons while training"
+   },
+   "good": "simple, very effective",
+   "bad": "only for neural nets"
+  },
+  {
+   "type": "item",
+   "i": 4,
+   "ex": {
+    "e": "\u23f1\ufe0f",
+    "t": "validation loss starts rising \u2192 **stop training**"
+   },
+   "good": "free, works everywhere",
+   "bad": "needs a validation set"
+  },
+  {
+   "type": "rule",
+   "title": "ask: **which model?**",
+   "rows": [
+    {
+     "q": "linear, want feature selection",
+     "i": 0,
+     "w": "selection"
+    },
+    {
+     "q": "linear, keep all features",
+     "i": 1,
+     "w": "keep"
+    },
+    {
+     "q": "correlated groups",
+     "i": 2,
+     "w": "groups"
+    },
+    {
+     "q": "neural network",
+     "i": 3,
+     "w": "neural"
+    },
+    {
+     "q": "any iterative training",
+     "i": 4,
+     "w": "iterative"
+    }
+   ]
+  },
+  {
+   "type": "answer",
+   "rows": [
+    {
+     "k": "LINEAR",
+     "t": "L2 by default, L1 or elastic net to select features",
+     "c": "cyan",
+     "w": "linear"
+    },
+    {
+     "k": "DEEP",
+     "t": "dropout + weight decay + early stopping",
+     "c": "violet",
+     "w": "dropout"
+    },
+    {
+     "k": "TUNE",
+     "t": "pick the strength with cross-validation",
+     "c": "yellow",
+     "w": "cross"
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "chips": [
+    {
+     "l": "select \u2192 L1",
+     "c": "orange"
+    },
+    {
+     "l": "deep \u2192 dropout",
+     "c": "violet"
+    }
+   ]
+  }
+ ],
+ "notes": "- Dropout: Srivastava et al. (2014); inverted dropout scales activations at training time.\n- L1 gives sparse solutions because its penalty has corners at zero.\n- Weight decay in AdamW is the decoupled L2-style regularizer."
+}

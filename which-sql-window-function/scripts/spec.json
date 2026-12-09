@@ -1,0 +1,240 @@
+{
+ "folder": "which-sql-window-function",
+ "comp": "SQLWin",
+ "stem": "Which_SQL_Window_Function",
+ "title": "Which SQL window function? (ML Interview Series, cheat sheet)",
+ "series": "interview",
+ "items": [
+  {
+   "k": "ROW_NUMBER",
+   "e": "\ud83d\udd22",
+   "use": "1, 2, 3, 4 \u00b7 no ties",
+   "c": "cyan"
+  },
+  {
+   "k": "RANK",
+   "e": "\ud83e\udd47",
+   "use": "1, 2, 2, 4 \u00b7 skips",
+   "c": "orange"
+  },
+  {
+   "k": "DENSE_RANK",
+   "e": "\ud83c\udfc5",
+   "use": "1, 2, 2, 3 \u00b7 no gaps",
+   "c": "green"
+  },
+  {
+   "k": "LAG / LEAD",
+   "e": "\u23ea",
+   "use": "previous or next row",
+   "c": "violet"
+  },
+  {
+   "k": "SUM() OVER",
+   "e": "\u2795",
+   "use": "running totals",
+   "c": "yellow"
+  }
+ ],
+ "cover": {
+  "kicker": "THE CHEAT SHEET",
+  "lines": [
+   "WHICH",
+   "SQL WINDOW",
+   "FUNCTION?"
+  ],
+  "sizes": [
+   130,
+   120,
+   120
+  ],
+  "sub": "The most asked **SQL interview topic**.",
+  "benefits": [
+   {
+    "a": "5 Functions",
+    "b": "1 Screen",
+    "i": "check"
+   },
+   {
+    "a": "When to",
+    "b": "Use Each",
+    "i": "target"
+   },
+   {
+    "a": "Ace the",
+    "b": "Interview",
+    "i": "shield"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hookGrid",
+   "tag": "\u2764\ufe0f MOST LOVED INTERVIEW QUESTION",
+   "q": "\u201cWhich **window function**\nwould you use?\u201d",
+   "warn": "MOST MIX UP RANK AND DENSE_RANK \ud83d\ude2c",
+   "say": [
+    "Row number, rank, dense rank, lag and lead, or sum over. Which window function would you use?",
+    "Window functions are the most asked sequel topic, and most people mix up rank and dense rank.",
+    "Here's the cheat sheet. Save this."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 0,
+   "ex": {
+    "e": "\ud83d\udd22",
+    "t": "marks 95, 90, 90, 80 \u2192 **1, 2, 3, 4**"
+   },
+   "good": "unique numbers",
+   "bad": "ties get random order",
+   "say": [
+    "Row number: 1, 2, 3, 4, always unique.",
+    "Marks 95, 90, 90, and 80 get 1, 2, 3, and 4, even with a tie.",
+    "Perfect for removing duplicates, or picking the latest row per customer."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 1,
+   "ex": {
+    "e": "\ud83e\udd47",
+    "t": "marks 95, 90, 90, 80 \u2192 **1, 2, 2, 4**"
+   },
+   "good": "fair to ties",
+   "bad": "skips numbers",
+   "say": [
+    "Rank: ties share a rank, then it skips.",
+    "95, 90, 90, and 80 become 1, 2, 2, and 4. Number 3 is skipped.",
+    "Like a race, where two people tie for second."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 2,
+   "ex": {
+    "e": "\ud83c\udfc5",
+    "t": "marks 95, 90, 90, 80 \u2192 **1, 2, 2, 3**"
+   },
+   "good": "no gaps",
+   "bad": "not unique",
+   "say": [
+    "Dense rank: ties share a rank, with no gaps.",
+    "95, 90, 90, and 80 become 1, 2, 2, and 3.",
+    "Use it for the classic question: find the second highest salary."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 3,
+   "ex": {
+    "e": "\u23ea",
+    "t": "today's sales vs **yesterday's** \u2192 growth"
+   },
+   "good": "compare rows",
+   "bad": "needs ORDER BY",
+   "say": [
+    "Lag and lead: look at the previous, or next row.",
+    "Compare today's sales with yesterday's, to get the daily growth.",
+    "No self join needed."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 4,
+   "ex": {
+    "e": "\u2795",
+    "t": "total sales **so far**, day by day"
+   },
+   "good": "running totals",
+   "bad": "frame rules confuse",
+   "say": [
+    "Sum over: running totals.",
+    "Total sales so far, day by day, or a 7 day moving average.",
+    "Add partition by, to restart the total for each city."
+   ]
+  },
+  {
+   "type": "rule",
+   "title": "ask: **what's the question?**",
+   "rows": [
+    {
+     "q": "remove duplicates, latest row",
+     "i": 0,
+     "w": "duplicates"
+    },
+    {
+     "q": "ranking with gaps",
+     "i": 1,
+     "w": "gaps"
+    },
+    {
+     "q": "nth highest salary",
+     "i": 2,
+     "w": "salary"
+    },
+    {
+     "q": "compare with previous row",
+     "i": 3,
+     "w": "previous"
+    },
+    {
+     "q": "running total",
+     "i": 4,
+     "w": "running"
+    }
+   ],
+   "say": [
+    "So here's the rule.",
+    "Remove duplicates: row number. Ranking with gaps: rank. Second highest salary: dense rank. Compare with previous row: lag. Running total: sum over.",
+    "That's the whole cheat sheet. Save this."
+   ]
+  },
+  {
+   "type": "answer",
+   "rows": [
+    {
+     "k": "TIES",
+     "t": "ROW_NUMBER unique \u00b7 RANK skips \u00b7 DENSE_RANK no gaps",
+     "c": "orange",
+     "w": "ties"
+    },
+    {
+     "k": "ROWS",
+     "t": "LAG / LEAD compare neighbouring rows",
+     "c": "violet",
+     "w": "lag"
+    },
+    {
+     "k": "TOTALS",
+     "t": "SUM() OVER (PARTITION BY \u2026 ORDER BY \u2026)",
+     "c": "yellow",
+     "w": "partition"
+    }
+   ],
+   "say": [
+    "So in the interview, say this.",
+    "On ties, row number is always unique, rank skips numbers, and dense rank has no gaps. Lag and lead compare neighbouring rows. And sum over, with partition by and order by, gives running totals.",
+    "That's the answer that gets you selected. Save this."
+   ]
+  },
+  {
+   "type": "cta",
+   "chips": [
+    {
+     "l": "2nd highest \u2192 DENSE_RANK",
+     "c": "green"
+    },
+    {
+     "l": "duplicates \u2192 ROW_NUMBER",
+     "c": "cyan"
+    }
+   ],
+   "say": [
+    "Share this with a friend preparing for interviews, and follow for more interview questions!"
+   ]
+  }
+ ],
+ "caption": "\u2764\ufe0f Most loved SQL interview question: \"Which window function would you use?\"\nMost people mix up RANK and DENSE_RANK \ud83d\udc47\n\nMarks 95, 90, 90, 80:\n\ud83d\udd22 ROW_NUMBER \u2192 1, 2, 3, 4 \u00b7 remove duplicates, latest row per customer\n\ud83e\udd47 RANK \u2192 1, 2, 2, 4 \u00b7 ties share, then it skips\n\ud83c\udfc5 DENSE_RANK \u2192 1, 2, 2, 3 \u00b7 no gaps, the \"2nd highest salary\" answer\n\u23ea LAG / LEAD \u2192 previous / next row \u00b7 daily growth without a self-join\n\u2795 SUM() OVER \u2192 running totals \u00b7 PARTITION BY to restart per group\n\n\ud83d\udcbe Save this cheat sheet, and share it with a friend preparing for interviews!\nFollow @curious_datascientist for more interview questions.\n\n**Poll:** Salaries 100, 90, 90, 80. DENSE_RANK of 80? A) 3 B) 4 C) 2 D) 1\n\n**Pinned comment:** Write the \"second highest salary\" query in the comments \ud83d\udc47\n\n#sql #sqlinterview #datascience #dataanalyst #windowfunctions #datascienceinterview #learnsql #curious_datascientist",
+ "notes": "- RANK leaves gaps after ties; DENSE_RANK does not; ROW_NUMBER breaks ties arbitrarily unless ORDER BY makes them unique.\n- With ORDER BY, SUM() OVER defaults to RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW.\n- LAG(col, 1) returns NULL for the first row unless a default is given."
+}

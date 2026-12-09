@@ -1,0 +1,204 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 0.97,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "hookGrid",
+   "lead": 0.15,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Concat, merge, join, group by, or pivot table. Which pandas function should you use?",
+     "caption": "Concat, merge, join, group by, or pivot table. Which pandas function should you use?",
+     "pause": 0.45
+    },
+    {
+     "text": "They all combine or reshape tables, and most people mix up merge and join.",
+     "caption": "They all combine or reshape tables, and most people mix up merge and join.",
+     "pause": 0.45
+    },
+    {
+     "text": "Here's the cheat sheet. Save this.",
+     "caption": "Here's the cheat sheet. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Concat: stack tables on top of each other.",
+     "caption": "Concat: stack tables on top of each other.",
+     "pause": 0.45
+    },
+    {
+     "text": "January sales plus February sales becomes one long table.",
+     "caption": "January sales plus February sales becomes one long table.",
+     "pause": 0.45
+    },
+    {
+     "text": "Use it when the tables have the same columns. It doesn't match any keys.",
+     "caption": "Use it when the tables have the same columns. It doesn't match any keys.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Merge: a sequel style join on columns.",
+     "caption": "Merge: a SQL style join on columns.",
+     "pause": 0.45
+    },
+    {
+     "text": "Match orders with customers, using the customer I D column.",
+     "caption": "Match orders with customers, using the customer ID column.",
+     "pause": 0.45
+    },
+    {
+     "text": "Inner, left, right, or outer, just like sequel. The one you'll use most.",
+     "caption": "Inner, left, right, or outer, just like SQL. The one you'll use most.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Join: a shortcut for merging on the index.",
+     "caption": "Join: a shortcut for merging on the index.",
+     "pause": 0.45
+    },
+    {
+     "text": "If both tables share the same index, like dates, join is quicker to write.",
+     "caption": "If both tables share the same index, like dates, join is quicker to write.",
+     "pause": 0.45
+    },
+    {
+     "text": "Under the hood, it's just a merge.",
+     "caption": "Under the hood, it's just a merge.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Group by: a summary for each group.",
+     "caption": "Group by: a summary for each group.",
+     "pause": 0.45
+    },
+    {
+     "text": "Total sales per city, or average rating per restaurant.",
+     "caption": "Total sales per city, or average rating per restaurant.",
+     "pause": 0.45
+    },
+    {
+     "text": "Split, apply, combine. The workhorse of analysis.",
+     "caption": "Split, apply, combine. The workhorse of analysis.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Pivot table: reshape into a grid.",
+     "caption": "Pivot table: reshape into a grid.",
+     "pause": 0.45
+    },
+    {
+     "text": "Cities as rows, months as columns, and sales inside, just like Excel.",
+     "caption": "Cities as rows, months as columns, and sales inside, just like Excel.",
+     "pause": 0.45
+    },
+    {
+     "text": "Perfect for reports and quick comparisons.",
+     "caption": "Perfect for reports and quick comparisons.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "rule",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "So here's the rule.",
+     "caption": "So here's the rule.",
+     "pause": 0.45
+    },
+    {
+     "text": "Stack tables: concat. Match on a column: merge. Match on the index: join. One number per group: group by. A grid: pivot table.",
+     "caption": "Stack tables: concat. Match on a column: merge. Match on the index: join. One number per group: group by. A grid: pivot table.",
+     "pause": 0.45
+    },
+    {
+     "text": "That's the whole cheat sheet. Save this.",
+     "caption": "That's the whole cheat sheet. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "answer",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "So remember this.",
+     "caption": "So remember this.",
+     "pause": 0.45
+    },
+    {
+     "text": "To combine, concat stacks, while merge and join match keys. To summarise, group by. To reshape, pivot table.",
+     "caption": "To combine, concat stacks, while merge and join match keys. To summarise, group by. To reshape, pivot table.",
+     "pause": 0.45
+    },
+    {
+     "text": "Save this, so you never mix them up again.",
+     "caption": "Save this, so you never mix them up again.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "cta",
+   "lead": 0.25,
+   "hold": 2.3,
+   "segments": [
+    {
+     "text": "Share this with a friend, and follow for more data science made simple!",
+     "caption": "Share this with a friend, and follow for more data science made simple!",
+     "pause": 0.4
+    }
+   ]
+  }
+ ]
+}

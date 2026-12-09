@@ -1,0 +1,204 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 0.97,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "hookGrid",
+   "lead": 0.15,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Moving average, arima, sarima, Prophet, or L S T M. Which time series model would you use?",
+     "caption": "Moving average, ARIMA, SARIMA, Prophet, or LSTM. Which time series model would you use?",
+     "pause": 0.45
+    },
+    {
+     "text": "Forecasting is everywhere, and most people jump straight to L S T M.",
+     "caption": "Forecasting is everywhere, and most people jump straight to LSTM.",
+     "pause": 0.45
+    },
+    {
+     "text": "Here's the cheat sheet. Save this.",
+     "caption": "Here's the cheat sheet. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Moving average: the baseline.",
+     "caption": "Moving average: the baseline.",
+     "pause": 0.45
+    },
+    {
+     "text": "Tomorrow's chai sales equals the average of the last 7 days.",
+     "caption": "Tomorrow's chai sales equals the average of the last 7 days.",
+     "pause": 0.45
+    },
+    {
+     "text": "Always start here. If a fancy model can't beat it, don't use the fancy model.",
+     "caption": "Always start here. If a fancy model can't beat it, don't use the fancy model.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Arima: for trend, without seasons.",
+     "caption": "ARIMA: for trend, without seasons.",
+     "pause": 0.45
+    },
+    {
+     "text": "It uses past values and past errors, after removing the trend.",
+     "caption": "It uses past values and past errors, after removing the trend.",
+     "pause": 0.45
+    },
+    {
+     "text": "Explainable, and strong on small data.",
+     "caption": "Explainable, and strong on small data.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Sarima: arima, plus seasons.",
+     "caption": "SARIMA: ARIMA, plus seasons.",
+     "pause": 0.45
+    },
+    {
+     "text": "Sales spike every Diwali? Sarima learns that yearly pattern.",
+     "caption": "Sales spike every Diwali? SARIMA learns that yearly pattern.",
+     "pause": 0.45
+    },
+    {
+     "text": "Great for retail and energy data with clear seasons.",
+     "caption": "Great for retail and energy data with clear seasons.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Prophet: made for business data.",
+     "caption": "Prophet: made for business data.",
+     "pause": 0.45
+    },
+    {
+     "text": "It handles trend, weekly and yearly seasons, and holidays like Big Billion Days.",
+     "caption": "It handles trend, weekly and yearly seasons, and holidays like Big Billion Days.",
+     "pause": 0.45
+    },
+    {
+     "text": "Easy to use and explain, but not always the most accurate.",
+     "caption": "Easy to use and explain, but not always the most accurate.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "L S T M: a neural network with memory.",
+     "caption": "LSTM: a neural network with memory.",
+     "pause": 0.45
+    },
+    {
+     "text": "For millions of sensor readings, with complex patterns, it can win.",
+     "caption": "For millions of sensor readings, with complex patterns, it can win.",
+     "pause": 0.45
+    },
+    {
+     "text": "But on small data, simple models usually beat it.",
+     "caption": "But on small data, simple models usually beat it.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "rule",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "So here's the rule.",
+     "caption": "So here's the rule.",
+     "pause": 0.45
+    },
+    {
+     "text": "Always first: moving average. Trend: arima. Seasons: sarima. Holidays: Prophet. Huge data: L S T M.",
+     "caption": "Always first: moving average. Trend: ARIMA. Seasons: SARIMA. Holidays: Prophet. Huge data: LSTM.",
+     "pause": 0.45
+    },
+    {
+     "text": "That's the whole cheat sheet. Save this.",
+     "caption": "That's the whole cheat sheet. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "answer",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "So in the interview, say this.",
+     "caption": "So in the interview, say this.",
+     "pause": 0.45
+    },
+    {
+     "text": "I start with a baseline, like a moving average. Then arima, or sarima when there are seasons, or Prophet with holidays. And I always split by time, never randomly.",
+     "caption": "I start with a baseline, like a moving average. Then ARIMA, or SARIMA when there are seasons, or Prophet with holidays. And I always split by time, never randomly.",
+     "pause": 0.45
+    },
+    {
+     "text": "That's the answer that gets you selected. Save this.",
+     "caption": "That's the answer that gets you selected. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "cta",
+   "lead": 0.25,
+   "hold": 2.3,
+   "segments": [
+    {
+     "text": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "caption": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "pause": 0.4
+    }
+   ]
+  }
+ ]
+}

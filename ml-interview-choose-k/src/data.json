@@ -1,0 +1,209 @@
+{
+ "title": "How do you choose K in K-means? (ML Interview Series)",
+ "series": "interview",
+ "items": [],
+ "cover": {
+  "lines": [
+   "HOW DO YOU",
+   "CHOOSE K IN",
+   "K-MEANS?"
+  ],
+  "sizes": [
+   120,
+   120,
+   140
+  ],
+  "sub": "Two charts and **one business question**.",
+  "wrong": "\"just pick 3\"",
+  "right": "elbow + silhouette + business sense",
+  "rightE": "\ud83d\udcc9\ud83d\udcca\ud83d\udcbc",
+  "benefits": [
+   {
+    "a": "Elbow &",
+    "b": "Silhouette",
+    "i": "check"
+   },
+   {
+    "a": "Customer",
+    "b": "Example",
+    "i": "target"
+   },
+   {
+    "a": "Ace the",
+    "b": "Interview",
+    "i": "shield"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hookMyth",
+   "q": "\u201cHow do you choose **K**\nin K-means?\u201d",
+   "qSize": 62,
+   "wrong": "I just pick 3,\nit usually works \ud83d\ude0e",
+   "reveal": "**elbow** + **silhouette** + business",
+   "chips": [
+    {
+     "e": "\ud83d\udcc9",
+     "t": "**elbow**: where adding clusters stops helping",
+     "c": "cyan"
+    },
+    {
+     "e": "\ud83d\udcca",
+     "t": "**silhouette**: how well each point fits its cluster",
+     "c": "green"
+    },
+    {
+     "e": "\ud83d\udcbc",
+     "t": "**business**: can the team act on K groups?",
+     "c": "yellow"
+    }
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "THE EXAMPLE",
+   "c": "cyan",
+   "title": "group **Swiggy customers**",
+   "e": "\ud83d\udef5",
+   "pts": [
+    {
+     "e": "\ud83d\udc65",
+     "t": "1 lakh customers: order count, spend, time of day",
+     "s": 0,
+     "w": "customers"
+    },
+    {
+     "e": "\u2753",
+     "t": "2 groups? 4? 10?",
+     "s": 1,
+     "w": "groups"
+    },
+    {
+     "e": "\u26a0\ufe0f",
+     "t": "K-means **always** gives you K groups, even bad ones",
+     "s": 2,
+     "w": "always"
+    }
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "METHOD 1",
+   "c": "cyan",
+   "title": "the **elbow** method",
+   "e": "\ud83d\udcc9",
+   "pts": [
+    {
+     "e": "\ud83d\udd01",
+     "t": "run K = 1 to 10, note the **inertia** (total spread)",
+     "s": 0,
+     "w": "inertia"
+    },
+    {
+     "e": "\ud83d\udcc9",
+     "t": "more clusters \u2192 less spread, always",
+     "s": 1,
+     "w": "always"
+    },
+    {
+     "e": "\ud83d\udcaa",
+     "t": "pick the **bend**, where gains slow down",
+     "s": 2,
+     "w": "bend"
+    }
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "METHOD 2",
+   "c": "green",
+   "title": "the **silhouette** score",
+   "e": "\ud83d\udcca",
+   "pts": [
+    {
+     "e": "\ud83c\udfaf",
+     "t": "close to its own cluster, far from others?",
+     "s": 0,
+     "w": "close"
+    },
+    {
+     "e": "\ud83d\udccf",
+     "t": "score from **\u22121** to **+1**, higher is better",
+     "s": 1,
+     "w": "higher"
+    },
+    {
+     "e": "\ud83c\udfc6",
+     "t": "pick the K with the **highest** average",
+     "s": 2,
+     "w": "highest"
+    }
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "METHOD 3",
+   "c": "yellow",
+   "title": "the **business** check",
+   "e": "\ud83d\udcbc",
+   "pts": [
+    {
+     "e": "\ud83d\udce3",
+     "t": "marketing can run **4** campaigns, not 12",
+     "s": 0,
+     "w": "campaigns"
+    },
+    {
+     "e": "\ud83c\udff7\ufe0f",
+     "t": "can you **name** each group?",
+     "s": 1,
+     "w": "name"
+    },
+    {
+     "e": "\u2705",
+     "t": "\"late-night snackers\", \"weekend families\"\u2026",
+     "s": 1,
+     "w": "snackers"
+    }
+   ]
+  },
+  {
+   "type": "answer",
+   "rows": [
+    {
+     "k": "ELBOW",
+     "t": "inertia vs K, pick the bend",
+     "c": "cyan",
+     "w": "elbow"
+    },
+    {
+     "k": "SILHOUETTE",
+     "t": "pick the K with the highest score",
+     "c": "green",
+     "w": "silhouette"
+    },
+    {
+     "k": "BUSINESS",
+     "t": "groups must be explainable and actionable",
+     "c": "yellow",
+     "w": "business"
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "chips": [
+    {
+     "l": "elbow = the bend",
+     "c": "cyan"
+    },
+    {
+     "l": "silhouette: higher = better",
+     "c": "green"
+    }
+   ]
+  }
+ ],
+ "notes": "- Inertia = within-cluster sum of squares; it always decreases with K.\n- Silhouette (Rousseeuw 1987): s = (b \u2212 a) / max(a, b), range \u22121 to 1.\n- Other options: gap statistic, Davies\u2013Bouldin, Calinski\u2013Harabasz.\n- Scale features before K-means."
+}

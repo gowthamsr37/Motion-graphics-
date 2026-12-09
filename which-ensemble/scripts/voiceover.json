@@ -1,0 +1,204 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 0.97,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "hookGrid",
+   "lead": 0.15,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Bagging, random forest, boosting, voting, or stacking. Which ensemble method would you use?",
+     "caption": "Bagging, random forest, boosting, voting, or stacking. Which ensemble method would you use?",
+     "pause": 0.45
+    },
+    {
+     "text": "Ensembles win most competitions, and most people think they're all the same.",
+     "caption": "Ensembles win most competitions, and most people think they're all the same.",
+     "pause": 0.45
+    },
+    {
+     "text": "Here's the cheat sheet. Save this.",
+     "caption": "Here's the cheat sheet. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Bagging: many models on random samples, then average.",
+     "caption": "Bagging: many models on random samples, then average.",
+     "pause": 0.45
+    },
+    {
+     "text": "Train 100 trees, each on a different random sample of the data, and average their answers.",
+     "caption": "Train 100 trees, each on a different random sample of the data, and average their answers.",
+     "pause": 0.45
+    },
+    {
+     "text": "It cuts variance, so a jumpy model becomes stable.",
+     "caption": "It cuts variance, so a jumpy model becomes stable.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Random forest: bagging, plus random features at every split.",
+     "caption": "Random forest: bagging, plus random features at every split.",
+     "pause": 0.45
+    },
+    {
+     "text": "So the trees don't all copy each other, and the team gets stronger.",
+     "caption": "So the trees don't all copy each other, and the team gets stronger.",
+     "pause": 0.45
+    },
+    {
+     "text": "A great first model for tabular data.",
+     "caption": "A great first model for tabular data.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Boosting: models built one after another.",
+     "caption": "Boosting: models built one after another.",
+     "pause": 0.45
+    },
+    {
+     "text": "Each new tree fixes the mistakes of the previous ones. X G Boost, LightGBM, and CatBoost.",
+     "caption": "Each new tree fixes the mistakes of the previous ones. XGBoost, LightGBM, and CatBoost.",
+     "pause": 0.45
+    },
+    {
+     "text": "It cuts bias, and usually wins on tabular data. But tune it carefully.",
+     "caption": "It cuts bias, and usually wins on tabular data. But tune it carefully.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Voting: different models vote.",
+     "caption": "Voting: different models vote.",
+     "pause": 0.45
+    },
+    {
+     "text": "Logistic regression, a random forest, and K N N each predict, and the majority wins.",
+     "caption": "Logistic regression, a random forest, and KNN each predict, and the majority wins.",
+     "pause": 0.45
+    },
+    {
+     "text": "Easy and robust, when the models make different mistakes.",
+     "caption": "Easy and robust, when the models make different mistakes.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Stacking: a model on top of models.",
+     "caption": "Stacking: a model on top of models.",
+     "pause": 0.45
+    },
+    {
+     "text": "A final model learns how much to trust each base model.",
+     "caption": "A final model learns how much to trust each base model.",
+     "pause": 0.45
+    },
+    {
+     "text": "It squeezes out the last bit of accuracy, but it's complex. Use out of fold predictions.",
+     "caption": "It squeezes out the last bit of accuracy, but it's complex. Use out of fold predictions.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "rule",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "So here's the rule.",
+     "caption": "So here's the rule.",
+     "pause": 0.45
+    },
+    {
+     "text": "Model overfits: bagging. Strong first model: random forest. Model underfits: boosting. Easy mix: voting. Competition: stacking.",
+     "caption": "Model overfits: bagging. Strong first model: random forest. Model underfits: boosting. Easy mix: voting. Competition: stacking.",
+     "pause": 0.45
+    },
+    {
+     "text": "That's the whole cheat sheet. Save this.",
+     "caption": "That's the whole cheat sheet. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "answer",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "So in the interview, say this.",
+     "caption": "So in the interview, say this.",
+     "pause": 0.45
+    },
+    {
+     "text": "Bagging and random forest reduce variance, so they fix overfitting. Boosting reduces bias, so it fixes underfitting. And voting or stacking combine diverse models.",
+     "caption": "Bagging and random forest reduce variance, so they fix overfitting. Boosting reduces bias, so it fixes underfitting. And voting or stacking combine diverse models.",
+     "pause": 0.45
+    },
+    {
+     "text": "That's the answer that gets you selected. Save this.",
+     "caption": "That's the answer that gets you selected. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "cta",
+   "lead": 0.25,
+   "hold": 2.3,
+   "segments": [
+    {
+     "text": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "caption": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "pause": 0.4
+    }
+   ]
+  }
+ ]
+}

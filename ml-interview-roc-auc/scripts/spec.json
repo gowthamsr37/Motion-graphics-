@@ -1,0 +1,257 @@
+{
+ "folder": "ml-interview-roc-auc",
+ "comp": "MLIQAUC",
+ "stem": "What_Does_AUC_Mean",
+ "title": "What does an AUC of 0.8 mean? (ML Interview Series)",
+ "series": "interview",
+ "items": [],
+ "cover": {
+  "lines": [
+   "WHAT DOES",
+   "AUC = 0.8",
+   "MEAN?"
+  ],
+  "sizes": [
+   120,
+   150,
+   140
+  ],
+  "sub": "It's a **ranking** score, not accuracy.",
+  "wrong": "\"80% accuracy\"",
+  "right": "80% chance a positive ranks above a negative",
+  "rightE": "\ud83d\udcc8\ud83c\udfaf",
+  "benefits": [
+   {
+    "a": "The Real",
+    "b": "Meaning",
+    "i": "check"
+   },
+   {
+    "a": "Loan Default",
+    "b": "Example",
+    "i": "target"
+   },
+   {
+    "a": "Ace the",
+    "b": "Interview",
+    "i": "shield"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hookMyth",
+   "q": "\u201cYour model has an **AUC of 0.8**.\nWhat does that mean?\u201d",
+   "qSize": 52,
+   "wrong": "It's 80% accurate \ud83d\ude0e",
+   "reveal": "AUC is a **ranking** score",
+   "chips": [
+    {
+     "e": "\ud83c\udfaf",
+     "t": "pick 1 defaulter + 1 good customer at random",
+     "c": "cyan"
+    },
+    {
+     "e": "\ud83d\udcc8",
+     "t": "**80%** of the time, the defaulter gets the higher score",
+     "c": "green"
+    },
+    {
+     "e": "\ud83d\udd00",
+     "t": "no threshold needed, **0.5** = coin flip",
+     "c": "violet"
+    }
+   ],
+   "say": [
+    "The interviewer asks: your model has an A U C of 0.8. What does that mean?",
+    "You say: it's 80 percent accurate. Rejected.",
+    "A U C is a ranking score. Here's the answer that gets you selected. Save this."
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "THE EXAMPLE",
+   "c": "cyan",
+   "title": "a **loan default** model",
+   "e": "\ud83c\udfe6",
+   "pts": [
+    {
+     "e": "\ud83d\udc64",
+     "t": "pick one **defaulter** and one **good** customer",
+     "s": 0,
+     "w": "defaulter"
+    },
+    {
+     "e": "\ud83d\udcca",
+     "t": "the model gives each a risk score",
+     "s": 1,
+     "w": "score"
+    },
+    {
+     "e": "\u2705",
+     "t": "AUC 0.8 = the defaulter scores higher **80%** of the time",
+     "s": 2,
+     "w": "80"
+    }
+   ],
+   "say": [
+    "Say a bank predicts loan defaults. Pick one customer who defaulted, and one who paid back.",
+    "The model gives each of them a risk score.",
+    "An A U C of 0.8 means: 80 percent of the time, the defaulter gets the higher score."
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "THE CURVE",
+   "c": "green",
+   "title": "ROC = recall vs **false alarms**",
+   "e": "\ud83d\udcc8",
+   "pts": [
+    {
+     "e": "\ud83c\udf9a\ufe0f",
+     "t": "slide the threshold from 0 to 1",
+     "s": 0,
+     "w": "slide"
+    },
+    {
+     "e": "\ud83d\udccd",
+     "t": "each threshold = one point: **recall** vs **false alarm rate**",
+     "s": 1,
+     "w": "recall"
+    },
+    {
+     "e": "\ud83d\udcd0",
+     "t": "AUC = the **area** under that curve",
+     "s": 2,
+     "w": "area"
+    }
+   ],
+   "say": [
+    "Where does the name come from? Slide the threshold from 0 to 1.",
+    "Each threshold gives a point: recall, against the false alarm rate. Join them, and you get the R O C curve.",
+    "A U C is just the area under that curve."
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "READ IT",
+   "c": "violet",
+   "title": "what the number **tells you**",
+   "pts": [
+    {
+     "e": "\ud83e\ude99",
+     "t": "**0.5** = a coin flip, useless",
+     "s": 0,
+     "w": "coin"
+    },
+    {
+     "e": "\ud83d\udc4d",
+     "t": "**0.7\u20130.8** = decent \u00b7 **0.8\u20130.9** = good",
+     "s": 1,
+     "w": "decent"
+    },
+    {
+     "e": "\ud83c\udfc6",
+     "t": "**1.0** = perfect ranking",
+     "s": 1,
+     "w": "perfect"
+    },
+    {
+     "e": "\ud83d\udd04",
+     "t": "below 0.5? your labels are **flipped**",
+     "s": 2,
+     "w": "flipped"
+    }
+   ],
+   "say": [
+    "0.5 is a coin flip.",
+    "0.7 to 0.8 is decent, 0.8 to 0.9 is good, and 1 is a perfect ranking.",
+    "And below 0.5? Your predictions are flipped."
+   ]
+  },
+  {
+   "type": "vs",
+   "tag": "THE TRAP",
+   "c": "yellow",
+   "title": "AUC vs **accuracy**",
+   "a": {
+    "k": "AUC",
+    "e": "\ud83d\udcc8",
+    "c": "green",
+    "lines": [
+     "about **ranking**",
+     "**no** threshold",
+     "same at every cut-off"
+    ],
+    "s": 0
+   },
+   "b": {
+    "k": "ACCURACY",
+    "e": "\ud83c\udfaf",
+    "c": "orange",
+    "lines": [
+     "about **right vs wrong**",
+     "needs a **threshold**",
+     "fooled by imbalance"
+    ],
+    "s": 1
+   },
+   "foot": {
+    "t": "RARE POSITIVES? ALSO CHECK PR-AUC",
+    "s": 2,
+    "c": "yellow"
+   },
+   "say": [
+    "So A U C is about ranking, and it doesn't need any threshold.",
+    "Accuracy counts right and wrong answers at one threshold, and imbalance can fool it.",
+    "When positives are very rare, also check the precision recall A U C."
+   ]
+  },
+  {
+   "type": "answer",
+   "rows": [
+    {
+     "k": "MEANING",
+     "t": "P(a random positive scores above a random negative)",
+     "c": "green",
+     "w": "positive"
+    },
+    {
+     "k": "CURVE",
+     "t": "area under recall vs false positive rate",
+     "c": "cyan",
+     "w": "area"
+    },
+    {
+     "k": "RARE CLASS",
+     "t": "also report PR-AUC",
+     "c": "yellow",
+     "w": "rare"
+    }
+   ],
+   "say": [
+    "So in the interview, say this.",
+    "An A U C of 0.8 means: if I pick a random positive and a random negative, the model ranks the positive higher 80 percent of the time. It's the area under the R O C curve, across all thresholds. For a rare class, I also report P R A U C.",
+    "That's the answer that gets you selected. Save this."
+   ]
+  },
+  {
+   "type": "cta",
+   "chips": [
+    {
+     "l": "AUC = ranking",
+     "c": "green"
+    },
+    {
+     "l": "0.5 = coin flip",
+     "c": "orange"
+    }
+   ],
+   "say": [
+    "Share this with a friend preparing for interviews, and follow for more interview questions!"
+   ]
+  }
+ ],
+ "caption": "Interviewer: \"Your model has an AUC of 0.8. What does that mean?\"\nYou: \"It's 80% accurate.\" \u274c REJECTED.\nAUC is a RANKING score \ud83d\udc47\n\n\ud83c\udfe6 Pick one defaulter + one good customer at random \u2192 the model gives the defaulter the higher risk score 80% of the time\n\ud83d\udcc8 ROC curve = recall vs false-alarm rate at every threshold \u00b7 AUC = the area under it\n\ud83e\ude99 0.5 = coin flip \u00b7 0.7\u20130.8 decent \u00b7 0.8\u20130.9 good \u00b7 1.0 perfect \u00b7 below 0.5 = flipped\n\ud83c\udfaf AUC: ranking, no threshold \u00b7 Accuracy: right vs wrong at one threshold, fooled by imbalance\n\u26a0\ufe0f Rare positives? Also check PR-AUC\n\n\ud83d\udcbe Save this for your interview, and share it with a friend preparing for interviews!\nFollow @curious_datascientist for more interview questions.\n\n**Poll:** A model has AUC = 0.5. It is\u2026 A) perfect B) as good as a coin flip C) 50% accurate D) overfitting\n\n**Pinned comment:** ROC-AUC or PR-AUC for fraud detection? \ud83d\udc47\n\n#machinelearning #datascience #rocauc #classification #modelevaluation #mlinterview #datascienceinterview #curious_datascientist",
+ "notes": "- AUC equals the probability that a randomly chosen positive is scored above a randomly chosen negative (equivalent to the Mann\u2013Whitney U statistic).\n- ROC: TPR (recall) vs FPR; AUC is threshold-independent.\n- With heavy class imbalance, PR-AUC (average precision) is more informative (Saito & Rehmsmeier 2015)."
+}

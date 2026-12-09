@@ -1,0 +1,220 @@
+{
+ "title": "What does an AUC of 0.8 mean? (ML Interview Series)",
+ "series": "interview",
+ "items": [],
+ "cover": {
+  "lines": [
+   "WHAT DOES",
+   "AUC = 0.8",
+   "MEAN?"
+  ],
+  "sizes": [
+   120,
+   150,
+   140
+  ],
+  "sub": "It's a **ranking** score, not accuracy.",
+  "wrong": "\"80% accuracy\"",
+  "right": "80% chance a positive ranks above a negative",
+  "rightE": "\ud83d\udcc8\ud83c\udfaf",
+  "benefits": [
+   {
+    "a": "The Real",
+    "b": "Meaning",
+    "i": "check"
+   },
+   {
+    "a": "Loan Default",
+    "b": "Example",
+    "i": "target"
+   },
+   {
+    "a": "Ace the",
+    "b": "Interview",
+    "i": "shield"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hookMyth",
+   "q": "\u201cYour model has an **AUC of 0.8**.\nWhat does that mean?\u201d",
+   "qSize": 52,
+   "wrong": "It's 80% accurate \ud83d\ude0e",
+   "reveal": "AUC is a **ranking** score",
+   "chips": [
+    {
+     "e": "\ud83c\udfaf",
+     "t": "pick 1 defaulter + 1 good customer at random",
+     "c": "cyan"
+    },
+    {
+     "e": "\ud83d\udcc8",
+     "t": "**80%** of the time, the defaulter gets the higher score",
+     "c": "green"
+    },
+    {
+     "e": "\ud83d\udd00",
+     "t": "no threshold needed, **0.5** = coin flip",
+     "c": "violet"
+    }
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "THE EXAMPLE",
+   "c": "cyan",
+   "title": "a **loan default** model",
+   "e": "\ud83c\udfe6",
+   "pts": [
+    {
+     "e": "\ud83d\udc64",
+     "t": "pick one **defaulter** and one **good** customer",
+     "s": 0,
+     "w": "defaulter"
+    },
+    {
+     "e": "\ud83d\udcca",
+     "t": "the model gives each a risk score",
+     "s": 1,
+     "w": "score"
+    },
+    {
+     "e": "\u2705",
+     "t": "AUC 0.8 = the defaulter scores higher **80%** of the time",
+     "s": 2,
+     "w": "80"
+    }
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "THE CURVE",
+   "c": "green",
+   "title": "ROC = recall vs **false alarms**",
+   "e": "\ud83d\udcc8",
+   "pts": [
+    {
+     "e": "\ud83c\udf9a\ufe0f",
+     "t": "slide the threshold from 0 to 1",
+     "s": 0,
+     "w": "slide"
+    },
+    {
+     "e": "\ud83d\udccd",
+     "t": "each threshold = one point: **recall** vs **false alarm rate**",
+     "s": 1,
+     "w": "recall"
+    },
+    {
+     "e": "\ud83d\udcd0",
+     "t": "AUC = the **area** under that curve",
+     "s": 2,
+     "w": "area"
+    }
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "READ IT",
+   "c": "violet",
+   "title": "what the number **tells you**",
+   "pts": [
+    {
+     "e": "\ud83e\ude99",
+     "t": "**0.5** = a coin flip, useless",
+     "s": 0,
+     "w": "coin"
+    },
+    {
+     "e": "\ud83d\udc4d",
+     "t": "**0.7\u20130.8** = decent \u00b7 **0.8\u20130.9** = good",
+     "s": 1,
+     "w": "decent"
+    },
+    {
+     "e": "\ud83c\udfc6",
+     "t": "**1.0** = perfect ranking",
+     "s": 1,
+     "w": "perfect"
+    },
+    {
+     "e": "\ud83d\udd04",
+     "t": "below 0.5? your labels are **flipped**",
+     "s": 2,
+     "w": "flipped"
+    }
+   ]
+  },
+  {
+   "type": "vs",
+   "tag": "THE TRAP",
+   "c": "yellow",
+   "title": "AUC vs **accuracy**",
+   "a": {
+    "k": "AUC",
+    "e": "\ud83d\udcc8",
+    "c": "green",
+    "lines": [
+     "about **ranking**",
+     "**no** threshold",
+     "same at every cut-off"
+    ],
+    "s": 0
+   },
+   "b": {
+    "k": "ACCURACY",
+    "e": "\ud83c\udfaf",
+    "c": "orange",
+    "lines": [
+     "about **right vs wrong**",
+     "needs a **threshold**",
+     "fooled by imbalance"
+    ],
+    "s": 1
+   },
+   "foot": {
+    "t": "RARE POSITIVES? ALSO CHECK PR-AUC",
+    "s": 2,
+    "c": "yellow"
+   }
+  },
+  {
+   "type": "answer",
+   "rows": [
+    {
+     "k": "MEANING",
+     "t": "P(a random positive scores above a random negative)",
+     "c": "green",
+     "w": "positive"
+    },
+    {
+     "k": "CURVE",
+     "t": "area under recall vs false positive rate",
+     "c": "cyan",
+     "w": "area"
+    },
+    {
+     "k": "RARE CLASS",
+     "t": "also report PR-AUC",
+     "c": "yellow",
+     "w": "rare"
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "chips": [
+    {
+     "l": "AUC = ranking",
+     "c": "green"
+    },
+    {
+     "l": "0.5 = coin flip",
+     "c": "orange"
+    }
+   ]
+  }
+ ],
+ "notes": "- AUC equals the probability that a randomly chosen positive is scored above a randomly chosen negative (equivalent to the Mann\u2013Whitney U statistic).\n- ROC: TPR (recall) vs FPR; AUC is threshold-independent.\n- With heavy class imbalance, PR-AUC (average precision) is more informative (Saito & Rehmsmeier 2015)."
+}

@@ -1,0 +1,153 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 0.97,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "hookMyth",
+   "lead": 0.15,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "The interviewer asks: how do you choose K, in K means?",
+     "caption": "The interviewer asks: how do you choose K, in K means?",
+     "pause": 0.45
+    },
+    {
+     "text": "You say: I just pick 3, it usually works. Rejected.",
+     "caption": "You say: I just pick 3, it usually works. Rejected.",
+     "pause": 0.45
+    },
+    {
+     "text": "Use the elbow, the silhouette, and the business. Here's the answer that gets you selected. Save this.",
+     "caption": "Use the elbow, the silhouette, and the business. Here's the answer that gets you selected. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "points",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Say you want to group 1 lakh Swiggy customers, by how often they order, and how much they spend.",
+     "caption": "Say you want to group 1 lakh Swiggy customers, by how often they order, and how much they spend.",
+     "pause": 0.45
+    },
+    {
+     "text": "Should it be 2 groups? 4? 10?",
+     "caption": "Should it be 2 groups? 4? 10?",
+     "pause": 0.45
+    },
+    {
+     "text": "The catch: K means always gives you K groups, even if they make no sense.",
+     "caption": "The catch: K means always gives you K groups, even if they make no sense.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "points",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Method one: the elbow. Run K from 1 to 10, and note the total spread inside clusters, called inertia.",
+     "caption": "Method one: the elbow. Run K from 1 to 10, and note the total spread inside clusters, called inertia.",
+     "pause": 0.45
+    },
+    {
+     "text": "More clusters always means less spread.",
+     "caption": "More clusters always means less spread.",
+     "pause": 0.45
+    },
+    {
+     "text": "So pick the bend, where adding clusters stops helping much. Like an elbow.",
+     "caption": "So pick the bend, where adding clusters stops helping much. Like an elbow.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "points",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Method two: the silhouette score. Is each point close to its own cluster, and far from the others?",
+     "caption": "Method two: the silhouette score. Is each point close to its own cluster, and far from the others?",
+     "pause": 0.45
+    },
+    {
+     "text": "It goes from minus 1 to plus 1. Higher is better.",
+     "caption": "It goes from minus 1 to plus 1. Higher is better.",
+     "pause": 0.45
+    },
+    {
+     "text": "Pick the K with the highest average silhouette.",
+     "caption": "Pick the K with the highest average silhouette.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "points",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Method three: the business. If marketing can only run 4 campaigns, 12 clusters are useless.",
+     "caption": "Method three: the business. If marketing can only run 4 campaigns, 12 clusters are useless.",
+     "pause": 0.45
+    },
+    {
+     "text": "And can you name each group? Late night snackers, weekend families. If you can't name it, it's not a real segment.",
+     "caption": "And can you name each group? Late night snackers, weekend families. If you can't name it, it's not a real segment.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "answer",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "So in the interview, say this.",
+     "caption": "So in the interview, say this.",
+     "pause": 0.45
+    },
+    {
+     "text": "I plot the elbow curve, and pick the bend. I confirm with the silhouette score. And I check with the business, that the groups are explainable and actionable.",
+     "caption": "I plot the elbow curve, and pick the bend. I confirm with the silhouette score. And I check with the business, that the groups are explainable and actionable.",
+     "pause": 0.45
+    },
+    {
+     "text": "That's the answer that gets you selected. Save this.",
+     "caption": "That's the answer that gets you selected. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "cta",
+   "lead": 0.25,
+   "hold": 2.3,
+   "segments": [
+    {
+     "text": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "caption": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "pause": 0.4
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,240 @@
+{
+ "folder": "which-feature-selection",
+ "comp": "MLWFSel",
+ "stem": "Which_Feature_Selection",
+ "title": "Which feature selection method? (ML Interview Series, cheat sheet)",
+ "series": "interview",
+ "items": [
+  {
+   "k": "CORRELATION",
+   "e": "\ud83d\udd17",
+   "use": "quick first filter",
+   "c": "cyan"
+  },
+  {
+   "k": "RFE",
+   "e": "\u2702\ufe0f",
+   "use": "remove one at a time",
+   "c": "orange"
+  },
+  {
+   "k": "LASSO",
+   "e": "\ud83e\uddf2",
+   "use": "zeros out useless ones",
+   "c": "green"
+  },
+  {
+   "k": "TREE IMPORTANCE",
+   "e": "\ud83c\udf33",
+   "use": "rank by splits",
+   "c": "yellow"
+  },
+  {
+   "k": "PERMUTATION",
+   "e": "\ud83d\udd00",
+   "use": "shuffle and see the drop",
+   "c": "violet"
+  }
+ ],
+ "cover": {
+  "kicker": "THE CHEAT SHEET",
+  "lines": [
+   "WHICH",
+   "FEATURE SELECTION",
+   "METHOD?"
+  ],
+  "sizes": [
+   130,
+   96,
+   120
+  ],
+  "sub": "Fewer features, **a better model**.",
+  "benefits": [
+   {
+    "a": "5 Methods",
+    "b": "1 Screen",
+    "i": "check"
+   },
+   {
+    "a": "When to",
+    "b": "Use Each",
+    "i": "target"
+   },
+   {
+    "a": "Ace the",
+    "b": "Interview",
+    "i": "shield"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hookGrid",
+   "tag": "\u2764\ufe0f MOST LOVED INTERVIEW QUESTION",
+   "q": "\u201cHow would you\n**select features**?\u201d",
+   "warn": "MOST PEOPLE SAY \u201cJUST USE ALL OF THEM\u201d \ud83d\ude2c",
+   "say": [
+    "Correlation, R F E, Lasso, tree importance, or permutation. How would you select features?",
+    "More features can make a model worse, and most people just use all of them.",
+    "Here's the cheat sheet. Save this."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 0,
+   "ex": {
+    "e": "\ud83c\udfe0",
+    "t": "house price: drop **flat ID** (0 link), keep **area** (strong link)"
+   },
+   "good": "very fast",
+   "bad": "misses combinations",
+   "say": [
+    "Correlation filter: a quick first pass.",
+    "Check how each feature relates to the target, and drop the ones with no link, like a flat ID.",
+    "Very fast, but it looks at one feature at a time, so it misses combinations."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 1,
+   "ex": {
+    "e": "\u2702\ufe0f",
+    "t": "train \u2192 drop the **weakest** feature \u2192 train again \u2192 repeat"
+   },
+   "good": "finds a strong set",
+   "bad": "slow on big data",
+   "say": [
+    "Recursive feature elimination, or R F E: remove one at a time.",
+    "Train the model, drop the weakest feature, train again, and repeat.",
+    "It finds a strong set, but it's slow with many features."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 2,
+   "ex": {
+    "e": "\ud83e\uddf2",
+    "t": "50 features in \u2192 Lasso keeps **12**, the rest become exactly zero"
+   },
+   "good": "selects while training",
+   "bad": "picks one of twins",
+   "say": [
+    "Lasso: it zeros out useless features.",
+    "Give it 50 features, and it may keep only 12. The rest get a weight of exactly zero.",
+    "It selects while training, but from two similar features, it keeps just one."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 3,
+   "ex": {
+    "e": "\ud83c\udf33",
+    "t": "the features used in the **most useful splits** rank highest"
+   },
+   "good": "free with the model",
+   "bad": "favours many-value features",
+   "say": [
+    "Tree importance: rank features by how much they help the splits.",
+    "Random forest and X G Boost give it to you for free.",
+    "But it unfairly favours features with many unique values, like IDs."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 4,
+   "ex": {
+    "e": "\ud83d\udd00",
+    "t": "shuffle one column: accuracy drops **15%** \u2192 it really matters"
+   },
+   "good": "honest, any model",
+   "bad": "slower",
+   "say": [
+    "Permutation importance: shuffle one feature and watch the score.",
+    "If accuracy drops 15 percent when you shuffle it, that feature really matters.",
+    "Honest, and works for any model. Just slower."
+   ]
+  },
+  {
+   "type": "rule",
+   "title": "use them **together**",
+   "rows": [
+    {
+     "q": "first quick cleanup",
+     "i": 0,
+     "w": "cleanup"
+    },
+    {
+     "q": "linear model",
+     "i": 2,
+     "w": "linear"
+    },
+    {
+     "q": "tree model, fast ranking",
+     "i": 3,
+     "w": "tree"
+    },
+    {
+     "q": "honest final check",
+     "i": 4,
+     "w": "honest"
+    },
+    {
+     "q": "small data, best set",
+     "i": 1,
+     "w": "small"
+    }
+   ],
+   "say": [
+    "So here's the rule.",
+    "First quick cleanup: correlation. Linear model: Lasso. Tree model: importance. Honest final check: permutation. Small data, best set: R F E.",
+    "That's the whole cheat sheet. Save this."
+   ]
+  },
+  {
+   "type": "answer",
+   "rows": [
+    {
+     "k": "FILTER",
+     "t": "drop useless features with correlation first",
+     "c": "cyan",
+     "w": "correlation"
+    },
+    {
+     "k": "EMBEDDED",
+     "t": "Lasso or tree importance while training",
+     "c": "green",
+     "w": "lasso"
+    },
+    {
+     "k": "VALIDATE",
+     "t": "permutation importance on validation data",
+     "c": "violet",
+     "w": "permutation"
+    }
+   ],
+   "say": [
+    "So in the interview, say this.",
+    "I start with a correlation filter to drop useless features. Then I use Lasso, or tree importance, while training. And I confirm with permutation importance, on validation data.",
+    "That's the answer that gets you selected. Save this."
+   ]
+  },
+  {
+   "type": "cta",
+   "chips": [
+    {
+     "l": "linear \u2192 Lasso",
+     "c": "green"
+    },
+    {
+     "l": "confirm \u2192 permutation",
+     "c": "violet"
+    }
+   ],
+   "say": [
+    "Share this with a friend preparing for interviews, and follow for more interview questions!"
+   ]
+  }
+ ],
+ "caption": "\u2764\ufe0f Most loved interview question: \"How would you select features?\"\nMore features can make a model WORSE \ud83d\udc47\n\n\ud83d\udd17 Correlation filter \u2192 quick first pass \u00b7 misses feature combinations\n\u2702\ufe0f RFE \u2192 drop the weakest, retrain, repeat \u00b7 strong set, but slow\n\ud83e\uddf2 Lasso \u2192 zeros out useless features while training\n\ud83c\udf33 Tree importance \u2192 free with RF / XGBoost \u00b7 favours high-cardinality features\n\ud83d\udd00 Permutation importance \u2192 shuffle a column, watch the score drop \u00b7 honest, any model\n\n\u2705 Interview answer: \"Correlation filter first, then Lasso or tree importance while training, and I confirm with permutation importance on validation data.\"\n\n\ud83d\udcbe Save this cheat sheet, and share it with a friend preparing for interviews!\nFollow @curious_datascientist for more interview questions.\n\n**Poll:** You shuffle one feature and accuracy doesn't change. That feature is\u2026 A) very important B) useless to the model C) leaking D) scaled wrong\n\n**Pinned comment:** Filter, wrapper or embedded: which do you use most? \ud83d\udc47\n\n#machinelearning #datascience #featureselection #featureengineering #mlinterview #datascienceinterview #curious_datascientist",
+ "notes": "- Filter / wrapper / embedded is the standard taxonomy (Guyon & Elisseeff 2003).\n- Impurity-based importance is biased toward high-cardinality features; permutation importance on held-out data is the usual fix.\n- Do selection inside cross-validation to avoid leakage."
+}

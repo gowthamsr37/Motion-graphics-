@@ -1,0 +1,193 @@
+{
+ "title": "Which feature selection method? (ML Interview Series, cheat sheet)",
+ "series": "interview",
+ "items": [
+  {
+   "k": "CORRELATION",
+   "e": "\ud83d\udd17",
+   "use": "quick first filter",
+   "c": "cyan"
+  },
+  {
+   "k": "RFE",
+   "e": "\u2702\ufe0f",
+   "use": "remove one at a time",
+   "c": "orange"
+  },
+  {
+   "k": "LASSO",
+   "e": "\ud83e\uddf2",
+   "use": "zeros out useless ones",
+   "c": "green"
+  },
+  {
+   "k": "TREE IMPORTANCE",
+   "e": "\ud83c\udf33",
+   "use": "rank by splits",
+   "c": "yellow"
+  },
+  {
+   "k": "PERMUTATION",
+   "e": "\ud83d\udd00",
+   "use": "shuffle and see the drop",
+   "c": "violet"
+  }
+ ],
+ "cover": {
+  "kicker": "THE CHEAT SHEET",
+  "lines": [
+   "WHICH",
+   "FEATURE SELECTION",
+   "METHOD?"
+  ],
+  "sizes": [
+   130,
+   96,
+   120
+  ],
+  "sub": "Fewer features, **a better model**.",
+  "benefits": [
+   {
+    "a": "5 Methods",
+    "b": "1 Screen",
+    "i": "check"
+   },
+   {
+    "a": "When to",
+    "b": "Use Each",
+    "i": "target"
+   },
+   {
+    "a": "Ace the",
+    "b": "Interview",
+    "i": "shield"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hookGrid",
+   "tag": "\u2764\ufe0f MOST LOVED INTERVIEW QUESTION",
+   "q": "\u201cHow would you\n**select features**?\u201d",
+   "warn": "MOST PEOPLE SAY \u201cJUST USE ALL OF THEM\u201d \ud83d\ude2c"
+  },
+  {
+   "type": "item",
+   "i": 0,
+   "ex": {
+    "e": "\ud83c\udfe0",
+    "t": "house price: drop **flat ID** (0 link), keep **area** (strong link)"
+   },
+   "good": "very fast",
+   "bad": "misses combinations"
+  },
+  {
+   "type": "item",
+   "i": 1,
+   "ex": {
+    "e": "\u2702\ufe0f",
+    "t": "train \u2192 drop the **weakest** feature \u2192 train again \u2192 repeat"
+   },
+   "good": "finds a strong set",
+   "bad": "slow on big data"
+  },
+  {
+   "type": "item",
+   "i": 2,
+   "ex": {
+    "e": "\ud83e\uddf2",
+    "t": "50 features in \u2192 Lasso keeps **12**, the rest become exactly zero"
+   },
+   "good": "selects while training",
+   "bad": "picks one of twins"
+  },
+  {
+   "type": "item",
+   "i": 3,
+   "ex": {
+    "e": "\ud83c\udf33",
+    "t": "the features used in the **most useful splits** rank highest"
+   },
+   "good": "free with the model",
+   "bad": "favours many-value features"
+  },
+  {
+   "type": "item",
+   "i": 4,
+   "ex": {
+    "e": "\ud83d\udd00",
+    "t": "shuffle one column: accuracy drops **15%** \u2192 it really matters"
+   },
+   "good": "honest, any model",
+   "bad": "slower"
+  },
+  {
+   "type": "rule",
+   "title": "use them **together**",
+   "rows": [
+    {
+     "q": "first quick cleanup",
+     "i": 0,
+     "w": "cleanup"
+    },
+    {
+     "q": "linear model",
+     "i": 2,
+     "w": "linear"
+    },
+    {
+     "q": "tree model, fast ranking",
+     "i": 3,
+     "w": "tree"
+    },
+    {
+     "q": "honest final check",
+     "i": 4,
+     "w": "honest"
+    },
+    {
+     "q": "small data, best set",
+     "i": 1,
+     "w": "small"
+    }
+   ]
+  },
+  {
+   "type": "answer",
+   "rows": [
+    {
+     "k": "FILTER",
+     "t": "drop useless features with correlation first",
+     "c": "cyan",
+     "w": "correlation"
+    },
+    {
+     "k": "EMBEDDED",
+     "t": "Lasso or tree importance while training",
+     "c": "green",
+     "w": "lasso"
+    },
+    {
+     "k": "VALIDATE",
+     "t": "permutation importance on validation data",
+     "c": "violet",
+     "w": "permutation"
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "chips": [
+    {
+     "l": "linear \u2192 Lasso",
+     "c": "green"
+    },
+    {
+     "l": "confirm \u2192 permutation",
+     "c": "violet"
+    }
+   ]
+  }
+ ],
+ "notes": "- Filter / wrapper / embedded is the standard taxonomy (Guyon & Elisseeff 2003).\n- Impurity-based importance is biased toward high-cardinality features; permutation importance on held-out data is the usual fix.\n- Do selection inside cross-validation to avoid leakage."
+}

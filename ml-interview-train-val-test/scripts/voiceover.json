@@ -1,0 +1,158 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 0.97,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "hookMyth",
+   "lead": 0.15,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "The interviewer asks: why do we need a validation set?",
+     "caption": "The interviewer asks: why do we need a validation set?",
+     "pause": 0.45
+    },
+    {
+     "text": "You say: just tune on the test set, it's fine. Rejected.",
+     "caption": "You say: just tune on the test set, it's fine. Rejected.",
+     "pause": 0.45
+    },
+    {
+     "text": "Tune on validation, and test only once. Here's the answer that gets you selected. Save this.",
+     "caption": "Tune on validation, and test only once. Here's the answer that gets you selected. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "points",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Think of board exams. The textbook is your training data. You learn from it.",
+     "caption": "Think of board exams. The textbook is your training data. You learn from it.",
+     "pause": 0.45
+    },
+    {
+     "text": "Mock tests are your validation set. You check your score, and change how you study.",
+     "caption": "Mock tests are your validation set. You check your score, and change how you study.",
+     "pause": 0.45
+    },
+    {
+     "text": "The board exam is the test set. You sit it only once.",
+     "caption": "The board exam is the test set. You sit it only once.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "points",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Now say you try 50 settings, and keep whichever scores best on the test set.",
+     "caption": "Now say you try 50 settings, and keep whichever scores best on the test set.",
+     "pause": 0.45
+    },
+    {
+     "text": "The test says 95 percent.",
+     "caption": "The test says 95 percent.",
+     "pause": 0.45
+    },
+    {
+     "text": "But on real users, you get 82. You overfit the test set, like seeing the exam paper early.",
+     "caption": "But on real users, you get 82. You overfit the test set, like seeing the exam paper early.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "points",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "A common split is 70 percent train, 15 validation, and 15 test.",
+     "caption": "A common split is 70 percent train, 15 validation, and 15 test.",
+     "pause": 0.45
+    },
+    {
+     "text": "And you touch the test set only once, at the very end.",
+     "caption": "And you touch the test set only once, at the very end.",
+     "pause": 0.45
+    },
+    {
+     "text": "With small data, use cross validation instead of one validation set.",
+     "caption": "With small data, use cross validation instead of one validation set.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "vs",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Validation is used many times, to tune and pick models, so its score becomes a bit optimistic.",
+     "caption": "Validation is used many times, to tune and pick models, so its score becomes a bit optimistic.",
+     "pause": 0.45
+    },
+    {
+     "text": "The test set is used once, so it gives an honest, unbiased score.",
+     "caption": "The test set is used once, so it gives an honest, unbiased score.",
+     "pause": 0.45
+    },
+    {
+     "text": "And for time series, split by date, never randomly.",
+     "caption": "And for time series, split by date, never randomly.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "answer",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "So in the interview, say this.",
+     "caption": "So in the interview, say this.",
+     "pause": 0.45
+    },
+    {
+     "text": "The model learns on the training set. I tune hyperparameters and pick models on the validation set, or with cross validation. And I use the test set only once, for an unbiased final score.",
+     "caption": "The model learns on the training set. I tune hyperparameters and pick models on the validation set, or with cross validation. And I use the test set only once, for an unbiased final score.",
+     "pause": 0.45
+    },
+    {
+     "text": "That's the answer that gets you selected. Save this.",
+     "caption": "That's the answer that gets you selected. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "cta",
+   "lead": 0.25,
+   "hold": 2.3,
+   "segments": [
+    {
+     "text": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "caption": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "pause": 0.4
+    }
+   ]
+  }
+ ]
+}

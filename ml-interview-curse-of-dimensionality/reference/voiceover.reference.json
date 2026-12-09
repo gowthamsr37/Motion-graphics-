@@ -1,0 +1,214 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 0.97,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "Hook (frame 0)",
+   "lead": 0.15,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "The interviewer asks: mean absolute error, or mean squared error. Which one would you use?",
+     "caption": "The interviewer asks: MAE or MSE. Which one would you use?",
+     "pause": 0.45
+    },
+    {
+     "text": "You say: mean squared error. It's always better. Rejected.",
+     "caption": "You say: MSE. It's always better. Rejected.",
+     "pause": 0.45
+    },
+    {
+     "text": "It depends on one thing: how much you hate big mistakes. Here's the answer that gets you selected. Save this.",
+     "caption": "It depends on one thing: how much you hate big mistakes. Here's the answer that gets you selected. Save this.",
+     "pause": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "MAE",
+   "lead": 0.25,
+   "hold": 0.6,
+   "segments": [
+    {
+     "text": "Say a model predicts the prices of 4 houses.",
+     "caption": "Say a model predicts the prices of 4 houses.",
+     "pause": 0.45
+    },
+    {
+     "text": "Each prediction is off by 4 lakh.",
+     "caption": "Each prediction is off by 4 lakh.",
+     "pause": 0.45
+    },
+    {
+     "text": "Mean absolute error: ignore the sign, and take the average of the errors.",
+     "caption": "Mean absolute error: ignore the sign, and take the average of the errors.",
+     "pause": 0.45
+    },
+    {
+     "text": "Here it is 4 lakh. In plain words: on average, you're off by 4 lakh.",
+     "caption": "Here it is 4 lakh. In plain words: on average, you're off by 4 lakh.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "MSE and RMSE",
+   "lead": 0.25,
+   "hold": 0.6,
+   "segments": [
+    {
+     "text": "Mean squared error: square each error first, then take the average.",
+     "caption": "Mean squared error: square each error first, then take the average.",
+     "pause": 0.45
+    },
+    {
+     "text": "4 squared is 16, so the mean squared error is 16.",
+     "caption": "4 squared is 16, so the MSE is 16.",
+     "pause": 0.45
+    },
+    {
+     "text": "But the unit is lakh squared, which nobody understands.",
+     "caption": "But the unit is lakh squared, which nobody understands.",
+     "pause": 0.45
+    },
+    {
+     "text": "So take the square root: root mean squared error, back to 4 lakh.",
+     "caption": "So take the square root: RMSE, back to 4 lakh.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "The twist",
+   "lead": 0.25,
+   "hold": 0.6,
+   "segments": [
+    {
+     "text": "Now meet model B. 3 houses are perfect, but one is off by 16 lakh.",
+     "caption": "Now meet model B. 3 houses are perfect, but one is off by 16 lakh.",
+     "pause": 0.45
+    },
+    {
+     "text": "Mean absolute error? Still 4. Exactly the same as model A!",
+     "caption": "MAE? Still 4. Exactly the same as model A!",
+     "pause": 0.45
+    },
+    {
+     "text": "But the mean squared error jumps to 64. Four times bigger!",
+     "caption": "But the MSE jumps to 64. Four times bigger!",
+     "pause": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Why squaring",
+   "lead": 0.25,
+   "hold": 0.6,
+   "segments": [
+    {
+     "text": "Why? Squaring keeps small mistakes small, and makes big mistakes huge.",
+     "caption": "Why? Squaring keeps small mistakes small, and makes big mistakes huge.",
+     "pause": 0.45
+    },
+    {
+     "text": "An error of 2 becomes 4. An error of 10 becomes 100.",
+     "caption": "An error of 2 becomes 4. An error of 10 becomes 100.",
+     "pause": 0.45
+    },
+    {
+     "text": "So mean squared error hates big mistakes. Mean absolute error treats every lakh the same.",
+     "caption": "So MSE hates big mistakes. MAE treats every lakh the same.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "When MAE",
+   "lead": 0.25,
+   "hold": 0.6,
+   "segments": [
+    {
+     "text": "Use mean absolute error when your data has outliers you don't want to dominate.",
+     "caption": "Use MAE when your data has outliers you don't want to dominate.",
+     "pause": 0.45
+    },
+    {
+     "text": "Like a few crazy mansions in your house data, or festival spikes in daily sales.",
+     "caption": "Like a few crazy mansions in your house data, or festival spikes in daily sales.",
+     "pause": 0.45
+    },
+    {
+     "text": "It's also easy to explain to your manager.",
+     "caption": "It's also easy to explain to your manager.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "When MSE",
+   "lead": 0.25,
+   "hold": 0.6,
+   "segments": [
+    {
+     "text": "Use mean squared error when one big mistake is dangerous.",
+     "caption": "Use MSE when one big mistake is dangerous.",
+     "pause": 0.45
+    },
+    {
+     "text": "Like a medicine dose, or the load on a bridge. Being way off even once is a disaster.",
+     "caption": "Like a medicine dose, or the load on a bridge. Being way off even once is a disaster.",
+     "pause": 0.45
+    },
+    {
+     "text": "And report root mean squared error, so the number is in real units.",
+     "caption": "And report RMSE, so the number is in real units.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "The perfect answer",
+   "lead": 0.25,
+   "hold": 0.6,
+   "segments": [
+    {
+     "text": "So in the interview, say this.",
+     "caption": "So in the interview, say this.",
+     "pause": 0.35
+    },
+    {
+     "text": "Mean absolute error is the average size of the errors, robust to outliers. Mean squared error squares them, so big mistakes are punished heavily. I choose based on how costly big errors are.",
+     "caption": "MAE is the average size of the errors, robust to outliers. MSE squares them, so big mistakes are punished heavily. I choose based on how costly big errors are.",
+     "pause": 0.45
+    },
+    {
+     "text": "That's the answer that gets you selected. Save this.",
+     "caption": "That's the answer that gets you selected. Save this.",
+     "pause": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "CTA",
+   "lead": 0.25,
+   "hold": 2.3,
+   "segments": [
+    {
+     "text": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "caption": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "pause": 0.4
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,240 @@
+{
+ "folder": "which-time-series-model",
+ "comp": "MLWTS",
+ "stem": "Which_Time_Series_Model",
+ "title": "Which time series model? (ML Interview Series, cheat sheet)",
+ "series": "interview",
+ "items": [
+  {
+   "k": "MOVING AVG",
+   "e": "\u3030\ufe0f",
+   "use": "the baseline",
+   "c": "cyan"
+  },
+  {
+   "k": "ARIMA",
+   "e": "\ud83d\udcc8",
+   "use": "trend, no season",
+   "c": "green"
+  },
+  {
+   "k": "SARIMA",
+   "e": "\ud83d\udcc5",
+   "use": "trend + season",
+   "c": "orange"
+  },
+  {
+   "k": "PROPHET",
+   "e": "\ud83c\udf89",
+   "use": "holidays, business data",
+   "c": "violet"
+  },
+  {
+   "k": "LSTM",
+   "e": "\ud83e\udde0",
+   "use": "huge data, complex patterns",
+   "c": "yellow"
+  }
+ ],
+ "cover": {
+  "kicker": "THE CHEAT SHEET",
+  "lines": [
+   "WHICH",
+   "TIME SERIES",
+   "MODEL?"
+  ],
+  "sizes": [
+   130,
+   110,
+   130
+  ],
+  "sub": "Forecast the future **without fooling yourself**.",
+  "benefits": [
+   {
+    "a": "5 Models",
+    "b": "1 Screen",
+    "i": "check"
+   },
+   {
+    "a": "When to",
+    "b": "Use Each",
+    "i": "target"
+   },
+   {
+    "a": "Ace the",
+    "b": "Interview",
+    "i": "shield"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hookGrid",
+   "tag": "\u2764\ufe0f MOST LOVED INTERVIEW QUESTION",
+   "q": "\u201cWhich **time series model**\nwould you use?\u201d",
+   "warn": "MOST PEOPLE JUMP STRAIGHT TO LSTM \ud83d\ude2c",
+   "say": [
+    "Moving average, arima, sarima, Prophet, or L S T M. Which time series model would you use?",
+    "Forecasting is everywhere, and most people jump straight to L S T M.",
+    "Here's the cheat sheet. Save this."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 0,
+   "ex": {
+    "e": "\u2615",
+    "t": "tomorrow's chai sales = the **average of the last 7 days**"
+   },
+   "good": "the baseline to beat",
+   "bad": "can't see trends",
+   "say": [
+    "Moving average: the baseline.",
+    "Tomorrow's chai sales equals the average of the last 7 days.",
+    "Always start here. If a fancy model can't beat it, don't use the fancy model."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 1,
+   "ex": {
+    "e": "\ud83d\udcc8",
+    "t": "monthly users growing **steadily**, no seasons"
+   },
+   "good": "explainable",
+   "bad": "needs stationary data",
+   "say": [
+    "Arima: for trend, without seasons.",
+    "It uses past values and past errors, after removing the trend.",
+    "Explainable, and strong on small data."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 2,
+   "ex": {
+    "e": "\ud83e\ude94",
+    "t": "Diwali spike in sales **every year**"
+   },
+   "good": "handles seasons",
+   "bad": "slow to tune",
+   "say": [
+    "Sarima: arima, plus seasons.",
+    "Sales spike every Diwali? Sarima learns that yearly pattern.",
+    "Great for retail and energy data with clear seasons."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 3,
+   "ex": {
+    "e": "\ud83d\uded2",
+    "t": "daily orders with **holidays and sales days**"
+   },
+   "good": "easy, handles holidays",
+   "bad": "not always most accurate",
+   "say": [
+    "Prophet: made for business data.",
+    "It handles trend, weekly and yearly seasons, and holidays like Big Billion Days.",
+    "Easy to use and explain, but not always the most accurate."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 4,
+   "ex": {
+    "e": "\ud83e\udde0",
+    "t": "**millions** of sensor readings, complex patterns"
+   },
+   "good": "learns complex patterns",
+   "bad": "needs lots of data",
+   "say": [
+    "L S T M: a neural network with memory.",
+    "For millions of sensor readings, with complex patterns, it can win.",
+    "But on small data, simple models usually beat it."
+   ]
+  },
+  {
+   "type": "rule",
+   "title": "ask: **what's in your data?**",
+   "rows": [
+    {
+     "q": "always, first",
+     "i": 0,
+     "w": "first"
+    },
+    {
+     "q": "trend, no seasons",
+     "i": 1,
+     "w": "trend"
+    },
+    {
+     "q": "clear seasons",
+     "i": 2,
+     "w": "seasons"
+    },
+    {
+     "q": "holidays, business data",
+     "i": 3,
+     "w": "holidays"
+    },
+    {
+     "q": "huge data, complex",
+     "i": 4,
+     "w": "huge"
+    }
+   ],
+   "say": [
+    "So here's the rule.",
+    "Always first: moving average. Trend: arima. Seasons: sarima. Holidays: Prophet. Huge data: L S T M.",
+    "That's the whole cheat sheet. Save this."
+   ]
+  },
+  {
+   "type": "answer",
+   "rows": [
+    {
+     "k": "BASELINE",
+     "t": "start with a naive or moving average forecast",
+     "c": "cyan",
+     "w": "baseline"
+    },
+    {
+     "k": "CLASSIC",
+     "t": "ARIMA / SARIMA, or Prophet with holidays",
+     "c": "orange",
+     "w": "seasons"
+    },
+    {
+     "k": "VALIDATE",
+     "t": "split by time, never randomly",
+     "c": "yellow",
+     "w": "time"
+    }
+   ],
+   "say": [
+    "So in the interview, say this.",
+    "I start with a baseline, like a moving average. Then arima, or sarima when there are seasons, or Prophet with holidays. And I always split by time, never randomly.",
+    "That's the answer that gets you selected. Save this."
+   ]
+  },
+  {
+   "type": "cta",
+   "chips": [
+    {
+     "l": "seasons \u2192 SARIMA",
+     "c": "orange"
+    },
+    {
+     "l": "split by time",
+     "c": "yellow"
+    }
+   ],
+   "say": [
+    "Share this with a friend preparing for interviews, and follow for more interview questions!"
+   ]
+  }
+ ],
+ "caption": "\u2764\ufe0f Most loved interview question: \"Which time series model would you use?\"\nForecast the future without fooling yourself \ud83d\udc47\n\n\u3030\ufe0f Moving average \u2192 the baseline every model must beat\n\ud83d\udcc8 ARIMA \u2192 trend, no seasons \u00b7 explainable, small data\n\ud83d\udcc5 SARIMA \u2192 trend + seasons (Diwali spikes)\n\ud83c\udf89 Prophet \u2192 business data with holidays (Big Billion Days)\n\ud83e\udde0 LSTM \u2192 huge data, complex patterns \u00b7 simple models often win on small data\n\n\u2705 Interview answer: \"Start with a baseline, then ARIMA / SARIMA or Prophet with holidays, and always split by time, never randomly.\"\n\n\ud83d\udcbe Save this cheat sheet, and share it with a friend preparing for interviews!\nFollow @curious_datascientist for more interview questions.\n\n**Poll:** You randomly shuffle time series data into train and test. What goes wrong? A) Nothing B) Future leaks into training C) Too slow D) Too few rows\n\n**Pinned comment:** Prophet, ARIMA or XGBoost with lag features: what do you use? \ud83d\udc47\n\n#timeseries #forecasting #machinelearning #datascience #arima #mlinterview #datascienceinterview #curious_datascientist",
+ "notes": "- ARIMA(p,d,q): differencing d makes the series stationary. SARIMA adds seasonal (P,D,Q)s terms.\n- Prophet: Taylor & Letham (2017), additive trend + seasonality + holidays.\n- Time-series CV: walk-forward / expanding window; random splits leak the future.\n- In the M4 competition, simple statistical methods and hybrids were very competitive with pure ML."
+}

@@ -1,0 +1,257 @@
+{
+ "folder": "ml-interview-train-val-test",
+ "comp": "MLIQSplit",
+ "stem": "Why_Validation_Set",
+ "title": "Why do we need a validation set? (ML Interview Series)",
+ "series": "interview",
+ "items": [],
+ "cover": {
+  "lines": [
+   "WHY DO WE NEED",
+   "A VALIDATION",
+   "SET?"
+  ],
+  "sizes": [
+   100,
+   120,
+   150
+  ],
+  "sub": "Touch the test set **once**, at the very end.",
+  "wrong": "\"tune on the test set, it's fine\"",
+  "right": "validation to tune, test only once",
+  "rightE": "\ud83d\udcda\ud83d\udcdd\ud83c\udf93",
+  "benefits": [
+   {
+    "a": "The Real",
+    "b": "Reason",
+    "i": "check"
+   },
+   {
+    "a": "Exam",
+    "b": "Analogy",
+    "i": "target"
+   },
+   {
+    "a": "Ace the",
+    "b": "Interview",
+    "i": "shield"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hookMyth",
+   "q": "\u201cWhy do we need a\n**validation set**?\u201d",
+   "qSize": 62,
+   "wrong": "Just tune on the\ntest set, it's fine \ud83d\ude0e",
+   "reveal": "tune on **validation**, test **once**",
+   "chips": [
+    {
+     "e": "\ud83d\udcda",
+     "t": "**train**: the model learns",
+     "c": "cyan"
+    },
+    {
+     "e": "\ud83d\udcdd",
+     "t": "**validation**: you tune and choose",
+     "c": "violet"
+    },
+    {
+     "e": "\ud83c\udf93",
+     "t": "**test**: one honest final score",
+     "c": "green"
+    }
+   ],
+   "say": [
+    "The interviewer asks: why do we need a validation set?",
+    "You say: just tune on the test set, it's fine. Rejected.",
+    "Tune on validation, and test only once. Here's the answer that gets you selected. Save this."
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "THE ANALOGY",
+   "c": "yellow",
+   "title": "it's like **board exams** \ud83d\udcdd",
+   "e": "\ud83d\udcdd",
+   "pts": [
+    {
+     "e": "\ud83d\udcda",
+     "t": "**textbook** = training data: you learn from it",
+     "s": 0,
+     "w": "textbook"
+    },
+    {
+     "e": "\ud83d\udcdd",
+     "t": "**mock tests** = validation: you adjust how you study",
+     "s": 1,
+     "w": "mock"
+    },
+    {
+     "e": "\ud83c\udf93",
+     "t": "**board exam** = test: you sit it once",
+     "s": 2,
+     "w": "board"
+    }
+   ],
+   "say": [
+    "Think of board exams. The textbook is your training data. You learn from it.",
+    "Mock tests are your validation set. You check your score, and change how you study.",
+    "The board exam is the test set. You sit it only once."
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "THE TRAP",
+   "c": "red",
+   "title": "tuning on test = **leaking the paper**",
+   "e": "\ud83d\udd75\ufe0f",
+   "pts": [
+    {
+     "e": "\ud83d\udd01",
+     "t": "try 50 settings, keep the best **test** score",
+     "s": 0,
+     "w": "50"
+    },
+    {
+     "e": "\ud83d\udcc8",
+     "t": "test says **95%**\u2026",
+     "s": 1,
+     "w": "95"
+    },
+    {
+     "e": "\ud83d\udcc9",
+     "t": "real users: **82%**. You overfit the test",
+     "s": 2,
+     "w": "82"
+    }
+   ],
+   "say": [
+    "Now say you try 50 settings, and keep whichever scores best on the test set.",
+    "The test says 95 percent.",
+    "But on real users, you get 82. You overfit the test set, like seeing the exam paper early."
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "THE SPLIT",
+   "c": "cyan",
+   "title": "a common **split**",
+   "pts": [
+    {
+     "e": "\ud83d\udcda",
+     "t": "**70%** train",
+     "s": 0,
+     "w": "70"
+    },
+    {
+     "e": "\ud83d\udcdd",
+     "t": "**15%** validation: tune, pick the model",
+     "s": 0,
+     "w": "15"
+    },
+    {
+     "e": "\ud83c\udf93",
+     "t": "**15%** test: touch it **once**",
+     "s": 1,
+     "w": "once"
+    },
+    {
+     "e": "\ud83d\udd01",
+     "t": "small data? **cross-validation** instead of one val set",
+     "s": 2,
+     "w": "cross"
+    }
+   ],
+   "say": [
+    "A common split is 70 percent train, 15 validation, and 15 test.",
+    "And you touch the test set only once, at the very end.",
+    "With small data, use cross validation instead of one validation set."
+   ]
+  },
+  {
+   "type": "vs",
+   "tag": "DON'T MIX THEM UP",
+   "c": "yellow",
+   "title": "validation vs **test**",
+   "a": {
+    "k": "VALIDATION",
+    "e": "\ud83d\udcdd",
+    "c": "violet",
+    "lines": [
+     "used **many** times",
+     "tune, pick, early stop",
+     "**biased** after tuning"
+    ],
+    "s": 0
+   },
+   "b": {
+    "k": "TEST",
+    "e": "\ud83c\udf93",
+    "c": "green",
+    "lines": [
+     "used **once**",
+     "final honest score",
+     "**unbiased** estimate"
+    ],
+    "s": 1
+   },
+   "foot": {
+    "t": "TIME SERIES? SPLIT BY DATE, NOT RANDOMLY",
+    "s": 2,
+    "c": "yellow"
+   },
+   "say": [
+    "Validation is used many times, to tune and pick models, so its score becomes a bit optimistic.",
+    "The test set is used once, so it gives an honest, unbiased score.",
+    "And for time series, split by date, never randomly."
+   ]
+  },
+  {
+   "type": "answer",
+   "rows": [
+    {
+     "k": "TRAIN",
+     "t": "the model learns its weights",
+     "c": "cyan",
+     "w": "learns"
+    },
+    {
+     "k": "VALIDATION",
+     "t": "tune hyperparameters, pick the model",
+     "c": "violet",
+     "w": "tune"
+    },
+    {
+     "k": "TEST",
+     "t": "used once, for an unbiased final score",
+     "c": "green",
+     "w": "once"
+    }
+   ],
+   "say": [
+    "So in the interview, say this.",
+    "The model learns on the training set. I tune hyperparameters and pick models on the validation set, or with cross validation. And I use the test set only once, for an unbiased final score.",
+    "That's the answer that gets you selected. Save this."
+   ]
+  },
+  {
+   "type": "cta",
+   "chips": [
+    {
+     "l": "tune on validation",
+     "c": "violet"
+    },
+    {
+     "l": "test only once",
+     "c": "green"
+    }
+   ],
+   "say": [
+    "Share this with a friend preparing for interviews, and follow for more interview questions!"
+   ]
+  }
+ ],
+ "caption": "Interviewer: \"Why do we need a validation set?\"\nYou: \"Just tune on the test set, it's fine.\" \u274c REJECTED.\nTune on validation, test ONCE \ud83d\udc47\n\n\ud83d\udcda Train = textbook: the model learns\n\ud83d\udcdd Validation = mock tests: you tune and pick the model\n\ud83c\udf93 Test = board exam: you sit it once\n\ud83d\udd75\ufe0f Try 50 settings and keep the best test score \u2192 test says 95%, real users give 82%. You overfit the test.\n\u2702\ufe0f Common split 70 / 15 / 15 \u00b7 small data \u2192 cross-validation \u00b7 time series \u2192 split by date\n\n\u2705 Interview answer: \"Train to learn weights, validation (or cross-validation) to tune and pick models, and the test set used once for an unbiased final score.\"\n\n\ud83d\udcbe Save this for your interview, and share it with a friend preparing for interviews!\nFollow @curious_datascientist for more interview questions.\n\n**Poll:** You pick the best of 50 models by their TEST score. That score is\u2026 A) unbiased B) too optimistic C) too pessimistic D) exact\n\n**Pinned comment:** 70/15/15 or 80/10/10: what split do you use? \ud83d\udc47\n\n#machinelearning #datascience #traintestsplit #crossvalidation #overfitting #mlinterview #datascienceinterview #curious_datascientist",
+ "notes": "- Selecting models on the test set makes its score optimistically biased (selection bias).\n- Nested cross-validation gives an unbiased estimate when tuning with CV on small data.\n- Split ratios vary with dataset size; very large datasets often use 98/1/1."
+}

@@ -1,0 +1,214 @@
+{
+ "title": "What does PCA actually do? (ML Interview Series)",
+ "series": "interview",
+ "items": [],
+ "cover": {
+  "lines": [
+   "WHAT DOES",
+   "PCA ACTUALLY",
+   "DO?"
+  ],
+  "sizes": [
+   130,
+   110,
+   150
+  ],
+  "sub": "It builds **new** features, it doesn't pick old ones.",
+  "wrong": "\"it picks the best features\"",
+  "right": "it creates new axes of most variance",
+  "rightE": "\ud83d\udcca\u27a1\ufe0f\ud83e\udded",
+  "benefits": [
+   {
+    "a": "The Real",
+    "b": "Meaning",
+    "i": "check"
+   },
+   {
+    "a": "Photo",
+    "b": "Analogy",
+    "i": "target"
+   },
+   {
+    "a": "Ace the",
+    "b": "Interview",
+    "i": "shield"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hookMyth",
+   "q": "\u201cWhat does **PCA**\nactually do?\u201d",
+   "qSize": 62,
+   "wrong": "It picks the best\nfeatures \ud83d\ude0e",
+   "reveal": "PCA **creates new** features",
+   "chips": [
+    {
+     "e": "\ud83e\udded",
+     "t": "new axes along the **most variance**",
+     "c": "cyan"
+    },
+    {
+     "e": "\ud83e\uddea",
+     "t": "each one **mixes** all old features",
+     "c": "violet"
+    },
+    {
+     "e": "\ud83d\udddc\ufe0f",
+     "t": "keep the **top few**, drop the rest",
+     "c": "green"
+    }
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "THE IDEA",
+   "c": "cyan",
+   "title": "find the direction of **most spread**",
+   "e": "\ud83e\udded",
+   "pts": [
+    {
+     "e": "\ud83d\udcca",
+     "t": "height and weight: they **rise together**",
+     "s": 0,
+     "w": "together"
+    },
+    {
+     "e": "\u27a1\ufe0f",
+     "t": "new axis 1 = along the spread \u2192 **\"body size\"**",
+     "s": 1,
+     "w": "size"
+    },
+    {
+     "e": "\u2195\ufe0f",
+     "t": "axis 2 = across it, **tiny** spread \u2192 drop it",
+     "s": 2,
+     "w": "tiny"
+    }
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "THE MYTH",
+   "c": "orange",
+   "title": "it does **not** pick features",
+   "e": "\ud83e\uddea",
+   "pts": [
+    {
+     "e": "\u274c",
+     "t": "it doesn't keep \"height\" and drop \"weight\"",
+     "s": 0,
+     "w": "keep"
+    },
+    {
+     "e": "\ud83e\uddea",
+     "t": "PC1 = **0.7 \u00d7 height + 0.7 \u00d7 weight**",
+     "s": 1,
+     "w": "mix"
+    },
+    {
+     "e": "\ud83e\udd37",
+     "t": "so components are **hard to explain**",
+     "s": 2,
+     "w": "explain"
+    }
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "THE ANALOGY",
+   "c": "violet",
+   "title": "a **photo** of a 3D object \ud83d\udcf8",
+   "e": "\ud83d\udcf8",
+   "pts": [
+    {
+     "e": "\ud83d\udcf8",
+     "t": "3D object \u2192 2D photo",
+     "s": 0,
+     "w": "photo"
+    },
+    {
+     "e": "\ud83c\udfaf",
+     "t": "pick the angle that **shows the most**",
+     "s": 1,
+     "w": "angle"
+    },
+    {
+     "e": "\u2705",
+     "t": "lose a little, keep **most of the story**",
+     "s": 2,
+     "w": "story"
+    }
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "IN PRACTICE",
+   "c": "green",
+   "title": "use it **right**",
+   "pts": [
+    {
+     "e": "\ud83d\udccf",
+     "t": "**scale** features first, always",
+     "s": 0,
+     "w": "scale"
+    },
+    {
+     "e": "\ud83d\udcc8",
+     "t": "keep enough components for **~95%** of variance",
+     "s": 1,
+     "w": "95"
+    },
+    {
+     "e": "\u26a1",
+     "t": "great for speed, noise, plots",
+     "s": 2,
+     "w": "speed"
+    },
+    {
+     "e": "\u26a0\ufe0f",
+     "t": "need explainability? use **feature selection**",
+     "s": 2,
+     "w": "explainability"
+    }
+   ]
+  },
+  {
+   "type": "answer",
+   "rows": [
+    {
+     "k": "WHAT",
+     "t": "new uncorrelated axes, ordered by variance",
+     "c": "cyan",
+     "w": "uncorrelated"
+    },
+    {
+     "k": "NOT",
+     "t": "not selection: each PC mixes all features",
+     "c": "orange",
+     "w": "mix"
+    },
+    {
+     "k": "HOW",
+     "t": "scale first, keep ~95% of variance",
+     "c": "green",
+     "w": "scale"
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "chips": [
+    {
+     "l": "PCA creates, not picks",
+     "c": "cyan"
+    },
+    {
+     "l": "scale first",
+     "c": "green"
+    }
+   ]
+  }
+ ],
+ "notes": "- Principal components are eigenvectors of the covariance matrix (or from the SVD of centered data), ordered by eigenvalue.\n- Components are orthogonal and the projected features uncorrelated.\n- Loadings 0.7/0.7 are illustrative for two standardized, highly correlated features (1/\u221a2 each)."
+}

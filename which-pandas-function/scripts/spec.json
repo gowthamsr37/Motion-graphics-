@@ -1,0 +1,240 @@
+{
+ "folder": "which-pandas-function",
+ "comp": "PDWhich",
+ "stem": "Which_Pandas_Function",
+ "title": "Which pandas function? (Data Science Made Simple, cheat sheet)",
+ "series": "dsms",
+ "items": [
+  {
+   "k": "concat",
+   "e": "\ud83e\uddf1",
+   "use": "stack tables",
+   "c": "cyan"
+  },
+  {
+   "k": "merge",
+   "e": "\ud83d\udd17",
+   "use": "SQL-style join on columns",
+   "c": "green"
+  },
+  {
+   "k": "join",
+   "e": "\ud83d\udddd\ufe0f",
+   "use": "join on the index",
+   "c": "orange"
+  },
+  {
+   "k": "groupby",
+   "e": "\ud83d\udce6",
+   "use": "summary per group",
+   "c": "violet"
+  },
+  {
+   "k": "pivot_table",
+   "e": "\ud83d\udd04",
+   "use": "reshape to a grid",
+   "c": "yellow"
+  }
+ ],
+ "cover": {
+  "kicker": "THE CHEAT SHEET",
+  "lines": [
+   "WHICH",
+   "PANDAS",
+   "FUNCTION?"
+  ],
+  "sizes": [
+   130,
+   140,
+   120
+  ],
+  "sub": "Combine and reshape tables **without the confusion**.",
+  "benefits": [
+   {
+    "a": "5 Functions",
+    "b": "1 Screen",
+    "i": "check"
+   },
+   {
+    "a": "When to",
+    "b": "Use Each",
+    "i": "target"
+   },
+   {
+    "a": "Ace the",
+    "b": "Interview",
+    "i": "shield"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hookGrid",
+   "tag": "\u2764\ufe0f MOST ASKED QUESTION",
+   "q": "\u201cWhich **pandas function**\nshould you use?\u201d",
+   "warn": "MOST PEOPLE MIX UP MERGE AND JOIN \ud83d\ude2c",
+   "say": [
+    "Concat, merge, join, group by, or pivot table. Which pandas function should you use?",
+    "They all combine or reshape tables, and most people mix up merge and join.",
+    "Here's the cheat sheet. Save this."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 0,
+   "ex": {
+    "e": "\ud83e\uddf1",
+    "t": "January sales **+** February sales \u2192 one long table"
+   },
+   "good": "simple stacking",
+   "bad": "doesn't match keys",
+   "say": [
+    "Concat: stack tables on top of each other.",
+    "January sales plus February sales becomes one long table.",
+    "Use it when the tables have the same columns. It doesn't match any keys."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 1,
+   "ex": {
+    "e": "\ud83d\udd17",
+    "t": "orders **+** customers, matched on **customer_id**"
+   },
+   "good": "most flexible",
+   "bad": "watch for duplicates",
+   "say": [
+    "Merge: a sequel style join on columns.",
+    "Match orders with customers, using the customer I D column.",
+    "Inner, left, right, or outer, just like sequel. The one you'll use most."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 2,
+   "ex": {
+    "e": "\ud83d\udddd\ufe0f",
+    "t": "two tables that share the **same index**"
+   },
+   "good": "short and quick",
+   "bad": "index only by default",
+   "say": [
+    "Join: a shortcut for merging on the index.",
+    "If both tables share the same index, like dates, join is quicker to write.",
+    "Under the hood, it's just a merge."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 3,
+   "ex": {
+    "e": "\ud83d\udce6",
+    "t": "total sales **per city**"
+   },
+   "good": "the summary workhorse",
+   "bad": "returns a new shape",
+   "say": [
+    "Group by: a summary for each group.",
+    "Total sales per city, or average rating per restaurant.",
+    "Split, apply, combine. The workhorse of analysis."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 4,
+   "ex": {
+    "e": "\ud83d\udd04",
+    "t": "cities as rows, months as columns, **sales inside**"
+   },
+   "good": "report-ready grids",
+   "bad": "can hide detail",
+   "say": [
+    "Pivot table: reshape into a grid.",
+    "Cities as rows, months as columns, and sales inside, just like Excel.",
+    "Perfect for reports and quick comparisons."
+   ]
+  },
+  {
+   "type": "rule",
+   "title": "ask: **what do you want?**",
+   "rows": [
+    {
+     "q": "stack similar tables",
+     "i": 0,
+     "w": "stack"
+    },
+    {
+     "q": "match on a column",
+     "i": 1,
+     "w": "column"
+    },
+    {
+     "q": "match on the index",
+     "i": 2,
+     "w": "index"
+    },
+    {
+     "q": "one number per group",
+     "i": 3,
+     "w": "group"
+    },
+    {
+     "q": "a grid for a report",
+     "i": 4,
+     "w": "grid"
+    }
+   ],
+   "say": [
+    "So here's the rule.",
+    "Stack tables: concat. Match on a column: merge. Match on the index: join. One number per group: group by. A grid: pivot table.",
+    "That's the whole cheat sheet. Save this."
+   ]
+  },
+  {
+   "type": "answer",
+   "rows": [
+    {
+     "k": "COMBINE",
+     "t": "concat stacks \u00b7 merge / join match keys",
+     "c": "green",
+     "w": "combine"
+    },
+    {
+     "k": "SUMMARISE",
+     "t": "groupby for one number per group",
+     "c": "violet",
+     "w": "summarise"
+    },
+    {
+     "k": "RESHAPE",
+     "t": "pivot_table for a grid",
+     "c": "yellow",
+     "w": "reshape"
+    }
+   ],
+   "say": [
+    "So remember this.",
+    "To combine, concat stacks, while merge and join match keys. To summarise, group by. To reshape, pivot table.",
+    "Save this, so you never mix them up again."
+   ]
+  },
+  {
+   "type": "cta",
+   "chips": [
+    {
+     "l": "match keys \u2192 merge",
+     "c": "green"
+    },
+    {
+     "l": "per group \u2192 groupby",
+     "c": "violet"
+    }
+   ],
+   "say": [
+    "Share this with a friend, and follow for more data science made simple!"
+   ]
+  }
+ ],
+ "caption": "\"Which pandas function should you use?\" \ud83d\udc3c\nMost people mix up merge and join \ud83d\udc47\n\n\ud83e\uddf1 concat \u2192 stack tables with the same columns \u00b7 no key matching\n\ud83d\udd17 merge \u2192 SQL-style join on columns (inner / left / right / outer) \u00b7 the one you'll use most\n\ud83d\udddd\ufe0f join \u2192 merge on the index \u00b7 just a shortcut\n\ud83d\udce6 groupby \u2192 one summary per group (sales per city)\n\ud83d\udd04 pivot_table \u2192 reshape into a grid, like Excel\n\n\ud83d\udcbe Save this cheat sheet, and share it with a friend learning pandas!\nFollow @curious_datascientist for more data science made simple.\n\n**Poll:** You want orders matched with customer details by customer_id. Which? A) concat B) merge C) groupby D) pivot_table\n\n**Pinned comment:** Which pandas function confused you the most? \ud83d\udc47\n\n#pandas #python #datascience #dataanalysis #learnpython #dataanalyst #curious_datascientist",
+ "notes": "- DataFrame.join defaults to a left join on the index; pd.merge defaults to an inner join on common columns.\n- DataFrame.append was removed in pandas 2.0; use pd.concat.\n- Use validate=\"one_to_one\" in merge to catch duplicate keys."
+}

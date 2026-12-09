@@ -1,0 +1,251 @@
+{
+ "folder": "ml-interview-pca",
+ "comp": "MLIQPCA",
+ "stem": "What_PCA_Really_Does",
+ "title": "What does PCA actually do? (ML Interview Series)",
+ "series": "interview",
+ "items": [],
+ "cover": {
+  "lines": [
+   "WHAT DOES",
+   "PCA ACTUALLY",
+   "DO?"
+  ],
+  "sizes": [
+   130,
+   110,
+   150
+  ],
+  "sub": "It builds **new** features, it doesn't pick old ones.",
+  "wrong": "\"it picks the best features\"",
+  "right": "it creates new axes of most variance",
+  "rightE": "\ud83d\udcca\u27a1\ufe0f\ud83e\udded",
+  "benefits": [
+   {
+    "a": "The Real",
+    "b": "Meaning",
+    "i": "check"
+   },
+   {
+    "a": "Photo",
+    "b": "Analogy",
+    "i": "target"
+   },
+   {
+    "a": "Ace the",
+    "b": "Interview",
+    "i": "shield"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hookMyth",
+   "q": "\u201cWhat does **PCA**\nactually do?\u201d",
+   "qSize": 62,
+   "wrong": "It picks the best\nfeatures \ud83d\ude0e",
+   "reveal": "PCA **creates new** features",
+   "chips": [
+    {
+     "e": "\ud83e\udded",
+     "t": "new axes along the **most variance**",
+     "c": "cyan"
+    },
+    {
+     "e": "\ud83e\uddea",
+     "t": "each one **mixes** all old features",
+     "c": "violet"
+    },
+    {
+     "e": "\ud83d\udddc\ufe0f",
+     "t": "keep the **top few**, drop the rest",
+     "c": "green"
+    }
+   ],
+   "say": [
+    "The interviewer asks: what does P C A actually do?",
+    "You say: it picks the best features. Rejected.",
+    "P C A creates new features. Here's the answer that gets you selected. Save this."
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "THE IDEA",
+   "c": "cyan",
+   "title": "find the direction of **most spread**",
+   "e": "\ud83e\udded",
+   "pts": [
+    {
+     "e": "\ud83d\udcca",
+     "t": "height and weight: they **rise together**",
+     "s": 0,
+     "w": "together"
+    },
+    {
+     "e": "\u27a1\ufe0f",
+     "t": "new axis 1 = along the spread \u2192 **\"body size\"**",
+     "s": 1,
+     "w": "size"
+    },
+    {
+     "e": "\u2195\ufe0f",
+     "t": "axis 2 = across it, **tiny** spread \u2192 drop it",
+     "s": 2,
+     "w": "tiny"
+    }
+   ],
+   "say": [
+    "Take height and weight. They rise together, so the points form a long, thin cloud.",
+    "P C A draws a new axis along that cloud. Call it body size.",
+    "The second axis goes across it, with tiny spread, so you can drop it. Two features became one."
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "THE MYTH",
+   "c": "orange",
+   "title": "it does **not** pick features",
+   "e": "\ud83e\uddea",
+   "pts": [
+    {
+     "e": "\u274c",
+     "t": "it doesn't keep \"height\" and drop \"weight\"",
+     "s": 0,
+     "w": "keep"
+    },
+    {
+     "e": "\ud83e\uddea",
+     "t": "PC1 = **0.7 \u00d7 height + 0.7 \u00d7 weight**",
+     "s": 1,
+     "w": "mix"
+    },
+    {
+     "e": "\ud83e\udd37",
+     "t": "so components are **hard to explain**",
+     "s": 2,
+     "w": "explain"
+    }
+   ],
+   "say": [
+    "So P C A doesn't keep height and drop weight.",
+    "Each new component is a mix of all the old features, like 0.7 times height, plus 0.7 times weight.",
+    "That's why components are hard to explain to a business."
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "THE ANALOGY",
+   "c": "violet",
+   "title": "a **photo** of a 3D object \ud83d\udcf8",
+   "e": "\ud83d\udcf8",
+   "pts": [
+    {
+     "e": "\ud83d\udcf8",
+     "t": "3D object \u2192 2D photo",
+     "s": 0,
+     "w": "photo"
+    },
+    {
+     "e": "\ud83c\udfaf",
+     "t": "pick the angle that **shows the most**",
+     "s": 1,
+     "w": "angle"
+    },
+    {
+     "e": "\u2705",
+     "t": "lose a little, keep **most of the story**",
+     "s": 2,
+     "w": "story"
+    }
+   ],
+   "say": [
+    "Think of taking a photo of a 3D object. You go from 3 dimensions to 2.",
+    "A good photographer picks the angle that shows the most.",
+    "You lose a little, but keep most of the story. That's P C A."
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "IN PRACTICE",
+   "c": "green",
+   "title": "use it **right**",
+   "pts": [
+    {
+     "e": "\ud83d\udccf",
+     "t": "**scale** features first, always",
+     "s": 0,
+     "w": "scale"
+    },
+    {
+     "e": "\ud83d\udcc8",
+     "t": "keep enough components for **~95%** of variance",
+     "s": 1,
+     "w": "95"
+    },
+    {
+     "e": "\u26a1",
+     "t": "great for speed, noise, plots",
+     "s": 2,
+     "w": "speed"
+    },
+    {
+     "e": "\u26a0\ufe0f",
+     "t": "need explainability? use **feature selection**",
+     "s": 2,
+     "w": "explainability"
+    }
+   ],
+   "say": [
+    "In practice, always scale your features first, or big numbers dominate.",
+    "Keep enough components to explain about 95 percent of the variance.",
+    "Great for speed, noise, and plots. But if you need explainability, use feature selection instead."
+   ]
+  },
+  {
+   "type": "answer",
+   "rows": [
+    {
+     "k": "WHAT",
+     "t": "new uncorrelated axes, ordered by variance",
+     "c": "cyan",
+     "w": "uncorrelated"
+    },
+    {
+     "k": "NOT",
+     "t": "not selection: each PC mixes all features",
+     "c": "orange",
+     "w": "mix"
+    },
+    {
+     "k": "HOW",
+     "t": "scale first, keep ~95% of variance",
+     "c": "green",
+     "w": "scale"
+    }
+   ],
+   "say": [
+    "So in the interview, say this.",
+    "P C A creates new, uncorrelated axes, ordered by how much variance they capture. It isn't feature selection: each component is a mix of all features. I scale first, and keep enough components for about 95 percent of the variance.",
+    "That's the answer that gets you selected. Save this."
+   ]
+  },
+  {
+   "type": "cta",
+   "chips": [
+    {
+     "l": "PCA creates, not picks",
+     "c": "cyan"
+    },
+    {
+     "l": "scale first",
+     "c": "green"
+    }
+   ],
+   "say": [
+    "Share this with a friend preparing for interviews, and follow for more interview questions!"
+   ]
+  }
+ ],
+ "caption": "Interviewer: \"What does PCA actually do?\"\nYou: \"It picks the best features.\" \u274c REJECTED.\nPCA CREATES new features \ud83d\udc47\n\n\ud83e\udded Height and weight rise together \u2192 new axis along the spread (\"body size\") \u00b7 the axis across it has tiny spread \u2192 drop it\n\ud83e\uddea It doesn't keep height and drop weight: PC1 \u2248 0.7 \u00d7 height + 0.7 \u00d7 weight \u00b7 hard to explain\n\ud83d\udcf8 Like a photo of a 3D object: pick the angle that shows the most\n\u2705 Scale first \u00b7 keep ~95% of variance \u00b7 need explainability? use feature selection\n\n\u2705 Interview answer: \"PCA creates new uncorrelated axes ordered by variance. It isn't feature selection, each component mixes all features. I scale first and keep about 95% of the variance.\"\n\n\ud83d\udcbe Save this for your interview, and share it with a friend preparing for interviews!\nFollow @curious_datascientist for more interview questions.\n\n**Poll:** Why must you scale before PCA? A) It's faster B) Big-unit features dominate the variance C) PCA needs integers D) No reason\n\n**Pinned comment:** PCA or t-SNE for visualisation? \ud83d\udc47\n\n#machinelearning #datascience #pca #dimensionalityreduction #linearalgebra #mlinterview #datascienceinterview #curious_datascientist",
+ "notes": "- Principal components are eigenvectors of the covariance matrix (or from the SVD of centered data), ordered by eigenvalue.\n- Components are orthogonal and the projected features uncorrelated.\n- Loadings 0.7/0.7 are illustrative for two standardized, highly correlated features (1/\u221a2 each)."
+}

@@ -1,0 +1,193 @@
+{
+ "title": "Which time series model? (ML Interview Series, cheat sheet)",
+ "series": "interview",
+ "items": [
+  {
+   "k": "MOVING AVG",
+   "e": "\u3030\ufe0f",
+   "use": "the baseline",
+   "c": "cyan"
+  },
+  {
+   "k": "ARIMA",
+   "e": "\ud83d\udcc8",
+   "use": "trend, no season",
+   "c": "green"
+  },
+  {
+   "k": "SARIMA",
+   "e": "\ud83d\udcc5",
+   "use": "trend + season",
+   "c": "orange"
+  },
+  {
+   "k": "PROPHET",
+   "e": "\ud83c\udf89",
+   "use": "holidays, business data",
+   "c": "violet"
+  },
+  {
+   "k": "LSTM",
+   "e": "\ud83e\udde0",
+   "use": "huge data, complex patterns",
+   "c": "yellow"
+  }
+ ],
+ "cover": {
+  "kicker": "THE CHEAT SHEET",
+  "lines": [
+   "WHICH",
+   "TIME SERIES",
+   "MODEL?"
+  ],
+  "sizes": [
+   130,
+   110,
+   130
+  ],
+  "sub": "Forecast the future **without fooling yourself**.",
+  "benefits": [
+   {
+    "a": "5 Models",
+    "b": "1 Screen",
+    "i": "check"
+   },
+   {
+    "a": "When to",
+    "b": "Use Each",
+    "i": "target"
+   },
+   {
+    "a": "Ace the",
+    "b": "Interview",
+    "i": "shield"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hookGrid",
+   "tag": "\u2764\ufe0f MOST LOVED INTERVIEW QUESTION",
+   "q": "\u201cWhich **time series model**\nwould you use?\u201d",
+   "warn": "MOST PEOPLE JUMP STRAIGHT TO LSTM \ud83d\ude2c"
+  },
+  {
+   "type": "item",
+   "i": 0,
+   "ex": {
+    "e": "\u2615",
+    "t": "tomorrow's chai sales = the **average of the last 7 days**"
+   },
+   "good": "the baseline to beat",
+   "bad": "can't see trends"
+  },
+  {
+   "type": "item",
+   "i": 1,
+   "ex": {
+    "e": "\ud83d\udcc8",
+    "t": "monthly users growing **steadily**, no seasons"
+   },
+   "good": "explainable",
+   "bad": "needs stationary data"
+  },
+  {
+   "type": "item",
+   "i": 2,
+   "ex": {
+    "e": "\ud83e\ude94",
+    "t": "Diwali spike in sales **every year**"
+   },
+   "good": "handles seasons",
+   "bad": "slow to tune"
+  },
+  {
+   "type": "item",
+   "i": 3,
+   "ex": {
+    "e": "\ud83d\uded2",
+    "t": "daily orders with **holidays and sales days**"
+   },
+   "good": "easy, handles holidays",
+   "bad": "not always most accurate"
+  },
+  {
+   "type": "item",
+   "i": 4,
+   "ex": {
+    "e": "\ud83e\udde0",
+    "t": "**millions** of sensor readings, complex patterns"
+   },
+   "good": "learns complex patterns",
+   "bad": "needs lots of data"
+  },
+  {
+   "type": "rule",
+   "title": "ask: **what's in your data?**",
+   "rows": [
+    {
+     "q": "always, first",
+     "i": 0,
+     "w": "first"
+    },
+    {
+     "q": "trend, no seasons",
+     "i": 1,
+     "w": "trend"
+    },
+    {
+     "q": "clear seasons",
+     "i": 2,
+     "w": "seasons"
+    },
+    {
+     "q": "holidays, business data",
+     "i": 3,
+     "w": "holidays"
+    },
+    {
+     "q": "huge data, complex",
+     "i": 4,
+     "w": "huge"
+    }
+   ]
+  },
+  {
+   "type": "answer",
+   "rows": [
+    {
+     "k": "BASELINE",
+     "t": "start with a naive or moving average forecast",
+     "c": "cyan",
+     "w": "baseline"
+    },
+    {
+     "k": "CLASSIC",
+     "t": "ARIMA / SARIMA, or Prophet with holidays",
+     "c": "orange",
+     "w": "seasons"
+    },
+    {
+     "k": "VALIDATE",
+     "t": "split by time, never randomly",
+     "c": "yellow",
+     "w": "time"
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "chips": [
+    {
+     "l": "seasons \u2192 SARIMA",
+     "c": "orange"
+    },
+    {
+     "l": "split by time",
+     "c": "yellow"
+    }
+   ]
+  }
+ ],
+ "notes": "- ARIMA(p,d,q): differencing d makes the series stationary. SARIMA adds seasonal (P,D,Q)s terms.\n- Prophet: Taylor & Letham (2017), additive trend + seasonality + holidays.\n- Time-series CV: walk-forward / expanding window; random splits leak the future.\n- In the M4 competition, simple statistical methods and hybrids were very competitive with pure ML."
+}

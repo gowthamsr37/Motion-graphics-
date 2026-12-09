@@ -1,0 +1,204 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 0.97,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "hookGrid",
+   "lead": 0.15,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Z score, I Q R, isolation forest, D B SCAN, or L O F. How would you detect outliers?",
+     "caption": "Z score, I Q R, isolation forest, DBSCAN, or LOF. How would you detect outliers?",
+     "pause": 0.45
+    },
+    {
+     "text": "One weird value can fool your whole model, and most people only know the z score.",
+     "caption": "One weird value can fool your whole model, and most people only know the z score.",
+     "pause": 0.45
+    },
+    {
+     "text": "Here's the cheat sheet. Save this.",
+     "caption": "Here's the cheat sheet. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Z score: how many standard deviations from the mean.",
+     "caption": "Z score: how many standard deviations from the mean.",
+     "pause": 0.45
+    },
+    {
+     "text": "Flag anything more than 3 standard deviations away.",
+     "caption": "Flag anything more than 3 standard deviations away.",
+     "pause": 0.45
+    },
+    {
+     "text": "Simple and fast, but only for bell shaped data. The outliers themselves pull the mean.",
+     "caption": "Simple and fast, but only for bell shaped data. The outliers themselves pull the mean.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "I Q R: the box plot rule.",
+     "caption": "I Q R: the box plot rule.",
+     "pause": 0.45
+    },
+    {
+     "text": "Anything beyond 1.5 times the I Q R, outside the middle 50 percent, is flagged.",
+     "caption": "Anything beyond 1.5 times the I Q R, outside the middle 50 percent, is flagged.",
+     "pause": 0.45
+    },
+    {
+     "text": "Robust, and works on skewed data like rents. But one column at a time.",
+     "caption": "Robust, and works on skewed data like rents. But one column at a time.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Isolation forest: outliers are easy to isolate.",
+     "caption": "Isolation forest: outliers are easy to isolate.",
+     "pause": 0.45
+    },
+    {
+     "text": "Random splits cut off a weird transaction in just a few steps, while normal ones take many.",
+     "caption": "Random splits cut off a weird transaction in just a few steps, while normal ones take many.",
+     "pause": 0.45
+    },
+    {
+     "text": "Fast, and great with many features. Used a lot for fraud.",
+     "caption": "Fast, and great with many features. Used a lot for fraud.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "D B SCAN: points that belong to no crowd.",
+     "caption": "DBSCAN: points that belong to no crowd.",
+     "pause": 0.45
+    },
+    {
+     "text": "It finds dense groups, and anything far from every group is labelled noise.",
+     "caption": "It finds dense groups, and anything far from every group is labelled noise.",
+     "pause": 0.45
+    },
+    {
+     "text": "Works with any cluster shape, but it's sensitive to its settings.",
+     "caption": "Works with any cluster shape, but it's sensitive to its settings.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Local outlier factor, L O F: odd compared to its neighbours.",
+     "caption": "Local outlier factor, LOF: odd compared to its neighbours.",
+     "pause": 0.45
+    },
+    {
+     "text": "A point can look normal globally, but strange compared to its own neighbourhood.",
+     "caption": "A point can look normal globally, but strange compared to its own neighbourhood.",
+     "pause": 0.45
+    },
+    {
+     "text": "It catches these local outliers, but it's slow on huge data.",
+     "caption": "It catches these local outliers, but it's slow on huge data.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "rule",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "So here's the rule.",
+     "caption": "So here's the rule.",
+     "pause": 0.45
+    },
+    {
+     "text": "One column, bell shaped: z score. Skewed: I Q R. Many features: isolation forest. Clusters: D B SCAN. Density varies: L O F.",
+     "caption": "One column, bell shaped: z score. Skewed: I Q R. Many features: isolation forest. Clusters: DBSCAN. Density varies: LOF.",
+     "pause": 0.45
+    },
+    {
+     "text": "That's the whole cheat sheet. Save this.",
+     "caption": "That's the whole cheat sheet. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "answer",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "So in the interview, say this.",
+     "caption": "So in the interview, say this.",
+     "pause": 0.45
+    },
+    {
+     "text": "For one column, I use I Q R, or the z score if it's bell shaped. With many features, isolation forest or L O F. And I always investigate before deleting, because an outlier can be real.",
+     "caption": "For one column, I use I Q R, or the z score if it's bell shaped. With many features, isolation forest or LOF. And I always investigate before deleting, because an outlier can be real.",
+     "pause": 0.45
+    },
+    {
+     "text": "That's the answer that gets you selected. Save this.",
+     "caption": "That's the answer that gets you selected. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "cta",
+   "lead": 0.25,
+   "hold": 2.3,
+   "segments": [
+    {
+     "text": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "caption": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "pause": 0.4
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,158 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 0.97,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "hookMyth",
+   "lead": 0.15,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "The interviewer asks: what is the curse of dimensionality?",
+     "caption": "The interviewer asks: what is the curse of dimensionality?",
+     "pause": 0.45
+    },
+    {
+     "text": "You say: more features always mean a better model. Rejected.",
+     "caption": "You say: more features always mean a better model. Rejected.",
+     "pause": 0.45
+    },
+    {
+     "text": "More features make your data sparse. Here's the answer that gets you selected. Save this.",
+     "caption": "More features make your data sparse. Here's the answer that gets you selected. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "points",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Imagine one feature, split into 10 slots. 10 points can fill it.",
+     "caption": "Imagine one feature, split into 10 slots. 10 points can fill it.",
+     "pause": 0.45
+    },
+    {
+     "text": "Add a second feature, and now there are 100 slots.",
+     "caption": "Add a second feature, and now there are 100 slots.",
+     "pause": 0.45
+    },
+    {
+     "text": "With 10 features, there are 10 billion slots. Your data is now almost empty space.",
+     "caption": "With 10 features, there are 10 billion slots. Your data is now almost empty space.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "points",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "In high dimensions, every point ends up far from every other point.",
+     "caption": "In high dimensions, every point ends up far from every other point.",
+     "pause": 0.45
+    },
+    {
+     "text": "The nearest neighbour and the farthest one look almost the same distance away.",
+     "caption": "The nearest neighbour and the farthest one look almost the same distance away.",
+     "pause": 0.45
+    },
+    {
+     "text": "So distance based models, like K N N and K means, struggle.",
+     "caption": "So distance based models, like KNN and K means, struggle.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "points",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Say you have 500 houses, and 5 good features. The model works well.",
+     "caption": "Say you have 500 houses, and 5 good features. The model works well.",
+     "pause": 0.45
+    },
+    {
+     "text": "Now add 200 more features, like paint colour and number of doors.",
+     "caption": "Now add 200 more features, like paint colour and number of doors.",
+     "pause": 0.45
+    },
+    {
+     "text": "The test error goes up. With so few points per feature, it memorised noise.",
+     "caption": "The test error goes up. With so few points per feature, it memorised noise.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "points",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "How do you fix it? Feature selection, to keep only what matters.",
+     "caption": "How do you fix it? Feature selection, to keep only what matters.",
+     "pause": 0.45
+    },
+    {
+     "text": "P C A, to squeeze the data into fewer dimensions, and regularization, to punish complexity.",
+     "caption": "PCA, to squeeze the data into fewer dimensions, and regularization, to punish complexity.",
+     "pause": 0.45
+    },
+    {
+     "text": "Or more data, if you can get it.",
+     "caption": "Or more data, if you can get it.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "answer",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "So in the interview, say this.",
+     "caption": "So in the interview, say this.",
+     "pause": 0.45
+    },
+    {
+     "text": "As features grow, the data needed grows exponentially. The data becomes sparse, distances lose meaning, and models overfit. I fix it with feature selection, P C A, or regularization.",
+     "caption": "As features grow, the data needed grows exponentially. The data becomes sparse, distances lose meaning, and models overfit. I fix it with feature selection, PCA, or regularization.",
+     "pause": 0.45
+    },
+    {
+     "text": "That's the answer that gets you selected. Save this.",
+     "caption": "That's the answer that gets you selected. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "cta",
+   "lead": 0.25,
+   "hold": 2.3,
+   "segments": [
+    {
+     "text": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "caption": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "pause": 0.4
+    }
+   ]
+  }
+ ]
+}

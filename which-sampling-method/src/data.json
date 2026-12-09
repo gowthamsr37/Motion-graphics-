@@ -1,0 +1,193 @@
+{
+ "title": "Which sampling method? (Data Science Made Simple, cheat sheet)",
+ "series": "dsms",
+ "items": [
+  {
+   "k": "RANDOM",
+   "e": "\ud83c\udfb2",
+   "use": "everyone has an equal chance",
+   "c": "cyan"
+  },
+  {
+   "k": "STRATIFIED",
+   "e": "\ud83c\udf70",
+   "use": "keep group proportions",
+   "c": "green"
+  },
+  {
+   "k": "CLUSTER",
+   "e": "\ud83c\udfd8\ufe0f",
+   "use": "pick whole groups",
+   "c": "orange"
+  },
+  {
+   "k": "SYSTEMATIC",
+   "e": "\ud83d\udd22",
+   "use": "every k-th person",
+   "c": "violet"
+  },
+  {
+   "k": "BOOTSTRAP",
+   "e": "\ud83d\udd01",
+   "use": "resample with replacement",
+   "c": "yellow"
+  }
+ ],
+ "cover": {
+  "kicker": "THE CHEAT SHEET",
+  "lines": [
+   "WHICH",
+   "SAMPLING",
+   "METHOD?"
+  ],
+  "sizes": [
+   130,
+   130,
+   130
+  ],
+  "sub": "A bad sample gives **a confident wrong answer**.",
+  "benefits": [
+   {
+    "a": "5 Methods",
+    "b": "1 Screen",
+    "i": "check"
+   },
+   {
+    "a": "When to",
+    "b": "Use Each",
+    "i": "target"
+   },
+   {
+    "a": "Ace the",
+    "b": "Interview",
+    "i": "shield"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hookGrid",
+   "tag": "\u2764\ufe0f MOST ASKED QUESTION",
+   "q": "\u201cWhich **sampling method**\nshould you use?\u201d",
+   "warn": "MOST PEOPLE ONLY KNOW \u201cRANDOM\u201d \ud83d\ude2c"
+  },
+  {
+   "type": "item",
+   "i": 0,
+   "ex": {
+    "e": "\ud83c\udfb2",
+    "t": "pick **1,000** names from all Bangalore voters, like a lottery"
+   },
+   "good": "simple, unbiased",
+   "bad": "can miss small groups"
+  },
+  {
+   "type": "item",
+   "i": 1,
+   "ex": {
+    "e": "\ud83c\udf70",
+    "t": "college is **70% boys, 30% girls** \u2192 sample the same 70 : 30"
+   },
+   "good": "every group represented",
+   "bad": "need group info first"
+  },
+  {
+   "type": "item",
+   "i": 2,
+   "ex": {
+    "e": "\ud83c\udfd8\ufe0f",
+    "t": "survey **10 random apartments**, everyone inside"
+   },
+   "good": "cheap, fast",
+   "bad": "groups can be alike"
+  },
+  {
+   "type": "item",
+   "i": 3,
+   "ex": {
+    "e": "\ud83d\udd22",
+    "t": "quality check: test **every 50th** phone on the line"
+   },
+   "good": "easy to run",
+   "bad": "hidden patterns bias it"
+  },
+  {
+   "type": "item",
+   "i": 4,
+   "ex": {
+    "e": "\ud83d\udd01",
+    "t": "draw **with replacement** to see how stable a number is"
+   },
+   "good": "error bars without formulas",
+   "bad": "slow on big data"
+  },
+  {
+   "type": "rule",
+   "title": "ask: **what do you need?**",
+   "rows": [
+    {
+     "q": "simple and fair",
+     "i": 0,
+     "w": "fair"
+    },
+    {
+     "q": "every group represented",
+     "i": 1,
+     "w": "groups"
+    },
+    {
+     "q": "cheap, spread-out people",
+     "i": 2,
+     "w": "cheap"
+    },
+    {
+     "q": "items in a line",
+     "i": 3,
+     "w": "line"
+    },
+    {
+     "q": "how stable is my number?",
+     "i": 4,
+     "w": "stable"
+    }
+   ]
+  },
+  {
+   "type": "answer",
+   "rows": [
+    {
+     "k": "DEFAULT",
+     "t": "random, if everyone is reachable",
+     "c": "cyan",
+     "w": "random"
+    },
+    {
+     "k": "GROUPS",
+     "t": "stratified when groups matter or classes are imbalanced",
+     "c": "green",
+     "w": "stratified"
+    },
+    {
+     "k": "UNCERTAINTY",
+     "t": "bootstrap for confidence intervals",
+     "c": "yellow",
+     "w": "bootstrap"
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "chips": [
+    {
+     "l": "groups \u2192 stratified",
+     "c": "green"
+    },
+    {
+     "l": "uncertainty \u2192 bootstrap",
+     "c": "yellow"
+    }
+   ]
+  }
+ ],
+ "notes": "- Stratified train/test splitting (e.g. stratify=y) keeps class ratios.\n- Cluster sampling has a design effect: within-cluster similarity increases variance.\n- Bootstrap: Efron (1979); bagging = bootstrap aggregating (Breiman 1996)."
+}

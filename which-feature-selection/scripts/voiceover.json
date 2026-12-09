@@ -1,0 +1,204 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 0.97,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "hookGrid",
+   "lead": 0.15,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Correlation, R F E, Lasso, tree importance, or permutation. How would you select features?",
+     "caption": "Correlation, RFE, Lasso, tree importance, or permutation. How would you select features?",
+     "pause": 0.45
+    },
+    {
+     "text": "More features can make a model worse, and most people just use all of them.",
+     "caption": "More features can make a model worse, and most people just use all of them.",
+     "pause": 0.45
+    },
+    {
+     "text": "Here's the cheat sheet. Save this.",
+     "caption": "Here's the cheat sheet. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Correlation filter: a quick first pass.",
+     "caption": "Correlation filter: a quick first pass.",
+     "pause": 0.45
+    },
+    {
+     "text": "Check how each feature relates to the target, and drop the ones with no link, like a flat ID.",
+     "caption": "Check how each feature relates to the target, and drop the ones with no link, like a flat ID.",
+     "pause": 0.45
+    },
+    {
+     "text": "Very fast, but it looks at one feature at a time, so it misses combinations.",
+     "caption": "Very fast, but it looks at one feature at a time, so it misses combinations.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Recursive feature elimination, or R F E: remove one at a time.",
+     "caption": "Recursive feature elimination, or RFE: remove one at a time.",
+     "pause": 0.45
+    },
+    {
+     "text": "Train the model, drop the weakest feature, train again, and repeat.",
+     "caption": "Train the model, drop the weakest feature, train again, and repeat.",
+     "pause": 0.45
+    },
+    {
+     "text": "It finds a strong set, but it's slow with many features.",
+     "caption": "It finds a strong set, but it's slow with many features.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Lasso: it zeros out useless features.",
+     "caption": "Lasso: it zeros out useless features.",
+     "pause": 0.45
+    },
+    {
+     "text": "Give it 50 features, and it may keep only 12. The rest get a weight of exactly zero.",
+     "caption": "Give it 50 features, and it may keep only 12. The rest get a weight of exactly zero.",
+     "pause": 0.45
+    },
+    {
+     "text": "It selects while training, but from two similar features, it keeps just one.",
+     "caption": "It selects while training, but from two similar features, it keeps just one.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Tree importance: rank features by how much they help the splits.",
+     "caption": "Tree importance: rank features by how much they help the splits.",
+     "pause": 0.45
+    },
+    {
+     "text": "Random forest and X G Boost give it to you for free.",
+     "caption": "Random forest and XGBoost give it to you for free.",
+     "pause": 0.45
+    },
+    {
+     "text": "But it unfairly favours features with many unique values, like IDs.",
+     "caption": "But it unfairly favours features with many unique values, like IDs.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Permutation importance: shuffle one feature and watch the score.",
+     "caption": "Permutation importance: shuffle one feature and watch the score.",
+     "pause": 0.45
+    },
+    {
+     "text": "If accuracy drops 15 percent when you shuffle it, that feature really matters.",
+     "caption": "If accuracy drops 15 percent when you shuffle it, that feature really matters.",
+     "pause": 0.45
+    },
+    {
+     "text": "Honest, and works for any model. Just slower.",
+     "caption": "Honest, and works for any model. Just slower.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "rule",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "So here's the rule.",
+     "caption": "So here's the rule.",
+     "pause": 0.45
+    },
+    {
+     "text": "First quick cleanup: correlation. Linear model: Lasso. Tree model: importance. Honest final check: permutation. Small data, best set: R F E.",
+     "caption": "First quick cleanup: correlation. Linear model: Lasso. Tree model: importance. Honest final check: permutation. Small data, best set: RFE.",
+     "pause": 0.45
+    },
+    {
+     "text": "That's the whole cheat sheet. Save this.",
+     "caption": "That's the whole cheat sheet. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "answer",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "So in the interview, say this.",
+     "caption": "So in the interview, say this.",
+     "pause": 0.45
+    },
+    {
+     "text": "I start with a correlation filter to drop useless features. Then I use Lasso, or tree importance, while training. And I confirm with permutation importance, on validation data.",
+     "caption": "I start with a correlation filter to drop useless features. Then I use Lasso, or tree importance, while training. And I confirm with permutation importance, on validation data.",
+     "pause": 0.45
+    },
+    {
+     "text": "That's the answer that gets you selected. Save this.",
+     "caption": "That's the answer that gets you selected. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "cta",
+   "lead": 0.25,
+   "hold": 2.3,
+   "segments": [
+    {
+     "text": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "caption": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "pause": 0.4
+    }
+   ]
+  }
+ ]
+}

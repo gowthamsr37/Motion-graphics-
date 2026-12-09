@@ -1,0 +1,193 @@
+{
+ "title": "Which outlier detection method? (ML Interview Series, cheat sheet)",
+ "series": "interview",
+ "items": [
+  {
+   "k": "Z-SCORE",
+   "e": "\ud83d\udccf",
+   "use": "bell-shaped data",
+   "c": "cyan"
+  },
+  {
+   "k": "IQR",
+   "e": "\ud83d\udce6",
+   "use": "skewed data, box plot",
+   "c": "green"
+  },
+  {
+   "k": "ISOLATION FOREST",
+   "e": "\ud83c\udf32",
+   "use": "many features, big data",
+   "c": "orange"
+  },
+  {
+   "k": "DBSCAN",
+   "e": "\ud83e\udee7",
+   "use": "points far from crowds",
+   "c": "violet"
+  },
+  {
+   "k": "LOF",
+   "e": "\ud83c\udfd8\ufe0f",
+   "use": "local density outliers",
+   "c": "yellow"
+  }
+ ],
+ "cover": {
+  "kicker": "THE CHEAT SHEET",
+  "lines": [
+   "WHICH",
+   "OUTLIER",
+   "DETECTION?"
+  ],
+  "sizes": [
+   130,
+   130,
+   120
+  ],
+  "sub": "Find the weird ones **before they fool your model**.",
+  "benefits": [
+   {
+    "a": "5 Methods",
+    "b": "1 Screen",
+    "i": "check"
+   },
+   {
+    "a": "When to",
+    "b": "Use Each",
+    "i": "target"
+   },
+   {
+    "a": "Ace the",
+    "b": "Interview",
+    "i": "shield"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hookGrid",
+   "tag": "\u2764\ufe0f MOST LOVED INTERVIEW QUESTION",
+   "q": "\u201cHow would you\n**detect outliers**?\u201d",
+   "warn": "MOST PEOPLE ONLY KNOW THE Z-SCORE \ud83d\ude2c"
+  },
+  {
+   "type": "item",
+   "i": 0,
+   "ex": {
+    "e": "\ud83d\udc68\u200d\ud83c\udf93",
+    "t": "heights: anyone more than **3 SDs** from the mean"
+   },
+   "good": "simple, fast",
+   "bad": "breaks on skewed data"
+  },
+  {
+   "type": "item",
+   "i": 1,
+   "ex": {
+    "e": "\ud83c\udfe0",
+    "t": "Bangalore rents: beyond **1.5 \u00d7 IQR** from the box"
+   },
+   "good": "robust, works on skew",
+   "bad": "one column at a time"
+  },
+  {
+   "type": "item",
+   "i": 2,
+   "ex": {
+    "e": "\ud83d\udcb3",
+    "t": "fraud: weird transactions get **isolated in few splits**"
+   },
+   "good": "fast, many features",
+   "bad": "needs a contamination guess"
+  },
+  {
+   "type": "item",
+   "i": 3,
+   "ex": {
+    "e": "\ud83e\udee7",
+    "t": "customers far from **every crowd** = noise"
+   },
+   "good": "any cluster shape",
+   "bad": "sensitive to settings"
+  },
+  {
+   "type": "item",
+   "i": 4,
+   "ex": {
+    "e": "\ud83c\udfd8\ufe0f",
+    "t": "normal in a busy area, **odd for its neighbourhood**"
+   },
+   "good": "catches local outliers",
+   "bad": "slow on huge data"
+  },
+  {
+   "type": "rule",
+   "title": "ask: **what does your data look like?**",
+   "rows": [
+    {
+     "q": "one column, bell-shaped",
+     "i": 0,
+     "w": "bell"
+    },
+    {
+     "q": "one column, skewed",
+     "i": 1,
+     "w": "skewed"
+    },
+    {
+     "q": "many features, big data",
+     "i": 2,
+     "w": "many"
+    },
+    {
+     "q": "clusters of any shape",
+     "i": 3,
+     "w": "clusters"
+    },
+    {
+     "q": "density varies by area",
+     "i": 4,
+     "w": "density"
+    }
+   ]
+  },
+  {
+   "type": "answer",
+   "rows": [
+    {
+     "k": "ONE COLUMN",
+     "t": "IQR, or z-score if it's bell-shaped",
+     "c": "green",
+     "w": "column"
+    },
+    {
+     "k": "MANY FEATURES",
+     "t": "isolation forest or LOF",
+     "c": "orange",
+     "w": "isolation"
+    },
+    {
+     "k": "THEN",
+     "t": "investigate before deleting: error or real?",
+     "c": "yellow",
+     "w": "investigate"
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "chips": [
+    {
+     "l": "skewed \u2192 IQR",
+     "c": "green"
+    },
+    {
+     "l": "many features \u2192 isolation forest",
+     "c": "orange"
+    }
+   ]
+  }
+ ],
+ "notes": "- Isolation forest: Liu, Ting & Zhou (2008). LOF: Breunig et al. (2000).\n- The z-score is not robust because outliers inflate the mean and SD; a robust alternative is the modified z-score with the median and MAD.\n- Tukey's fences use 1.5 \u00d7 IQR."
+}

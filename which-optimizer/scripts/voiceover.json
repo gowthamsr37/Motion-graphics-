@@ -1,0 +1,204 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 0.97,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "hookGrid",
+   "lead": 0.15,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "S G D, momentum, R M S prop, Adam, or Adam W. Which optimizer would you use?",
+     "caption": "SGD, momentum, RMSprop, Adam, or AdamW. Which optimizer would you use?",
+     "pause": 0.45
+    },
+    {
+     "text": "The optimizer decides how your model walks downhill, and most people say Adam without knowing why.",
+     "caption": "The optimizer decides how your model walks downhill, and most people say Adam without knowing why.",
+     "pause": 0.45
+    },
+    {
+     "text": "Here's the cheat sheet. Save this.",
+     "caption": "Here's the cheat sheet. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Stochastic gradient descent, S G D: the simplest one.",
+     "caption": "Stochastic gradient descent, SGD: the simplest one.",
+     "pause": 0.45
+    },
+    {
+     "text": "Each step, it looks at a small batch, and walks a little downhill.",
+     "caption": "Each step, it looks at a small batch, and walks a little downhill.",
+     "pause": 0.45
+    },
+    {
+     "text": "It's slow and needs a good learning rate, but often generalises very well.",
+     "caption": "It's slow and needs a good learning rate, but often generalises very well.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Momentum: S G D with speed.",
+     "caption": "Momentum: SGD with speed.",
+     "pause": 0.45
+    },
+    {
+     "text": "Like a ball rolling downhill, it keeps moving through small bumps and flat areas.",
+     "caption": "Like a ball rolling downhill, it keeps moving through small bumps and flat areas.",
+     "pause": 0.45
+    },
+    {
+     "text": "Faster and smoother. Computer vision models often use it.",
+     "caption": "Faster and smoother. Computer vision models often use it.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "R M S prop: a separate step size for every weight.",
+     "caption": "RMSprop: a separate step size for every weight.",
+     "pause": 0.45
+    },
+    {
+     "text": "It takes small steps where gradients are noisy, and bigger steps where they're quiet.",
+     "caption": "It takes small steps where gradients are noisy, and bigger steps where they're quiet.",
+     "pause": 0.45
+    },
+    {
+     "text": "Great for recurrent networks. Today, Adam mostly replaced it.",
+     "caption": "Great for recurrent networks. Today, Adam mostly replaced it.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Adam: momentum plus R M S prop.",
+     "caption": "Adam: momentum plus RMSprop.",
+     "pause": 0.45
+    },
+    {
+     "text": "It works well out of the box, with a learning rate around 0.001.",
+     "caption": "It works well out of the box, with a learning rate around 0.001.",
+     "pause": 0.45
+    },
+    {
+     "text": "The safe default for most deep learning.",
+     "caption": "The safe default for most deep learning.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Adam W: Adam, with weight decay done correctly.",
+     "caption": "AdamW: Adam, with weight decay done correctly.",
+     "pause": 0.45
+    },
+    {
+     "text": "It's what B E R T, G P T, and most fine-tuning use today.",
+     "caption": "It's what BERT, GPT, and most fine-tuning use today.",
+     "pause": 0.45
+    },
+    {
+     "text": "If you train transformers, this is your pick.",
+     "caption": "If you train transformers, this is your pick.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "rule",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "So here's the rule.",
+     "caption": "So here's the rule.",
+     "pause": 0.45
+    },
+    {
+     "text": "Not sure: Adam. Transformers: Adam W. Best final accuracy on images: momentum. Older recurrent networks: R M S prop. Small, simple models: S G D.",
+     "caption": "Not sure: Adam. Transformers: AdamW. Best final accuracy on images: momentum. Older recurrent networks: RMSprop. Small, simple models: SGD.",
+     "pause": 0.45
+    },
+    {
+     "text": "That's the whole cheat sheet. Save this.",
+     "caption": "That's the whole cheat sheet. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "answer",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "So in the interview, say this.",
+     "caption": "So in the interview, say this.",
+     "pause": 0.45
+    },
+    {
+     "text": "I start with Adam, learning rate around 0.001. For transformers, I use Adam W with a warm up schedule. And for the best final accuracy, S G D with momentum often generalises better.",
+     "caption": "I start with Adam, learning rate around 0.001. For transformers, I use AdamW with a warm up schedule. And for the best final accuracy, SGD with momentum often generalises better.",
+     "pause": 0.45
+    },
+    {
+     "text": "That's the answer that gets you selected. Save this.",
+     "caption": "That's the answer that gets you selected. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "cta",
+   "lead": 0.25,
+   "hold": 2.3,
+   "segments": [
+    {
+     "text": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "caption": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "pause": 0.4
+    }
+   ]
+  }
+ ]
+}
