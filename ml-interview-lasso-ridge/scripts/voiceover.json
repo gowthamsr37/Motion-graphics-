@@ -1,0 +1,176 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 0.97,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "hookMyth",
+   "lead": 0.15,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "The interviewer asks: what's the difference between Lasso and Ridge?",
+     "caption": "The interviewer asks: what's the difference between Lasso and Ridge?",
+     "pause": 0.45
+    },
+    {
+     "text": "You say: same thing, both reduce overfitting. Rejected.",
+     "caption": "You say: same thing, both reduce overfitting. Rejected.",
+     "pause": 0.45
+    },
+    {
+     "text": "Only Lasso can make a weight exactly zero. Here's the answer that gets you selected. Save this.",
+     "caption": "Only Lasso can make a weight exactly zero. Here's the answer that gets you selected. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "points",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Say you predict house prices from 20 features.",
+     "caption": "Say you predict house prices from 20 features.",
+     "pause": 0.45
+    },
+    {
+     "text": "An overfit model puts huge weights on noisy features.",
+     "caption": "An overfit model puts huge weights on noisy features.",
+     "pause": 0.45
+    },
+    {
+     "text": "So we add a cost for big weights to the loss. That's regularisation.",
+     "caption": "So we add a cost for big weights to the loss. That's regularisation.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "vs",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Ridge, or L2, penalises the squared weights. It shrinks every weight, but never all the way to zero.",
+     "caption": "Ridge, or L2, penalises the squared weights. It shrinks every weight, but never all the way to zero.",
+     "pause": 0.45
+    },
+    {
+     "text": "Lasso, or L1, penalises the absolute weights, and pushes some of them to exactly zero.",
+     "caption": "Lasso, or L1, penalises the absolute weights, and pushes some of them to exactly zero.",
+     "pause": 0.45
+    },
+    {
+     "text": "So Lasso throws useless features out. Built in feature selection.",
+     "caption": "So Lasso throws useless features out. Built in feature selection.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "points",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Many useless features? Use Lasso, and let it drop them.",
+     "caption": "Many useless features? Use Lasso, and let it drop them.",
+     "pause": 0.45
+    },
+    {
+     "text": "Many correlated features, like size and number of rooms? Use Ridge. Lasso would randomly keep one.",
+     "caption": "Many correlated features, like size and number of rooms? Use Ridge. Lasso would randomly keep one.",
+     "pause": 0.45
+    },
+    {
+     "text": "Want both? Use Elastic Net.",
+     "caption": "Want both? Use Elastic Net.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "points",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Think of a company budget cut. Ridge cuts every department by 10 percent.",
+     "caption": "Think of a company budget cut. Ridge cuts every department by 10 percent.",
+     "pause": 0.45
+    },
+    {
+     "text": "Lasso shuts down the useless departments completely.",
+     "caption": "Lasso shuts down the useless departments completely.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "points",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "One more thing: the penalty compares the sizes of the weights.",
+     "caption": "One more thing: the penalty compares the sizes of the weights.",
+     "pause": 0.45
+    },
+    {
+     "text": "So if features aren't scaled, the penalty is unfair.",
+     "caption": "So if features aren't scaled, the penalty is unfair.",
+     "pause": 0.45
+    },
+    {
+     "text": "Standardise first, then tune the strength, alpha, with cross validation.",
+     "caption": "Standardise first, then tune the strength, alpha, with cross validation.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "answer",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "So in the interview, say this.",
+     "caption": "So in the interview, say this.",
+     "pause": 0.45
+    },
+    {
+     "text": "Both add a penalty to reduce overfitting. Ridge uses the squared weights, shrinks them all, and handles correlated features well. Lasso uses the absolute weights, and can set some exactly to zero, so it selects features. For both, there's Elastic Net, and I always scale first.",
+     "caption": "Both add a penalty to reduce overfitting. Ridge uses the squared weights, shrinks them all, and handles correlated features well. Lasso uses the absolute weights, and can set some exactly to zero, so it selects features. For both, there's Elastic Net, and I always scale first.",
+     "pause": 0.45
+    },
+    {
+     "text": "That's the answer that gets you selected. Save this.",
+     "caption": "That's the answer that gets you selected. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "cta",
+   "lead": 0.25,
+   "hold": 2.3,
+   "segments": [
+    {
+     "text": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "caption": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "pause": 0.4
+    }
+   ]
+  }
+ ]
+}

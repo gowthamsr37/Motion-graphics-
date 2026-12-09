@@ -1,0 +1,235 @@
+{
+ "title": "Lasso vs Ridge regression (ML Interview Series)",
+ "series": "interview",
+ "items": [],
+ "cover": {
+  "lines": [
+   "LASSO",
+   "VS RIDGE",
+   "REGRESSION?"
+  ],
+  "sizes": [
+   150,
+   140,
+   124
+  ],
+  "sub": "Only one can make a feature **exactly zero**.",
+  "wrong": "\"same thing, both regularise\"",
+  "right": "Lasso can zero out features",
+  "rightE": "\u2702\ufe0f vs \ud83d\udddc\ufe0f",
+  "benefits": [
+   {
+    "a": "L1 vs L2",
+    "b": "Explained",
+    "i": "check"
+   },
+   {
+    "a": "When to",
+    "b": "Use Each",
+    "i": "target"
+   },
+   {
+    "a": "Ace the",
+    "b": "Interview",
+    "i": "shield"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hookMyth",
+   "q": "\u201cWhat's the difference between\n**Lasso** and **Ridge**?\u201d",
+   "qSize": 62,
+   "wrong": "Same thing. Both\nreduce overfitting \ud83d\ude0e",
+   "reveal": "only **Lasso** can make a weight **exactly zero**",
+   "chips": [
+    {
+     "e": "\ud83d\udddc\ufe0f",
+     "t": "**Ridge** shrinks every weight, never to zero",
+     "c": "cyan"
+    },
+    {
+     "e": "\u2702\ufe0f",
+     "t": "**Lasso** can cut weights to **exactly zero**",
+     "c": "orange"
+    },
+    {
+     "e": "\ud83c\udfaf",
+     "t": "so Lasso also does **feature selection**",
+     "c": "green"
+    }
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "THE IDEA",
+   "c": "violet",
+   "title": "big weights get a **penalty**",
+   "e": "\u2696\ufe0f",
+   "pts": [
+    {
+     "e": "\ud83c\udfe0",
+     "t": "predict house price from **20 features**",
+     "s": 0,
+     "w": "features"
+    },
+    {
+     "e": "\ud83d\udcc8",
+     "t": "overfit model = **huge weights** on noise",
+     "s": 1,
+     "w": "huge"
+    },
+    {
+     "e": "\ud83d\udcb8",
+     "t": "so we add a **cost for big weights**",
+     "s": 2,
+     "w": "cost"
+    }
+   ]
+  },
+  {
+   "type": "vs",
+   "tag": "L2 VS L1",
+   "c": "yellow",
+   "title": "**Ridge** vs **Lasso**",
+   "a": {
+    "k": "RIDGE (L2)",
+    "e": "\ud83d\udddc\ufe0f",
+    "c": "cyan",
+    "lines": [
+     "penalty = sum of **weights\u00b2**",
+     "shrinks all weights",
+     "**never** exactly zero"
+    ],
+    "s": 0
+   },
+   "b": {
+    "k": "LASSO (L1)",
+    "e": "\u2702\ufe0f",
+    "c": "orange",
+    "lines": [
+     "penalty = sum of **|weights|**",
+     "pushes some weights",
+     "to **exactly zero**"
+    ],
+    "s": 1
+   },
+   "foot": {
+    "t": "LASSO = BUILT-IN FEATURE SELECTION",
+    "s": 2,
+    "c": "green"
+   }
+  },
+  {
+   "type": "points",
+   "tag": "WHEN TO USE",
+   "c": "green",
+   "title": "which one **when**?",
+   "pts": [
+    {
+     "e": "\u2702\ufe0f",
+     "t": "many **useless** features \u2192 **Lasso**",
+     "s": 0,
+     "w": "useless"
+    },
+    {
+     "e": "\ud83d\udd17",
+     "t": "many **correlated** features \u2192 **Ridge**",
+     "s": 1,
+     "w": "correlated"
+    },
+    {
+     "e": "\ud83e\udd1d",
+     "t": "want both \u2192 **Elastic Net**",
+     "s": 2,
+     "w": "both"
+    }
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "THE ANALOGY",
+   "c": "yellow",
+   "title": "a company **budget cut** \ud83c\udfe2",
+   "e": "\ud83c\udfe2",
+   "pts": [
+    {
+     "e": "\ud83d\udddc\ufe0f",
+     "t": "**Ridge**: every department cuts **10%**",
+     "s": 0,
+     "w": "ridge"
+    },
+    {
+     "e": "\u2702\ufe0f",
+     "t": "**Lasso**: shut down the **useless** departments",
+     "s": 1,
+     "w": "lasso"
+    }
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "ONE MORE THING",
+   "c": "cyan",
+   "title": "**scale** your features first",
+   "e": "\ud83d\udccf",
+   "pts": [
+    {
+     "e": "\ud83d\udcd0",
+     "t": "penalties compare weight **sizes**",
+     "s": 0,
+     "w": "sizes"
+    },
+    {
+     "e": "\u26a0\ufe0f",
+     "t": "unscaled features \u2192 **unfair** penalties",
+     "s": 1,
+     "w": "unfair"
+    },
+    {
+     "e": "\u2705",
+     "t": "standardise, then tune **alpha** with CV",
+     "s": 2,
+     "w": "alpha"
+    }
+   ]
+  },
+  {
+   "type": "answer",
+   "rows": [
+    {
+     "k": "RIDGE L2",
+     "t": "squared penalty, shrinks all, handles correlated features",
+     "c": "cyan",
+     "w": "ridge"
+    },
+    {
+     "k": "LASSO L1",
+     "t": "absolute penalty, zeros out weights, selects features",
+     "c": "orange",
+     "w": "lasso"
+    },
+    {
+     "k": "BOTH",
+     "t": "Elastic Net \u00b7 scale first \u00b7 tune alpha with CV",
+     "c": "green",
+     "w": "elastic"
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "chips": [
+    {
+     "l": "Lasso \u2192 zeros",
+     "c": "orange"
+    },
+    {
+     "l": "Ridge \u2192 shrinks",
+     "c": "cyan"
+    }
+   ]
+  }
+ ],
+ "notes": "- The L1 penalty's corners produce sparse solutions; L2 shrinks smoothly (closed-form solution).\n- With correlated features, Lasso tends to pick one arbitrarily; Ridge spreads weight across them.\n- Elastic Net combines L1 and L2 (l1_ratio)."
+}
