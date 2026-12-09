@@ -1,0 +1,247 @@
+{
+ "title": "WHERE vs HAVING in SQL (ML Interview Series)",
+ "series": "interview",
+ "items": [],
+ "cover": {
+  "lines": [
+   "WHERE",
+   "VS HAVING",
+   "IN SQL?"
+  ],
+  "sizes": [
+   150,
+   140,
+   150
+  ],
+  "sub": "One filters **rows**, the other filters **groups**.",
+  "wrong": "\"same thing, both filter\"",
+  "right": "WHERE \u2192 rows \u00b7 HAVING \u2192 groups",
+  "rightE": "\ud83e\uddfe \u27a1\ufe0f \ud83d\udce6",
+  "benefits": [
+   {
+    "a": "Order of",
+    "b": "Execution",
+    "i": "check"
+   },
+   {
+    "a": "Real",
+    "b": "Example",
+    "i": "target"
+   },
+   {
+    "a": "Ace the",
+    "b": "Interview",
+    "i": "shield"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hookMyth",
+   "q": "\u201cWhat's the difference between\n**WHERE** and **HAVING**?\u201d",
+   "qSize": 62,
+   "wrong": "Same thing.\nBoth just filter \ud83d\ude0e",
+   "reveal": "**WHERE** filters rows \u00b7 **HAVING** filters groups",
+   "chips": [
+    {
+     "e": "\ud83e\uddfe",
+     "t": "**WHERE**: filters rows, **before** grouping",
+     "c": "cyan"
+    },
+    {
+     "e": "\ud83d\udce6",
+     "t": "**HAVING**: filters groups, **after** grouping",
+     "c": "orange"
+    },
+    {
+     "e": "\u2795",
+     "t": "HAVING can use **SUM, COUNT, AVG**",
+     "c": "green"
+    }
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "THE ORDER",
+   "c": "cyan",
+   "title": "SQL runs in **this order**",
+   "pts": [
+    {
+     "e": "1\ufe0f\u20e3",
+     "t": "FROM: pick the table",
+     "s": 0,
+     "w": "from"
+    },
+    {
+     "e": "2\ufe0f\u20e3",
+     "t": "**WHERE**: filter rows",
+     "s": 0,
+     "w": "where"
+    },
+    {
+     "e": "3\ufe0f\u20e3",
+     "t": "GROUP BY: make groups",
+     "s": 1,
+     "w": "group"
+    },
+    {
+     "e": "4\ufe0f\u20e3",
+     "t": "**HAVING**: filter groups",
+     "s": 1,
+     "w": "having"
+    },
+    {
+     "e": "5\ufe0f\u20e3",
+     "t": "SELECT \u2192 ORDER BY",
+     "s": 2,
+     "w": "select"
+    }
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "WHERE",
+   "c": "cyan",
+   "title": "**WHERE** filters individual **rows**",
+   "e": "\ud83e\uddfe",
+   "pts": [
+    {
+     "e": "\ud83d\uded2",
+     "t": "orders table: city, amount",
+     "s": 0,
+     "w": "orders"
+    },
+    {
+     "e": "\u2702\ufe0f",
+     "t": "WHERE amount > 500 \u2192 drops **small orders**",
+     "s": 1,
+     "w": "500"
+    },
+    {
+     "e": "\ud83d\udc40",
+     "t": "it sees each row, **one at a time**",
+     "s": 2,
+     "w": "row"
+    }
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "HAVING",
+   "c": "orange",
+   "title": "**HAVING** filters whole **groups**",
+   "e": "\ud83d\udce6",
+   "pts": [
+    {
+     "e": "\ud83c\udfd9\ufe0f",
+     "t": "GROUP BY city \u2192 one group per city",
+     "s": 0,
+     "w": "city"
+    },
+    {
+     "e": "\ud83d\udcb0",
+     "t": "HAVING SUM(amount) > 1,00,000",
+     "s": 1,
+     "w": "sum"
+    },
+    {
+     "e": "\ud83c\udfc6",
+     "t": "keeps only cities with **big total sales**",
+     "s": 2,
+     "w": "cities"
+    }
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "THE TRAP",
+   "c": "red",
+   "title": "why can't WHERE use **SUM()**?",
+   "e": "\u26d4",
+   "pts": [
+    {
+     "e": "\u23f0",
+     "t": "WHERE runs **before** the groups exist",
+     "s": 0,
+     "w": "before"
+    },
+    {
+     "e": "\u274c",
+     "t": "WHERE SUM(amount) > \u2026 \u2192 **error**",
+     "s": 1,
+     "w": "error."
+    },
+    {
+     "e": "\ud83e\udd1d",
+     "t": "use **both**: WHERE first, then HAVING",
+     "s": 2,
+     "w": "both"
+    }
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "THE ANALOGY",
+   "c": "yellow",
+   "title": "sorting **exam papers** \ud83d\udcdd",
+   "e": "\ud83c\udfeb",
+   "pts": [
+    {
+     "e": "\ud83e\uddfe",
+     "t": "WHERE: remove papers **without a name**",
+     "s": 0,
+     "w": "name"
+    },
+    {
+     "e": "\ud83d\udce6",
+     "t": "GROUP BY: stack papers **by class**",
+     "s": 1,
+     "w": "stack"
+    },
+    {
+     "e": "\ud83c\udfc6",
+     "t": "HAVING: keep classes with average **above 70**",
+     "s": 1,
+     "w": "average"
+    }
+   ]
+  },
+  {
+   "type": "answer",
+   "rows": [
+    {
+     "k": "WHERE",
+     "t": "filters rows, before grouping, no aggregates",
+     "c": "cyan",
+     "w": "where"
+    },
+    {
+     "k": "HAVING",
+     "t": "filters groups, after GROUP BY, with SUM / COUNT",
+     "c": "orange",
+     "w": "having"
+    },
+    {
+     "k": "BOTH",
+     "t": "WHERE first for speed, then HAVING",
+     "c": "green",
+     "w": "both"
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "chips": [
+    {
+     "l": "WHERE \u2192 rows",
+     "c": "cyan"
+    },
+    {
+     "l": "HAVING \u2192 groups",
+     "c": "orange"
+    }
+   ]
+  }
+ ],
+ "notes": "- Logical query processing order: FROM/JOIN \u2192 WHERE \u2192 GROUP BY \u2192 HAVING \u2192 SELECT \u2192 DISTINCT \u2192 ORDER BY \u2192 LIMIT.\n- Some databases allow HAVING without GROUP BY (the whole table is one group).\n- \"SQL\" is spoken as \"sequel\"; WHERE/HAVING are spoken as words."
+}

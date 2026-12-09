@@ -1,0 +1,315 @@
+{
+ "folder": "sql-where-vs-having",
+ "comp": "SQLWH",
+ "stem": "WHERE_vs_HAVING",
+ "title": "WHERE vs HAVING in SQL (ML Interview Series)",
+ "series": "interview",
+ "items": [],
+ "cover": {
+  "lines": [
+   "WHERE",
+   "VS HAVING",
+   "IN SQL?"
+  ],
+  "sizes": [
+   150,
+   140,
+   150
+  ],
+  "sub": "One filters **rows**, the other filters **groups**.",
+  "wrong": "\"same thing, both filter\"",
+  "right": "WHERE \u2192 rows \u00b7 HAVING \u2192 groups",
+  "rightE": "\ud83e\uddfe \u27a1\ufe0f \ud83d\udce6",
+  "benefits": [
+   {
+    "a": "Order of",
+    "b": "Execution",
+    "i": "check"
+   },
+   {
+    "a": "Real",
+    "b": "Example",
+    "i": "target"
+   },
+   {
+    "a": "Ace the",
+    "b": "Interview",
+    "i": "shield"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hookMyth",
+   "q": "\u201cWhat's the difference between\n**WHERE** and **HAVING**?\u201d",
+   "qSize": 62,
+   "wrong": "Same thing.\nBoth just filter \ud83d\ude0e",
+   "reveal": "**WHERE** filters rows \u00b7 **HAVING** filters groups",
+   "chips": [
+    {
+     "e": "\ud83e\uddfe",
+     "t": "**WHERE**: filters rows, **before** grouping",
+     "c": "cyan"
+    },
+    {
+     "e": "\ud83d\udce6",
+     "t": "**HAVING**: filters groups, **after** grouping",
+     "c": "orange"
+    },
+    {
+     "e": "\u2795",
+     "t": "HAVING can use **SUM, COUNT, AVG**",
+     "c": "green"
+    }
+   ],
+   "say": [
+    [
+     "The interviewer asks: what's the difference between where, and having, in sequel?",
+     "The interviewer asks: what's the difference between WHERE, and HAVING, in SQL?"
+    ],
+    "You say: same thing, both just filter. Rejected.",
+    "Where filters rows, and having filters groups. Here's the answer that gets you selected. Save this."
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "THE ORDER",
+   "c": "cyan",
+   "title": "SQL runs in **this order**",
+   "pts": [
+    {
+     "e": "1\ufe0f\u20e3",
+     "t": "FROM: pick the table",
+     "s": 0,
+     "w": "from"
+    },
+    {
+     "e": "2\ufe0f\u20e3",
+     "t": "**WHERE**: filter rows",
+     "s": 0,
+     "w": "where"
+    },
+    {
+     "e": "3\ufe0f\u20e3",
+     "t": "GROUP BY: make groups",
+     "s": 1,
+     "w": "group"
+    },
+    {
+     "e": "4\ufe0f\u20e3",
+     "t": "**HAVING**: filter groups",
+     "s": 1,
+     "w": "having"
+    },
+    {
+     "e": "5\ufe0f\u20e3",
+     "t": "SELECT \u2192 ORDER BY",
+     "s": 2,
+     "w": "select"
+    }
+   ],
+   "say": [
+    [
+     "The secret is the order sequel actually runs in. First from, then where.",
+     "The secret is the order SQL actually runs in. First FROM, then WHERE."
+    ],
+    [
+     "Then group by, then having.",
+     "Then GROUP BY, then HAVING."
+    ],
+    [
+     "And only then, select, and order by.",
+     "And only then, SELECT, and ORDER BY."
+    ]
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "WHERE",
+   "c": "cyan",
+   "title": "**WHERE** filters individual **rows**",
+   "e": "\ud83e\uddfe",
+   "pts": [
+    {
+     "e": "\ud83d\uded2",
+     "t": "orders table: city, amount",
+     "s": 0,
+     "w": "orders"
+    },
+    {
+     "e": "\u2702\ufe0f",
+     "t": "WHERE amount > 500 \u2192 drops **small orders**",
+     "s": 1,
+     "w": "500"
+    },
+    {
+     "e": "\ud83d\udc40",
+     "t": "it sees each row, **one at a time**",
+     "s": 2,
+     "w": "row"
+    }
+   ],
+   "say": [
+    "Take an orders table, with city and amount.",
+    [
+     "Where amount is greater than 500, drops every small order.",
+     "WHERE amount is greater than 500, drops every small order."
+    ],
+    "It looks at one row at a time."
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "HAVING",
+   "c": "orange",
+   "title": "**HAVING** filters whole **groups**",
+   "e": "\ud83d\udce6",
+   "pts": [
+    {
+     "e": "\ud83c\udfd9\ufe0f",
+     "t": "GROUP BY city \u2192 one group per city",
+     "s": 0,
+     "w": "city"
+    },
+    {
+     "e": "\ud83d\udcb0",
+     "t": "HAVING SUM(amount) > 1,00,000",
+     "s": 1,
+     "w": "sum"
+    },
+    {
+     "e": "\ud83c\udfc6",
+     "t": "keeps only cities with **big total sales**",
+     "s": 2,
+     "w": "cities"
+    }
+   ],
+   "say": [
+    "Now group by city. One group per city.",
+    [
+     "Having sum of amount greater than 1 lakh.",
+     "HAVING SUM of amount greater than 1 lakh."
+    ],
+    "Keeps only the cities with big total sales."
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "THE TRAP",
+   "c": "red",
+   "title": "why can't WHERE use **SUM()**?",
+   "e": "\u26d4",
+   "pts": [
+    {
+     "e": "\u23f0",
+     "t": "WHERE runs **before** the groups exist",
+     "s": 0,
+     "w": "before"
+    },
+    {
+     "e": "\u274c",
+     "t": "WHERE SUM(amount) > \u2026 \u2192 **error**",
+     "s": 1,
+     "w": "error."
+    },
+    {
+     "e": "\ud83e\udd1d",
+     "t": "use **both**: WHERE first, then HAVING",
+     "s": 2,
+     "w": "both"
+    }
+   ],
+   "say": [
+    [
+     "Why can't where use sum? Because where runs before the groups even exist.",
+     "Why can't WHERE use SUM? Because WHERE runs before the groups even exist."
+    ],
+    "So that query gives an error.",
+    [
+     "And you can use both: where removes rows first, then having filters the groups.",
+     "And you can use both: WHERE removes rows first, then HAVING filters the groups."
+    ]
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "THE ANALOGY",
+   "c": "yellow",
+   "title": "sorting **exam papers** \ud83d\udcdd",
+   "e": "\ud83c\udfeb",
+   "pts": [
+    {
+     "e": "\ud83e\uddfe",
+     "t": "WHERE: remove papers **without a name**",
+     "s": 0,
+     "w": "name"
+    },
+    {
+     "e": "\ud83d\udce6",
+     "t": "GROUP BY: stack papers **by class**",
+     "s": 1,
+     "w": "stack"
+    },
+    {
+     "e": "\ud83c\udfc6",
+     "t": "HAVING: keep classes with average **above 70**",
+     "s": 1,
+     "w": "average"
+    }
+   ],
+   "say": [
+    "Think of a teacher sorting exam papers. Where removes papers without a name.",
+    "Group by stacks them by class. Having keeps only the classes with an average above 70."
+   ]
+  },
+  {
+   "type": "answer",
+   "rows": [
+    {
+     "k": "WHERE",
+     "t": "filters rows, before grouping, no aggregates",
+     "c": "cyan",
+     "w": "where"
+    },
+    {
+     "k": "HAVING",
+     "t": "filters groups, after GROUP BY, with SUM / COUNT",
+     "c": "orange",
+     "w": "having"
+    },
+    {
+     "k": "BOTH",
+     "t": "WHERE first for speed, then HAVING",
+     "c": "green",
+     "w": "both"
+    }
+   ],
+   "say": [
+    "So in the interview, say this.",
+    [
+     "Where filters individual rows, before grouping, so it can't use aggregates. Having filters groups, after group by, so it can use sum or count. And I use both: where first, to reduce the data, then having.",
+     "WHERE filters individual rows, before grouping, so it can't use aggregates. HAVING filters groups, after GROUP BY, so it can use SUM or COUNT. And I use both: WHERE first, to reduce the data, then HAVING."
+    ],
+    "That's the answer that gets you selected. Save this."
+   ]
+  },
+  {
+   "type": "cta",
+   "chips": [
+    {
+     "l": "WHERE \u2192 rows",
+     "c": "cyan"
+    },
+    {
+     "l": "HAVING \u2192 groups",
+     "c": "orange"
+    }
+   ],
+   "say": [
+    "Share this with a friend preparing for interviews, and follow for more interview questions!"
+   ]
+  }
+ ],
+ "caption": "Interviewer: \"What's the difference between WHERE and HAVING?\"\nYou: \"Same thing, both just filter.\" \u274c REJECTED.\nWHERE filters rows, HAVING filters groups \ud83d\udc47\n\n1\ufe0f\u20e3 SQL runs: FROM \u2192 WHERE \u2192 GROUP BY \u2192 HAVING \u2192 SELECT \u2192 ORDER BY\n\ud83e\uddfe WHERE amount > 500 \u2192 drops small orders, one row at a time\n\ud83d\udce6 GROUP BY city HAVING SUM(amount) > 100000 \u2192 keeps cities with big total sales\n\u26d4 WHERE SUM(amount) > \u2026 is an error: the groups don't exist yet\n\ud83e\udd1d Use both: WHERE first (less data, faster), then HAVING\n\ud83d\udcdd Teacher: WHERE removes papers without a name, GROUP BY stacks by class, HAVING keeps classes averaging above 70\n\n\ud83d\udcbe Save this for your interview, and share it with a friend preparing for interviews!\nFollow @curious_datascientist for more interview questions.\n\n**Poll:** You want cities with more than 100 orders. Which clause? A) WHERE COUNT(*) > 100 B) HAVING COUNT(*) > 100 C) ORDER BY D) SELECT\n\n**Pinned comment:** Next SQL question you want explained? \ud83d\udc47\n\n#sql #dataanalyst #datascience #sqlinterview #dataanalytics #database #mlinterview #curious_datascientist",
+ "notes": "- Logical query processing order: FROM/JOIN \u2192 WHERE \u2192 GROUP BY \u2192 HAVING \u2192 SELECT \u2192 DISTINCT \u2192 ORDER BY \u2192 LIMIT.\n- Some databases allow HAVING without GROUP BY (the whole table is one group).\n- \"SQL\" is spoken as \"sequel\"; WHERE/HAVING are spoken as words."
+}

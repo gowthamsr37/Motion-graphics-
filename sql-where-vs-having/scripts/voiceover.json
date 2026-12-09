@@ -1,0 +1,176 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 0.97,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "hookMyth",
+   "lead": 0.15,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "The interviewer asks: what's the difference between where, and having, in sequel?",
+     "caption": "The interviewer asks: what's the difference between WHERE, and HAVING, in SQL?",
+     "pause": 0.45
+    },
+    {
+     "text": "You say: same thing, both just filter. Rejected.",
+     "caption": "You say: same thing, both just filter. Rejected.",
+     "pause": 0.45
+    },
+    {
+     "text": "Where filters rows, and having filters groups. Here's the answer that gets you selected. Save this.",
+     "caption": "Where filters rows, and having filters groups. Here's the answer that gets you selected. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "points",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "The secret is the order sequel actually runs in. First from, then where.",
+     "caption": "The secret is the order SQL actually runs in. First FROM, then WHERE.",
+     "pause": 0.45
+    },
+    {
+     "text": "Then group by, then having.",
+     "caption": "Then GROUP BY, then HAVING.",
+     "pause": 0.45
+    },
+    {
+     "text": "And only then, select, and order by.",
+     "caption": "And only then, SELECT, and ORDER BY.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "points",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Take an orders table, with city and amount.",
+     "caption": "Take an orders table, with city and amount.",
+     "pause": 0.45
+    },
+    {
+     "text": "Where amount is greater than 500, drops every small order.",
+     "caption": "WHERE amount is greater than 500, drops every small order.",
+     "pause": 0.45
+    },
+    {
+     "text": "It looks at one row at a time.",
+     "caption": "It looks at one row at a time.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "points",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Now group by city. One group per city.",
+     "caption": "Now group by city. One group per city.",
+     "pause": 0.45
+    },
+    {
+     "text": "Having sum of amount greater than 1 lakh.",
+     "caption": "HAVING SUM of amount greater than 1 lakh.",
+     "pause": 0.45
+    },
+    {
+     "text": "Keeps only the cities with big total sales.",
+     "caption": "Keeps only the cities with big total sales.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "points",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Why can't where use sum? Because where runs before the groups even exist.",
+     "caption": "Why can't WHERE use SUM? Because WHERE runs before the groups even exist.",
+     "pause": 0.45
+    },
+    {
+     "text": "So that query gives an error.",
+     "caption": "So that query gives an error.",
+     "pause": 0.45
+    },
+    {
+     "text": "And you can use both: where removes rows first, then having filters the groups.",
+     "caption": "And you can use both: WHERE removes rows first, then HAVING filters the groups.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "points",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Think of a teacher sorting exam papers. Where removes papers without a name.",
+     "caption": "Think of a teacher sorting exam papers. Where removes papers without a name.",
+     "pause": 0.45
+    },
+    {
+     "text": "Group by stacks them by class. Having keeps only the classes with an average above 70.",
+     "caption": "Group by stacks them by class. Having keeps only the classes with an average above 70.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "answer",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "So in the interview, say this.",
+     "caption": "So in the interview, say this.",
+     "pause": 0.45
+    },
+    {
+     "text": "Where filters individual rows, before grouping, so it can't use aggregates. Having filters groups, after group by, so it can use sum or count. And I use both: where first, to reduce the data, then having.",
+     "caption": "WHERE filters individual rows, before grouping, so it can't use aggregates. HAVING filters groups, after GROUP BY, so it can use SUM or COUNT. And I use both: WHERE first, to reduce the data, then HAVING.",
+     "pause": 0.45
+    },
+    {
+     "text": "That's the answer that gets you selected. Save this.",
+     "caption": "That's the answer that gets you selected. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "cta",
+   "lead": 0.25,
+   "hold": 2.3,
+   "segments": [
+    {
+     "text": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "caption": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "pause": 0.4
+    }
+   ]
+  }
+ ]
+}
