@@ -1,0 +1,278 @@
+{
+ "folder": "ml-interview-svm-kernel",
+ "comp": "MLIQSVM",
+ "stem": "SVM_Kernel_Trick",
+ "title": "What does the kernel do in an SVM? (ML Interview Series)",
+ "series": "interview",
+ "items": [],
+ "cover": {
+  "lines": [
+   "WHAT DOES THE",
+   "KERNEL DO",
+   "IN AN SVM?"
+  ],
+  "sizes": [
+   110,
+   140,
+   130
+  ],
+  "sub": "It lets a **straight line split curved data**.",
+  "wrong": "\"it makes SVM faster\"",
+  "right": "it lifts data so a straight cut works",
+  "rightE": "\ud83d\udd34\ud83d\udd35 \u27a1\ufe0f \ud83e\uded3",
+  "benefits": [
+   {
+    "a": "The Kernel",
+    "b": "Trick",
+    "i": "check"
+   },
+   {
+    "a": "Visual",
+    "b": "Example",
+    "i": "target"
+   },
+   {
+    "a": "Ace the",
+    "b": "Interview",
+    "i": "shield"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hookMyth",
+   "q": "\u201cWhat does the **kernel**\ndo in an SVM?\u201d",
+   "qSize": 62,
+   "wrong": "It makes the\nSVM faster \ud83d\ude0e",
+   "reveal": "it lets a straight line **split curved data**",
+   "chips": [
+    {
+     "e": "\u2b55",
+     "t": "some data **can't** be split by a straight line",
+     "c": "red"
+    },
+    {
+     "e": "\ud83d\ude80",
+     "t": "lift it into a **higher dimension**",
+     "c": "cyan"
+    },
+    {
+     "e": "\u2728",
+     "t": "the kernel does it **without** ever going there",
+     "c": "violet"
+    }
+   ],
+   "say": [
+    "The interviewer asks: what does the kernel do in an S V M?",
+    "You say: it makes the S V M faster. Rejected.",
+    "It lets a straight line split curved data. Here's the answer that gets you selected. Save this."
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "THE PROBLEM",
+   "c": "red",
+   "title": "no straight line can **split** this",
+   "e": "\ud83c\udfaf",
+   "pts": [
+    {
+     "e": "\ud83d\udd34",
+     "t": "red points sit **in the middle**",
+     "s": 0,
+     "w": "middle"
+    },
+    {
+     "e": "\ud83d\udd35",
+     "t": "blue points form a **ring** around them",
+     "s": 0,
+     "w": "ring"
+    },
+    {
+     "e": "\u274c",
+     "t": "any straight line **cuts both colours**",
+     "s": 1,
+     "w": "line"
+    }
+   ],
+   "say": [
+    "Picture red points in the middle, and blue points in a ring around them.",
+    "No matter how you draw a straight line, it cuts through both colours."
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "THE LIFT",
+   "c": "cyan",
+   "title": "add a new dimension: **distance from the centre**",
+   "e": "\ud83d\ude80",
+   "pts": [
+    {
+     "e": "\ud83d\udccf",
+     "t": "new feature: z = x\u00b2 + y\u00b2",
+     "s": 0,
+     "w": "feature"
+    },
+    {
+     "e": "\u2b06\ufe0f",
+     "t": "the ring **rises**, the middle stays **low**",
+     "s": 1,
+     "w": "rises,"
+    },
+    {
+     "e": "\ud83e\uded3",
+     "t": "now a **flat sheet** splits them perfectly",
+     "s": 2,
+     "w": "flat"
+    }
+   ],
+   "say": [
+    "Now add a new feature: the distance from the centre.",
+    "Suddenly the blue ring rises up, and the red points stay low.",
+    "And a flat sheet splits them perfectly. Back in 2D, that sheet looks like a circle."
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "THE TRICK",
+   "c": "violet",
+   "title": "the **kernel trick** \u2728",
+   "e": "\ud83e\ude84",
+   "pts": [
+    {
+     "e": "\ud83e\udd1d",
+     "t": "S V M only needs **similarities** between points",
+     "s": 0,
+     "w": "similarities"
+    },
+    {
+     "e": "\ud83e\uddee",
+     "t": "a kernel computes them **as if** in the higher dimension",
+     "s": 1,
+     "w": "kernel"
+    },
+    {
+     "e": "\u26a1",
+     "t": "no need to build the giant new features",
+     "s": 2,
+     "w": "giant"
+    }
+   ],
+   "say": [
+    "Here's the trick. An S V M only needs the similarity between pairs of points.",
+    "A kernel computes that similarity as if the points were in the higher dimension.",
+    "So we never build the giant new features. That's the kernel trick."
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "THE KERNELS",
+   "c": "green",
+   "title": "which **kernel**?",
+   "pts": [
+    {
+     "e": "\ud83d\udccf",
+     "t": "**linear**: data already splits with a line \u00b7 text",
+     "s": 0,
+     "w": "linear"
+    },
+    {
+     "e": "\u3030\ufe0f",
+     "t": "**polynomial**: curved boundaries of a fixed degree",
+     "s": 1,
+     "w": "polynomial"
+    },
+    {
+     "e": "\ud83c\udf00",
+     "t": "**RBF**: the flexible default for curved data",
+     "s": 2,
+     "w": "rbf"
+    }
+   ],
+   "say": [
+    "Linear kernel: when a straight line already works, like text data.",
+    "Polynomial kernel: for curved boundaries of a fixed shape.",
+    [
+     "R B F kernel: the flexible default for curved data.",
+     "RBF kernel: the flexible default for curved data."
+    ]
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "THE ANALOGY",
+   "c": "yellow",
+   "title": "balls on a **table** \ud83c\udfb1",
+   "e": "\ud83c\udfb1",
+   "pts": [
+    {
+     "e": "\ud83c\udfb1",
+     "t": "red and blue balls mixed on a table",
+     "s": 0,
+     "w": "mixed"
+    },
+    {
+     "e": "\ud83d\udc4b",
+     "t": "slap the table: the balls **fly up** to different heights",
+     "s": 1,
+     "w": "slap"
+    },
+    {
+     "e": "\ud83d\udcc4",
+     "t": "slide a sheet of paper **between** them",
+     "s": 1,
+     "w": "paper"
+    }
+   ],
+   "say": [
+    "Imagine red and blue balls mixed on a table.",
+    "Slap the table, the balls fly up to different heights, and you slide a sheet of paper between them."
+   ]
+  },
+  {
+   "type": "answer",
+   "rows": [
+    {
+     "k": "PROBLEM",
+     "t": "data that a straight line can't separate",
+     "c": "red",
+     "w": "separate"
+    },
+    {
+     "k": "KERNEL",
+     "t": "similarity as if in a higher dimension",
+     "c": "violet",
+     "w": "similarity"
+    },
+    {
+     "k": "RESULT",
+     "t": "non-linear boundary, without building new features",
+     "c": "green",
+     "w": "without"
+    }
+   ],
+   "say": [
+    "So in the interview, say this.",
+    "When the data can't be separated by a straight line, the kernel computes the similarity between points as if they were mapped to a higher dimension. So the S V M finds a non linear boundary, without ever building those features.",
+    "That's the answer that gets you selected. Save this."
+   ]
+  },
+  {
+   "type": "cta",
+   "chips": [
+    {
+     "l": "kernel = lift, not speed",
+     "c": "violet"
+    },
+    {
+     "l": "RBF = default",
+     "c": "green"
+    }
+   ],
+   "say": [
+    "Share this with a friend preparing for interviews, and follow for more interview questions!"
+   ]
+  }
+ ],
+ "caption": "Interviewer: \"What does the kernel do in an SVM?\"\nYou: \"It makes the SVM faster.\" \u274c REJECTED.\nIt lets a straight line split curved data \ud83d\udc47\n\n\u2b55 Red points in the middle, blue ring around them: no straight line can split them\n\ud83d\ude80 Add a feature z = x\u00b2 + y\u00b2 \u2192 the ring rises, the middle stays low \u2192 a flat sheet splits them (a circle back in 2D)\n\ud83e\ude84 The kernel trick: SVM only needs similarities between points; a kernel computes them as if in the higher dimension, without building the features\n\ud83d\udccf Linear (already separable, text) \u00b7 \u3030\ufe0f Polynomial \u00b7 \ud83c\udf00 RBF (flexible default)\n\ud83c\udfb1 Slap the table, the balls fly up, slide a sheet of paper between them\n\n\ud83d\udcbe Save this for your interview, and share it with a friend preparing for interviews!\nFollow @curious_datascientist for more interview questions.\n\n**Poll:** Your data is in two circles, one inside the other. Which kernel? A) Linear B) RBF C) None needed D) Hinge\n\n**Pinned comment:** Do you still use SVMs in 2026, or is it all XGBoost now? \ud83d\udc47\n\n#machinelearning #datascience #svm #kerneltrick #mlinterview #datascienceinterview #classification #curious_datascientist",
+ "notes": "- A kernel K(x, y) = \u27e8\u03c6(x), \u03c6(y)\u27e9 gives inner products in a feature space without computing \u03c6 explicitly.\n- The RBF kernel corresponds to an infinite-dimensional feature space.\n- \"SVM\" is spoken as \"S V M\"; captions show SVM."
+}

@@ -1,0 +1,171 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 0.97,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "hookMyth",
+   "lead": 0.15,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "The interviewer asks: what does the kernel do in an S V M?",
+     "caption": "The interviewer asks: what does the kernel do in an SVM?",
+     "pause": 0.45
+    },
+    {
+     "text": "You say: it makes the S V M faster. Rejected.",
+     "caption": "You say: it makes the SVM faster. Rejected.",
+     "pause": 0.45
+    },
+    {
+     "text": "It lets a straight line split curved data. Here's the answer that gets you selected. Save this.",
+     "caption": "It lets a straight line split curved data. Here's the answer that gets you selected. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "points",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Picture red points in the middle, and blue points in a ring around them.",
+     "caption": "Picture red points in the middle, and blue points in a ring around them.",
+     "pause": 0.45
+    },
+    {
+     "text": "No matter how you draw a straight line, it cuts through both colours.",
+     "caption": "No matter how you draw a straight line, it cuts through both colours.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "points",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Now add a new feature: the distance from the centre.",
+     "caption": "Now add a new feature: the distance from the centre.",
+     "pause": 0.45
+    },
+    {
+     "text": "Suddenly the blue ring rises up, and the red points stay low.",
+     "caption": "Suddenly the blue ring rises up, and the red points stay low.",
+     "pause": 0.45
+    },
+    {
+     "text": "And a flat sheet splits them perfectly. Back in 2D, that sheet looks like a circle.",
+     "caption": "And a flat sheet splits them perfectly. Back in 2D, that sheet looks like a circle.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "points",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Here's the trick. An S V M only needs the similarity between pairs of points.",
+     "caption": "Here's the trick. An SVM only needs the similarity between pairs of points.",
+     "pause": 0.45
+    },
+    {
+     "text": "A kernel computes that similarity as if the points were in the higher dimension.",
+     "caption": "A kernel computes that similarity as if the points were in the higher dimension.",
+     "pause": 0.45
+    },
+    {
+     "text": "So we never build the giant new features. That's the kernel trick.",
+     "caption": "So we never build the giant new features. That's the kernel trick.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "points",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Linear kernel: when a straight line already works, like text data.",
+     "caption": "Linear kernel: when a straight line already works, like text data.",
+     "pause": 0.45
+    },
+    {
+     "text": "Polynomial kernel: for curved boundaries of a fixed shape.",
+     "caption": "Polynomial kernel: for curved boundaries of a fixed shape.",
+     "pause": 0.45
+    },
+    {
+     "text": "R B F kernel: the flexible default for curved data.",
+     "caption": "RBF kernel: the flexible default for curved data.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "points",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Imagine red and blue balls mixed on a table.",
+     "caption": "Imagine red and blue balls mixed on a table.",
+     "pause": 0.45
+    },
+    {
+     "text": "Slap the table, the balls fly up to different heights, and you slide a sheet of paper between them.",
+     "caption": "Slap the table, the balls fly up to different heights, and you slide a sheet of paper between them.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "answer",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "So in the interview, say this.",
+     "caption": "So in the interview, say this.",
+     "pause": 0.45
+    },
+    {
+     "text": "When the data can't be separated by a straight line, the kernel computes the similarity between points as if they were mapped to a higher dimension. So the S V M finds a non linear boundary, without ever building those features.",
+     "caption": "When the data can't be separated by a straight line, the kernel computes the similarity between points as if they were mapped to a higher dimension. So the SVM finds a non linear boundary, without ever building those features.",
+     "pause": 0.45
+    },
+    {
+     "text": "That's the answer that gets you selected. Save this.",
+     "caption": "That's the answer that gets you selected. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "cta",
+   "lead": 0.25,
+   "hold": 2.3,
+   "segments": [
+    {
+     "text": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "caption": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "pause": 0.4
+    }
+   ]
+  }
+ ]
+}

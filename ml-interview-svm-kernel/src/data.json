@@ -1,0 +1,235 @@
+{
+ "title": "What does the kernel do in an SVM? (ML Interview Series)",
+ "series": "interview",
+ "items": [],
+ "cover": {
+  "lines": [
+   "WHAT DOES THE",
+   "KERNEL DO",
+   "IN AN SVM?"
+  ],
+  "sizes": [
+   110,
+   140,
+   130
+  ],
+  "sub": "It lets a **straight line split curved data**.",
+  "wrong": "\"it makes SVM faster\"",
+  "right": "it lifts data so a straight cut works",
+  "rightE": "\ud83d\udd34\ud83d\udd35 \u27a1\ufe0f \ud83e\uded3",
+  "benefits": [
+   {
+    "a": "The Kernel",
+    "b": "Trick",
+    "i": "check"
+   },
+   {
+    "a": "Visual",
+    "b": "Example",
+    "i": "target"
+   },
+   {
+    "a": "Ace the",
+    "b": "Interview",
+    "i": "shield"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hookMyth",
+   "q": "\u201cWhat does the **kernel**\ndo in an SVM?\u201d",
+   "qSize": 62,
+   "wrong": "It makes the\nSVM faster \ud83d\ude0e",
+   "reveal": "it lets a straight line **split curved data**",
+   "chips": [
+    {
+     "e": "\u2b55",
+     "t": "some data **can't** be split by a straight line",
+     "c": "red"
+    },
+    {
+     "e": "\ud83d\ude80",
+     "t": "lift it into a **higher dimension**",
+     "c": "cyan"
+    },
+    {
+     "e": "\u2728",
+     "t": "the kernel does it **without** ever going there",
+     "c": "violet"
+    }
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "THE PROBLEM",
+   "c": "red",
+   "title": "no straight line can **split** this",
+   "e": "\ud83c\udfaf",
+   "pts": [
+    {
+     "e": "\ud83d\udd34",
+     "t": "red points sit **in the middle**",
+     "s": 0,
+     "w": "middle"
+    },
+    {
+     "e": "\ud83d\udd35",
+     "t": "blue points form a **ring** around them",
+     "s": 0,
+     "w": "ring"
+    },
+    {
+     "e": "\u274c",
+     "t": "any straight line **cuts both colours**",
+     "s": 1,
+     "w": "line"
+    }
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "THE LIFT",
+   "c": "cyan",
+   "title": "add a new dimension: **distance from the centre**",
+   "e": "\ud83d\ude80",
+   "pts": [
+    {
+     "e": "\ud83d\udccf",
+     "t": "new feature: z = x\u00b2 + y\u00b2",
+     "s": 0,
+     "w": "feature"
+    },
+    {
+     "e": "\u2b06\ufe0f",
+     "t": "the ring **rises**, the middle stays **low**",
+     "s": 1,
+     "w": "rises,"
+    },
+    {
+     "e": "\ud83e\uded3",
+     "t": "now a **flat sheet** splits them perfectly",
+     "s": 2,
+     "w": "flat"
+    }
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "THE TRICK",
+   "c": "violet",
+   "title": "the **kernel trick** \u2728",
+   "e": "\ud83e\ude84",
+   "pts": [
+    {
+     "e": "\ud83e\udd1d",
+     "t": "S V M only needs **similarities** between points",
+     "s": 0,
+     "w": "similarities"
+    },
+    {
+     "e": "\ud83e\uddee",
+     "t": "a kernel computes them **as if** in the higher dimension",
+     "s": 1,
+     "w": "kernel"
+    },
+    {
+     "e": "\u26a1",
+     "t": "no need to build the giant new features",
+     "s": 2,
+     "w": "giant"
+    }
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "THE KERNELS",
+   "c": "green",
+   "title": "which **kernel**?",
+   "pts": [
+    {
+     "e": "\ud83d\udccf",
+     "t": "**linear**: data already splits with a line \u00b7 text",
+     "s": 0,
+     "w": "linear"
+    },
+    {
+     "e": "\u3030\ufe0f",
+     "t": "**polynomial**: curved boundaries of a fixed degree",
+     "s": 1,
+     "w": "polynomial"
+    },
+    {
+     "e": "\ud83c\udf00",
+     "t": "**RBF**: the flexible default for curved data",
+     "s": 2,
+     "w": "rbf"
+    }
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "THE ANALOGY",
+   "c": "yellow",
+   "title": "balls on a **table** \ud83c\udfb1",
+   "e": "\ud83c\udfb1",
+   "pts": [
+    {
+     "e": "\ud83c\udfb1",
+     "t": "red and blue balls mixed on a table",
+     "s": 0,
+     "w": "mixed"
+    },
+    {
+     "e": "\ud83d\udc4b",
+     "t": "slap the table: the balls **fly up** to different heights",
+     "s": 1,
+     "w": "slap"
+    },
+    {
+     "e": "\ud83d\udcc4",
+     "t": "slide a sheet of paper **between** them",
+     "s": 1,
+     "w": "paper"
+    }
+   ]
+  },
+  {
+   "type": "answer",
+   "rows": [
+    {
+     "k": "PROBLEM",
+     "t": "data that a straight line can't separate",
+     "c": "red",
+     "w": "separate"
+    },
+    {
+     "k": "KERNEL",
+     "t": "similarity as if in a higher dimension",
+     "c": "violet",
+     "w": "similarity"
+    },
+    {
+     "k": "RESULT",
+     "t": "non-linear boundary, without building new features",
+     "c": "green",
+     "w": "without"
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "chips": [
+    {
+     "l": "kernel = lift, not speed",
+     "c": "violet"
+    },
+    {
+     "l": "RBF = default",
+     "c": "green"
+    }
+   ]
+  }
+ ],
+ "notes": "- A kernel K(x, y) = \u27e8\u03c6(x), \u03c6(y)\u27e9 gives inner products in a feature space without computing \u03c6 explicitly.\n- The RBF kernel corresponds to an infinite-dimensional feature space.\n- \"SVM\" is spoken as \"S V M\"; captions show SVM."
+}
