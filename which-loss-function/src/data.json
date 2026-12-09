@@ -1,0 +1,193 @@
+{
+ "title": "Which loss function? (ML Interview Series, cheat sheet)",
+ "series": "interview",
+ "items": [
+  {
+   "k": "MSE",
+   "e": "\ud83d\udd28",
+   "use": "regression, big errors hurt",
+   "c": "orange"
+  },
+  {
+   "k": "MAE",
+   "e": "\u2696\ufe0f",
+   "use": "regression with outliers",
+   "c": "cyan"
+  },
+  {
+   "k": "HUBER",
+   "e": "\ud83e\udd1d",
+   "use": "best of both",
+   "c": "green"
+  },
+  {
+   "k": "LOG LOSS",
+   "e": "\ud83c\udfaf",
+   "use": "classification",
+   "c": "violet"
+  },
+  {
+   "k": "HINGE",
+   "e": "\ud83d\udccf",
+   "use": "SVMs, margins",
+   "c": "yellow"
+  }
+ ],
+ "cover": {
+  "kicker": "THE CHEAT SHEET",
+  "lines": [
+   "WHICH",
+   "LOSS FUNCTION",
+   "WOULD YOU USE?"
+  ],
+  "sizes": [
+   130,
+   110,
+   100
+  ],
+  "sub": "The loss decides **what your model cares about**.",
+  "benefits": [
+   {
+    "a": "5 Losses",
+    "b": "1 Screen",
+    "i": "check"
+   },
+   {
+    "a": "When to",
+    "b": "Use Each",
+    "i": "target"
+   },
+   {
+    "a": "Ace the",
+    "b": "Interview",
+    "i": "shield"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hookGrid",
+   "tag": "\u2764\ufe0f MOST LOVED INTERVIEW QUESTION",
+   "q": "\u201cWhich **loss function**\nwould you use?\u201d",
+   "warn": "MOST PEOPLE SAY \u201cMSE\u201d FOR EVERYTHING \ud83d\ude2c"
+  },
+  {
+   "type": "item",
+   "i": 0,
+   "ex": {
+    "e": "\ud83c\udfe0",
+    "t": "house prices: a **20 lakh** miss hurts way more than four 5 lakh misses"
+   },
+   "good": "smooth, punishes big errors",
+   "bad": "outliers take over"
+  },
+  {
+   "type": "item",
+   "i": 1,
+   "ex": {
+    "e": "\ud83d\ude9a",
+    "t": "delivery days with a few **crazy delays**"
+   },
+   "good": "robust to outliers",
+   "bad": "not smooth at zero"
+  },
+  {
+   "type": "item",
+   "i": 2,
+   "ex": {
+    "e": "\ud83e\udd1d",
+    "t": "small errors \u2192 squared \u00b7 big errors \u2192 **absolute**"
+   },
+   "good": "robust and smooth",
+   "bad": "one more setting"
+  },
+  {
+   "type": "item",
+   "i": 3,
+   "ex": {
+    "e": "\ud83d\udce7",
+    "t": "spam? predicting **99% sure** and being wrong costs a lot"
+   },
+   "good": "gives probabilities",
+   "bad": "punishes overconfidence"
+  },
+  {
+   "type": "item",
+   "i": 4,
+   "ex": {
+    "e": "\ud83d\udee3\ufe0f",
+    "t": "push classes apart with the **widest margin**"
+   },
+   "good": "clean margins",
+   "bad": "no probabilities"
+  },
+  {
+   "type": "rule",
+   "title": "ask: **regression** or **classification**?",
+   "rows": [
+    {
+     "q": "regression, big errors costly",
+     "i": 0,
+     "w": "costly"
+    },
+    {
+     "q": "regression with outliers",
+     "i": 1,
+     "w": "outliers"
+    },
+    {
+     "q": "want both",
+     "i": 2,
+     "w": "both"
+    },
+    {
+     "q": "classification, probabilities",
+     "i": 3,
+     "w": "probabilities"
+    },
+    {
+     "q": "SVM margins",
+     "i": 4,
+     "w": "margins"
+    }
+   ]
+  },
+  {
+   "type": "answer",
+   "rows": [
+    {
+     "k": "REGRESSION",
+     "t": "MSE, or MAE / Huber with outliers",
+     "c": "orange",
+     "w": "regression"
+    },
+    {
+     "k": "CLASSIFICATION",
+     "t": "log loss for probabilities",
+     "c": "violet",
+     "w": "classification"
+    },
+    {
+     "k": "BUSINESS",
+     "t": "match the loss to the cost of mistakes",
+     "c": "green",
+     "w": "cost"
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "chips": [
+    {
+     "l": "outliers \u2192 MAE / Huber",
+     "c": "cyan"
+    },
+    {
+     "l": "classes \u2192 log loss",
+     "c": "violet"
+    }
+   ]
+  }
+ ],
+ "notes": "- MSE-optimal prediction is the conditional mean, MAE-optimal is the conditional median.\n- Huber loss has a threshold \u03b4: quadratic below, linear above.\n- The training loss and the evaluation metric can differ."
+}

@@ -1,0 +1,204 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 0.97,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "hookGrid",
+   "lead": 0.15,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Mean squared error, mean absolute error, Huber, log loss, or hinge. Which loss function would you use?",
+     "caption": "Mean squared error, mean absolute error, Huber, log loss, or hinge. Which loss function would you use?",
+     "pause": 0.45
+    },
+    {
+     "text": "The loss decides what your model cares about, and most people say mean squared error for everything.",
+     "caption": "The loss decides what your model cares about, and most people say mean squared error for everything.",
+     "pause": 0.45
+    },
+    {
+     "text": "Here's the cheat sheet. Save this.",
+     "caption": "Here's the cheat sheet. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Mean squared error: for regression, when big errors really hurt.",
+     "caption": "Mean squared error: for regression, when big errors really hurt.",
+     "pause": 0.45
+    },
+    {
+     "text": "It squares each error, so one big miss counts far more than many small ones.",
+     "caption": "It squares each error, so one big miss counts far more than many small ones.",
+     "pause": 0.45
+    },
+    {
+     "text": "But a few outliers can take over the whole model.",
+     "caption": "But a few outliers can take over the whole model.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Mean absolute error: for regression with outliers.",
+     "caption": "Mean absolute error: for regression with outliers.",
+     "pause": 0.45
+    },
+    {
+     "text": "Every unit of error counts the same, so a few crazy values can't dominate.",
+     "caption": "Every unit of error counts the same, so a few crazy values can't dominate.",
+     "pause": 0.45
+    },
+    {
+     "text": "It predicts the median instead of the mean.",
+     "caption": "It predicts the median instead of the mean.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Huber loss: the best of both.",
+     "caption": "Huber loss: the best of both.",
+     "pause": 0.45
+    },
+    {
+     "text": "Small errors are squared, like mean squared error. Big errors grow slowly, like mean absolute error.",
+     "caption": "Small errors are squared, like mean squared error. Big errors grow slowly, like mean absolute error.",
+     "pause": 0.45
+    },
+    {
+     "text": "Smooth to train, and calm with outliers.",
+     "caption": "Smooth to train, and calm with outliers.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Log loss, or cross entropy: for classification.",
+     "caption": "Log loss, or cross entropy: for classification.",
+     "pause": 0.45
+    },
+    {
+     "text": "It punishes confident wrong answers heavily. Saying 99 percent spam on a normal email is very costly.",
+     "caption": "It punishes confident wrong answers heavily. Saying 99 percent spam on a normal email is very costly.",
+     "pause": 0.45
+    },
+    {
+     "text": "It's the loss behind logistic regression and neural networks.",
+     "caption": "It's the loss behind logistic regression and neural networks.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Hinge loss: for support vector machines.",
+     "caption": "Hinge loss: for support vector machines.",
+     "pause": 0.45
+    },
+    {
+     "text": "It only cares about points that are wrong, or too close to the boundary.",
+     "caption": "It only cares about points that are wrong, or too close to the boundary.",
+     "pause": 0.45
+    },
+    {
+     "text": "Great margins, but no probabilities.",
+     "caption": "Great margins, but no probabilities.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "rule",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "So here's the rule.",
+     "caption": "So here's the rule.",
+     "pause": 0.45
+    },
+    {
+     "text": "Big errors costly: mean squared error. Outliers: mean absolute error. Want both: Huber. Probabilities: log loss. Margins: hinge.",
+     "caption": "Big errors costly: mean squared error. Outliers: mean absolute error. Want both: Huber. Probabilities: log loss. Margins: hinge.",
+     "pause": 0.45
+    },
+    {
+     "text": "That's the whole cheat sheet. Save this.",
+     "caption": "That's the whole cheat sheet. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "answer",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "So in the interview, say this.",
+     "caption": "So in the interview, say this.",
+     "pause": 0.45
+    },
+    {
+     "text": "For regression, mean squared error, or mean absolute error and Huber when there are outliers. For classification, log loss, because I want probabilities. And I always match the loss to the real cost of mistakes.",
+     "caption": "For regression, mean squared error, or mean absolute error and Huber when there are outliers. For classification, log loss, because I want probabilities. And I always match the loss to the real cost of mistakes.",
+     "pause": 0.45
+    },
+    {
+     "text": "That's the answer that gets you selected. Save this.",
+     "caption": "That's the answer that gets you selected. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "cta",
+   "lead": 0.25,
+   "hold": 2.3,
+   "segments": [
+    {
+     "text": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "caption": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "pause": 0.4
+    }
+   ]
+  }
+ ]
+}

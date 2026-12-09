@@ -1,0 +1,240 @@
+{
+ "folder": "which-loss-function",
+ "comp": "MLWLoss",
+ "stem": "Which_Loss_Function",
+ "title": "Which loss function? (ML Interview Series, cheat sheet)",
+ "series": "interview",
+ "items": [
+  {
+   "k": "MSE",
+   "e": "\ud83d\udd28",
+   "use": "regression, big errors hurt",
+   "c": "orange"
+  },
+  {
+   "k": "MAE",
+   "e": "\u2696\ufe0f",
+   "use": "regression with outliers",
+   "c": "cyan"
+  },
+  {
+   "k": "HUBER",
+   "e": "\ud83e\udd1d",
+   "use": "best of both",
+   "c": "green"
+  },
+  {
+   "k": "LOG LOSS",
+   "e": "\ud83c\udfaf",
+   "use": "classification",
+   "c": "violet"
+  },
+  {
+   "k": "HINGE",
+   "e": "\ud83d\udccf",
+   "use": "SVMs, margins",
+   "c": "yellow"
+  }
+ ],
+ "cover": {
+  "kicker": "THE CHEAT SHEET",
+  "lines": [
+   "WHICH",
+   "LOSS FUNCTION",
+   "WOULD YOU USE?"
+  ],
+  "sizes": [
+   130,
+   110,
+   100
+  ],
+  "sub": "The loss decides **what your model cares about**.",
+  "benefits": [
+   {
+    "a": "5 Losses",
+    "b": "1 Screen",
+    "i": "check"
+   },
+   {
+    "a": "When to",
+    "b": "Use Each",
+    "i": "target"
+   },
+   {
+    "a": "Ace the",
+    "b": "Interview",
+    "i": "shield"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hookGrid",
+   "tag": "\u2764\ufe0f MOST LOVED INTERVIEW QUESTION",
+   "q": "\u201cWhich **loss function**\nwould you use?\u201d",
+   "warn": "MOST PEOPLE SAY \u201cMSE\u201d FOR EVERYTHING \ud83d\ude2c",
+   "say": [
+    "Mean squared error, mean absolute error, Huber, log loss, or hinge. Which loss function would you use?",
+    "The loss decides what your model cares about, and most people say mean squared error for everything.",
+    "Here's the cheat sheet. Save this."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 0,
+   "ex": {
+    "e": "\ud83c\udfe0",
+    "t": "house prices: a **20 lakh** miss hurts way more than four 5 lakh misses"
+   },
+   "good": "smooth, punishes big errors",
+   "bad": "outliers take over",
+   "say": [
+    "Mean squared error: for regression, when big errors really hurt.",
+    "It squares each error, so one big miss counts far more than many small ones.",
+    "But a few outliers can take over the whole model."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 1,
+   "ex": {
+    "e": "\ud83d\ude9a",
+    "t": "delivery days with a few **crazy delays**"
+   },
+   "good": "robust to outliers",
+   "bad": "not smooth at zero",
+   "say": [
+    "Mean absolute error: for regression with outliers.",
+    "Every unit of error counts the same, so a few crazy values can't dominate.",
+    "It predicts the median instead of the mean."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 2,
+   "ex": {
+    "e": "\ud83e\udd1d",
+    "t": "small errors \u2192 squared \u00b7 big errors \u2192 **absolute**"
+   },
+   "good": "robust and smooth",
+   "bad": "one more setting",
+   "say": [
+    "Huber loss: the best of both.",
+    "Small errors are squared, like mean squared error. Big errors grow slowly, like mean absolute error.",
+    "Smooth to train, and calm with outliers."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 3,
+   "ex": {
+    "e": "\ud83d\udce7",
+    "t": "spam? predicting **99% sure** and being wrong costs a lot"
+   },
+   "good": "gives probabilities",
+   "bad": "punishes overconfidence",
+   "say": [
+    "Log loss, or cross entropy: for classification.",
+    "It punishes confident wrong answers heavily. Saying 99 percent spam on a normal email is very costly.",
+    "It's the loss behind logistic regression and neural networks."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 4,
+   "ex": {
+    "e": "\ud83d\udee3\ufe0f",
+    "t": "push classes apart with the **widest margin**"
+   },
+   "good": "clean margins",
+   "bad": "no probabilities",
+   "say": [
+    "Hinge loss: for support vector machines.",
+    "It only cares about points that are wrong, or too close to the boundary.",
+    "Great margins, but no probabilities."
+   ]
+  },
+  {
+   "type": "rule",
+   "title": "ask: **regression** or **classification**?",
+   "rows": [
+    {
+     "q": "regression, big errors costly",
+     "i": 0,
+     "w": "costly"
+    },
+    {
+     "q": "regression with outliers",
+     "i": 1,
+     "w": "outliers"
+    },
+    {
+     "q": "want both",
+     "i": 2,
+     "w": "both"
+    },
+    {
+     "q": "classification, probabilities",
+     "i": 3,
+     "w": "probabilities"
+    },
+    {
+     "q": "SVM margins",
+     "i": 4,
+     "w": "margins"
+    }
+   ],
+   "say": [
+    "So here's the rule.",
+    "Big errors costly: mean squared error. Outliers: mean absolute error. Want both: Huber. Probabilities: log loss. Margins: hinge.",
+    "That's the whole cheat sheet. Save this."
+   ]
+  },
+  {
+   "type": "answer",
+   "rows": [
+    {
+     "k": "REGRESSION",
+     "t": "MSE, or MAE / Huber with outliers",
+     "c": "orange",
+     "w": "regression"
+    },
+    {
+     "k": "CLASSIFICATION",
+     "t": "log loss for probabilities",
+     "c": "violet",
+     "w": "classification"
+    },
+    {
+     "k": "BUSINESS",
+     "t": "match the loss to the cost of mistakes",
+     "c": "green",
+     "w": "cost"
+    }
+   ],
+   "say": [
+    "So in the interview, say this.",
+    "For regression, mean squared error, or mean absolute error and Huber when there are outliers. For classification, log loss, because I want probabilities. And I always match the loss to the real cost of mistakes.",
+    "That's the answer that gets you selected. Save this."
+   ]
+  },
+  {
+   "type": "cta",
+   "chips": [
+    {
+     "l": "outliers \u2192 MAE / Huber",
+     "c": "cyan"
+    },
+    {
+     "l": "classes \u2192 log loss",
+     "c": "violet"
+    }
+   ],
+   "say": [
+    "Share this with a friend preparing for interviews, and follow for more interview questions!"
+   ]
+  }
+ ],
+ "caption": "\u2764\ufe0f Most loved interview question: \"Which loss function would you use?\"\nThe loss decides what your model cares about \ud83d\udc47\n\n\ud83d\udd28 MSE \u2192 regression, big errors hurt \u00b7 outliers can take over\n\u2696\ufe0f MAE \u2192 regression with outliers \u00b7 predicts the median\n\ud83e\udd1d Huber \u2192 best of both: squared when small, absolute when big\n\ud83c\udfaf Log loss (cross-entropy) \u2192 classification, probabilities \u00b7 punishes confident mistakes\n\ud83d\udccf Hinge \u2192 SVMs, widest margin \u00b7 no probabilities\n\n\u2705 Interview answer: \"MSE for regression, MAE or Huber with outliers, log loss for classification, and I match the loss to the real cost of mistakes.\"\n\n\ud83d\udcbe Save this cheat sheet, and share it with a friend preparing for interviews!\nFollow @curious_datascientist for more interview questions.\n\n**Poll:** Your regression data has a few extreme outliers. Which loss? A) MSE B) Huber C) Log loss D) Hinge\n\n**Pinned comment:** Loss function vs evaluation metric: same thing or not? \ud83d\udc47\n\n#machinelearning #datascience #lossfunction #deeplearning #regression #mlinterview #datascienceinterview #curious_datascientist",
+ "notes": "- MSE-optimal prediction is the conditional mean, MAE-optimal is the conditional median.\n- Huber loss has a threshold \u03b4: quadratic below, linear above.\n- The training loss and the evaluation metric can differ."
+}
