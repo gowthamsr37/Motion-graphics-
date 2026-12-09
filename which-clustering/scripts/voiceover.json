@@ -1,0 +1,204 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 0.97,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "Hook",
+   "lead": 0.15,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "K-means, DBSCAN, hierarchical, or GMM. Which clustering algorithm would you use?",
+     "caption": "K-means, DBSCAN, hierarchical, or GMM. Which clustering algorithm would you use?",
+     "pause": 0.45
+    },
+    {
+     "text": "It's one of the most loved interview questions, and most people just say K-means.",
+     "caption": "It's one of the most loved interview questions, and most people just say K-means.",
+     "pause": 0.45
+    },
+    {
+     "text": "Here's the cheat sheet. Save this.",
+     "caption": "Here's the cheat sheet. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "K-means",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "K-means: for round groups of similar size, when you know K.",
+     "caption": "K-means: for round groups of similar size, when you know K.",
+     "pause": 0.45
+    },
+    {
+     "text": "Like splitting customers into 3 segments: budget, regular, and premium.",
+     "caption": "Like splitting customers into 3 segments: budget, regular, and premium.",
+     "pause": 0.45
+    },
+    {
+     "text": "Fast and simple, but it struggles with weird shapes and outliers.",
+     "caption": "Fast and simple, but it struggles with weird shapes and outliers.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "DBSCAN",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "DBSCAN: for groups of any shape, and it finds the noise.",
+     "caption": "DBSCAN: for groups of any shape, and it finds the noise.",
+     "pause": 0.45
+    },
+    {
+     "text": "Like crime hotspots on a city map. Dense areas become groups, and lonely points are marked as noise.",
+     "caption": "Like crime hotspots on a city map. Dense areas become groups, and lonely points are marked as noise.",
+     "pause": 0.45
+    },
+    {
+     "text": "Bonus: you don't need to choose K.",
+     "caption": "Bonus: you don't need to choose K.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Hierarchical",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Hierarchical clustering: builds a family tree of groups, called a dendrogram.",
+     "caption": "Hierarchical clustering: builds a family tree of groups, called a dendrogram.",
+     "pause": 0.45
+    },
+    {
+     "text": "Like products: phones and laptops join into electronics, then into the whole store.",
+     "caption": "Like products: phones and laptops join into electronics, then into the whole store.",
+     "pause": 0.45
+    },
+    {
+     "text": "Cut the tree at any level. But it's slow on big data.",
+     "caption": "Cut the tree at any level. But it's slow on big data.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "GMM",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "GMM, the Gaussian mixture model: for soft, overlapping groups.",
+     "caption": "GMM, the Gaussian mixture model: for soft, overlapping groups.",
+     "pause": 0.45
+    },
+    {
+     "text": "Every point gets a probability. This customer is 70 percent budget, and 30 percent premium.",
+     "caption": "Every point gets a probability. This customer is 70 percent budget, and 30 percent premium.",
+     "pause": 0.45
+    },
+    {
+     "text": "It also handles oval shaped groups.",
+     "caption": "It also handles oval shaped groups.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Analogy",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Think of a party.",
+     "caption": "Think of a party.",
+     "pause": 0.45
+    },
+    {
+     "text": "K-means: the host says, make 3 tables. DBSCAN: people gather where it's crowded, and loners stay alone.",
+     "caption": "K-means: the host says, make 3 tables. DBSCAN: people gather where it's crowded, and loners stay alone.",
+     "pause": 0.45
+    },
+    {
+     "text": "Hierarchical: friends, then friend groups, then the whole party. GMM: you belong partly to two tables.",
+     "caption": "Hierarchical: friends, then friend groups, then the whole party. GMM: you belong partly to two tables.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "Rule",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "So here's the rule.",
+     "caption": "So here's the rule.",
+     "pause": 0.45
+    },
+    {
+     "text": "Know K, and round groups: K-means. Weird shapes, or noise: DBSCAN. Want a hierarchy: hierarchical. Overlapping groups: GMM.",
+     "caption": "Know K, and round groups: K-means. Weird shapes, or noise: DBSCAN. Want a hierarchy: hierarchical. Overlapping groups: GMM.",
+     "pause": 0.45
+    },
+    {
+     "text": "That's the whole cheat sheet. Save this.",
+     "caption": "That's the whole cheat sheet. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "The perfect answer",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "So in the interview, say this.",
+     "caption": "So in the interview, say this.",
+     "pause": 0.45
+    },
+    {
+     "text": "It depends on the data. I start with K-means for round groups, switch to DBSCAN for odd shapes and noise, use hierarchical when I need a tree, and GMM when groups overlap.",
+     "caption": "It depends on the data. I start with K-means for round groups, switch to DBSCAN for odd shapes and noise, use hierarchical when I need a tree, and GMM when groups overlap.",
+     "pause": 0.45
+    },
+    {
+     "text": "That's the answer that gets you selected. Save this.",
+     "caption": "That's the answer that gets you selected. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "CTA",
+   "lead": 0.25,
+   "hold": 2.3,
+   "segments": [
+    {
+     "text": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "caption": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "pause": 0.4
+    }
+   ]
+  }
+ ]
+}
