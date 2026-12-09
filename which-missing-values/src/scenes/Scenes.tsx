@@ -18,10 +18,10 @@ const Stamp: React.FC<{ at: number; text: string; x?: number; y: number; c?: str
   if (frame < at - 3) return null;
   return <div style={{ position: "absolute", left: x, top: y, transform: `translate(-50%, -50%) rotate(-8deg) scale(${2 - p})`, opacity: p, padding: "12px 40px", border: `8px solid ${c}`, borderRadius: 20, fontFamily: F, fontWeight: 800, fontSize: size, color: c, background: "rgba(10,14,40,0.9)", textShadow: glowText(c, 0.5), whiteSpace: "nowrap", zIndex: 5 }}>{text}</div>;
 };
-const Head: React.FC<{ tag: string; c: string; t: React.ReactNode }> = ({ tag, c, t }) => (
+const Head: React.FC<{ tag: string; c: string; t: React.ReactNode; size?: number }> = ({ tag, c, t, size = 54 }) => (
   <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 14 }}>
     <div style={{ padding: "8px 22px", borderRadius: 999, background: c, fontFamily: theme.fonts.body, fontWeight: 800, fontSize: 24, letterSpacing: "0.16em", color: C.ink }}>{tag}</div>
-    <Txt size={54} style={{ textAlign: "center" }}>{t}</Txt>
+    <Txt size={size} style={{ textAlign: "center" }}>{t}</Txt>
   </div>
 );
 const Chip: React.FC<{ t: string; c: string; size?: number }> = ({ t, c, size = 38 }) => (
@@ -40,6 +40,8 @@ const RC = C.violet; // RMSE
 type Item = { k: string; e: string; use: string; c: string };
 type SceneD = { type: string; c?: string; [k: string]: any };
 const D = DATA as unknown as { series: "interview" | "dsms"; items: Item[]; scenes: SceneD[] };
+// title font size that keeps a line inside ~1000 px
+const fit = (t: string, base = 54) => { const n = t.replace(/[*_^]/g, "").length; return n > 32 ? Math.max(36, Math.floor((base * 32) / n)) : base; };
 const col = (n?: string) => (n && (C as any)[n]) || n || C.cyan;
 // "**x**" → accent colour, "__x__" → red, "^^x^^" → green
 const rich = (t: string, c: string): React.ReactNode =>
@@ -163,7 +165,7 @@ const ItemScene: React.FC<{ id: SceneId; d: SceneD }> = ({ id, d }) => {
   const c = col(m.c);
   return (
     <AbsoluteFill>
-      <Pop x={540} y={230} at={0}><Head tag={`${d.i + 1} / ${D.items.length} · ${m.k}`} c={c} t={<>{d.lead || "use it for"}: <span style={{ color: c }}>{m.use}</span></>} /></Pop>
+      <Pop x={540} y={230} at={0}><Head tag={`${d.i + 1} / ${D.items.length} · ${m.k}`} c={c} size={fit(`${d.lead || "use it for"}: ${m.use}`)} t={<>{d.lead || "use it for"}: <span style={{ color: c }}>{m.use}</span></>} /></Pop>
       <Pop x={540} y={560} at={4}><Badge e={m.e} c={c} size={320} /></Pop>
       <Pop x={540} y={900} at={s.sent(1).from - 4}>
         <Panel w={1000} h={190} color={c} style={{ flexDirection: "row", gap: 26, padding: "0 30px" }}>
@@ -187,7 +189,7 @@ const PointsScene: React.FC<{ id: SceneId; d: SceneD }> = ({ id, d }) => {
   const big = d.e && pts.length <= 3;
   return (
     <AbsoluteFill>
-      <Pop x={540} y={230} at={0}><Head tag={d.tag} c={c} t={rich(d.title, c)} /></Pop>
+      <Pop x={540} y={230} at={0}><Head tag={d.tag} c={c} size={fit(d.title)} t={rich(d.title, c)} /></Pop>
       {big && <Pop x={540} y={510} at={4}><Badge e={d.e} c={c} size={260} /></Pop>}
       <div style={{ position: "absolute", left: 40, right: 40, top: big ? 720 : 390, display: "flex", flexDirection: "column", gap: big ? 20 : 24 }}>
         {pts.map((x, i) => {
@@ -220,7 +222,7 @@ const VsScene: React.FC<{ id: SceneId; d: SceneD }> = ({ id, d }) => {
   );
   return (
     <AbsoluteFill>
-      <Pop x={540} y={230} at={0}><Head tag={d.tag} c={col(d.c)} t={rich(d.title, col(d.c))} /></Pop>
+      <Pop x={540} y={230} at={0}><Head tag={d.tag} c={col(d.c)} size={fit(d.title)} t={rich(d.title, col(d.c))} /></Pop>
       <div style={{ position: "absolute", left: 0, right: 0, top: 390, display: "flex", justifyContent: "center", gap: 26 }}>
         {side(d.a, cue(d.a.s ?? 0, d.a.w) - 4)}
         {side(d.b, cue(d.b.s ?? 1, d.b.w) - 4)}
@@ -239,7 +241,7 @@ const RuleScene: React.FC<{ id: SceneId; d: SceneD }> = ({ id, d }) => {
   const gap = rows.length > 5 ? 12 : 18;
   return (
     <AbsoluteFill>
-      <Pop x={540} y={230} at={0}><Head tag={d.tag || "THE RULE"} c={C.yellow} t={rich(d.title, C.yellow)} /></Pop>
+      <Pop x={540} y={230} at={0}><Head tag={d.tag || "THE RULE"} c={C.yellow} size={fit(d.title)} t={rich(d.title, C.yellow)} /></Pop>
       <div style={{ position: "absolute", left: 50, right: 50, top: 380, display: "flex", flexDirection: "column", gap }}>
         {rows.map((r, k) => {
           const m = D.items[r.i];
