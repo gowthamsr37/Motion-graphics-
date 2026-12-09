@@ -1,0 +1,199 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 0.97,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "Hook",
+   "lead": 0.15,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "The interviewer asks: your fraud model is 99 percent accurate. Is it good?",
+     "caption": "The interviewer asks: your fraud model is 99 percent accurate. Is it good?",
+     "pause": 0.45
+    },
+    {
+     "text": "You say: yes, 99 percent is amazing. Rejected.",
+     "caption": "You say: yes, 99 percent is amazing. Rejected.",
+     "pause": 0.45
+    },
+    {
+     "text": "A model that does nothing can also get 99 percent. Here's the answer that gets you selected. Save this.",
+     "caption": "A model that does nothing can also get 99 percent. Here's the answer that gets you selected. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "The data",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Say a bank has 1000 transactions.",
+     "caption": "Say a bank has 1000 transactions.",
+     "pause": 0.45
+    },
+    {
+     "text": "Only 10 of them are fraud. That's just 1 percent.",
+     "caption": "Only 10 of them are fraud. That's just 1 percent.",
+     "pause": 0.45
+    },
+    {
+     "text": "The other 99 percent are normal.",
+     "caption": "The other 99 percent are normal.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "The lazy model",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Now build the laziest model ever: it says not fraud, for every single transaction.",
+     "caption": "Now build the laziest model ever: it says not fraud, for every single transaction.",
+     "pause": 0.45
+    },
+    {
+     "text": "It's right 990 times out of 1000. That's 99 percent accuracy!",
+     "caption": "It's right 990 times out of 1000. That's 99 percent accuracy!",
+     "pause": 0.45
+    },
+    {
+     "text": "But it caught zero frauds.",
+     "caption": "But it caught zero frauds.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Why",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Why? Because the data is imbalanced.",
+     "caption": "Why? Because the data is imbalanced.",
+     "pause": 0.45
+    },
+    {
+     "text": "Accuracy is mostly decided by the big class, and ignores the rare one.",
+     "caption": "Accuracy is mostly decided by the big class, and ignores the rare one.",
+     "pause": 0.45
+    },
+    {
+     "text": "It's like a weatherman in a desert who always says no rain. Right 99 percent of the time, and completely useless.",
+     "caption": "It's like a weatherman in a desert who always says no rain. Right 99 percent of the time, and completely useless.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Check recall",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "So check recall instead: of all the real frauds, how many did you catch?",
+     "caption": "So check recall instead: of all the real frauds, how many did you catch?",
+     "pause": 0.45
+    },
+    {
+     "text": "The lazy model caught 0 out of 10. Recall: zero.",
+     "caption": "The lazy model caught 0 out of 10. Recall: zero.",
+     "pause": 0.45
+    },
+    {
+     "text": "And precision: of the transactions you flagged, how many were really fraud?",
+     "caption": "And precision: of the transactions you flagged, how many were really fraud?",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "The fix",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Here's how to fix it.",
+     "caption": "Here's how to fix it.",
+     "pause": 0.45
+    },
+    {
+     "text": "Look at the confusion matrix, precision, recall, and F1 score.",
+     "caption": "Look at the confusion matrix, precision, recall, and F1 score.",
+     "pause": 0.45
+    },
+    {
+     "text": "Give the rare class more weight, oversample it, or lower the decision threshold.",
+     "caption": "Give the rare class more weight, oversample it, or lower the decision threshold.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "Where it hides",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "This trap hides everywhere rare things matter.",
+     "caption": "This trap hides everywhere rare things matter.",
+     "pause": 0.45
+    },
+    {
+     "text": "Cancer screening, factory defects, and customers about to leave.",
+     "caption": "Cancer screening, factory defects, and customers about to leave.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "The perfect answer",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "So in the interview, say this.",
+     "caption": "So in the interview, say this.",
+     "pause": 0.45
+    },
+    {
+     "text": "Not necessarily. Fraud is rare, so a model that predicts no fraud for everyone also gets 99 percent. I'd check the confusion matrix, recall, precision, and F1, and handle the imbalance with class weights or resampling.",
+     "caption": "Not necessarily. Fraud is rare, so a model that predicts no fraud for everyone also gets 99 percent. I'd check the confusion matrix, recall, precision, and F1, and handle the imbalance with class weights or resampling.",
+     "pause": 0.45
+    },
+    {
+     "text": "That's the answer that gets you selected. Save this.",
+     "caption": "That's the answer that gets you selected. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "CTA",
+   "lead": 0.25,
+   "hold": 2.3,
+   "segments": [
+    {
+     "text": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "caption": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "pause": 0.4
+    }
+   ]
+  }
+ ]
+}
