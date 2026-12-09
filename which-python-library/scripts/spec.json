@@ -1,0 +1,297 @@
+{
+ "folder": "which-python-library",
+ "comp": "DSWPy",
+ "stem": "Which_Python_Library",
+ "title": "Which Python library should you use? (Data Science Made Simple, cheat sheet)",
+ "series": "dsms",
+ "items": [
+  {
+   "k": "PANDAS",
+   "e": "\ud83d\udc3c",
+   "use": "tables: clean + explore",
+   "c": "cyan"
+  },
+  {
+   "k": "NUMPY",
+   "e": "\ud83d\udd22",
+   "use": "fast maths on arrays",
+   "c": "green"
+  },
+  {
+   "k": "MATPLOTLIB",
+   "e": "\ud83d\udcc8",
+   "use": "charts",
+   "c": "orange"
+  },
+  {
+   "k": "SCIKIT-LEARN",
+   "e": "\ud83e\udd16",
+   "use": "classic ML models",
+   "c": "violet"
+  },
+  {
+   "k": "XGBOOST",
+   "e": "\ud83d\ude80",
+   "use": "winning on tables",
+   "c": "yellow"
+  },
+  {
+   "k": "PYTORCH",
+   "e": "\ud83d\udd25",
+   "use": "deep learning",
+   "c": "red"
+  }
+ ],
+ "cover": {
+  "kicker": "THE CHEAT SHEET",
+  "lines": [
+   "WHICH PYTHON",
+   "LIBRARY",
+   "SHOULD YOU USE?"
+  ],
+  "sizes": [
+   112,
+   150,
+   94
+  ],
+  "sub": "6 libraries. **One job each.**",
+  "benefits": [
+   {
+    "a": "6 Libraries",
+    "b": "1 Screen",
+    "i": "check"
+   },
+   {
+    "a": "When to",
+    "b": "Use Each",
+    "i": "target"
+   },
+   {
+    "a": "Learn in",
+    "b": "the Right Order",
+    "i": "shield"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hookGrid",
+   "tag": "\ud83d\udcca DATA SCIENCE MADE SIMPLE",
+   "q": "Which **Python library**\nshould you use?",
+   "warn": "BEGINNERS TRY TO LEARN ALL OF THEM AT ONCE \ud83d\ude35",
+   "say": [
+    [
+     "Pandas, num pie, mat plot lib, sy kit learn, X G Boost, or pie torch. Which Python library should you use?",
+     "Pandas, NumPy, Matplotlib, scikit-learn, XGBoost, or PyTorch. Which Python library should you use?"
+    ],
+    "Beginners try to learn all of them at once, and get lost.",
+    "Here's the cheat sheet. Save this."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 0,
+   "ex": {
+    "e": "\ud83d\udccb",
+    "t": "load a sales CSV, **clean** it, group by city"
+   },
+   "good": "the data workhorse",
+   "bad": "slow on 100 GB",
+   "say": [
+    "Pandas: for tables. Load, clean, and explore your data.",
+    "Read a sales file, remove duplicates, and group sales by city, in three lines.",
+    "It's the first library every data scientist learns."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 1,
+   "ex": {
+    "e": "\ud83e\uddee",
+    "t": "multiply **a million numbers** in milliseconds"
+   },
+   "good": "super fast",
+   "bad": "no labels, just arrays",
+   "say": [
+    [
+     "Num pie: for fast maths on arrays of numbers.",
+     "NumPy: for fast maths on arrays of numbers."
+    ],
+    "It multiplies a million numbers in milliseconds.",
+    "Pandas and almost every other library are built on top of it."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 2,
+   "ex": {
+    "e": "\ud83d\udcca",
+    "t": "bar, line, scatter, histogram \u00b7 **Seaborn** makes it pretty"
+   },
+   "good": "any chart you want",
+   "bad": "verbose code",
+   "say": [
+    [
+     "Mat plot lib: for charts.",
+     "Matplotlib: for charts."
+    ],
+    "Bar charts, line charts, scatter plots, histograms.",
+    "Add Seaborn on top, and your charts look great in one line."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 3,
+   "ex": {
+    "e": "\ud83e\uddf0",
+    "t": "train, test, **fit \u00b7 predict** in 4 lines"
+   },
+   "good": "every classic model",
+   "bad": "no deep learning",
+   "say": [
+    [
+     "Sy kit learn: for classic machine learning.",
+     "scikit-learn: for classic machine learning."
+    ],
+    "Linear regression, random forest, clustering, scaling, and cross validation. All with fit, and predict.",
+    "If you learn one ML library, learn this one."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 4,
+   "ex": {
+    "e": "\ud83c\udfc6",
+    "t": "the go-to for **tabular** competitions"
+   },
+   "good": "top accuracy on tables",
+   "bad": "many settings to tune",
+   "say": [
+    [
+     "X G Boost: when you want to win on tabular data.",
+     "XGBoost: when you want to win on tabular data."
+    ],
+    "It's behind a huge number of competition wins on spreadsheet style data.",
+    "LightGBM and CatBoost are its close cousins."
+   ]
+  },
+  {
+   "type": "item",
+   "i": 5,
+   "ex": {
+    "e": "\ud83e\udde0",
+    "t": "images, text, **ChatGPT-style** models"
+   },
+   "good": "full control, research",
+   "bad": "steeper learning curve",
+   "say": [
+    [
+     "Pie torch: for deep learning.",
+     "PyTorch: for deep learning."
+    ],
+    "Images, text, speech, and large language models are built with it.",
+    "TensorFlow does the same job, but PyTorch is the favourite today."
+   ]
+  },
+  {
+   "type": "rule",
+   "tag": "THE LEARNING ORDER",
+   "title": "learn them **in this order**",
+   "rows": [
+    {
+     "q": "1 \u00b7 tables",
+     "i": 0,
+     "w": "Pandas"
+    },
+    {
+     "q": "2 \u00b7 numbers",
+     "i": 1,
+     "w": "NumPy"
+    },
+    {
+     "q": "3 \u00b7 charts",
+     "i": 2,
+     "w": "Matplotlib"
+    },
+    {
+     "q": "4 \u00b7 ML models",
+     "i": 3,
+     "w": "scikitlearn"
+    },
+    {
+     "q": "5 \u00b7 win on tables",
+     "i": 4,
+     "w": "XGBoost"
+    },
+    {
+     "q": "6 \u00b7 deep learning",
+     "i": 5,
+     "w": "PyTorch"
+    }
+   ],
+   "say": [
+    "So here's the order to learn them.",
+    [
+     "Pandas, then num pie, then mat plot lib. Then sy kit learn, X G Boost, and finally pie torch.",
+     "Pandas, then NumPy, then Matplotlib. Then scikit-learn, XGBoost, and finally PyTorch."
+    ],
+    "That's the whole cheat sheet. Save this."
+   ]
+  },
+  {
+   "type": "answer",
+   "rows": [
+    {
+     "k": "DATA",
+     "t": "pandas + NumPy to clean and explore",
+     "c": "cyan",
+     "w": "data"
+    },
+    {
+     "k": "CHARTS",
+     "t": "Matplotlib + Seaborn",
+     "c": "orange",
+     "w": "charts"
+    },
+    {
+     "k": "MODELS",
+     "t": "scikit-learn, XGBoost for tabular",
+     "c": "violet",
+     "w": "models"
+    },
+    {
+     "k": "DEEP",
+     "t": "PyTorch for images and text",
+     "c": "red",
+     "w": "deep"
+    }
+   ],
+   "say": [
+    "So if someone asks you, say this.",
+    [
+     "For data, pandas and num pie. For charts, mat plot lib and Seaborn. For models, sy kit learn, and X G Boost on tables. And for deep learning, pie torch.",
+     "For data, pandas and NumPy. For charts, Matplotlib and Seaborn. For models, scikit-learn, and XGBoost on tables. And for deep learning, PyTorch."
+    ],
+    "That's the answer that gets you selected. Save this."
+   ]
+  },
+  {
+   "type": "cta",
+   "chips": [
+    {
+     "l": "start with pandas",
+     "c": "cyan"
+    },
+    {
+     "l": "ML \u2192 scikit-learn",
+     "c": "violet"
+    }
+   ],
+   "say": [
+    "Share this with a friend, and follow for more data science made simple!"
+   ]
+  }
+ ],
+ "caption": "Pandas, NumPy, Matplotlib, scikit-learn, XGBoost or PyTorch: which Python library should you use? \ud83d\udc0d\nBeginners try to learn them all at once and get lost. Here's the cheat sheet \ud83d\udc47\n\n\ud83d\udc3c pandas \u2192 tables: load, clean, group by\n\ud83d\udd22 NumPy \u2192 fast maths on arrays (pandas is built on it)\n\ud83d\udcc8 Matplotlib (+ Seaborn) \u2192 charts\n\ud83e\udd16 scikit-learn \u2192 classic ML: regression, random forest, clustering, CV \u00b7 fit / predict\n\ud83d\ude80 XGBoost \u2192 winning on tabular data (LightGBM, CatBoost are cousins)\n\ud83d\udd25 PyTorch \u2192 deep learning: images, text, LLMs\n\n\ud83d\udcda Learn them in this order: pandas \u2192 NumPy \u2192 Matplotlib \u2192 scikit-learn \u2192 XGBoost \u2192 PyTorch\n\n\ud83d\udcbe Save this cheat sheet and share it with a friend starting data science!\nFollow @curious_datascientist for more data science made simple.\n\n**Poll:** Which library do you use the most? A) pandas B) scikit-learn C) XGBoost D) PyTorch\n\n**Pinned comment:** Which library took you the longest to learn? \ud83d\udc47\n\n#python #datascience #pandas #numpy #scikitlearn #machinelearning #pytorch #curious_datascientist",
+ "notes": "- Library names are spelled phonetically in the narration (\"num pie\", \"sy kit learn\", \"pie torch\"); captions show the real names.\n- The learning order is a common recommendation, not a strict rule."
+}

@@ -1,0 +1,227 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 0.97,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "hookGrid",
+   "lead": 0.15,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Pandas, num pie, mat plot lib, sy kit learn, X G Boost, or pie torch. Which Python library should you use?",
+     "caption": "Pandas, NumPy, Matplotlib, scikit-learn, XGBoost, or PyTorch. Which Python library should you use?",
+     "pause": 0.45
+    },
+    {
+     "text": "Beginners try to learn all of them at once, and get lost.",
+     "caption": "Beginners try to learn all of them at once, and get lost.",
+     "pause": 0.45
+    },
+    {
+     "text": "Here's the cheat sheet. Save this.",
+     "caption": "Here's the cheat sheet. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Pandas: for tables. Load, clean, and explore your data.",
+     "caption": "Pandas: for tables. Load, clean, and explore your data.",
+     "pause": 0.45
+    },
+    {
+     "text": "Read a sales file, remove duplicates, and group sales by city, in three lines.",
+     "caption": "Read a sales file, remove duplicates, and group sales by city, in three lines.",
+     "pause": 0.45
+    },
+    {
+     "text": "It's the first library every data scientist learns.",
+     "caption": "It's the first library every data scientist learns.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Num pie: for fast maths on arrays of numbers.",
+     "caption": "NumPy: for fast maths on arrays of numbers.",
+     "pause": 0.45
+    },
+    {
+     "text": "It multiplies a million numbers in milliseconds.",
+     "caption": "It multiplies a million numbers in milliseconds.",
+     "pause": 0.45
+    },
+    {
+     "text": "Pandas and almost every other library are built on top of it.",
+     "caption": "Pandas and almost every other library are built on top of it.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Mat plot lib: for charts.",
+     "caption": "Matplotlib: for charts.",
+     "pause": 0.45
+    },
+    {
+     "text": "Bar charts, line charts, scatter plots, histograms.",
+     "caption": "Bar charts, line charts, scatter plots, histograms.",
+     "pause": 0.45
+    },
+    {
+     "text": "Add Seaborn on top, and your charts look great in one line.",
+     "caption": "Add Seaborn on top, and your charts look great in one line.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Sy kit learn: for classic machine learning.",
+     "caption": "scikit-learn: for classic machine learning.",
+     "pause": 0.45
+    },
+    {
+     "text": "Linear regression, random forest, clustering, scaling, and cross validation. All with fit, and predict.",
+     "caption": "Linear regression, random forest, clustering, scaling, and cross validation. All with fit, and predict.",
+     "pause": 0.45
+    },
+    {
+     "text": "If you learn one ML library, learn this one.",
+     "caption": "If you learn one ML library, learn this one.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "X G Boost: when you want to win on tabular data.",
+     "caption": "XGBoost: when you want to win on tabular data.",
+     "pause": 0.45
+    },
+    {
+     "text": "It's behind a huge number of competition wins on spreadsheet style data.",
+     "caption": "It's behind a huge number of competition wins on spreadsheet style data.",
+     "pause": 0.45
+    },
+    {
+     "text": "LightGBM and CatBoost are its close cousins.",
+     "caption": "LightGBM and CatBoost are its close cousins.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Pie torch: for deep learning.",
+     "caption": "PyTorch: for deep learning.",
+     "pause": 0.45
+    },
+    {
+     "text": "Images, text, speech, and large language models are built with it.",
+     "caption": "Images, text, speech, and large language models are built with it.",
+     "pause": 0.45
+    },
+    {
+     "text": "TensorFlow does the same job, but PyTorch is the favourite today.",
+     "caption": "TensorFlow does the same job, but PyTorch is the favourite today.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "rule",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "So here's the order to learn them.",
+     "caption": "So here's the order to learn them.",
+     "pause": 0.45
+    },
+    {
+     "text": "Pandas, then num pie, then mat plot lib. Then sy kit learn, X G Boost, and finally pie torch.",
+     "caption": "Pandas, then NumPy, then Matplotlib. Then scikit-learn, XGBoost, and finally PyTorch.",
+     "pause": 0.45
+    },
+    {
+     "text": "That's the whole cheat sheet. Save this.",
+     "caption": "That's the whole cheat sheet. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "answer",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "So if someone asks you, say this.",
+     "caption": "So if someone asks you, say this.",
+     "pause": 0.45
+    },
+    {
+     "text": "For data, pandas and num pie. For charts, mat plot lib and Seaborn. For models, sy kit learn, and X G Boost on tables. And for deep learning, pie torch.",
+     "caption": "For data, pandas and NumPy. For charts, Matplotlib and Seaborn. For models, scikit-learn, and XGBoost on tables. And for deep learning, PyTorch.",
+     "pause": 0.45
+    },
+    {
+     "text": "That's the answer that gets you selected. Save this.",
+     "caption": "That's the answer that gets you selected. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "title": "cta",
+   "lead": 0.25,
+   "hold": 2.3,
+   "segments": [
+    {
+     "text": "Share this with a friend, and follow for more data science made simple!",
+     "caption": "Share this with a friend, and follow for more data science made simple!",
+     "pause": 0.4
+    }
+   ]
+  }
+ ]
+}
