@@ -1,0 +1,204 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 0.97,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "Hook",
+   "lead": 0.15,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Inner, left, right, full, or cross. Which sequel join would you use?",
+     "caption": "Inner, left, right, full, or cross. Which SQL join would you use?",
+     "pause": 0.45
+    },
+    {
+     "text": "It's asked in almost every data interview, and most people mix them up.",
+     "caption": "It's asked in almost every data interview, and most people mix them up.",
+     "pause": 0.45
+    },
+    {
+     "text": "Here's the cheat sheet. Save this.",
+     "caption": "Here's the cheat sheet. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "The tables",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Take two tables.",
+     "caption": "Take two tables.",
+     "pause": 0.45
+    },
+    {
+     "text": "Students: Asha, Ravi, and Meera. And enrolments: Asha took M L, Ravi took sequel, and Kiran took Python.",
+     "caption": "Students: Asha, Ravi, and Meera. And enrolments: Asha took ML, Ravi took SQL, and Kiran took Python.",
+     "pause": 0.45
+    },
+    {
+     "text": "Meera has no course, and Kiran isn't in the student table.",
+     "caption": "Meera has no course, and Kiran isn't in the student table.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Inner",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Inner join: only the matches in both tables.",
+     "caption": "Inner join: only the matches in both tables.",
+     "pause": 0.45
+    },
+    {
+     "text": "Asha and Ravi. Meera and Kiran are dropped.",
+     "caption": "Asha and Ravi. Meera and Kiran are dropped.",
+     "pause": 0.45
+    },
+    {
+     "text": "Use it when you only want complete records.",
+     "caption": "Use it when you only want complete records.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Left",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Left join: everything from the left table, plus matches.",
+     "caption": "Left join: everything from the left table, plus matches.",
+     "pause": 0.45
+    },
+    {
+     "text": "Asha, Ravi, and Meera, with an empty course, a null.",
+     "caption": "Asha, Ravi, and Meera, with an empty course, a null.",
+     "pause": 0.45
+    },
+    {
+     "text": "Use it to find who's missing, like students with no course.",
+     "caption": "Use it to find who's missing, like students with no course.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Right",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Right join: everything from the right table, plus matches.",
+     "caption": "Right join: everything from the right table, plus matches.",
+     "pause": 0.45
+    },
+    {
+     "text": "Asha, Ravi, and Kiran, with no student details.",
+     "caption": "Asha, Ravi, and Kiran, with no student details.",
+     "pause": 0.45
+    },
+    {
+     "text": "It's just a left join, flipped. Most people simply swap the tables.",
+     "caption": "It's just a left join, flipped. Most people simply swap the tables.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Full",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Full outer join: everything from both tables.",
+     "caption": "Full outer join: everything from both tables.",
+     "pause": 0.45
+    },
+    {
+     "text": "All four people, with nulls wherever there's no match.",
+     "caption": "All four people, with nulls wherever there's no match.",
+     "pause": 0.45
+    },
+    {
+     "text": "Use it to compare two lists, and see what's missing on either side.",
+     "caption": "Use it to compare two lists, and see what's missing on either side.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "Cross",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Cross join: every row paired with every row.",
+     "caption": "Cross join: every row paired with every row.",
+     "pause": 0.45
+    },
+    {
+     "text": "3 students times 3 courses gives 9 rows.",
+     "caption": "3 students times 3 courses gives 9 rows.",
+     "pause": 0.45
+    },
+    {
+     "text": "Use it for combinations, like every size with every colour. But careful, it explodes fast.",
+     "caption": "Use it for combinations, like every size with every colour. But careful, it explodes fast.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "The perfect answer",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "So in the interview, say this.",
+     "caption": "So in the interview, say this.",
+     "pause": 0.45
+    },
+    {
+     "text": "Inner for matches only. Left to keep all of the main table and find missing matches. Full to compare both sides. And cross for every combination.",
+     "caption": "Inner for matches only. Left to keep all of the main table and find missing matches. Full to compare both sides. And cross for every combination.",
+     "pause": 0.45
+    },
+    {
+     "text": "That's the answer that gets you selected. Save this.",
+     "caption": "That's the answer that gets you selected. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "CTA",
+   "lead": 0.25,
+   "hold": 2.3,
+   "segments": [
+    {
+     "text": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "caption": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "pause": 0.4
+    }
+   ]
+  }
+ ]
+}
