@@ -1,0 +1,227 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 0.97,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "hookGrid",
+   "lead": 0.15,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "How would you handle missing values? Drop them, fill them, or flag them?",
+     "caption": "How would you handle missing values? Drop them, fill them, or flag them?",
+     "pause": 0.45
+    },
+    {
+     "text": "It's one of the most loved interview questions, and most people just say: fill with the mean.",
+     "caption": "It's one of the most loved interview questions, and most people just say: fill with the mean.",
+     "pause": 0.45
+    },
+    {
+     "text": "Here's the cheat sheet. Save this.",
+     "caption": "Here's the cheat sheet. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Drop rows: when only a few rows are missing.",
+     "caption": "Drop rows: when only a few rows are missing.",
+     "pause": 0.45
+    },
+    {
+     "text": "Like 20 customers out of 10 thousand with no age. Just remove them.",
+     "caption": "Like 20 customers out of 10 thousand with no age. Just remove them.",
+     "pause": 0.45
+    },
+    {
+     "text": "But if 30 percent are missing, you throw away too much data.",
+     "caption": "But if 30 percent are missing, you throw away too much data.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Median fill: for numbers, especially with outliers.",
+     "caption": "Median fill: for numbers, especially with outliers.",
+     "pause": 0.45
+    },
+    {
+     "text": "Like house prices with a few crazy mansions. The mean gets dragged up, the median doesn't.",
+     "caption": "Like house prices with a few crazy mansions. The mean gets dragged up, the median doesn't.",
+     "pause": 0.45
+    },
+    {
+     "text": "Use the mean only when the data has no big outliers.",
+     "caption": "Use the mean only when the data has no big outliers.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Mode fill: for categories.",
+     "caption": "Mode fill: for categories.",
+     "pause": 0.45
+    },
+    {
+     "text": "Missing city? Fill it with the most common city, like Bangalore.",
+     "caption": "Missing city? Fill it with the most common city, like Bangalore.",
+     "pause": 0.45
+    },
+    {
+     "text": "Or add a new category called unknown.",
+     "caption": "Or add a new category called unknown.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Forward fill: for time series.",
+     "caption": "Forward fill: for time series.",
+     "pause": 0.45
+    },
+    {
+     "text": "If a temperature sensor missed 10 am, carry forward the 9 am reading.",
+     "caption": "If a temperature sensor missed 10 am, carry forward the 9 am reading.",
+     "pause": 0.45
+    },
+    {
+     "text": "Great for short gaps, risky for long ones.",
+     "caption": "Great for short gaps, risky for long ones.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "K N N imputation: when similar rows can fill the gap.",
+     "caption": "KNN imputation: when similar rows can fill the gap.",
+     "pause": 0.45
+    },
+    {
+     "text": "Missing income? Look at the 5 most similar customers, and use their average.",
+     "caption": "Missing income? Look at the 5 most similar customers, and use their average.",
+     "pause": 0.45
+    },
+    {
+     "text": "Smarter, but slow on big data.",
+     "caption": "Smarter, but slow on big data.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Missing flag: when missing itself means something.",
+     "caption": "Missing flag: when missing itself means something.",
+     "pause": 0.45
+    },
+    {
+     "text": "No loan history often means a new customer. That's a signal, so add a column that says: was missing.",
+     "caption": "No loan history often means a new customer. That's a signal, so add a column that says: was missing.",
+     "pause": 0.45
+    },
+    {
+     "text": "Then fill the value, and keep the flag.",
+     "caption": "Then fill the value, and keep the flag.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "rule",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "So here's the rule.",
+     "caption": "So here's the rule.",
+     "pause": 0.45
+    },
+    {
+     "text": "Few rows: drop. Numbers: median. Categories: mode. Time series: forward fill. Similar rows: K N N. And when missing has meaning: add a flag.",
+     "caption": "Few rows: drop. Numbers: median. Categories: mode. Time series: forward fill. Similar rows: KNN. And when missing has meaning: add a flag.",
+     "pause": 0.45
+    },
+    {
+     "text": "That's the whole cheat sheet. Save this.",
+     "caption": "That's the whole cheat sheet. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "answer",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "So in the interview, say this.",
+     "caption": "So in the interview, say this.",
+     "pause": 0.45
+    },
+    {
+     "text": "First I check why it's missing. If it's a few rows, I drop them. For numbers, I use the median, or K N N when other columns help. For categories, the mode. If missing has meaning, I add a flag, and I fit everything on the training data only.",
+     "caption": "First I check why it's missing. If it's a few rows, I drop them. For numbers, I use the median, or KNN when other columns help. For categories, the mode. If missing has meaning, I add a flag, and I fit everything on the training data only.",
+     "pause": 0.45
+    },
+    {
+     "text": "That's the answer that gets you selected. Save this.",
+     "caption": "That's the answer that gets you selected. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "title": "cta",
+   "lead": 0.25,
+   "hold": 2.3,
+   "segments": [
+    {
+     "text": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "caption": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "pause": 0.4
+    }
+   ]
+  }
+ ]
+}

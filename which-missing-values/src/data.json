@@ -1,0 +1,222 @@
+{
+ "series": "interview",
+ "items": [
+  {
+   "k": "DROP ROWS",
+   "e": "\ud83d\uddd1\ufe0f",
+   "use": "few rows missing",
+   "c": "red"
+  },
+  {
+   "k": "MEDIAN FILL",
+   "e": "\ud83d\udccf",
+   "use": "numbers, with outliers",
+   "c": "cyan"
+  },
+  {
+   "k": "MODE FILL",
+   "e": "\ud83c\udff7\ufe0f",
+   "use": "categories",
+   "c": "green"
+  },
+  {
+   "k": "FORWARD FILL",
+   "e": "\u23e9",
+   "use": "time series",
+   "c": "orange"
+  },
+  {
+   "k": "KNN IMPUTE",
+   "e": "\ud83d\udc6f",
+   "use": "similar rows know",
+   "c": "violet"
+  },
+  {
+   "k": "MISSING FLAG",
+   "e": "\ud83d\udea9",
+   "use": "missing means something",
+   "c": "yellow"
+  }
+ ],
+ "cover": {
+  "kicker": "THE CHEAT SHEET",
+  "lines": [
+   "WHICH",
+   "MISSING VALUE",
+   "FIX?"
+  ],
+  "sizes": [
+   130,
+   104,
+   150
+  ],
+  "sub": "Stop filling everything with the **mean**.",
+  "benefits": [
+   {
+    "a": "6 Fixes",
+    "b": "1 Screen",
+    "i": "check"
+   },
+   {
+    "a": "When to",
+    "b": "Use Each",
+    "i": "target"
+   },
+   {
+    "a": "Ace the",
+    "b": "Interview",
+    "i": "shield"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hookGrid",
+   "tag": "\u2764\ufe0f MOST LOVED INTERVIEW QUESTION",
+   "q": "\u201cHow would you handle\n**missing values**?\u201d",
+   "warn": "MOST PEOPLE JUST SAY \u201cFILL WITH THE MEAN\u201d \ud83d\ude2c"
+  },
+  {
+   "type": "item",
+   "i": 0,
+   "ex": {
+    "e": "\ud83d\udccb",
+    "t": "10,000 customer rows, **only 20** have no age"
+   },
+   "good": "simple, honest",
+   "bad": "lose data if many missing"
+  },
+  {
+   "type": "item",
+   "i": 1,
+   "ex": {
+    "e": "\ud83c\udfe0",
+    "t": "house prices with a few **crazy mansions**: fill with the median"
+   },
+   "good": "robust to outliers",
+   "bad": "shrinks the spread"
+  },
+  {
+   "type": "item",
+   "i": 2,
+   "ex": {
+    "e": "\ud83c\udfd9\ufe0f",
+    "t": "missing city? fill with the **most common** one: Bangalore"
+   },
+   "good": "fast for categories",
+   "bad": "overloads one category"
+  },
+  {
+   "type": "item",
+   "i": 3,
+   "ex": {
+    "e": "\ud83c\udf21\ufe0f",
+    "t": "sensor missed 10 am? use the **9 am** reading"
+   },
+   "good": "keeps the time order",
+   "bad": "wrong across long gaps"
+  },
+  {
+   "type": "item",
+   "i": 4,
+   "ex": {
+    "e": "\ud83d\udc65",
+    "t": "missing income? copy from the **5 most similar** customers"
+   },
+   "good": "smart, uses other columns",
+   "bad": "slow on big data"
+  },
+  {
+   "type": "item",
+   "i": 5,
+   "ex": {
+    "e": "\ud83d\udcb3",
+    "t": "no loan history = **new customer**. That's a signal!"
+   },
+   "good": "keeps the information",
+   "bad": "adds a column"
+  },
+  {
+   "type": "rule",
+   "title": "first ask: **why** is it missing?",
+   "rows": [
+    {
+     "q": "only a few rows missing",
+     "i": 0,
+     "w": "few"
+    },
+    {
+     "q": "numbers with outliers",
+     "i": 1,
+     "w": "numbers"
+    },
+    {
+     "q": "categories",
+     "i": 2,
+     "w": "categories"
+    },
+    {
+     "q": "time series",
+     "i": 3,
+     "w": "time"
+    },
+    {
+     "q": "similar rows can help",
+     "i": 4,
+     "w": "similar"
+    },
+    {
+     "q": "missing means something",
+     "i": 5,
+     "w": "meaning"
+    }
+   ]
+  },
+  {
+   "type": "answer",
+   "lead": "\u201cFirst I check **why** it's missing.\u201d",
+   "leadW": "why",
+   "rows": [
+    {
+     "k": "FEW",
+     "t": "drop the rows",
+     "c": "red",
+     "w": "drop"
+    },
+    {
+     "k": "NUMBERS",
+     "t": "median, or KNN when other columns help",
+     "c": "cyan",
+     "w": "median,"
+    },
+    {
+     "k": "CATEGORIES",
+     "t": "mode or an \u201cunknown\u201d category",
+     "c": "green",
+     "w": "mode"
+    },
+    {
+     "k": "SIGNAL",
+     "t": "add a missing flag \u00b7 fit on train only",
+     "c": "yellow",
+     "w": "flag,"
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "chips": [
+    {
+     "l": "median > mean",
+     "c": "cyan"
+    },
+    {
+     "l": "flag the signal",
+     "c": "yellow"
+    }
+   ]
+  }
+ ],
+ "title": "Which missing-value fix? (ML Interview Series, cheat sheet)",
+ "notes": "- Imputers (median, mode, KNN) must be fit on the training split only to avoid leakage.\n- MCAR / MAR / MNAR (\"why is it missing?\") decides whether dropping is safe; a missing indicator captures MNAR signal.\n- Median fill shrinks variance and weakens correlations; KNN imputation needs scaled features."
+}
