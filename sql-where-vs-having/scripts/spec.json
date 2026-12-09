@@ -44,7 +44,7 @@
    "q": "\u201cWhat's the difference between\n**WHERE** and **HAVING**?\u201d",
    "qSize": 62,
    "wrong": "Same thing.\nBoth just filter \ud83d\ude0e",
-   "reveal": "**WHERE** filters rows \u00b7 **HAVING** filters groups",
+   "reveal": "**WHERE** = rows \u00b7 **HAVING** = groups",
    "chips": [
     {
      "e": "\ud83e\uddfe",
@@ -91,18 +91,12 @@
     },
     {
      "e": "3\ufe0f\u20e3",
-     "t": "GROUP BY: make groups",
+     "t": "GROUP BY \u2192 **HAVING**: filter groups",
      "s": 1,
      "w": "group"
     },
     {
      "e": "4\ufe0f\u20e3",
-     "t": "**HAVING**: filter groups",
-     "s": 1,
-     "w": "having"
-    },
-    {
-     "e": "5\ufe0f\u20e3",
      "t": "SELECT \u2192 ORDER BY",
      "s": 2,
      "w": "select"

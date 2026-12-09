@@ -140,7 +140,7 @@ const HookMyth: React.FC<{ id: SceneId; d: SceneD }> = ({ id, d }) => {
       </div>
       {frame >= ANS - 8 ? (
         <AbsoluteFill style={{ opacity: 1 - top }}>
-          <Pop x={540} y={420} at={ANS}><Txt size={52}>{rich(d.reveal, c)}</Txt></Pop>
+          <Pop x={540} y={420} at={ANS}><Txt size={fit(d.reveal, 52)}>{rich(d.reveal, c)}</Txt></Pop>
           <div style={{ position: "absolute", left: 40, right: 40, top: 520, display: "flex", flexDirection: "column", gap: 22, alignItems: "center" }}>
             {(d.chips as { e: string; t: string; c: string }[]).map((x, i) => (
               <Side key={i} at={ANS + 8 + i * 10}>
