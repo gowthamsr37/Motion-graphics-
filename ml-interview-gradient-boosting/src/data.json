@@ -1,0 +1,247 @@
+{
+ "title": "What is the gradient in gradient boosting? (ML Interview Series)",
+ "series": "interview",
+ "items": [],
+ "cover": {
+  "lines": [
+   "THE \u201cGRADIENT\u201d",
+   "IN GRADIENT",
+   "BOOSTING?"
+  ],
+  "sizes": [
+   110,
+   118,
+   140
+  ],
+  "sub": "Each tree **fixes the last tree's mistakes**.",
+  "wrong": "\"it uses gradient descent\"",
+  "right": "each tree fits the gradient of the loss",
+  "rightE": "\ud83c\udf33\u27a1\ufe0f\ud83c\udf33\u27a1\ufe0f\ud83c\udf33",
+  "benefits": [
+   {
+    "a": "The Real",
+    "b": "Meaning",
+    "i": "check"
+   },
+   {
+    "a": "House Price",
+    "b": "Example",
+    "i": "target"
+   },
+   {
+    "a": "Ace the",
+    "b": "Interview",
+    "i": "shield"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hookMyth",
+   "q": "\u201cWhat is the **gradient**\nin gradient boosting?\u201d",
+   "qSize": 62,
+   "wrong": "It uses gradient descent\nto train the trees \ud83d\ude0e",
+   "reveal": "each tree **fits the gradient** of the loss",
+   "chips": [
+    {
+     "e": "\ud83c\udf33",
+     "t": "each new tree fixes the **mistakes** of the last",
+     "c": "green"
+    },
+    {
+     "e": "\ud83d\udcc9",
+     "t": "those mistakes = the **gradient** of the loss",
+     "c": "cyan"
+    },
+    {
+     "e": "\ud83e\ude9c",
+     "t": "small steps downhill, **one tree at a time**",
+     "c": "violet"
+    }
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "THE IDEA",
+   "c": "green",
+   "title": "fix the mistakes, **one tree at a time**",
+   "pts": [
+    {
+     "e": "\ud83c\udfe0",
+     "t": "actual price: **50 lakh**",
+     "s": 0,
+     "w": "50"
+    },
+    {
+     "e": "\ud83c\udf33",
+     "t": "tree 1 predicts 40 \u2192 error **+10**",
+     "s": 1,
+     "w": "40"
+    },
+    {
+     "e": "\ud83c\udf33",
+     "t": "tree 2 learns the +10, predicts 8 \u2192 total **48**",
+     "s": 2,
+     "w": "8"
+    },
+    {
+     "e": "\ud83c\udf33",
+     "t": "tree 3 learns the last +2 \u2192 total **50** \u2713",
+     "s": 2,
+     "w": "2"
+    }
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "THE GRADIENT",
+   "c": "cyan",
+   "title": "those errors = the **negative gradient**",
+   "e": "\ud83d\udcc9",
+   "pts": [
+    {
+     "e": "\u2796",
+     "t": "error = actual \u2212 prediction = **residual**",
+     "s": 0,
+     "w": "residual"
+    },
+    {
+     "e": "\ud83d\udcd0",
+     "t": "for squared error, the residual **is** the negative gradient",
+     "s": 1,
+     "w": "gradient"
+    },
+    {
+     "e": "\ud83d\udd01",
+     "t": "other losses? fit **their** gradient instead",
+     "s": 2,
+     "w": "other"
+    }
+   ]
+  },
+  {
+   "type": "points",
+   "tag": "WHY \u201cDESCENT\u201d?",
+   "c": "violet",
+   "title": "gradient descent, but with **trees**",
+   "e": "\u26f0\ufe0f",
+   "pts": [
+    {
+     "e": "\u2b07\ufe0f",
+     "t": "each tree = **one step downhill** on the loss",
+     "s": 0,
+     "w": "step"
+    },
+    {
+     "e": "\ud83d\udc22",
+     "t": "learning rate = **small careful steps** (like 0.1)",
+     "s": 1,
+     "w": "learning"
+    },
+    {
+     "e": "\ud83e\udde9",
+     "t": "we update the **prediction**, not the weights",
+     "s": 2,
+     "w": "prediction"
+    }
+   ]
+  },
+  {
+   "type": "vs",
+   "tag": "DON'T MIX THEM UP",
+   "c": "yellow",
+   "title": "random forest vs **gradient boosting**",
+   "a": {
+    "k": "RANDOM FOREST",
+    "e": "\ud83c\udf32\ud83c\udf32\ud83c\udf32",
+    "c": "green",
+    "lines": [
+     "trees built **in parallel**",
+     "each one independent",
+     "**average** the votes"
+    ],
+    "s": 0
+   },
+   "b": {
+    "k": "BOOSTING",
+    "e": "\ud83c\udf33\u27a1\ufe0f\ud83c\udf33",
+    "c": "orange",
+    "lines": [
+     "trees built **in sequence**",
+     "each fixes the last",
+     "**add** them up"
+    ],
+    "s": 1
+   },
+   "foot": {
+    "t": "FOREST = TEAM VOTE \u00b7 BOOSTING = RELAY TEAM",
+    "s": 2,
+    "c": "yellow"
+   }
+  },
+  {
+   "type": "points",
+   "tag": "THE ANALOGY",
+   "c": "yellow",
+   "title": "it's like **golf** \u26f3",
+   "e": "\ud83c\udfcc\ufe0f",
+   "pts": [
+    {
+     "e": "\ud83c\udfcc\ufe0f",
+     "t": "first shot: lands **near** the hole",
+     "s": 0,
+     "w": "first"
+    },
+    {
+     "e": "\u26f3",
+     "t": "each putt corrects the **remaining distance**",
+     "s": 1,
+     "w": "putt"
+    },
+    {
+     "e": "\ud83c\udfaf",
+     "t": "many small corrections \u2192 **in the hole**",
+     "s": 1,
+     "w": "hole."
+    }
+   ]
+  },
+  {
+   "type": "answer",
+   "rows": [
+    {
+     "k": "IDEA",
+     "t": "trees added one by one, each fixing the last",
+     "c": "green",
+     "w": "added"
+    },
+    {
+     "k": "GRADIENT",
+     "t": "each tree fits the negative gradient of the loss",
+     "c": "cyan",
+     "w": "gradient"
+    },
+    {
+     "k": "SQUARED ERROR",
+     "t": "that gradient is just the residual",
+     "c": "violet",
+     "w": "residual"
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "chips": [
+    {
+     "l": "trees fit the gradient",
+     "c": "cyan"
+    },
+    {
+     "l": "residual = \u2212gradient",
+     "c": "violet"
+    }
+   ]
+  }
+ ],
+ "notes": "- Friedman (2001): each base learner fits the pseudo-residuals, the negative gradient of the loss w.r.t. the current prediction.\n- For squared error L = \u00bd(y \u2212 F)\u00b2, \u2212\u2202L/\u2202F = y \u2212 F (the residual).\n- XGBoost also uses second-order (Hessian) information."
+}

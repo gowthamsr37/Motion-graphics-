@@ -1,0 +1,176 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 0.97,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "hookMyth",
+   "lead": 0.15,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "The interviewer asks: what is the gradient in gradient boosting?",
+     "caption": "The interviewer asks: what is the gradient in gradient boosting?",
+     "pause": 0.45
+    },
+    {
+     "text": "You say: it uses gradient descent to train the trees. Rejected.",
+     "caption": "You say: it uses gradient descent to train the trees. Rejected.",
+     "pause": 0.45
+    },
+    {
+     "text": "Each tree fits the gradient of the loss. Here's the answer that gets you selected. Save this.",
+     "caption": "Each tree fits the gradient of the loss. Here's the answer that gets you selected. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "points",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Say a house costs 50 lakh.",
+     "caption": "Say a house costs 50 lakh.",
+     "pause": 0.45
+    },
+    {
+     "text": "The first tree predicts 40 lakh. It's off by 10.",
+     "caption": "The first tree predicts 40 lakh. It's off by 10.",
+     "pause": 0.45
+    },
+    {
+     "text": "So the second tree doesn't predict the price. It predicts that error, 8 lakh, and the total becomes 48. A third tree fixes the last 2.",
+     "caption": "So the second tree doesn't predict the price. It predicts that error, 8 lakh, and the total becomes 48. A third tree fixes the last 2.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "points",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "That error is called the residual.",
+     "caption": "That error is called the residual.",
+     "pause": 0.45
+    },
+    {
+     "text": "And for squared error, the residual is exactly the negative gradient of the loss. That's the gradient!",
+     "caption": "And for squared error, the residual is exactly the negative gradient of the loss. That's the gradient!",
+     "pause": 0.45
+    },
+    {
+     "text": "For other losses, like log loss, each tree fits the gradient of that loss instead.",
+     "caption": "For other losses, like log loss, each tree fits the gradient of that loss instead.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "points",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "So each tree is one step downhill on the loss.",
+     "caption": "So each tree is one step downhill on the loss.",
+     "pause": 0.45
+    },
+    {
+     "text": "The learning rate keeps the steps small, like 0.1, so it doesn't overshoot.",
+     "caption": "The learning rate keeps the steps small, like 0.1, so it doesn't overshoot.",
+     "pause": 0.45
+    },
+    {
+     "text": "It's gradient descent, but we update the prediction by adding trees, not by changing weights.",
+     "caption": "It's gradient descent, but we update the prediction by adding trees, not by changing weights.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "vs",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Don't mix it up with random forest. There, trees are built in parallel, and their votes are averaged.",
+     "caption": "Don't mix it up with random forest. There, trees are built in parallel, and their votes are averaged.",
+     "pause": 0.45
+    },
+    {
+     "text": "In boosting, trees are built one after another, and each one fixes the last.",
+     "caption": "In boosting, trees are built one after another, and each one fixes the last.",
+     "pause": 0.45
+    },
+    {
+     "text": "A forest is a team vote. Boosting is a relay team.",
+     "caption": "A forest is a team vote. Boosting is a relay team.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "points",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Think of golf. The first shot lands near the hole.",
+     "caption": "Think of golf. The first shot lands near the hole.",
+     "pause": 0.45
+    },
+    {
+     "text": "Each putt only corrects the remaining distance, until the ball is in the hole.",
+     "caption": "Each putt only corrects the remaining distance, until the ball is in the hole.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "answer",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "So in the interview, say this.",
+     "caption": "So in the interview, say this.",
+     "pause": 0.45
+    },
+    {
+     "text": "Trees are added one by one, and each new tree fits the negative gradient of the loss, with respect to the current predictions. For squared error, that gradient is simply the residual.",
+     "caption": "Trees are added one by one, and each new tree fits the negative gradient of the loss, with respect to the current predictions. For squared error, that gradient is simply the residual.",
+     "pause": 0.45
+    },
+    {
+     "text": "That's the answer that gets you selected. Save this.",
+     "caption": "That's the answer that gets you selected. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "cta",
+   "lead": 0.25,
+   "hold": 2.3,
+   "segments": [
+    {
+     "text": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "caption": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "pause": 0.4
+    }
+   ]
+  }
+ ]
+}
