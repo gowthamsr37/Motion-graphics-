@@ -1,0 +1,199 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 0.97,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "Hook",
+   "lead": 0.15,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "The interviewer asks: why is Naive Bayes called naive?",
+     "caption": "The interviewer asks: why is Naive Bayes called naive?",
+     "pause": 0.45
+    },
+    {
+     "text": "You say: because it's a simple model. Rejected.",
+     "caption": "You say: because it's a simple model. Rejected.",
+     "pause": 0.45
+    },
+    {
+     "text": "It's naive because of one bold assumption. Here's the answer that gets you selected. Save this.",
+     "caption": "It's naive because of one bold assumption. Here's the answer that gets you selected. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "What it does",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Naive Bayes is a classifier.",
+     "caption": "Naive Bayes is a classifier.",
+     "pause": 0.45
+    },
+    {
+     "text": "Say it reads an email, and decides: spam, or not spam.",
+     "caption": "Say it reads an email, and decides: spam, or not spam.",
+     "pause": 0.45
+    },
+    {
+     "text": "It looks at the words inside: free, winner, and lottery.",
+     "caption": "It looks at the words inside: free, winner, and lottery.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "The assumption",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Here's the naive part.",
+     "caption": "Here's the naive part.",
+     "pause": 0.45
+    },
+    {
+     "text": "It assumes every word is independent of every other word, once you know the class.",
+     "caption": "It assumes every word is independent of every other word, once you know the class.",
+     "pause": 0.45
+    },
+    {
+     "text": "As if free and winner have nothing to do with each other.",
+     "caption": "As if free and winner have nothing to do with each other.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Why it's naive",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "In real life, that's not true.",
+     "caption": "In real life, that's not true.",
+     "pause": 0.45
+    },
+    {
+     "text": "Free and winner usually show up together. Words come in packs.",
+     "caption": "Free and winner usually show up together. Words come in packs.",
+     "pause": 0.45
+    },
+    {
+     "text": "So the assumption is, well, naive.",
+     "caption": "So the assumption is, well, naive.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Easy maths",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "But this assumption makes the maths super easy.",
+     "caption": "But this assumption makes the maths super easy.",
+     "pause": 0.45
+    },
+    {
+     "text": "It just multiplies the chance of each word, once for spam, and once for not spam.",
+     "caption": "It just multiplies the chance of each word, once for spam, and once for not spam.",
+     "pause": 0.45
+    },
+    {
+     "text": "The bigger number wins. Here, it's spam.",
+     "caption": "The bigger number wins. Here, it's spam.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Still works",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "And the surprise? It still works really well.",
+     "caption": "And the surprise? It still works really well.",
+     "pause": 0.45
+    },
+    {
+     "text": "It doesn't need perfect probabilities. It only needs the right winner.",
+     "caption": "It doesn't need perfect probabilities. It only needs the right winner.",
+     "pause": 0.45
+    },
+    {
+     "text": "It's fast, needs little data, and is great for text.",
+     "caption": "It's fast, needs little data, and is great for text.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "Analogy",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Think of a doctor who checks fever, cough, and tiredness, as if they were unrelated.",
+     "caption": "Think of a doctor who checks fever, cough, and tiredness, as if they were unrelated.",
+     "pause": 0.45
+    },
+    {
+     "text": "A bit naive, but the diagnosis is usually right.",
+     "caption": "A bit naive, but the diagnosis is usually right.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "The perfect answer",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "So in the interview, say this.",
+     "caption": "So in the interview, say this.",
+     "pause": 0.45
+    },
+    {
+     "text": "It's called naive because it assumes all features are independent, given the class. That's rarely true, but it makes the model fast and simple, and it still classifies well, especially text like spam.",
+     "caption": "It's called naive because it assumes all features are independent, given the class. That's rarely true, but it makes the model fast and simple, and it still classifies well, especially text like spam.",
+     "pause": 0.45
+    },
+    {
+     "text": "That's the answer that gets you selected. Save this.",
+     "caption": "That's the answer that gets you selected. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "CTA",
+   "lead": 0.25,
+   "hold": 2.3,
+   "segments": [
+    {
+     "text": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "caption": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "pause": 0.4
+    }
+   ]
+  }
+ ]
+}
