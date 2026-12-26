@@ -1,0 +1,89 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 1.05,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "Hook + puzzle",
+   "lead": 0.15,
+   "hold": 0.3,
+   "segments": [
+    {
+     "text": "Ninety percent of pie spark users get this wrong.",
+     "caption": "90% of PySpark users get this wrong.",
+     "pause": 0.45
+    },
+    {
+     "text": "Five employees. Two of them have no bonus.",
+     "caption": "5 employees. 2 of them have no bonus.",
+     "pause": 0.4
+    },
+    {
+     "text": "How many rows does this count?",
+     "caption": "How many rows does this count?",
+     "pause": 0.2
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Options + countdown",
+   "lead": 0.2,
+   "hold": 3.6,
+   "segments": [
+    {
+     "text": "Four? Two? Three? Or an error?",
+     "caption": "4? 2? 3? Or an error?",
+     "pause": 0.45
+    },
+    {
+     "text": "Comment your answer before the reveal!",
+     "caption": "Comment your answer before the reveal!",
+     "pause": 3.3
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Reveal + why",
+   "lead": 0.2,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "It's B. Only two!",
+     "caption": "It's B: only 2!",
+     "pause": 0.45
+    },
+    {
+     "text": "Null, not equal to five hundred, is null. Not true.",
+     "caption": "NULL != 500 is NULL, not True.",
+     "pause": 0.35
+    },
+    {
+     "text": "So filter drops the null rows too.",
+     "caption": "So filter() drops the NULL rows too.",
+     "pause": 0.5
+    },
+    {
+     "text": "Want them? Add is null, and you get four.",
+     "caption": "Want them? Add isNull() and get 4.",
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Share + follow",
+   "lead": 0.2,
+   "hold": 1.6,
+   "segments": [
+    {
+     "text": "Send this to a friend who'd say four, and follow for more puzzles!",
+     "caption": "Send this to a friend who'd say 4, and follow for more puzzles!",
+     "pause": 0.3
+    }
+   ]
+  }
+ ]
+}
