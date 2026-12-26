@@ -1,0 +1,89 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 1.05,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "Hook + puzzle",
+   "lead": 0.15,
+   "hold": 0.3,
+   "segments": [
+    {
+     "text": "Ninety percent of people get this sequel question wrong.",
+     "caption": "90% of people get this SQL question wrong.",
+     "pause": 0.45
+    },
+    {
+     "text": "Five employees. Two of them have no bonus.",
+     "caption": "5 employees. 2 of them have no bonus.",
+     "pause": 0.4
+    },
+    {
+     "text": "What does this query return?",
+     "caption": "What does this query return?",
+     "pause": 0.2
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Options + countdown",
+   "lead": 0.2,
+   "hold": 3.6,
+   "segments": [
+    {
+     "text": "Two hundred? Three thirty-three? Null? Or an error?",
+     "caption": "200? 333.33? NULL? Or an error?",
+     "pause": 0.45
+    },
+    {
+     "text": "Comment your answer before the reveal!",
+     "caption": "Comment your answer before the reveal!",
+     "pause": 3.3
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Reveal + why",
+   "lead": 0.2,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "It's B. Three thirty-three!",
+     "caption": "It's B: 333.33!",
+     "pause": 0.45
+    },
+    {
+     "text": "Average skips nulls.",
+     "caption": "AVG skips NULLs.",
+     "pause": 0.35
+    },
+    {
+     "text": "So it's one thousand divided by three, not five.",
+     "caption": "So it's 1000 ÷ 3, not 5.",
+     "pause": 0.5
+    },
+    {
+     "text": "Want null to count as zero? Wrap it in coalesce.",
+     "caption": "Want NULL to count as 0? Use COALESCE.",
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Share + follow",
+   "lead": 0.2,
+   "hold": 1.6,
+   "segments": [
+    {
+     "text": "Send this to a friend who'd say two hundred, and follow for more puzzles!",
+     "caption": "Send this to a friend who'd say 200, and follow for more puzzles!",
+     "pause": 0.3
+    }
+   ]
+  }
+ ]
+}

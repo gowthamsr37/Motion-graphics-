@@ -1,0 +1,204 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 0.97,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "hookGrid",
+   "lead": 0.15,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Row number, rank, dense rank, lag and lead, or sum over. Which window function would you use?",
+     "caption": "Row number, rank, dense rank, lag and lead, or sum over. Which window function would you use?",
+     "pause": 0.45
+    },
+    {
+     "text": "Window functions are the most asked sequel topic, and most people mix up rank and dense rank.",
+     "caption": "Window functions are the most asked SQL topic, and most people mix up rank and dense rank.",
+     "pause": 0.45
+    },
+    {
+     "text": "Here's the cheat sheet. Save this.",
+     "caption": "Here's the cheat sheet. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Row number: 1, 2, 3, 4, always unique.",
+     "caption": "Row number: 1, 2, 3, 4, always unique.",
+     "pause": 0.45
+    },
+    {
+     "text": "Marks 95, 90, 90, and 80 get 1, 2, 3, and 4, even with a tie.",
+     "caption": "Marks 95, 90, 90, and 80 get 1, 2, 3, and 4, even with a tie.",
+     "pause": 0.45
+    },
+    {
+     "text": "Perfect for removing duplicates, or picking the latest row per customer.",
+     "caption": "Perfect for removing duplicates, or picking the latest row per customer.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Rank: ties share a rank, then it skips.",
+     "caption": "Rank: ties share a rank, then it skips.",
+     "pause": 0.45
+    },
+    {
+     "text": "95, 90, 90, and 80 become 1, 2, 2, and 4. Number 3 is skipped.",
+     "caption": "95, 90, 90, and 80 become 1, 2, 2, and 4. Number 3 is skipped.",
+     "pause": 0.45
+    },
+    {
+     "text": "Like a race, where two people tie for second.",
+     "caption": "Like a race, where two people tie for second.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Dense rank: ties share a rank, with no gaps.",
+     "caption": "Dense rank: ties share a rank, with no gaps.",
+     "pause": 0.45
+    },
+    {
+     "text": "95, 90, 90, and 80 become 1, 2, 2, and 3.",
+     "caption": "95, 90, 90, and 80 become 1, 2, 2, and 3.",
+     "pause": 0.45
+    },
+    {
+     "text": "Use it for the classic question: find the second highest salary.",
+     "caption": "Use it for the classic question: find the second highest salary.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Lag and lead: look at the previous, or next row.",
+     "caption": "Lag and lead: look at the previous, or next row.",
+     "pause": 0.45
+    },
+    {
+     "text": "Compare today's sales with yesterday's, to get the daily growth.",
+     "caption": "Compare today's sales with yesterday's, to get the daily growth.",
+     "pause": 0.45
+    },
+    {
+     "text": "No self join needed.",
+     "caption": "No self join needed.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Sum over: running totals.",
+     "caption": "Sum over: running totals.",
+     "pause": 0.45
+    },
+    {
+     "text": "Total sales so far, day by day, or a 7 day moving average.",
+     "caption": "Total sales so far, day by day, or a 7 day moving average.",
+     "pause": 0.45
+    },
+    {
+     "text": "Add partition by, to restart the total for each city.",
+     "caption": "Add partition by, to restart the total for each city.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "rule",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "So here's the rule.",
+     "caption": "So here's the rule.",
+     "pause": 0.45
+    },
+    {
+     "text": "Remove duplicates: row number. Ranking with gaps: rank. Second highest salary: dense rank. Compare with previous row: lag. Running total: sum over.",
+     "caption": "Remove duplicates: row number. Ranking with gaps: rank. Second highest salary: dense rank. Compare with previous row: lag. Running total: sum over.",
+     "pause": 0.45
+    },
+    {
+     "text": "That's the whole cheat sheet. Save this.",
+     "caption": "That's the whole cheat sheet. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "answer",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "So in the interview, say this.",
+     "caption": "So in the interview, say this.",
+     "pause": 0.45
+    },
+    {
+     "text": "On ties, row number is always unique, rank skips numbers, and dense rank has no gaps. Lag and lead compare neighbouring rows. And sum over, with partition by and order by, gives running totals.",
+     "caption": "On ties, row number is always unique, rank skips numbers, and dense rank has no gaps. Lag and lead compare neighbouring rows. And sum over, with partition by and order by, gives running totals.",
+     "pause": 0.45
+    },
+    {
+     "text": "That's the answer that gets you selected. Save this.",
+     "caption": "That's the answer that gets you selected. Save this.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "cta",
+   "lead": 0.25,
+   "hold": 2.3,
+   "segments": [
+    {
+     "text": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "caption": "Share this with a friend preparing for interviews, and follow for more interview questions!",
+     "pause": 0.4
+    }
+   ]
+  }
+ ]
+}
