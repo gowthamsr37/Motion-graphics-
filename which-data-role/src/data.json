@@ -1,0 +1,144 @@
+{
+ "title": "Which data role should you become? (career cheat sheet)",
+ "series": "dsms",
+ "items": [
+  {
+   "k": "DATA ANALYST",
+   "e": "📊",
+   "use": "SQL · Excel · Power BI",
+   "c": "cyan"
+  },
+  {
+   "k": "DATA SCIENTIST",
+   "e": "🔮",
+   "use": "Python · stats · ML",
+   "c": "violet"
+  },
+  {
+   "k": "DATA ENGINEER",
+   "e": "🛠️",
+   "use": "SQL · Spark · cloud",
+   "c": "orange"
+  },
+  {
+   "k": "ML ENGINEER",
+   "e": "🤖",
+   "use": "Python · ML · deployment",
+   "c": "green"
+  }
+ ],
+ "cover": {
+  "kicker": "THE CAREER CHEAT SHEET",
+  "lines": [
+   "WHICH",
+   "DATA ROLE",
+   "IS FOR YOU?"
+  ],
+  "sizes": [
+   130,
+   124,
+   110
+  ],
+  "sub": "Analyst, scientist, engineer or **ML engineer**?",
+  "benefits": [
+   {
+    "a": "4 Roles",
+    "b": "1 Screen",
+    "i": "check"
+   },
+   {
+    "a": "What Each",
+    "b": "Really Does",
+    "i": "target"
+   },
+   {
+    "a": "Pick the",
+    "b": "Right One",
+    "i": "shield"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hookGrid",
+   "tag": "🔥 THE MOST CONFUSING CAREER CHOICE",
+   "q": "“Which **data role**\nshould YOU pick?”",
+   "warn": "MOST BEGINNERS PICK BLINDLY 😬"
+  },
+  {
+   "type": "item",
+   "i": 0,
+   "ex": {
+    "e": "📉",
+    "t": "why did orders **drop** last month?"
+   },
+   "good": "easiest entry",
+   "bad": "less ML",
+   "lead": "tools"
+  },
+  {
+   "type": "item",
+   "i": 1,
+   "ex": {
+    "e": "🔮",
+    "t": "who will **cancel** next month?"
+   },
+   "good": "love maths? this",
+   "bad": "needs stats + ML",
+   "lead": "tools"
+  },
+  {
+   "type": "item",
+   "i": 2,
+   "ex": {
+    "e": "🚰",
+    "t": "crores of UPI rows → **one clean table**"
+   },
+   "good": "huge demand",
+   "bad": "less glamour",
+   "lead": "tools"
+  },
+  {
+   "type": "item",
+   "i": 3,
+   "ex": {
+    "e": "🎬",
+    "t": "the model behind **your next show**"
+   },
+   "good": "coding + ML",
+   "bad": "hardest to enter",
+   "lead": "tools"
+  },
+  {
+   "type": "rule",
+   "title": "pick by **what you enjoy**",
+   "rows": [
+    {
+     "q": "love dashboards",
+     "i": 0,
+     "w": "dashboards"
+    },
+    {
+     "q": "love maths + predictions",
+     "i": 1,
+     "w": "maths"
+    },
+    {
+     "q": "love building systems",
+     "i": 2,
+     "w": "systems"
+    },
+    {
+     "q": "love coding + models",
+     "i": 3,
+     "w": "coding"
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "chips": []
+  }
+ ],
+ "notes": "Role descriptions are typical Indian-industry definitions; titles overlap between companies."
+}

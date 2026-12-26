@@ -1,0 +1,158 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 1.05,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "hookGrid",
+   "lead": 0.15,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Data analyst, data scientist, data engineer, or em el engineer. Which one should you become?",
+     "caption": "Data analyst, data scientist, data engineer, or ML engineer. Which one should you become?",
+     "pause": 0.45
+    },
+    {
+     "text": "Most beginners pick blindly, because they all sound the same.",
+     "caption": "Most beginners pick blindly, because they all sound the same.",
+     "pause": 0.4
+    },
+    {
+     "text": "Here's the cheat sheet. Save this.",
+     "caption": "Here's the cheat sheet. Save this.",
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Data analyst: explains what happened.",
+     "caption": "Data analyst: explains what happened.",
+     "pause": 0.4
+    },
+    {
+     "text": "Why did Swiggy orders drop in Bangalore last month? Sequel, Excel and Power B I dashboards.",
+     "caption": "Why did Swiggy orders drop in Bangalore last month? SQL, Excel and Power BI dashboards.",
+     "pause": 0.4
+    },
+    {
+     "text": "The easiest entry for freshers.",
+     "caption": "The easiest entry for freshers.",
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Data scientist: predicts what will happen.",
+     "caption": "Data scientist: predicts what will happen.",
+     "pause": 0.4
+    },
+    {
+     "text": "Which customers will cancel next month? Python, statistics and machine learning.",
+     "caption": "Which customers will cancel next month? Python, statistics and machine learning.",
+     "pause": 0.4
+    },
+    {
+     "text": "Pick it if you love maths and experiments.",
+     "caption": "Pick it if you love maths and experiments.",
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Data engineer: builds the pipes the data flows through.",
+     "caption": "Data engineer: builds the pipes the data flows through.",
+     "pause": 0.4
+    },
+    {
+     "text": "Crores of U P I payments, cleaned into one table every night, with Spark and the cloud.",
+     "caption": "Crores of UPI payments, cleaned into one table every night, with Spark and the cloud.",
+     "pause": 0.4
+    },
+    {
+     "text": "Huge demand, and fewer people learn it.",
+     "caption": "Huge demand, and fewer people learn it.",
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "item",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "Em el engineer: puts the model inside the app.",
+     "caption": "ML engineer: puts the model inside the app.",
+     "pause": 0.4
+    },
+    {
+     "text": "When Netflix recommends your next show, an em el engineer made it run for millions of users.",
+     "caption": "When Netflix recommends your next show, an ML engineer made it run for millions of users.",
+     "pause": 0.4
+    },
+    {
+     "text": "Strong coding, plus machine learning.",
+     "caption": "Strong coding, plus machine learning.",
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "rule",
+   "lead": 0.25,
+   "hold": 0.55,
+   "segments": [
+    {
+     "text": "So here's the rule.",
+     "caption": "So here's the rule.",
+     "pause": 0.3
+    },
+    {
+     "text": "Love dashboards? Analyst. Love maths? Scientist. Love building systems? Engineer. Love coding and models? Em el engineer.",
+     "caption": "Love dashboards? Analyst. Love maths? Scientist. Love building systems? Engineer. Love coding and models? ML engineer.",
+     "pause": 0.45
+    },
+    {
+     "text": "That's the whole cheat sheet. Save this.",
+     "caption": "That's the whole cheat sheet. Save this.",
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "cta",
+   "lead": 0.25,
+   "hold": 2.3,
+   "segments": [
+    {
+     "text": "Share this with a friend who's confused about their career, and follow for more data science made simple!",
+     "caption": "Share this with a friend who's confused about their career, and follow for more data science made simple!",
+     "pause": 0.3
+    }
+   ]
+  }
+ ]
+}
