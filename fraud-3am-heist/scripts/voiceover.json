@@ -1,0 +1,216 @@
+{
+ "voice": "am_michael",
+ "lang": "en-us",
+ "speed": 0.95,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "hook",
+   "lead": 0.15,
+   "hold": 0.3,
+   "segments": [
+    {
+     "text": "It's three in the morning.",
+     "caption": "It's 3 A.M.",
+     "pause": 0.5
+    },
+    {
+     "text": "You're asleep. Your phone isn't.",
+     "caption": "You're asleep. Your phone isn't.",
+     "pause": 0.6
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "attack",
+   "lead": 0.2,
+   "hold": 0.3,
+   "segments": [
+    {
+     "text": "Someone, a thousand kilometres away, just tried to send forty-nine thousand rupees from your account.",
+     "caption": "Someone 1,000 km away just tried to send ₹49,000 from your account.",
+     "pause": 0.5
+    },
+    {
+     "text": "They had your pin.",
+     "caption": "They had your PIN.",
+     "pause": 0.25
+    },
+    {
+     "text": "They had your O T P.",
+     "caption": "They had your OTP.",
+     "pause": 0.25
+    },
+    {
+     "text": "They had everything.",
+     "caption": "They had everything.",
+     "pause": 0.5
+    },
+    {
+     "text": "Except one thing.",
+     "caption": "Except one thing.",
+     "pause": 0.7
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "blocked",
+   "lead": 0.2,
+   "hold": 0.3,
+   "segments": [
+    {
+     "text": "In less than one second, the payment was blocked.",
+     "caption": "In less than 1 second, the payment was BLOCKED.",
+     "pause": 0.55
+    },
+    {
+     "text": "So how did the bank know?",
+     "caption": "So how did the bank know?",
+     "pause": 0.7
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "normal",
+   "lead": 0.2,
+   "hold": 0.3,
+   "segments": [
+    {
+     "text": "Because your bank knows your normal.",
+     "caption": "Because your bank knows your normal.",
+     "pause": 0.4
+    },
+    {
+     "text": "Chai every morning. Two hundred rupees.",
+     "caption": "Chai every morning. ₹200.",
+     "pause": 0.3
+    },
+    {
+     "text": "Swiggy on Friday nights. The metro, every weekday.",
+     "caption": "Swiggy on Friday nights. The metro, every weekday.",
+     "pause": 0.3
+    },
+    {
+     "text": "Two years of habits, turned into a pattern.",
+     "caption": "Two years of habits, turned into a pattern.",
+     "pause": 0.55
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "clues",
+   "lead": 0.2,
+   "hold": 0.3,
+   "segments": [
+    {
+     "text": "Now look at this payment.",
+     "caption": "Now look at this payment.",
+     "pause": 0.35
+    },
+    {
+     "text": "Three in the morning, when you never pay.",
+     "caption": "3 A.M., when you never pay.",
+     "pause": 0.3
+    },
+    {
+     "text": "A city you've never been to.",
+     "caption": "A city you've never been to.",
+     "pause": 0.3
+    },
+    {
+     "text": "A brand new phone.",
+     "caption": "A brand new phone.",
+     "pause": 0.3
+    },
+    {
+     "text": "And an amount, two hundred times your usual.",
+     "caption": "And 200× your usual amount.",
+     "pause": 0.55
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "score",
+   "lead": 0.2,
+   "hold": 0.3,
+   "segments": [
+    {
+     "text": "Every clue pushes up a risk score.",
+     "caption": "Every clue pushes up a risk score.",
+     "pause": 0.3
+    },
+    {
+     "text": "Point one. Point five. Point nine seven.",
+     "caption": "0.1… 0.5… 0.97",
+     "pause": 0.35
+    },
+    {
+     "text": "Above point nine? Blocked.",
+     "caption": "Above 0.9? BLOCKED.",
+     "pause": 0.55
+    },
+    {
+     "text": "Data scientists call this anomaly detection.",
+     "caption": "Data scientists call this anomaly detection.",
+     "pause": 0.3
+    },
+    {
+     "text": "The model learns your normal, and flags anything far away from it.",
+     "caption": "The model learns your normal, and flags anything far away from it.",
+     "pause": 0.55
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "tradeoff",
+   "lead": 0.2,
+   "hold": 0.3,
+   "segments": [
+    {
+     "text": "But here's the hard part.",
+     "caption": "But here's the hard part.",
+     "pause": 0.3
+    },
+    {
+     "text": "Too strict, and your real Goa trip gets blocked.",
+     "caption": "Too strict, and your real Goa trip gets blocked.",
+     "pause": 0.3
+    },
+    {
+     "text": "Too loose, and the thief walks away with your money.",
+     "caption": "Too loose, and the thief walks away with your money.",
+     "pause": 0.35
+    },
+    {
+     "text": "That balance is called precision versus recall.",
+     "caption": "That balance is called precision vs recall.",
+     "pause": 0.55
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "end",
+   "lead": 0.2,
+   "hold": 2.0,
+   "segments": [
+    {
+     "text": "Would your payment get flagged? Comment the weirdest thing you ever paid for.",
+     "caption": "Would your payment get flagged? Comment the weirdest thing you ever paid for.",
+     "pause": 0.35
+    },
+    {
+     "text": "And follow for episode two of How It Actually Works.",
+     "caption": "And follow for Episode 2 of How It Actually Works.",
+     "pause": 0.3
+    }
+   ]
+  }
+ ]
+}
