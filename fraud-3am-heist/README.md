@@ -3,10 +3,10 @@
 A new series with a deliberately new look (the "3 A.M. HEIST" crime-thriller style), unlike the navy house style:
 - **Look:** black and blood red, letterbox bars, a REC timestamp, film grain and glitch cuts.
 - **Fonts:** Oswald, IBM Plex Mono and Special Elite (these include the ₹ sign).
-- **Voice (v2):** Chatterbox TTS (open-source, expressive; default male narrator, exaggeration 0.6, cfg 0.4), rendered per line into a cache by `cb_render.py`, then aligned with faster-whisper (`scripts/gen-voice.py --clips <cache>`).
+- **Voice (v2):** Chatterbox TTS (open-source, expressive; default male narrator, exaggeration 0.45, cfg 0.3, then slowed to 0.92× with ffmpeg atempo; pauses ×1.4 for a calm pace), rendered per line into a cache by `cb_render.py`, then aligned with faster-whisper (`scripts/gen-voice.py --clips <cache>`).
 - **Sound:** a synthesized suspense score with heartbeat, ticks and impact SFX (`scripts/gen-heist-audio.mjs`).
 
-- **Deliverables** (in `out/`): `How_Bank_Catches_Fraud.mp4` (158.9 s, 1080×1920, ## Storyboard (v2: more data science)
+- **Deliverables** (in `out/`): `How_Bank_Catches_Fraud.mp4` (194.9 s, 1080×1920, ## Storyboard (v2: more data science)
 1. **3 A.M.:** the title card from frame 0; the phone buzzes.
 2. **The attack:** an IMPS transfer of ₹2,50,000 from 1,000 km away (MPIN + OTP; UPI has no OTP, so it is IMPS); PIN and OTP fill in; "Except one thing…"
 3. **BLOCKED,** then the bank SMS, then "HOW DID THE BANK KNOW? Let's open up the machine."

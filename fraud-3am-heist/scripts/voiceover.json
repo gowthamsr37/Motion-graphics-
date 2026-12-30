@@ -12,12 +12,12 @@
     {
      "text": "It's three in the morning.",
      "caption": "It's 3 A.M.",
-     "pause": 0.5
+     "pause": 0.7
     },
     {
      "text": "You're asleep. Your phone isn't.",
      "caption": "You're asleep. Your phone isn't.",
-     "pause": 0.6
+     "pause": 0.84
     }
    ]
   },
@@ -30,27 +30,27 @@
     {
      "text": "Someone, a thousand kilometres away, just tried to transfer two and a half lakh rupees out of your account.",
      "caption": "Someone 1,000 km away just tried to transfer ₹2,50,000 out of your account.",
-     "pause": 0.5
+     "pause": 0.7
     },
     {
      "text": "They had your PIN.",
      "caption": "They had your PIN.",
-     "pause": 0.25
+     "pause": 0.35
     },
     {
      "text": "They had your O.T.P.",
      "caption": "They had your OTP.",
-     "pause": 0.25
+     "pause": 0.35
     },
     {
      "text": "They had everything.",
      "caption": "They had everything.",
-     "pause": 0.5
+     "pause": 0.7
     },
     {
      "text": "Except one thing.",
      "caption": "Except one thing.",
-     "pause": 0.7
+     "pause": 0.98
     }
    ]
   },
@@ -63,12 +63,12 @@
     {
      "text": "In less than one second, the payment was blocked.",
      "caption": "In less than 1 second, the payment was BLOCKED.",
-     "pause": 0.55
+     "pause": 0.77
     },
     {
      "text": "So how did the bank know? Let's open up the machine.",
      "caption": "So how did the bank know? Let's open up the machine.",
-     "pause": 0.6
+     "pause": 0.84
     }
    ]
   },
@@ -81,22 +81,22 @@
     {
      "text": "Step one. Your bank learns your normal.",
      "caption": "Step 1: your bank learns your normal.",
-     "pause": 0.4
+     "pause": 0.56
     },
     {
      "text": "Chai every morning. Two hundred rupees.",
      "caption": "Chai every morning. ₹200.",
-     "pause": 0.3
+     "pause": 0.42
     },
     {
      "text": "Swiggy on Friday nights. The metro, every weekday.",
      "caption": "Swiggy on Friday nights. The metro, every weekday.",
-     "pause": 0.3
+     "pause": 0.42
     },
     {
      "text": "Two years of habits, about fourteen hundred payments, turned into a pattern.",
      "caption": "2 years of habits, about 1,400 payments, turned into a pattern.",
-     "pause": 0.55
+     "pause": 0.77
     }
    ]
   },
@@ -109,27 +109,27 @@
     {
      "text": "Step two. Every new payment becomes a row of numbers. Data scientists call them features.",
      "caption": "Step 2: every new payment becomes a row of numbers, called features.",
-     "pause": 0.4
+     "pause": 0.56
     },
     {
      "text": "Hour of the day: three.",
      "caption": "Hour of the day: 3.",
-     "pause": 0.25
+     "pause": 0.35
     },
     {
      "text": "Distance from home: one thousand kilometres.",
      "caption": "Distance from home: 1,000 km.",
-     "pause": 0.25
+     "pause": 0.35
     },
     {
      "text": "New device? Yes, so one.",
      "caption": "New device? Yes, so 1.",
-     "pause": 0.25
+     "pause": 0.35
     },
     {
      "text": "And the amount, compared to your average: one thousand times.",
      "caption": "Amount vs your average: 1,000×.",
-     "pause": 0.5
+     "pause": 0.7
     }
    ]
   },
@@ -142,27 +142,27 @@
     {
      "text": "Look at just the amount.",
      "caption": "Look at just the amount.",
-     "pause": 0.3
+     "pause": 0.42
     },
     {
      "text": "You usually spend about two hundred and fifty rupees, give or take one hundred and twenty.",
      "caption": "You usually spend ~₹250, give or take ₹120.",
-     "pause": 0.35
+     "pause": 0.49
     },
     {
      "text": "That spread is called the standard deviation.",
      "caption": "That spread is called the standard deviation.",
-     "pause": 0.35
+     "pause": 0.49
     },
     {
      "text": "Two and a half lakh rupees is over two thousand standard deviations away.",
      "caption": "₹2,50,000 is over 2,000 standard deviations away.",
-     "pause": 0.4
+     "pause": 0.56
     },
     {
      "text": "That's not unusual. For you, it's almost impossible.",
      "caption": "That's not unusual. For you, it's almost impossible.",
-     "pause": 0.55
+     "pause": 0.77
     }
    ]
   },
@@ -175,27 +175,27 @@
     {
      "text": "Step three. All the features go into a machine learning model, like gradient boosting.",
      "caption": "Step 3: all the features go into an ML model, like gradient boosting.",
-     "pause": 0.35
+     "pause": 0.49
     },
     {
      "text": "It was trained on millions of old payments, each one labelled fraud, or genuine.",
      "caption": "It was trained on millions of old payments, each labelled fraud or genuine.",
-     "pause": 0.35
+     "pause": 0.49
     },
     {
      "text": "That's called supervised learning.",
      "caption": "That's called supervised learning.",
-     "pause": 0.35
+     "pause": 0.49
     },
     {
      "text": "And it gives back one number. The probability of fraud.",
      "caption": "And it gives back one number: the probability of fraud.",
-     "pause": 0.3
+     "pause": 0.42
     },
     {
      "text": "Point nine seven. Above the line? Blocked. All in under a hundred milliseconds.",
      "caption": "0.97. Above the line? BLOCKED. All in under 100 milliseconds.",
-     "pause": 0.55
+     "pause": 0.77
     }
    ]
   },
@@ -208,27 +208,27 @@
     {
      "text": "But here's the trap.",
      "caption": "But here's the trap.",
-     "pause": 0.3
+     "pause": 0.42
     },
     {
      "text": "In a famous dataset of two lakh eighty-four thousand card payments, only zero point one seven percent were fraud.",
      "caption": "In a famous dataset of 2.84 lakh card payments, only 0.17% were fraud.",
-     "pause": 0.35
+     "pause": 0.49
     },
     {
      "text": "So a lazy model that always says not fraud is ninety-nine point eight percent accurate.",
      "caption": "So a lazy model that always says 'not fraud' is 99.8% accurate.",
-     "pause": 0.3
+     "pause": 0.42
     },
     {
      "text": "And completely useless.",
      "caption": "And completely useless.",
-     "pause": 0.4
+     "pause": 0.56
     },
     {
      "text": "So accuracy is the wrong score. That's why banks also use anomaly detection, flagging anything far from your normal.",
      "caption": "So accuracy is the wrong score. Banks also use anomaly detection: flag anything far from your normal.",
-     "pause": 0.55
+     "pause": 0.77
     }
    ]
   },
@@ -241,47 +241,47 @@
     {
      "text": "So which algorithms actually find these anomalies?",
      "caption": "So which algorithms actually find these anomalies?",
-     "pause": 0.4
+     "pause": 0.56
     },
     {
      "text": "Number one. Isolation Forest.",
      "caption": "1. Isolation Forest.",
-     "pause": 0.25
+     "pause": 0.35
     },
     {
      "text": "It splits the data with random cuts. A normal payment needs many cuts to get isolated. A fraud gets isolated in just two.",
      "caption": "It splits the data with random cuts. A normal payment needs many cuts. A fraud is isolated in just 2.",
-     "pause": 0.45
+     "pause": 0.63
     },
     {
      "text": "Number two. Local Outlier Factor.",
      "caption": "2. Local Outlier Factor.",
-     "pause": 0.25
+     "pause": 0.35
     },
     {
      "text": "It asks: how crowded is your neighbourhood? A payment with no neighbours nearby is suspicious.",
      "caption": "It asks: how crowded is your neighbourhood? A payment with no neighbours nearby is suspicious.",
-     "pause": 0.45
+     "pause": 0.63
     },
     {
      "text": "Number three. Autoencoders.",
      "caption": "3. Autoencoders.",
-     "pause": 0.25
+     "pause": 0.35
     },
     {
      "text": "A neural network learns to rebuild normal payments. When it can't rebuild one, the error is huge. That's an anomaly.",
      "caption": "A neural network learns to rebuild normal payments. If it can't rebuild one, the error is huge: anomaly.",
-     "pause": 0.45
+     "pause": 0.63
     },
     {
      "text": "And number four. One-class S.V.M.",
      "caption": "4. One-Class SVM.",
-     "pause": 0.25
+     "pause": 0.35
     },
     {
      "text": "It draws a tight boundary around your normal. Anything outside gets flagged.",
      "caption": "It draws a tight boundary around your normal. Anything outside gets flagged.",
-     "pause": 0.5
+     "pause": 0.7
     }
    ]
   },
@@ -294,32 +294,32 @@
     {
      "text": "Then comes the hardest choice.",
      "caption": "Then comes the hardest choice.",
-     "pause": 0.3
+     "pause": 0.42
     },
     {
      "text": "Too strict, and your real Goa trip gets blocked.",
      "caption": "Too strict, and your real Goa trip gets blocked.",
-     "pause": 0.3
+     "pause": 0.42
     },
     {
      "text": "Too loose, and the thief walks away with your money.",
      "caption": "Too loose, and the thief walks away with your money.",
-     "pause": 0.35
+     "pause": 0.49
     },
     {
      "text": "So data scientists track two numbers.",
      "caption": "So data scientists track two numbers.",
-     "pause": 0.3
+     "pause": 0.42
     },
     {
      "text": "Precision. Of the payments we blocked, how many were really fraud?",
      "caption": "Precision: of the payments we blocked, how many were really fraud?",
-     "pause": 0.3
+     "pause": 0.42
     },
     {
      "text": "And recall. Of all the frauds, how many did we catch?",
      "caption": "Recall: of all the frauds, how many did we catch?",
-     "pause": 0.55
+     "pause": 0.77
     }
    ]
   },
@@ -332,12 +332,12 @@
     {
      "text": "Would your payment get flagged? Comment the weirdest thing you ever paid for.",
      "caption": "Would your payment get flagged? Comment the weirdest thing you ever paid for.",
-     "pause": 0.35
+     "pause": 0.49
     },
     {
      "text": "And follow for episode two of How It Actually Works.",
      "caption": "And follow for Episode 2 of How It Actually Works.",
-     "pause": 0.3
+     "pause": 0.42
     }
    ]
   }
