@@ -28,8 +28,8 @@
    "hold": 0.3,
    "segments": [
     {
-     "text": "Someone, a thousand kilometres away, just tried to send forty-nine thousand rupees from your account.",
-     "caption": "Someone 1,000 km away just tried to send ₹49,000 from your account.",
+     "text": "Someone, a thousand kilometres away, just tried to transfer two and a half lakh rupees out of your account.",
+     "caption": "Someone 1,000 km away just tried to transfer ₹2,50,000 out of your account.",
      "pause": 0.5
     },
     {
@@ -127,8 +127,8 @@
      "pause": 0.25
     },
     {
-     "text": "And the amount, compared to your average: one hundred and ninety-six times.",
-     "caption": "Amount vs your average: 196×.",
+     "text": "And the amount, compared to your average: one thousand times.",
+     "caption": "Amount vs your average: 1,000×.",
      "pause": 0.5
     }
    ]
@@ -155,8 +155,8 @@
      "pause": 0.35
     },
     {
-     "text": "Forty-nine thousand rupees is four hundred and six standard deviations away.",
-     "caption": "₹49,000 is 406 standard deviations away.",
+     "text": "Two and a half lakh rupees is over two thousand standard deviations away.",
+     "caption": "₹2,50,000 is over 2,000 standard deviations away.",
      "pause": 0.4
     },
     {
@@ -234,6 +234,59 @@
   },
   {
    "id": "s9",
+   "title": "algos",
+   "lead": 0.2,
+   "hold": 0.3,
+   "segments": [
+    {
+     "text": "So which algorithms actually find these anomalies?",
+     "caption": "So which algorithms actually find these anomalies?",
+     "pause": 0.4
+    },
+    {
+     "text": "Number one. Isolation Forest.",
+     "caption": "1. Isolation Forest.",
+     "pause": 0.25
+    },
+    {
+     "text": "It splits the data with random cuts. A normal payment needs many cuts to get isolated. A fraud gets isolated in just two.",
+     "caption": "It splits the data with random cuts. A normal payment needs many cuts. A fraud is isolated in just 2.",
+     "pause": 0.45
+    },
+    {
+     "text": "Number two. Local Outlier Factor.",
+     "caption": "2. Local Outlier Factor.",
+     "pause": 0.25
+    },
+    {
+     "text": "It asks: how crowded is your neighbourhood? A payment with no neighbours nearby is suspicious.",
+     "caption": "It asks: how crowded is your neighbourhood? A payment with no neighbours nearby is suspicious.",
+     "pause": 0.45
+    },
+    {
+     "text": "Number three. Autoencoders.",
+     "caption": "3. Autoencoders.",
+     "pause": 0.25
+    },
+    {
+     "text": "A neural network learns to rebuild normal payments. When it can't rebuild one, the error is huge. That's an anomaly.",
+     "caption": "A neural network learns to rebuild normal payments. If it can't rebuild one, the error is huge: anomaly.",
+     "pause": 0.45
+    },
+    {
+     "text": "And number four. One-class S.V.M.",
+     "caption": "4. One-Class SVM.",
+     "pause": 0.25
+    },
+    {
+     "text": "It draws a tight boundary around your normal. Anything outside gets flagged.",
+     "caption": "It draws a tight boundary around your normal. Anything outside gets flagged.",
+     "pause": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s10",
    "title": "tradeoff",
    "lead": 0.2,
    "hold": 0.3,
@@ -271,7 +324,7 @@
    ]
   },
   {
-   "id": "s10",
+   "id": "s11",
    "title": "end",
    "lead": 0.2,
    "hold": 2.0,

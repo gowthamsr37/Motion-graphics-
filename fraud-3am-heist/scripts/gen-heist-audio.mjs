@@ -49,7 +49,7 @@ sfx("click.wav", 0.12, (t) => (Math.sin(TAU * 1600 * t) * 0.5 + noise() * 0.5) *
 // ---------- score ----------
 const L = new Float32Array(N), R = new Float32Array(N);
 const add = (i, l, r = l) => { if (i >= 0 && i < N) { L[i] += l; R[i] += r; } };
-const s2 = S("s2"), s3 = S("s3"), s4 = S("s4"), s5 = S("s5"), s6 = S("s6"), s7 = S("s9"), s8 = S("s10"), m7 = S("s7");
+const s2 = S("s2"), s3 = S("s3"), s4 = S("s4"), s5 = S("s5"), s6 = S("s6"), s7 = S("s10"), s8 = S("s11"), m7 = S("s7");
 const blk1 = cue("s3", "BLOCKED."), how = sc("s3").vo.at + sc("s3").vo.segments[1].s, blk2 = cue("s7", "BLOCKED.");
 const smooth = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a)));
 // silence windows: the music drops out for the stamps
