@@ -227,7 +227,7 @@ const Act1: React.FC = () => {
                   <div key={i} style={{ width: 58, height: 70, borderRadius: 12, border: `3px solid ${otpTxt.length === 4 ? K.ok : "#3A4A66"}`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: F.mono, fontWeight: 700, fontSize: 40, color: K.white }}>{otpTxt[i] ?? ""}</div>
                 ))}
               </div>
-              {frame >= ALL && !red && <div style={{ marginTop: 44, fontFamily: F.body, fontWeight: 800, fontSize: 28, color: "#000", background: K.ok, borderRadius: 999, padding: "14px 44px", opacity: ease(frame, [ALL, ALL + 6], [0, 1]) }}>CONFIRM ₹2,50,000</div>}
+              {frame >= ALL && !red && <div style={{ marginTop: 44, fontFamily: F.body, fontWeight: 800, fontSize: 26, color: "#000", background: K.ok, borderRadius: 999, padding: "14px 30px", whiteSpace: "nowrap", opacity: ease(frame, [ALL, ALL + 6], [0, 1]) }}>CONFIRM ₹2,50,000</div>}
             </div>
           )}
         </Phone>
