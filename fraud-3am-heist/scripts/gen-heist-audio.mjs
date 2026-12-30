@@ -49,8 +49,8 @@ sfx("click.wav", 0.12, (t) => (Math.sin(TAU * 1600 * t) * 0.5 + noise() * 0.5) *
 // ---------- score ----------
 const L = new Float32Array(N), R = new Float32Array(N);
 const add = (i, l, r = l) => { if (i >= 0 && i < N) { L[i] += l; R[i] += r; } };
-const s2 = S("s2"), s3 = S("s3"), s4 = S("s4"), s5 = S("s5"), s6 = S("s6"), s7 = S("s7"), s8 = S("s8");
-const blk1 = cue("s3", "BLOCKED."), how = sc("s3").vo.at + sc("s3").vo.segments[1].s, blk2 = cue("s6", "BLOCKED.");
+const s2 = S("s2"), s3 = S("s3"), s4 = S("s4"), s5 = S("s5"), s6 = S("s6"), s7 = S("s9"), s8 = S("s10"), m7 = S("s7");
+const blk1 = cue("s3", "BLOCKED."), how = sc("s3").vo.at + sc("s3").vo.segments[1].s, blk2 = cue("s7", "BLOCKED.");
 const smooth = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a)));
 // silence windows: the music drops out for the stamps
 const gate = (t) => {
@@ -72,7 +72,7 @@ for (let i = 0; i < N; i++) {
   // dark air
   lp1 += 0.004 * (noise() - lp1); lp2 += 0.08 * (lp1 - lp2);
   v += lp2 * 1.4;
-  const tension = 1 + 0.35 * smooth(t, s5, s6 + 3) - 0.3 * smooth(t, s4, s4 + 1) * (1 - smooth(t, s5 - 0.5, s5));
+  const tension = 1 + 0.35 * smooth(t, m7, m7 + 3) * (1 - smooth(t, blk2, blk2 + 1)) - 0.25 * smooth(t, s4, s4 + 1) * (1 - smooth(t, m7 - 0.5, m7));
   const g = intro * fade * breath * tension * gate(t) * 0.42;
   add(i, v * g * (1 + 0.05 * Math.sin(t)), v * g * (1 - 0.05 * Math.sin(t)));
 }
@@ -86,13 +86,13 @@ const beat = (t0, amp) => {
 };
 const beatRun = (a, b, bpm0, bpm1, amp) => { let t = a; while (t < b) { const k = (t - a) / (b - a); if (gate(t) > 0.5) beat(t, amp); t += 60 / (bpm0 + (bpm1 - bpm0) * k); } };
 beatRun(s2 + 0.4, blk1 - 0.1, 66, 96, 0.55);
-beatRun(s5 + 0.2, blk2 - 0.1, 80, 120, 0.6);
+beatRun(m7 + 0.2, blk2 - 0.1, 76, 118, 0.6);
 // 3) clock ticks under the attack
 for (let t = s2 + 0.2; t < blk1 - 0.1; t += 0.5) { const st = Math.floor(t * SR); for (let k = 0; k < 0.05 * SR; k++) { const u = k / SR; add(st + k, (Math.sin(TAU * 2400 * u) * 0.5 + noise() * 0.5) * Math.exp(-u * 120) * 0.12); } }
 // 4) after "How did the bank know?": a slow piano-like motif (A minor) under the explanation
 const pluck = (t0, f, amp, len = 2.5) => { const st = Math.floor(t0 * SR); for (let k = 0; k < len * SR; k++) { const u = k / SR; const v = (Math.sin(TAU * f * u) + 0.35 * Math.sin(TAU * 2 * f * u) * Math.exp(-u * 3) + 0.1 * Math.sin(TAU * 3 * f * u)) * Math.exp(-u * 1.6) * Math.min(1, u / 0.004); add(st + k, v * amp * 0.9, v * amp * 1.1); } };
 const motif = [220, 261.6, 329.6, 261.6, 196, 246.9, 293.7, 246.9];
-for (let t = how + 1.2, j = 0; t < s7 + 0.5; t += 0.8, j++) if (gate(t) > 0.5 && !(t > s5 && t < s6)) pluck(t, motif[j % 8], 0.07);
+for (let t = how + 1.2, j = 0; t < s7 + 0.5; t += 0.8, j++) if (gate(t) > 0.5 && !(t > m7 && t < blk2 + 0.5)) pluck(t, motif[j % 8], 0.07);
 // 5) the ending: lifted A major arpeggio
 [220, 277.2, 329.6, 440, 554.4].forEach((f, i) => pluck(s8 + 0.4 + i * 0.22, f, 0.09, 3.5));
 norm1(L, R, 0.7);

@@ -118,12 +118,12 @@ def pages(tokens, times, seg_end, max_chars=28):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", required=True)
+    ap.add_argument("--model", default=None)
+    ap.add_argument("--clips", default=None, help="dir of pre-rendered clips named sha1(text)[:16].wav (Chatterbox), used instead of Kokoro")
     ap.add_argument("--whisper", required=True)
     args = ap.parse_args()
     script = json.loads((ROOT / "scripts" / "voiceover.json").read_text())
-    model = pathlib.Path(args.model)
-    tts = Kokoro(str(model / "model.onnx"), str(model / "voices.npz"))
+    tts = None if args.clips else Kokoro(str(pathlib.Path(args.model) / "model.onnx"), str(pathlib.Path(args.model) / "voices.npz"))
     from faster_whisper import WhisperModel
 
     asr = WhisperModel(args.whisper, device="cpu", compute_type="int8")
@@ -138,7 +138,11 @@ def main():
         speed = sc.get("speed", script["speed"])
         sr = 24000
         for seg in sc["segments"]:
-            if "fix" in seg:  # patch a word's pronunciation inside the phonemized sentence
+            if args.clips:
+                import hashlib
+                audio, sr = sf.read(str(pathlib.Path(args.clips) / (hashlib.sha1(seg["text"].encode()).hexdigest()[:16] + ".wav")), dtype="float32")
+                if audio.ndim > 1: audio = audio.mean(axis=1)
+            elif "fix" in seg:  # patch a word's pronunciation inside the phonemized sentence
                 ph = tts.tokenizer.phonemize(seg["text"], script["lang"])
                 for a, b in seg["fix"]:
                     if a not in ph:

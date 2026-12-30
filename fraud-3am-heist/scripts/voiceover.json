@@ -1,7 +1,7 @@
 {
- "voice": "am_michael",
+ "voice": "chatterbox",
  "lang": "en-us",
- "speed": 0.95,
+ "speed": 1.0,
  "scenes": [
   {
    "id": "s1",
@@ -33,12 +33,12 @@
      "pause": 0.5
     },
     {
-     "text": "They had your pin.",
+     "text": "They had your PIN.",
      "caption": "They had your PIN.",
      "pause": 0.25
     },
     {
-     "text": "They had your O T P.",
+     "text": "They had your O.T.P.",
      "caption": "They had your OTP.",
      "pause": 0.25
     },
@@ -66,9 +66,9 @@
      "pause": 0.55
     },
     {
-     "text": "So how did the bank know?",
-     "caption": "So how did the bank know?",
-     "pause": 0.7
+     "text": "So how did the bank know? Let's open up the machine.",
+     "caption": "So how did the bank know? Let's open up the machine.",
+     "pause": 0.6
     }
    ]
   },
@@ -79,8 +79,8 @@
    "hold": 0.3,
    "segments": [
     {
-     "text": "Because your bank knows your normal.",
-     "caption": "Because your bank knows your normal.",
+     "text": "Step one. Your bank learns your normal.",
+     "caption": "Step 1: your bank learns your normal.",
      "pause": 0.4
     },
     {
@@ -94,87 +94,153 @@
      "pause": 0.3
     },
     {
-     "text": "Two years of habits, turned into a pattern.",
-     "caption": "Two years of habits, turned into a pattern.",
+     "text": "Two years of habits, about fourteen hundred payments, turned into a pattern.",
+     "caption": "2 years of habits, about 1,400 payments, turned into a pattern.",
      "pause": 0.55
     }
    ]
   },
   {
    "id": "s5",
-   "title": "clues",
+   "title": "features",
    "lead": 0.2,
    "hold": 0.3,
    "segments": [
     {
-     "text": "Now look at this payment.",
-     "caption": "Now look at this payment.",
-     "pause": 0.35
+     "text": "Step two. Every new payment becomes a row of numbers. Data scientists call them features.",
+     "caption": "Step 2: every new payment becomes a row of numbers, called features.",
+     "pause": 0.4
     },
     {
-     "text": "Three in the morning, when you never pay.",
-     "caption": "3 A.M., when you never pay.",
-     "pause": 0.3
+     "text": "Hour of the day: three.",
+     "caption": "Hour of the day: 3.",
+     "pause": 0.25
     },
     {
-     "text": "A city you've never been to.",
-     "caption": "A city you've never been to.",
-     "pause": 0.3
+     "text": "Distance from home: one thousand kilometres.",
+     "caption": "Distance from home: 1,000 km.",
+     "pause": 0.25
     },
     {
-     "text": "A brand new phone.",
-     "caption": "A brand new phone.",
-     "pause": 0.3
+     "text": "New device? Yes, so one.",
+     "caption": "New device? Yes, so 1.",
+     "pause": 0.25
     },
     {
-     "text": "And an amount, two hundred times your usual.",
-     "caption": "And 200× your usual amount.",
-     "pause": 0.55
+     "text": "And the amount, compared to your average: one hundred and ninety-six times.",
+     "caption": "Amount vs your average: 196×.",
+     "pause": 0.5
     }
    ]
   },
   {
    "id": "s6",
-   "title": "score",
+   "title": "zscore",
    "lead": 0.2,
    "hold": 0.3,
    "segments": [
     {
-     "text": "Every clue pushes up a risk score.",
-     "caption": "Every clue pushes up a risk score.",
+     "text": "Look at just the amount.",
+     "caption": "Look at just the amount.",
      "pause": 0.3
     },
     {
-     "text": "Point one. Point five. Point nine seven.",
-     "caption": "0.1… 0.5… 0.97",
+     "text": "You usually spend about two hundred and fifty rupees, give or take one hundred and twenty.",
+     "caption": "You usually spend ~₹250, give or take ₹120.",
      "pause": 0.35
     },
     {
-     "text": "Above point nine? Blocked.",
-     "caption": "Above 0.9? BLOCKED.",
-     "pause": 0.55
+     "text": "That spread is called the standard deviation.",
+     "caption": "That spread is called the standard deviation.",
+     "pause": 0.35
     },
     {
-     "text": "Data scientists call this anomaly detection.",
-     "caption": "Data scientists call this anomaly detection.",
-     "pause": 0.3
+     "text": "Forty-nine thousand rupees is four hundred and six standard deviations away.",
+     "caption": "₹49,000 is 406 standard deviations away.",
+     "pause": 0.4
     },
     {
-     "text": "The model learns your normal, and flags anything far away from it.",
-     "caption": "The model learns your normal, and flags anything far away from it.",
+     "text": "That's not unusual. For you, it's almost impossible.",
+     "caption": "That's not unusual. For you, it's almost impossible.",
      "pause": 0.55
     }
    ]
   },
   {
    "id": "s7",
+   "title": "model",
+   "lead": 0.2,
+   "hold": 0.3,
+   "segments": [
+    {
+     "text": "Step three. All the features go into a machine learning model, like gradient boosting.",
+     "caption": "Step 3: all the features go into an ML model, like gradient boosting.",
+     "pause": 0.35
+    },
+    {
+     "text": "It was trained on millions of old payments, each one labelled fraud, or genuine.",
+     "caption": "It was trained on millions of old payments, each labelled fraud or genuine.",
+     "pause": 0.35
+    },
+    {
+     "text": "That's called supervised learning.",
+     "caption": "That's called supervised learning.",
+     "pause": 0.35
+    },
+    {
+     "text": "And it gives back one number. The probability of fraud.",
+     "caption": "And it gives back one number: the probability of fraud.",
+     "pause": 0.3
+    },
+    {
+     "text": "Point nine seven. Above the line? Blocked. All in under a hundred milliseconds.",
+     "caption": "0.97. Above the line? BLOCKED. All in under 100 milliseconds.",
+     "pause": 0.55
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "imbalance",
+   "lead": 0.2,
+   "hold": 0.3,
+   "segments": [
+    {
+     "text": "But here's the trap.",
+     "caption": "But here's the trap.",
+     "pause": 0.3
+    },
+    {
+     "text": "In a famous dataset of two lakh eighty-four thousand card payments, only zero point one seven percent were fraud.",
+     "caption": "In a famous dataset of 2.84 lakh card payments, only 0.17% were fraud.",
+     "pause": 0.35
+    },
+    {
+     "text": "So a lazy model that always says not fraud is ninety-nine point eight percent accurate.",
+     "caption": "So a lazy model that always says 'not fraud' is 99.8% accurate.",
+     "pause": 0.3
+    },
+    {
+     "text": "And completely useless.",
+     "caption": "And completely useless.",
+     "pause": 0.4
+    },
+    {
+     "text": "So accuracy is the wrong score. That's why banks also use anomaly detection, flagging anything far from your normal.",
+     "caption": "So accuracy is the wrong score. Banks also use anomaly detection: flag anything far from your normal.",
+     "pause": 0.55
+    }
+   ]
+  },
+  {
+   "id": "s9",
    "title": "tradeoff",
    "lead": 0.2,
    "hold": 0.3,
    "segments": [
     {
-     "text": "But here's the hard part.",
-     "caption": "But here's the hard part.",
+     "text": "Then comes the hardest choice.",
+     "caption": "Then comes the hardest choice.",
      "pause": 0.3
     },
     {
@@ -188,14 +254,24 @@
      "pause": 0.35
     },
     {
-     "text": "That balance is called precision versus recall.",
-     "caption": "That balance is called precision vs recall.",
+     "text": "So data scientists track two numbers.",
+     "caption": "So data scientists track two numbers.",
+     "pause": 0.3
+    },
+    {
+     "text": "Precision. Of the payments we blocked, how many were really fraud?",
+     "caption": "Precision: of the payments we blocked, how many were really fraud?",
+     "pause": 0.3
+    },
+    {
+     "text": "And recall. Of all the frauds, how many did we catch?",
+     "caption": "Recall: of all the frauds, how many did we catch?",
      "pause": 0.55
     }
    ]
   },
   {
-   "id": "s8",
+   "id": "s10",
    "title": "end",
    "lead": 0.2,
    "hold": 2.0,

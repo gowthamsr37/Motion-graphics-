@@ -333,13 +333,13 @@ const S4: React.FC = () => {
     <AbsoluteFill>
       <Room glow={K.cool} />
       <In at={A.base + 2} x={540} y={215}><Tag color={K.cool}>STEP 1 · LEARN YOUR NORMAL</Tag></In>
-      <In at={A.base + 8} x={540} y={305}><Title size={64}>2 years of <span style={{ color: K.cool }}>your</span> payments</Title></In>
+      <In at={A.base + 8} x={540} y={305}><Title size={64}>1,400 of <span style={{ color: K.cool }}>your</span> payments</Title></In>
       <Scatter show={[A.cue("Chai") - 4, A.cue("Swiggy") - 4, A.cue("metro,") - 4, A.cue("habits,") - 4]} zoneAt={A.cue("pattern.") - 6} />
     </AbsoluteFill>
   );
 };
 
-// ---------- suspect file (scene 5) ----------
+// ---------- step 2: the payment as a feature vector (scene 5) ----------
 const FlagIcon: React.FC<{ c: string }> = ({ c }) => (
   <svg width={40} height={40} viewBox="0 0 24 24"><path d="M5 3v18" stroke={c} strokeWidth={2.4} strokeLinecap="round" /><path d="M5 4h12l-3 4 3 4H5z" fill={c} /></svg>
 );
@@ -347,32 +347,32 @@ const S5: React.FC = () => {
   const frame = useCurrentFrame();
   const A = useAbs()("s5");
   const rows = [
-    { k: "TIME", v: "03:07 AM", why: "you never pay after midnight", at: A.cueS(1, "3") - 4 },
-    { k: "LOCATION", v: "1,000 km away", why: "a city you've never visited", at: A.cue("city") - 4 },
-    { k: "DEVICE", v: "new phone", why: "never seen before", at: A.cue("phone.") - 4 },
-    { k: "AMOUNT", v: "₹49,000", why: "200× your usual ₹250", at: A.cue("200×") - 4 },
+    { k: "hour", v: "3", why: "you never pay after midnight", at: A.cueS(1, "3.") - 4 },
+    { k: "distance_km", v: "1000", why: "a city you've never visited", at: A.cueS(2, "1,000") - 4 },
+    { k: "new_device", v: "1", why: "this phone was never seen before", at: A.cueS(3, "1.") - 4 },
+    { k: "amount_ratio", v: "196", why: "₹49,000 ÷ your average ₹250", at: A.cue("196×") - 4 },
   ];
   const open = ease(frame, [A.base, A.base + 14], [0, 1], EO);
+  const vec = A.cue("196×") + 34;
   return (
     <AbsoluteFill>
-      <Room glow={K.red} heat={0.35} />
-      <div style={{ position: "absolute", left: 70, right: 70, top: 200, height: 1180, transform: `translateY(${(1 - open) * 80}px) rotate(${-1.2 * open}deg)`, opacity: open, background: K.paper, border: "2px solid #3A332B", boxShadow: "0 40px 90px rgba(0,0,0,0.9)" }}>
+      <Room glow={K.red} heat={0.3} />
+      <In at={A.base + 2} x={540} y={200}><Tag color={K.amber}>STEP 2 · TURN IT INTO FEATURES</Tag></In>
+      <div style={{ position: "absolute", left: 70, right: 70, top: 270, height: 1000, transform: `translateY(${(1 - open) * 80}px) rotate(${-1 * open}deg)`, opacity: open, background: K.paper, border: "2px solid #3A332B", boxShadow: "0 40px 90px rgba(0,0,0,0.9)" }}>
         <div style={{ position: "absolute", left: 40, top: -46, background: K.red, color: "#000", fontFamily: F.mono, fontWeight: 700, fontSize: 28, padding: "8px 26px", letterSpacing: "0.12em" }}>SUSPECT FILE</div>
-        <div style={{ padding: "50px 50px 0", fontFamily: F.type, fontSize: 34, color: "#D9CFC0" }}>
-          TXN #0307-49000<br />
-          <span style={{ color: K.dim, fontSize: 28 }}>status: under review…</span>
-        </div>
-        <div style={{ position: "absolute", left: 50, right: 50, top: 210 }}>
-          {rows.map((r, i) => {
+        <div style={{ padding: "40px 50px 0", fontFamily: F.type, fontSize: 32, color: "#D9CFC0" }}>TXN #0307-49000 · features</div>
+        <div style={{ position: "absolute", left: 50, right: 50, top: 120 }}>
+          {rows.map((r) => {
             const p = ease(frame, [r.at, r.at + 10], [0, 1], EO);
-            const typed = r.v.slice(0, Math.max(0, Math.floor((frame - r.at) / 1.6)));
+            const typed = r.v.slice(0, Math.max(0, Math.floor((frame - r.at) / 2)));
             return (
-              <div key={r.k} style={{ position: "relative", height: 220, borderTop: "2px dashed #3A332B", paddingTop: 28, opacity: 0.25 + 0.75 * p }}>
-                <div style={{ fontFamily: F.mono, fontWeight: 700, fontSize: 26, color: K.dim, letterSpacing: "0.14em" }}>{r.k}</div>
-                <div style={{ fontFamily: F.type, fontSize: 64, color: K.white, marginTop: 4, whiteSpace: "nowrap" }}>{typed || "\u00a0"}</div>
-                <div style={{ fontFamily: F.body, fontWeight: 600, fontSize: 28, color: K.amber, marginTop: 4, opacity: ease(frame, [r.at + 14, r.at + 22], [0, 1]) }}>{r.why}</div>
+              <div key={r.k} style={{ position: "relative", height: 200, borderTop: "2px dashed #3A332B", paddingTop: 26, opacity: 0.2 + 0.8 * p }}>
+                <div style={{ fontFamily: F.mono, fontWeight: 700, fontSize: 52, color: K.white, whiteSpace: "nowrap" }}>
+                  <span style={{ color: K.cool }}>{r.k}</span> = <span style={{ color: K.red }}>{typed || "\u00a0"}</span>
+                </div>
+                <div style={{ fontFamily: F.body, fontWeight: 600, fontSize: 30, color: K.amber, marginTop: 10, opacity: ease(frame, [r.at + 12, r.at + 20], [0, 1]) }}>{r.why}</div>
                 {frame >= r.at + 10 && (
-                  <div style={{ position: "absolute", right: 0, top: 54, transform: `rotate(-8deg) scale(${interpolate(ease(frame, [r.at + 10, r.at + 15], [0, 1], EI), [0, 1], [2, 1])})`, display: "flex", alignItems: "center", gap: 8, border: `5px solid ${K.red}`, padding: "6px 16px", color: K.red, fontFamily: F.title, fontWeight: 700, fontSize: 40 }}>
+                  <div style={{ position: "absolute", right: 0, top: 40, transform: `rotate(-8deg) scale(${interpolate(ease(frame, [r.at + 10, r.at + 15], [0, 1], EI), [0, 1], [2, 1])})`, display: "flex", alignItems: "center", gap: 8, border: `5px solid ${K.red}`, padding: "4px 14px", color: K.red, fontFamily: F.title, fontWeight: 700, fontSize: 36 }}>
                     <FlagIcon c={K.red} /> RED FLAG
                   </div>
                 )}
@@ -381,141 +381,254 @@ const S5: React.FC = () => {
           })}
         </div>
       </div>
-      <In at={A.cue("look") - 4} out={rows[0].at - 6} x={540} y={720}><Title size={90}>Now look at<br /><span style={{ color: K.red }}>this</span> payment</Title></In>
+      <In at={vec} x={540} y={1340}>
+        <div style={{ fontFamily: F.mono, fontWeight: 700, fontSize: 46, color: K.white, background: "#000", border: `3px solid ${K.cool}`, padding: "12px 30px", whiteSpace: "nowrap" }}>
+          x = [<span style={{ color: K.red }}>3, 1000, 1, 196</span>]
+        </div>
+      </In>
     </AbsoluteFill>
   );
 };
 
-// ---------- risk score + anomaly detection (scene 6) ----------
-const Gauge: React.FC<{ v: number; blocked: boolean }> = ({ v, blocked }) => {
-  const cx = 540, cy = 860, R = 360;
-  const ang = (x: number) => Math.PI * (1 - x); // 0 → left, 1 → right
+// ---------- the z-score (scene 6) ----------
+const S6: React.FC = () => {
+  const frame = useCurrentFrame();
+  const A = useAbs()("s6");
+  const MEAN = A.cue("250,") - 4, SD = A.cue("120.") - 4, DEV = A.cue("deviation.") - 4, FAR = A.cue("49,000") - 4, Z = A.cue("406") - 4, IMP = A.cue("impossible.") - 2;
+  // bell curve of your amounts: x = ₹0 … ₹700
+  const GX0 = 110, GX1 = 970, GY = 980, H = 420;
+  const xA = (a: number) => GX0 + (a / 700) * (GX1 - GX0);
+  const pdf = (a: number) => Math.exp(-0.5 * ((a - 250) / 120) ** 2);
+  const draw = ease(frame, [A.base + 4, A.base + 30], [0, 1], EO);
+  const pts = Array.from({ length: 141 }, (_, i) => i * 5).filter((a) => a <= 700 * draw);
+  const d = pts.map((a, i) => `${i ? "L" : "M"}${xA(a)} ${GY - H * pdf(a)}`).join(" ");
+  const band = ease(frame, [SD, SD + 14], [0, 1], EO);
+  const zoom = ease(frame, [FAR, FAR + 24], [0, 1], theme.ease.inOut);
+  return (
+    <AbsoluteFill>
+      <Room glow={K.cool} heat={0.15} />
+      <In at={A.base + 2} x={540} y={200}><Tag color={K.cool}>THE MATHS · Z-SCORE</Tag></In>
+      <In at={A.base + 6} x={540} y={290}><Title size={60}>How far is <span style={{ color: K.red }}>₹49,000</span> from normal?</Title></In>
+      <svg width={1080} height={1920} style={{ position: "absolute", inset: 0, opacity: 1 - 0.55 * zoom }}>
+        {band > 0 && <rect x={xA(130)} y={GY - H - 10} width={(xA(370) - xA(130)) * band} height={H + 10} fill={`${K.cool}22`} />}
+        <path d={`${d} L${xA(pts[pts.length - 1] ?? 0)} ${GY} L${GX0} ${GY} Z`} fill={`${K.cool}18`} />
+        <path d={d} fill="none" stroke={K.cool} strokeWidth={6} />
+        <line x1={GX0} x2={GX1} y1={GY} y2={GY} stroke={K.dim} strokeWidth={2} />
+        {[0, 250, 500].map((a) => <text key={a} x={xA(a)} y={GY + 44} textAnchor="middle" fontFamily={F.mono} fontWeight={700} fontSize={26} fill={K.dim}>₹{a}</text>)}
+        {frame >= MEAN && <line x1={xA(250)} x2={xA(250)} y1={GY} y2={GY - H - 20} stroke={K.white} strokeWidth={4} strokeDasharray="10 8" opacity={ease(frame, [MEAN, MEAN + 8], [0, 1])} />}
+      </svg>
+      <In at={MEAN} x={xA(250)} y={GY - H - 60}><Tag color={K.white}>AVERAGE ₹250</Tag></In>
+      <In at={SD + 6} x={xA(250)} y={GY - H / 2}><div style={{ fontFamily: F.mono, fontWeight: 700, fontSize: 30, color: K.cool, background: "rgba(0,0,0,0.7)", padding: "4px 12px", whiteSpace: "nowrap" }}>± ₹120</div></In>
+      <In at={DEV} x={540} y={1130}><div style={{ fontFamily: F.body, fontWeight: 600, fontSize: 36, color: K.white, whiteSpace: "nowrap" }}>the spread = <b style={{ color: K.cool }}>1 standard deviation</b></div></In>
+      {/* ₹49,000 is off the chart */}
+      <In at={FAR} x={540} y={1050} s0={0.6}>
+        <div style={{ display: "flex", alignItems: "center", gap: 20, transform: `translateX(${(1 - zoom) * 300}px)` }}>
+          <div style={{ fontFamily: F.mono, fontWeight: 700, fontSize: 30, color: K.dim, whiteSpace: "nowrap" }}>your normal ··· 406 × ₹120 away ···</div>
+          <div style={{ width: 34, height: 34, borderRadius: 17, background: K.red, boxShadow: `0 0 24px ${K.red}` }} />
+          <div style={{ fontFamily: F.mono, fontWeight: 700, fontSize: 34, color: K.red }}>₹49,000</div>
+        </div>
+      </In>
+      <In at={Z} x={540} y={1250} s0={1.15}>
+        <div style={{ fontFamily: F.mono, fontWeight: 700, fontSize: 44, color: K.white, background: "#000", border: `3px solid ${K.red}`, padding: "16px 28px", whiteSpace: "nowrap" }}>
+          z = (49,000 - 250) ÷ 120 = <span style={{ color: K.red, fontSize: 56 }}>406</span>
+        </div>
+      </In>
+      <Stamp at={IMP} x={540} y={640} text="ANOMALY" size={120} rot={-8} />
+    </AbsoluteFill>
+  );
+};
+
+// ---------- the model (scene 7) ----------
+const Gauge: React.FC<{ v: number; blocked: boolean; cy?: number; R?: number }> = ({ v, blocked, cy = 860, R = 360 }) => {
+  const cx = 540;
+  const ang = (x: number) => Math.PI * (1 - x);
   const pt = (x: number, r: number) => [cx + r * Math.cos(ang(x)), cy - r * Math.sin(ang(x))];
   const arc = (a: number, b: number, r: number) => { const [x1, y1] = pt(a, r); const [x2, y2] = pt(b, r); return `M${x1} ${y1} A${r} ${r} 0 0 1 ${x2} ${y2}`; };
   const [nx, ny] = pt(v, R - 40);
   const col = v < 0.4 ? K.ok : v < 0.9 ? K.amber : K.red;
+  const [la, lb] = pt(0.9, R - 100);
   return (
     <>
       <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
-        <path d={arc(0, 0.4, R)} stroke={K.ok} strokeWidth={34} fill="none" opacity={0.85} />
-        <path d={arc(0.4, 0.9, R)} stroke={K.amber} strokeWidth={34} fill="none" opacity={0.85} />
-        <path d={arc(0.9, 1, R)} stroke={K.red} strokeWidth={34} fill="none" />
-        {(() => { const [a, b] = pt(0.9, R + 40); const [c, d] = pt(0.9, R - 40); return <line x1={a} y1={b} x2={c} y2={d} stroke={K.white} strokeWidth={6} />; })()}
+        <path d={arc(0, 0.4, R)} stroke={K.ok} strokeWidth={30} fill="none" opacity={0.85} />
+        <path d={arc(0.4, 0.9, R)} stroke={K.amber} strokeWidth={30} fill="none" opacity={0.85} />
+        <path d={arc(0.9, 1, R)} stroke={K.red} strokeWidth={30} fill="none" />
+        {(() => { const [a, b] = pt(0.9, R + 36); const [c, d] = pt(0.9, R - 36); return <line x1={a} y1={b} x2={c} y2={d} stroke={K.white} strokeWidth={6} />; })()}
         <line x1={cx} y1={cy} x2={nx} y2={ny} stroke={K.white} strokeWidth={12} strokeLinecap="round" style={{ filter: `drop-shadow(0 0 12px ${col})` }} />
-        <circle cx={cx} cy={cy} r={28} fill={K.white} />
+        <circle cx={cx} cy={cy} r={24} fill={K.white} />
       </svg>
-      {(() => { const [a, b] = pt(0.9, R - 110); return <div style={{ position: "absolute", left: a, top: b, transform: "translate(-100%,-50%)", fontFamily: F.mono, fontWeight: 700, fontSize: 26, color: K.white, whiteSpace: "nowrap" }}>BLOCK LINE 0.9</div>; })()}
-      <div style={{ position: "absolute", left: 540, top: 1010, transform: "translate(-50%,-50%)", fontFamily: F.mono, fontWeight: 700, fontSize: 150, color: blocked ? K.red : col, textShadow: `0 0 40px ${col}88` }}>{v.toFixed(2)}</div>
-      <div style={{ position: "absolute", left: 540, top: 1120, transform: "translate(-50%,-50%)", fontFamily: F.mono, fontWeight: 700, fontSize: 30, color: K.dim, letterSpacing: "0.2em" }}>RISK SCORE</div>
+      <div style={{ position: "absolute", left: la, top: lb, transform: "translate(-100%,-50%)", fontFamily: F.mono, fontWeight: 700, fontSize: 24, color: K.white, whiteSpace: "nowrap" }}>BLOCK LINE 0.9</div>
+      <div style={{ position: "absolute", left: 540, top: cy + 120, transform: "translate(-50%,-50%)", fontFamily: F.mono, fontWeight: 700, fontSize: 130, color: blocked ? K.red : col, textShadow: `0 0 40px ${col}88` }}>{v.toFixed(2)}</div>
+      <div style={{ position: "absolute", left: 540, top: cy + 215, transform: "translate(-50%,-50%)", fontFamily: F.mono, fontWeight: 700, fontSize: 28, color: K.dim, letterSpacing: "0.16em", whiteSpace: "nowrap" }}>P(FRAUD)</div>
     </>
   );
 };
-
-const S6: React.FC = () => {
+const TRAIN = [["₹180 · 8 AM · Bengaluru", "GENUINE"], ["₹62,000 · 2 AM · new phone", "FRAUD"], ["₹450 · 9 PM · Swiggy", "GENUINE"], ["₹35 · metro card", "GENUINE"], ["₹24,999 · 4 AM · new city", "FRAUD"], ["₹1,200 · 6 PM · Amazon", "GENUINE"]];
+const S7: React.FC = () => {
   const frame = useCurrentFrame();
-  const A = useAbs()("s6");
-  const c1 = A.cue("01") - 2, c2 = A.cue("05") - 2, c3 = A.cue("097") - 2;
-  const BLK = A.cue("BLOCKED.") - 2;
-  const PART2 = A.sent(3).from - 8;
-  const FLAG = A.cue("flags") - 4;
-  const v = frame < c1 ? ease(frame, [A.base, c1], [0, 0.1]) : frame < c2 ? interpolate(ease(frame, [c1, c1 + 12], [0, 1], EO), [0, 1], [0.1, 0.1]) + ease(frame, [c2 - 10, c2 + 4], [0, 0.4], EO) : 0.5 + ease(frame, [c3 - 6, c3 + 8], [0, 0.47], EO);
-  const vv = frame < c2 - 10 ? Math.min(0.1, v) : v;
-  const p2 = ease(frame, [PART2, PART2 + 14], [0, 1], EO);
+  const A = useAbs()("s7");
+  const MODEL = A.cue("gradient") - 6, TR = A.cue("trained") - 4, SUP = A.cue("supervised") - 4, PROB = A.cue("probability") - 8;
+  const V = A.cue("0.97.") - 4, BLK = A.cue("BLOCKED.") - 2, MS = A.cue("100") - 4;
+  const trainOut = PROB - 4;
+  const v = ease(frame, [V - 8, V + 8], [0, 0.97], EO);
   const flash = ease(frame, [BLK, BLK + 2, BLK + 14], [0, 0.5, 0]);
-  const fly = ease(frame, [PART2 + 14, PART2 + 34], [0, 1], EO);
-  const fx = xOf(FRAUD.h), fy = yOf(FRAUD.a);
-  const cxn = xOf(14), cyn = yOf(220);
-  const line = ease(frame, [A.cue("far") - 6, A.cue("far") + 14], [0, 1], EO);
+  const spin = frame / 3;
   return (
     <AbsoluteFill>
-      <Room glow={p2 > 0.5 ? K.cool : K.red} heat={p2 > 0.5 ? 0.25 : 0.5} />
+      <Room glow={K.amber} heat={0.25} />
+      <In at={A.base + 2} x={540} y={200}><Tag color={K.amber}>STEP 3 · THE MODEL DECIDES</Tag></In>
+      <In at={A.base + 6} x={540} y={290}>
+        <div style={{ fontFamily: F.mono, fontWeight: 700, fontSize: 42, color: K.white, border: `3px solid ${K.cool}`, padding: "10px 26px", background: "#000", whiteSpace: "nowrap" }}>x = [<span style={{ color: K.red }}>3, 1000, 1, 196</span>]</div>
+      </In>
+      <In at={MODEL - 4} x={540} y={370}><svg width={40} height={60}><path d="M20 0 V48 M6 36 L20 52 L34 36" stroke={K.white} strokeWidth={5} fill="none" /></svg></In>
+      <In at={MODEL} x={540} y={500} s0={0.8}>
+        <div style={{ width: 760, padding: "22px 30px", border: `4px solid ${K.amber}`, background: "rgba(20,14,0,0.85)", textAlign: "center" }}>
+          <div style={{ display: "flex", justifyContent: "center", gap: 26, marginBottom: 10 }}>
+            {[0, 1, 2, 3, 4].map((i) => (
+              <svg key={i} width={70} height={70} viewBox="0 0 70 70" style={{ transform: `rotate(${Math.sin(spin / 6 + i) * 6}deg)` }}>
+                <circle cx={35} cy={10} r={8} fill={K.amber} /><circle cx={16} cy={38} r={7} fill={K.amber} /><circle cx={54} cy={38} r={7} fill={K.amber} /><circle cx={8} cy={62} r={5} fill={K.amber} /><circle cx={26} cy={62} r={5} fill={K.amber} /><circle cx={62} cy={62} r={5} fill={K.red} />
+                <path d="M35 10 L16 38 M35 10 L54 38 M16 38 L8 62 M16 38 L26 62 M54 38 L62 62" stroke={K.amber} strokeWidth={2.5} />
+              </svg>
+            ))}
+          </div>
+          <div style={{ fontFamily: F.title, fontWeight: 700, fontSize: 52, color: K.white, textTransform: "uppercase", whiteSpace: "nowrap" }}>Gradient boosting model</div>
+          <div style={{ fontFamily: F.mono, fontWeight: 700, fontSize: 24, color: K.dim, marginTop: 4 }}>hundreds of small decision trees, voting</div>
+        </div>
+      </In>
+      {/* the training data */}
+      <In at={TR} out={trainOut} x={540} y={980}>
+        <div style={{ width: 860, background: "#0C0C0E", border: `2px solid ${K.faint}` }}>
+          <div style={{ fontFamily: F.mono, fontWeight: 700, fontSize: 24, color: K.dim, padding: "10px 20px", borderBottom: `2px solid ${K.faint}`, letterSpacing: "0.1em" }}>TRAINING DATA · MILLIONS OF PAST PAYMENTS</div>
+          {TRAIN.map(([t, l], i) => (
+            <div key={i} style={{ display: "flex", justifyContent: "space-between", padding: "10px 20px", fontFamily: F.mono, fontWeight: 700, fontSize: 28, color: K.white, opacity: ease(frame, [TR + 6 + i * 5, TR + 14 + i * 5], [0, 1]) }}>
+              <span>{t}</span><span style={{ color: l === "FRAUD" ? K.red : K.ok }}>{l}</span>
+            </div>
+          ))}
+        </div>
+      </In>
+      <In at={SUP} out={trainOut} x={540} y={1300} s0={1.2}><Tag color={K.cool} solid size={34}>SUPERVISED LEARNING</Tag></In>
+      {frame >= PROB && (
+        <AbsoluteFill style={{ opacity: ease(frame, [PROB, PROB + 10], [0, 1]) }}>
+          <Gauge v={v} blocked={frame >= BLK} cy={1010} R={300} />
+        </AbsoluteFill>
+      )}
+      <Stamp at={BLK} x={540} y={860} size={120} />
+      <In at={MS} x={540} y={1300}>
+        <div style={{ fontFamily: F.mono, fontWeight: 700, fontSize: 40, color: K.white, background: "#000", border: `3px solid ${K.white}`, padding: "10px 26px", whiteSpace: "nowrap" }}>
+          decision time: <span style={{ color: K.ok }}>&lt; 100 ms</span>
+        </div>
+      </In>
+      <AbsoluteFill style={{ background: K.red, opacity: flash, mixBlendMode: "screen", pointerEvents: "none" }} />
+    </AbsoluteFill>
+  );
+};
+
+// ---------- the trap: imbalance, then anomaly detection (scene 8) ----------
+const S8: React.FC = () => {
+  const frame = useCurrentFrame();
+  const A = useAbs()("s8");
+  const DATA = A.cue("2.84") - 6, PCT = A.cue("0.17%") - 4, LAZY = A.cue("lazy") - 4, ACC = A.cue("99.8%") - 4, USE = A.cue("useless.") - 2;
+  const PART2 = A.sent(4).from - 6, AN = A.cue("anomaly") - 4, FAR = A.cue("far") - 6;
+  const p2 = ease(frame, [PART2, PART2 + 14], [0, 1], EO);
+  const COLS = 25, ROWS = 24; // 600 dots: 1 fraud ≈ 0.17%
+  const fly = ease(frame, [PART2 + 14, PART2 + 34], [0, 1], EO);
+  const fx = xOf(FRAUD.h), fy = yOf(FRAUD.a), cxn = xOf(14), cyn = yOf(220);
+  const line = ease(frame, [FAR, FAR + 20], [0, 1], EO);
+  return (
+    <AbsoluteFill>
+      <Room glow={p2 > 0.5 ? K.cool : K.ok} heat={0.15} />
       {p2 < 1 && (
         <AbsoluteFill style={{ opacity: 1 - p2 }}>
-          <In at={A.base + 2} x={540} y={215}><Tag>STEP 2 · SCORE THE PAYMENT</Tag></In>
-          <In at={A.base + 6} x={540} y={305}><Title size={62}>Every clue adds <span style={{ color: K.red }}>risk</span></Title></In>
-          <Gauge v={vv} blocked={frame >= BLK} />
-          <div style={{ position: "absolute", left: 0, right: 0, top: 1250, display: "flex", justifyContent: "center", gap: 18 }}>
-            {["TIME", "CITY", "DEVICE", "AMOUNT"].map((t, i) => {
-              const on = frame >= [c1, c2, c2 + 8, c3][i];
-              return <div key={t} style={{ display: "flex", alignItems: "center", gap: 6, fontFamily: F.mono, fontWeight: 700, fontSize: 24, padding: "8px 14px", border: `3px solid ${on ? K.red : K.faint}`, color: on ? K.red : K.dim }}><FlagIcon c={on ? K.red : K.dim} />{t}</div>;
+          <In at={A.base + 2} x={540} y={200}><Tag color={K.amber}>THE TRAP · IMBALANCED DATA</Tag></In>
+          <In at={DATA} x={540} y={290}><Title size={56}>2,84,807 real card payments</Title></In>
+          <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+            {Array.from({ length: COLS * ROWS }, (_, i) => {
+              const c = i % COLS, r = Math.floor(i / COLS);
+              const isF = i === 337;
+              const at = DATA + (r + c) * 0.5;
+              if (frame < at) return null;
+              const red = isF && frame >= PCT;
+              return <circle key={i} cx={120 + c * 35} cy={380 + r * 26} r={red ? 13 + Math.sin(frame / 3) * 2 : 8} fill={red ? K.red : "rgba(127,212,255,0.55)"} style={red ? { filter: `drop-shadow(0 0 10px ${K.red})` } : undefined} />;
             })}
-          </div>
-          <Stamp at={BLK} x={540} y={700} size={140} />
+          </svg>
+          <In at={PCT} x={540} y={1035}><div style={{ fontFamily: F.mono, fontWeight: 700, fontSize: 34, color: K.white, whiteSpace: "nowrap" }}>only <span style={{ color: K.red }}>492 (0.17%)</span> were fraud</div></In>
+          <In at={LAZY} x={540} y={1150}>
+            <div style={{ fontFamily: F.mono, fontWeight: 700, fontSize: 36, color: K.white, background: "#000", border: `3px solid ${K.faint}`, padding: "10px 24px", whiteSpace: "nowrap" }}>lazy model: always say "not fraud"</div>
+          </In>
+          <In at={ACC} x={540} y={1250} s0={1.3}><div style={{ fontFamily: F.title, fontWeight: 700, fontSize: 96, color: K.ok, whiteSpace: "nowrap" }}>ACCURACY 99.8%</div></In>
+          <Stamp at={USE} x={540} y={1375} text="USELESS" size={80} rot={-6} />
         </AbsoluteFill>
       )}
       {p2 > 0 && (
         <AbsoluteFill style={{ opacity: p2 }}>
-          <In at={PART2} x={540} y={215}><Tag color={K.cool}>THIS IS CALLED</Tag></In>
-          <In at={A.cue("anomaly") - 4} x={540} y={310} s0={1.2} dy={0}><Title size={84} color={K.red}>Anomaly detection</Title></In>
+          <In at={PART2} x={540} y={200}><Tag color={K.cool}>SO BANKS ALSO USE</Tag></In>
+          <In at={AN} x={540} y={300} s0={1.2} dy={0}><Title size={84} color={K.red}>Anomaly detection</Title></In>
           <Scatter show={[PART2 - 40, PART2 - 40, PART2 - 40, PART2 - 40]} zoneAt={PART2 - 40} labels={false} />
           <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
             {line > 0 && <line x1={cxn} y1={cyn} x2={cxn + (fx - cxn) * line} y2={cyn + (fy - cyn) * line} stroke={K.red} strokeWidth={5} strokeDasharray="12 10" />}
-            {fly > 0 && (
-              <>
-                <circle cx={fx} cy={interpolate(fly, [0, 1], [180, fy])} r={20 + Math.sin(frame / 3) * 3} fill={K.red} style={{ filter: `drop-shadow(0 0 18px ${K.red})` }} />
-                {frame >= FLAG && <circle cx={fx} cy={fy} r={20 + ((frame - FLAG) % 24) * 2.5} fill="none" stroke={K.red} strokeWidth={4} opacity={1 - ((frame - FLAG) % 24) / 24} />}
-              </>
-            )}
+            {fly > 0 && <circle cx={fx} cy={interpolate(fly, [0, 1], [180, fy])} r={20 + Math.sin(frame / 3) * 3} fill={K.red} style={{ filter: `drop-shadow(0 0 18px ${K.red})` }} />}
+            {line >= 1 && <circle cx={fx} cy={fy} r={20 + ((frame - FAR) % 24) * 2.5} fill="none" stroke={K.red} strokeWidth={4} opacity={1 - ((frame - FAR) % 24) / 24} />}
           </svg>
           {fly > 0.9 && <div style={{ position: "absolute", left: fx + 40, top: fy - 70, fontFamily: F.mono, fontWeight: 700, fontSize: 26, color: K.red, whiteSpace: "nowrap" }}>₹49,000 · 3:07 AM</div>}
           {line > 0.6 && <div style={{ position: "absolute", left: (cxn + fx) / 2 + 30, top: (cyn + fy) / 2 + 40, transform: "rotate(37deg)", fontFamily: F.mono, fontWeight: 700, fontSize: 26, color: K.white, background: "rgba(0,0,0,0.75)", padding: "4px 12px", whiteSpace: "nowrap" }}>FAR FROM NORMAL</div>}
-          {frame >= FLAG && <Stamp at={FLAG} x={xOf(7.5)} y={yOf(49000) + 120} text="FLAGGED" size={70} rot={-8} />}
+          {line >= 1 && <Stamp at={FAR + 20} x={xOf(7.5)} y={yOf(49000) + 120} text="FLAGGED" size={70} rot={-8} />}
         </AbsoluteFill>
       )}
-      <AbsoluteFill style={{ background: K.red, opacity: flash, mixBlendMode: "screen", pointerEvents: "none" }} />
       <Glitch at={PART2} dur={7} />
     </AbsoluteFill>
   );
 };
 
-// ---------- the hard part (scene 7) ----------
-const S7: React.FC = () => {
+// ---------- the hardest choice (scene 9) ----------
+const S9: React.FC = () => {
   const frame = useCurrentFrame();
-  const A = useAbs()("s7");
-  const STRICT = A.cue("strict,") - 6, LOOSE = A.cue("loose,") - 6, BAL = A.cue("balance") - 6;
-  const PREC = A.cue("precision") - 4, REC = A.cue("recall.") - 4;
-  const knob = frame < STRICT ? 0.5 : frame < LOOSE ? 0.5 + 0.42 * ease(frame, [STRICT, STRICT + 14], [0, 1], EO) : frame < BAL ? 0.92 - 0.84 * ease(frame, [LOOSE, LOOSE + 14], [0, 1], EO) : 0.08 + 0.52 * ease(frame, [BAL, BAL + 14], [0, 1], EO);
+  const A = useAbs()("s9");
+  const STRICT = A.cue("strict,") - 6, LOOSE = A.cue("loose,") - 6, TWO = A.cue("two") - 6;
+  const PREC = A.cue("Precision:") - 4, REC = A.cue("Recall:") - 4;
+  const knob = frame < STRICT ? 0.5 : frame < LOOSE ? 0.5 + 0.42 * ease(frame, [STRICT, STRICT + 14], [0, 1], EO) : frame < TWO ? 0.92 - 0.84 * ease(frame, [LOOSE, LOOSE + 14], [0, 1], EO) : 0.08 + 0.52 * ease(frame, [TWO, TWO + 14], [0, 1], EO);
   const TX0 = 140, TX1 = 940;
-  const dimCards = ease(frame, [BAL, BAL + 10], [0, 1]);
   const card = (at: number, y: number, title: string, amt: string, verdict: string, vc: string, label: string) => (
-    <In at={at} out={BAL + 4} x={540} y={y}>
-      <div style={{ width: 880, display: "flex", alignItems: "center", gap: 28, padding: "26px 34px", background: "rgba(20,20,22,0.92)", border: `3px solid ${vc}`, opacity: 1 - 0.6 * dimCards }}>
+    <In at={at} out={TWO} x={540} y={y}>
+      <div style={{ width: 880, display: "flex", alignItems: "center", gap: 28, padding: "24px 34px", background: "rgba(20,20,22,0.92)", border: `3px solid ${vc}` }}>
         <div style={{ flex: 1 }}>
           <div style={{ fontFamily: F.mono, fontWeight: 700, fontSize: 24, color: vc, letterSpacing: "0.12em" }}>{label}</div>
-          <div style={{ fontFamily: F.title, fontWeight: 700, fontSize: 58, color: K.white, textTransform: "uppercase" }}>{title}</div>
-          <div style={{ fontFamily: F.mono, fontWeight: 700, fontSize: 34, color: K.dim }}>{amt}</div>
+          <div style={{ fontFamily: F.title, fontWeight: 700, fontSize: 56, color: K.white, textTransform: "uppercase" }}>{title}</div>
+          <div style={{ fontFamily: F.mono, fontWeight: 700, fontSize: 32, color: K.dim }}>{amt}</div>
         </div>
-        <div style={{ fontFamily: F.title, fontWeight: 700, fontSize: 54, color: vc, border: `6px solid ${vc}`, padding: "4px 18px", transform: "rotate(-6deg)" }}>{verdict}</div>
+        <div style={{ fontFamily: F.title, fontWeight: 700, fontSize: 52, color: vc, border: `6px solid ${vc}`, padding: "4px 18px", transform: "rotate(-6deg)" }}>{verdict}</div>
+      </div>
+    </In>
+  );
+  const metric = (at: number, y: number, name: string, c: string, q: string, num: string, res: string) => (
+    <In at={at} x={540} y={y}>
+      <div style={{ width: 900, borderLeft: `8px solid ${c}`, paddingLeft: 26, background: "rgba(0,0,0,0.55)", paddingTop: 14, paddingBottom: 14 }}>
+        <div style={{ fontFamily: F.title, fontWeight: 700, fontSize: 60, color: c, textTransform: "uppercase" }}>{name}</div>
+        <div style={{ fontFamily: F.body, fontWeight: 600, fontSize: 32, color: K.white, lineHeight: 1.3 }}>{q}</div>
+        <div style={{ fontFamily: F.mono, fontWeight: 700, fontSize: 32, color: K.dim, marginTop: 10, opacity: ease(frame, [at + 24, at + 34], [0, 1]) }}>{num} = <span style={{ color: c }}>{res}</span></div>
       </div>
     </In>
   );
   return (
     <AbsoluteFill>
       <Room glow={K.amber} heat={0.2} />
-      <In at={A.base + 2} x={540} y={215}><Tag color={K.amber}>THE HARD PART</Tag></In>
-      <In at={A.base + 6} x={540} y={305}><Title size={66}>How strict should it be?</Title></In>
-      {/* the slider */}
-      <div style={{ position: "absolute", left: TX0, top: 440, width: TX1 - TX0, height: 14, borderRadius: 7, background: `linear-gradient(90deg, ${K.ok}, ${K.amber}, ${K.red})`, opacity: ease(frame, [A.base + 6, A.base + 16], [0, 1]) }} />
-      <div style={{ position: "absolute", left: TX0 + knob * (TX1 - TX0), top: 447, width: 64, height: 64, marginLeft: -32, marginTop: -32, borderRadius: 32, background: K.white, boxShadow: "0 0 30px rgba(255,255,255,0.6)", opacity: ease(frame, [A.base + 6, A.base + 16], [0, 1]) }} />
-      <div style={{ position: "absolute", left: TX0, top: 490, fontFamily: F.mono, fontWeight: 700, fontSize: 26, color: K.ok }}>LOOSE</div>
-      <div style={{ position: "absolute", right: 1080 - TX1, top: 490, fontFamily: F.mono, fontWeight: 700, fontSize: 26, color: K.red }}>STRICT</div>
-      {card(STRICT + 6, 720, "Your Goa trip", "₹18,000 · flight tickets", "BLOCKED", K.amber, "TOO STRICT · FALSE ALARM")}
-      {card(LOOSE + 6, 1010, "The thief", "₹49,000 · 3:07 AM", "APPROVED", K.red, "TOO LOOSE · MISSED FRAUD")}
-      <In at={BAL + 8} x={540} y={720} s0={1.15} dy={0}><Title size={112}><span style={{ color: K.cool }}>Precision</span> <span style={{ color: K.dim, fontSize: 70 }}>vs</span> <span style={{ color: K.red }}>recall</span></Title></In>
-      <In at={PREC + 4} x={540} y={930}>
-        <div style={{ width: 880, fontFamily: F.body, fontWeight: 600, fontSize: 34, color: K.white, lineHeight: 1.35, borderLeft: `6px solid ${K.cool}`, paddingLeft: 24 }}><b style={{ color: K.cool }}>PRECISION:</b> of the payments we block, how many are really fraud?</div>
-      </In>
-      <In at={REC + 8} x={540} y={1115}>
-        <div style={{ width: 880, fontFamily: F.body, fontWeight: 600, fontSize: 34, color: K.white, lineHeight: 1.35, borderLeft: `6px solid ${K.red}`, paddingLeft: 24 }}><b style={{ color: K.red }}>RECALL:</b> of all the frauds, how many did we catch?</div>
-      </In>
+      <In at={A.base + 2} x={540} y={200}><Tag color={K.amber}>THE HARDEST CHOICE</Tag></In>
+      <In at={A.base + 6} x={540} y={290}><Title size={64}>Where do you draw the line?</Title></In>
+      <div style={{ position: "absolute", left: TX0, top: 410, width: TX1 - TX0, height: 14, borderRadius: 7, background: `linear-gradient(90deg, ${K.ok}, ${K.amber}, ${K.red})`, opacity: ease(frame, [A.base + 6, A.base + 16], [0, 1]) }} />
+      <div style={{ position: "absolute", left: TX0 + knob * (TX1 - TX0), top: 417, width: 60, height: 60, marginLeft: -30, marginTop: -30, borderRadius: 30, background: K.white, boxShadow: "0 0 30px rgba(255,255,255,0.6)", opacity: ease(frame, [A.base + 6, A.base + 16], [0, 1]) }} />
+      <div style={{ position: "absolute", left: TX0, top: 456, fontFamily: F.mono, fontWeight: 700, fontSize: 26, color: K.ok }}>LOOSE</div>
+      <div style={{ position: "absolute", right: 1080 - TX1, top: 456, fontFamily: F.mono, fontWeight: 700, fontSize: 26, color: K.red }}>STRICT</div>
+      {card(STRICT + 6, 700, "Your Goa trip", "₹18,000 · flight tickets", "BLOCKED", K.amber, "TOO STRICT · FALSE ALARM")}
+      {card(LOOSE + 6, 980, "The thief", "₹49,000 · 3:07 AM", "APPROVED", K.red, "TOO LOOSE · MISSED FRAUD")}
+      {metric(PREC, 700, "Precision", K.cool, "Of the payments we blocked, how many were really fraud?", "80 fraud ÷ 100 blocked", "80%")}
+      {metric(REC, 1020, "Recall", K.red, "Of all the frauds, how many did we catch?", "90 caught ÷ 100 frauds", "90%")}
     </AbsoluteFill>
   );
 };
 
-// ---------- end (scene 8) ----------
-const S8: React.FC = () => {
+// ---------- end (scene 10) ----------
+const S10: React.FC = () => {
   const frame = useCurrentFrame();
-  const A = useAbs()("s8");
+  const A = useAbs()("s10");
   const FOL = A.cue("follow") - 4;
   const tap = ease(frame, [FOL + 10, FOL + 16], [0, 1]);
   const bob = Math.sin(frame / 8) * 6;
@@ -603,6 +716,8 @@ export const HeistStage: React.FC = () => {
       <Abs id="s6" C={S6} />
       <Abs id="s7" C={S7} />
       <Abs id="s8" C={S8} />
+      <Abs id="s9" C={S9} />
+      <Abs id="s10" C={S10} />
       <Subs />
       <Grain />
       <Letterbox />
