@@ -8,3 +8,4 @@ Realistic look (user photos, all approved). Finance ($2,165,464), the fraud team
 - Build: `npx remotion bundle src/index.ts --out-dir out/bundle`, `scripts/pieces.sh full $(cat out/ranges.txt)`, `scripts/master.sh`, `scripts/export_srt.py`. Stills: `scripts/check.sh <frames>`.
 - Rules from the user (Dec 2026): nothing slide-like on photo shots (numbers live inside the scene, e.g. 520 red city lights), easy place names only.
 - Joe = customer C12805, a real row: $9,990 online at 1:06 AM on October 14.
+- Thumbnails: `thumb/index.html` (A all wrong, B $9,990 gone, C the data is lying = main), `node thumb/shot.js A B C`; people cut out with `thumb/cutout.py`. Template for the series: worried face left, red-lit thief right, 2 to 4 words, bottom-right corner free.

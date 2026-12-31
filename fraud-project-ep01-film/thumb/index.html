@@ -1,0 +1,40 @@
+<!doctype html><meta charset="utf8"><link rel="stylesheet" href="fonts.css"><style>
+*{box-sizing:border-box;margin:0}body{background:#111}
+.t{position:relative;width:1280px;height:720px;overflow:hidden;background:#04090c;font-family:Inter,sans-serif;font-weight:900;color:#fff;margin-bottom:20px}
+.t>*{position:absolute}.bg{inset:0;background-size:cover}.f{inset:0}
+.n{line-height:1;letter-spacing:-.055em;white-space:nowrap;text-shadow:0 6px 30px rgba(0,0,0,.75)}
+.x{position:relative;display:block}.x svg{position:absolute;left:-3%;top:0;width:106%;height:100%;overflow:visible}
+</style>
+<!-- A: three numbers, all struck out -->
+<div class="t" id="A">
+ <img src="../public/img/mia.jpg" style="left:-365px;top:-36px;width:1894px;filter:brightness(1) saturate(1.1)">
+ <div class="f" style="background:radial-gradient(circle at 27% 38%,rgba(226,24,14,.78),rgba(120,8,6,.5) 40%,rgba(4,6,9,.55) 72%);mix-blend-mode:normal"></div>
+ <img src="assets/mia.png" style="left:-84px;top:8px;width:829px;filter:brightness(1.6) contrast(1.05) saturate(1.12) drop-shadow(0 0 2px #ff5a48) drop-shadow(0 0 22px rgba(255,40,24,.7))">
+ <div class="f" style="background:linear-gradient(0deg,rgba(3,6,8,.95) 9%,rgba(3,6,8,0) 34%),linear-gradient(270deg,rgba(3,7,10,.94) 34%,rgba(3,7,10,.6) 46%,rgba(3,7,10,0) 56%)"></div>
+ <div class="n" style="right:48px;top:30px;text-align:right;font-size:166px;line-height:.98" id="nums"></div>
+ <div class="n" style="right:44px;top:528px;font-size:104px;background:#E3170A;padding:8px 28px 16px;letter-spacing:-.045em;text-shadow:none;transform:rotate(-2deg)">ALL WRONG</div>
+</div>
+<!-- B: the victim, the thief behind him -->
+<div class="t" id="B">
+ <div class="bg" style="background-image:url(../public/img/city.jpg);filter:blur(5px) brightness(.5) saturate(.7);transform:scale(1.1)"></div>
+ <div class="f" style="background:radial-gradient(circle at 72% 36%,rgba(226,24,14,.85),rgba(120,8,6,.42) 34%,rgba(4,6,9,.25) 62%)"></div>
+ <img src="assets/hacker.png" style="left:610px;top:18px;width:900px;filter:brightness(.8) drop-shadow(0 0 2px #ff4030) drop-shadow(0 0 22px rgba(255,40,24,.8))">
+ <img src="assets/joe.png" style="left:-150px;top:-24px;width:960px;filter:brightness(1.75) contrast(1.05) saturate(1.1) drop-shadow(0 0 40px rgba(0,0,0,.95))">
+ <div class="f" style="background:linear-gradient(0deg,rgba(3,6,8,.9) 6%,rgba(3,6,8,0) 45%)"></div>
+ <div class="n" style="right:44px;top:330px;text-align:right;font-size:176px">$9,990</div>
+ <div class="n" style="right:44px;top:488px;text-align:right;font-size:176px;color:#FF3B2C">GONE</div>
+</div>
+<!-- C: one word behind the thief's head, Mia in front -->
+<div class="t" id="C">
+ <img src="../public/img/mia.jpg" style="left:-399px;top:-44px;width:1946px;filter:brightness(.9) saturate(1)">
+ <div class="f" style="background:radial-gradient(circle at 76% 36%,rgba(226,24,14,.9),rgba(120,8,6,.55) 36%,rgba(4,6,9,.45) 66%)"></div>
+ <div class="bg" style="background-image:url(../public/img/city.jpg);background-position:70% 40%;filter:blur(7px) brightness(1.1) saturate(.6);mask-image:linear-gradient(90deg,transparent 48%,#000 62%);-webkit-mask-image:linear-gradient(90deg,transparent 48%,#000 62%)"></div><div class="f" style="background:radial-gradient(circle at 78% 34%,rgba(226,24,14,.88),rgba(130,8,6,.72) 34%,rgba(4,6,9,0) 58%)"></div>
+ <img src="assets/hacker.png" style="left:610px;top:-12px;width:840px;filter:drop-shadow(0 0 2px #ff4030) drop-shadow(0 0 20px rgba(255,40,24,.8))">
+ <img src="assets/mia.png" style="left:-110px;top:2px;width:851px;filter:brightness(1.6) contrast(1.05) saturate(1.12) drop-shadow(0 0 30px rgba(0,0,0,.9))">
+ <div class="f" style="background:linear-gradient(0deg,rgba(3,6,8,.96) 12%,rgba(3,6,8,0) 48%)"></div>
+ <div class="n" style="right:44px;top:372px;text-align:right;font-size:92px">THE DATA IS</div>
+ <div class="n" style="right:44px;top:446px;text-align:right;font-size:204px;color:#FFD21F">LYING</div>
+</div>
+<script>
+nums.innerHTML=["$2.2M","$1.4M","$840K"].map((s,i)=>`<span class="x">${s}<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 ${[66,62,68][i]} C 30 ${[52,55,50][i]}, 65 ${[60,50,58][i]}, 100 ${[40,44,38][i]}" stroke="#FF2A1A" stroke-width="13" fill="none" vector-effect="non-scaling-stroke" stroke-linecap="round" style="stroke-width:12px"/></svg></span>`).join("")
+</script>

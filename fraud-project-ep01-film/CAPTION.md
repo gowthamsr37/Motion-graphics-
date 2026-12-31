@@ -38,7 +38,7 @@ Your turn: 236 payments in this file have a negative amount. Is it a mistake, or
 *(For you, not for posting: they are refunds. All 236 are online shop payments and none is fraud.)*
 
 ## Upload settings
-- Thumbnail `Ep01_Thumbnail.jpg`, subtitles `Ep01_Subtitles.srt` (English).
+- Thumbnail `Ep01_Thumbnail_1_The_Data_Is_Lying.jpg` (2 and 3 are for YouTube's "Test & compare"), subtitles `Ep01_Subtitles.srt` (English).
 - In "Altered or synthetic content", choose Yes: the people are realistic AI photos.
 - End screen: the last 9 seconds. Put the "next video" box inside the empty frame on the right.
 - Do not share `payments_truth.csv`; it is the answer key.
