@@ -1,8 +1,10 @@
-# Build a Fraud Detector, Episode 1 (YouTube, 1920x1080, realistic look): in progress
+# Build a Fraud Detector, Episode 1: "The data is lying" (YouTube, 1920x1080, 7:07)
 
-"The data is lying": Finance, the fraud team and Mia get three different fraud totals from one messy file; four clues (types, duplicates, missing values, impossible values) lead to $1,703,049 confirmed plus 10 unknown amounts.
+Realistic look (user photos, all approved). Finance ($2,165,464), the fraud team ($1,398,188) and Mia ($840,456) get three fraud totals from one messy file; four clues (types, duplicates, missing, impossible values) lead to $1,703,049 confirmed + 10 unknown amounts.
 
-- `scripts/script.py` narration -> `scripts/voice.py <models>` -> `public/voice.wav`, `src/timeline.json` (7:07, 70 shots). `scripts/facts.py` computes every number shown. `scripts/sound.py` makes the mix (drone 22 dB under the voice, silent while teaching).
-- `src/Plate.tsx` photo camera, `src/panels.ts` what is on Mia's monitor, `src/Film.tsx` shots. `scripts/pieces.sh` renders frame ranges two at a time.
-- Built so far: city, hacker, Joe (customer C12805, $9,990 at 1:06 AM on October 14), 520 red city lights, rows per day. The other shots are next.
-- User rule (Dec 2026): no slide-like graphics on photo shots, numbers live inside the scene; easy place names only (states are now NY, TX, FL, CA, NJ).
+- Story: `scripts/script.py` (narration, `{spoken|shown}`, shots; `p:` = teaching panel). `scripts/voice.py <models>` writes `public/voice.wav` + `src/timeline.json`. `scripts/sound.py` writes `public/mix.wav` (not committed, 78 MB): drone 22 dB under the voice in story shots, silent while teaching.
+- Numbers: `scripts/facts.py` computes everything on screen from `../fraud-project-data/payments.csv`; `notebook/` holds the same steps for viewers (`make_notebook.py`, then `run_notebook.py <folder with payments.csv>`).
+- Picture: `src/Plate.tsx` (photo + depth camera, live monitors), `src/panels.ts` (Mia's monitor), `src/screens.ts` (thief, meeting room, glass board, papers on the desk), `src/Film.tsx` (shots, cameras), `src/Thumb.tsx`.
+- Build: `npx remotion bundle src/index.ts --out-dir out/bundle`, `scripts/pieces.sh full $(cat out/ranges.txt)`, `scripts/master.sh`, `scripts/export_srt.py`. Stills: `scripts/check.sh <frames>`.
+- Rules from the user (Dec 2026): nothing slide-like on photo shots (numbers live inside the scene, e.g. 520 red city lights), easy place names only.
+- Joe = customer C12805, a real row: $9,990 online at 1:06 AM on October 14.

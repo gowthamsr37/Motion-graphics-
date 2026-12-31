@@ -21,6 +21,13 @@ for s in S[1:]:
     if s["id"] in strong: add(s["a"] - .02, hit, .11)
     elif story(s["id"]): add(s["a"] - .02, hit, .035)
 c = next(s for s in S if s["id"] == "count"); add(c["a"] + .7, swell, .035); add(W("a7", "8") + .32, bell, .028); add(W("a5", "$9,990") - .33, bell, .03); add(W("e3", "october") - .05, hit, .06)
+lowhit = lambda k, x, g=.045: add(W(k, x) - .05, hit, g)
+for k_, x_ in [("d3", "$840"), ("d6", "13,498"), ("e4", "1,197"), ("e13", "46"), ("f5", "46%"), ("f9", "almost"), ("g2", "18")]: lowhit(k_, x_)
+for k_, x_ in [("d14", "jumps"), ("e17", "total"), ("g8", "41"), ("g10", "one"), ("h5", "$1,703")]: add(W(k_, x_) + .25, bell, .02)
+r_ = np.arange(int(.35 * F)) / F; slide = lp(rng.normal(0, 1, len(r_)), 2600) * np.exp(-((r_ - .16) / .07) ** 2)
+for s in S:
+    if s["id"].startswith("clue"): add(s["a"] + .1, slide, .05)
+for k_ in ("i2", "i3", "i4", "i5"): add(G[k_]["s"] - .22, slide, .045)
 x = np.interp(t, np.arange(len(v)) / SR, v); mix = x + mu + rain + fx; sf.write(R / "public/mix.wav", np.stack([mix, mix], 1), F, subtype="PCM_16")
 def under(ids): z = np.concatenate([(mu + rain)[int(g["s"] * F):int(g["e"] * F)] for g in TL["segs"] if ids(g["shot"])]); return db(z)
 print("voice %.1f | bed in story %.1f | bed while teaching %.1f | peak %.2f" % (vo, under(story), under(lambda i: i.startswith("p:")), np.abs(mix).max()))
