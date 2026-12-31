@@ -1,4 +1,4 @@
-"""Write out/Fraud_Detector_Ep01.srt (the exact subtitle pages shown on screen) and the narration script with timestamps."""
+"""Write out/Fraud_Detector_Ep01_YouTube.srt (the exact subtitle pages shown on screen) and the narration script with timestamps."""
 import json
 import pathlib
 
@@ -21,5 +21,5 @@ for i, (a, b, text) in enumerate(pages, 1):
     lines += [str(i), f"{ts(a)} --> {ts(b)}", text, ""]
 out = ROOT / "out"
 out.mkdir(exist_ok=True)
-(out / "Fraud_Detector_Ep01.srt").write_text("\n".join(lines))
+(out / "Fraud_Detector_Ep01_YouTube.srt").write_text("\n".join(lines))
 print(f"{len(pages)} subtitle pages")

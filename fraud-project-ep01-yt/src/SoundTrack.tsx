@@ -1,68 +1,29 @@
-// Suspense mix: score.wav (drone + pulses, from scripts/gen-heist-audio.mjs), the narration, and SFX on the story beats.
+// Mix: narration, a mood-per-scene score that ducks under speech, a curtain whoosh on every cut, a soft pop per headline, SFX on the beats.
 import React from "react";
-import { Audio, Sequence, staticFile, useVideoConfig } from "remotion";
-import { sceneRange, sceneTiming, SceneId, voCues } from "./timing";
-
-type Hit = { at: number; file: string; vol: number };
-const useHits = (): Hit[] => {
-  const { fps } = useVideoConfig();
-  const A = (id: SceneId) => {
-    const base = sceneRange(fps, id).from;
-    const t = sceneTiming(fps, id);
-    return { base, sent: (i: number) => base + t.sent(i).from, cue: (tok: string, n = 0) => base + t.cue(tok, n), cueS: (i: number, tok: string) => base + t.cueS(i, tok) };
-  };
-  const hits: Hit[] = [];
-  const h = (at: number, file: string, vol: number) => hits.push({ at, file, vol });
-  const s1 = A("s1"), s2 = A("s2"), s3 = A("s3"), s4 = A("s4"), s5 = A("s5"), s6 = A("s6"), s7 = A("s7"), s8 = A("s8"), s9 = A("s9"), s10 = A("s10");
-  h(0, "boom.wav", 0.45);
-  h(s1.sent(1) - 4, "thud.wav", 0.55);
-  h(s1.cue("16.") - 2, "slam.wav", 0.6);
-  for (let k = 0; k < 4; k++) h(s1.sent(3) + 10 + k * 6, "blip.wav", 0.25);
-  [s2, s3, s4, s5, s6, s7, s8, s9, s10].forEach((s) => h(s.base, "glitch.wav", 0.25));
-  for (let k = 0; k < 12; k++) h(s2.sent(1) + Math.round(k * 9.5), "tick.wav", 0.2);
-  h(s2.sent(2) - 4, "swell.wav", 0.3);
-  h(s3.base + 4, "swoosh.wav", 0.3);
-  const typeAt = [s4.base + 10, s4.cue("read") - 2, s4.cue("df.shape") - 4, s5.base + 6, s6.cue("df.isnull().sum()") - 6, s7.cue("value_counts()") - 6, s8.cue("group") - 4];
-  typeAt.forEach((t) => h(t, "type.wav", 0.3));
-  h(s4.cue("6,362,620") - 4, "thud.wav", 0.5);
-  ["step", "type", "amount", "nameOrig", "nameDest", "isFraud"].forEach((w) => h(s5.cue(w) - 4, "blip.wav", 0.25));
-  h(s5.sent(5) - 4, "riser.wav", 0.3);
-  h(s5.sent(6) - 2, "slam.wav", 0.55);
-  h(s6.sent(1), "swell.wav", 0.3);
-  h(s7.sent(1) - 2, "thud.wav", 0.45);
-  h(s7.cue("0.13%.") - 4, "slam.wav", 0.45);
-  h(s7.sent(3) - 4, "swoosh.wav", 0.3);
-  h(s7.cue("imbalance.") - 4, "slam.wav", 0.55);
-  ["Payment:", "Debit:"].forEach((w) => h(s8.cue(w) - 4, "click.wav", 0.3));
-  h(s8.cue("Cash") - 4, "click.wav", 0.3);
-  h(s8.cue("Transfer:") - 4, "thud.wav", 0.5);
-  h(s8.cue("out:") - 4, "thud.wav", 0.5);
-  h(s8.sent(3) + 20, "swoosh.wav", 0.35);
-  h(s9.cue("flags") - 6, "type.wav", 0.3);
-  h(s9.cue("16.") - 4, "slam.wav", 0.55);
-  h(s9.sent(2) + 14, "slam.wav", 0.6);
-  ["A:", "B:", "C:", "D:"].forEach((w) => h(s10.cue(w) - 4, "blip.wav", 0.3));
-  h(s10.sent(1) - 4, "riser.wav", 0.35);
-  h(s10.cue("follow") + 10, "click.wav", 0.5);
-  return hits;
-};
-
-export const SoundTrack: React.FC = () => {
-  const { fps } = useVideoConfig();
-  const hits = useHits();
-  return (
-    <>
-      <Audio src={staticFile("audio/score.wav")} volume={0.55} />
-      {voCues(fps).map((c) => (
-        <Sequence key={c.id} from={c.from} layout="none">
-          <Audio src={staticFile(`vo/${c.id}.wav`)} volume={1} />
-        </Sequence>
-      ))}
-      {hits.map((x, i) => (
-        <Sequence key={i} from={Math.max(0, Math.round(x.at))} layout="none">
-          <Audio src={staticFile(`audio/${x.file}`)} volume={x.vol} />
-        </Sequence>
-      ))}
-    </>
-  );
-};
+import { Audio, interpolate, Sequence, staticFile } from "remotion";
+import TL from "./timeline.json";
+import { A, E, FPS, Q, SCENES, SEGS } from "./series/Show";
+type H = [number, string, number];
+const many = (at: number, n: number, step: number, f: string, v: number): H[] => Array.from({ length: n }, (_, i) => [at + i * step, f, v]);
+export const hits = (heads: number[]): H[] => [
+  ...SCENES.slice(1).map((s): H => [s.from - 9, "whoosh", 0.4]), ...SCENES.slice(1).map((s): H => [s.from + 1, "coins", 0.14]), ...heads.map((x): H => [x, "pop", 0.1]),
+  ...["d4", "e1", "f2", "f4", "f6", "g1", "h2", "h6", "h7", "i2", "k5"].flatMap((q): H[] => [[A(q) + 5, "type", 0.2], [A(q) + 26, "type", 0.2]]), ...[A("d5") - 10, A("e2") - 16, A("f3") - 6, A("f5") - 6, A("f7") - 6, A("g2") - 6, E("h2") + 8, A("h6") + 26, Q("h7", "56%") - 4, E("i2") + 8].map((x): H => [x, "ding", 0.22]),
+  [20, "snore", 0.2], [70, "snore", 0.16], [A("a2") - 6, "slide", 0.2], ...many(A("a2"), 6, 9, "step", 0.14), [A("a3") - 6, "rain", 0.25], [A("a3") + 2, "count", 0.25], [A("a4") - 4, "coins", 0.4], [A("a4") + 8, "whoosh", 0.35], [Q("a5", "good"), "stamp", 0.45], [Q("a5", "good") + 2, "ding", 0.25], [A("a6") - 10, "whoosh", 0.25], [A("a6") + 8, "wahwah", 0.22], [A("a7") - 6, "zoom", 0.25], [A("a7"), "shimmer", 0.2], [A("a8") - 6, "thump", 0.8], [A("a8") - 3, "tada", 0.35],
+  [A("b1"), "count", 0.2], [A("b2"), "tada", 0.22], [Q("b3", "learns") - 14, "rise", 0.25], [Q("b4", "warns"), "ring", 0.14], [A("b5") + 8, "thump", 0.7], [Q("b5", "6.3"), "count", 0.22], [Q("b6", "But"), "ding", 0.25], [A("b6") + 10, "clang", 0.25], [Q("b7", "code."), "stamp", 0.35], [Q("b7", "problem,"), "pop", 0.3], [Q("b7", "pile"), "pop", 0.3],
+  ...many(A("c1"), 4, 4, "pop", 0.2), ...["c2", "c3", "c4", "c5"].flatMap((q): H[] => [[A(q) - 9, "whoosh", 0.35], [A(q) - 3, "tada", 0.3], [A(q) - 3, "thump", 0.5]]), [A("c6") - 6, "tada", 0.25],
+  [Q("d1", "train"), "stamp", 0.4], [A("d2") - 8, "boing", 0.35], [A("d2") + 2, "thump", 0.5], ...many(Q("d2", "what's"), 3, 4, "pop", 0.25), [A("d4") + 12, "rain", 0.22], [A("d4") + 62, "rain", 0.2], [A("d5") - 2, "count", 0.28], [Q("d6", "column") - 4, "slide", 0.18],
+  [Q("e1", "Open"), "whoosh", 0.25], [A("e2") - 8, "tada", 0.25], [Q("e3", "743") - 12, "count", 0.22], [A("e4"), "coins", 0.25], [Q("e6", "zero.") - 18, "slide", 0.35], [A("e7"), "pop", 0.3], [Q("e8", "predict"), "ding", 0.3], ...many(A("e9") + 10, 3, 16, "pop", 0.3), [Q("e9", "supervised"), "tada", 0.2], [A("e10") + 6, "snore", 0.3], [Q("e10", "missed"), "wahwah", 0.2],
+  [Q("f1", "wrong."), "boing", 0.25], [A("f3"), "thump", 0.35], [A("f5"), "thump", 0.35], [A("f7") - 4, "rain", 0.2], [Q("f7", "fraud."), "clang", 0.3], [A("f9") - 3, "thump", 0.7], [Q("f9", "Write"), "stamp", 0.35], [Q("f10", "Real"), "boing", 0.3],
+  [A("g3"), "ding", 0.35], [A("g4") - 6, "rain", 0.25], ...many(E("g4") + 4, 3, 22, "tock", 0.4), [A("g5") - 6, "tada", 0.45], [A("g5") - 5, "thump", 0.6], [A("g6"), "boing", 0.25], [A("g6") + 14, "slide", 0.2], [Q("g6", "class"), "tada", 0.25], [Q("g7", "trick"), "wahwah", 0.16],
+  [A("h2"), "rain", 0.25], ...[0, 1, 2].map((i): H => [Q("h3", "Zero.", i) - 3, "ding", 0.35]), [Q("h4", "transfer,") - 8, "rain", 0.3], [Q("h4", "transfer,"), "thump", 0.4], [Q("h4", "out.") - 8, "rain", 0.3], [Q("h4", "out."), "thump", 0.4], [Q("h5", "move"), "boing", 0.3], [Q("h5", "move") + 18, "coins", 0.3], [Q("h5", "Then,"), "boing", 0.3], [Q("h5", "Then,") + 18, "coins", 0.35], [Q("h6", "four"), "tada", 0.25], [Q("h7", "drop"), "slide", 0.35], [Q("h7", "56%"), "pop", 0.35],
+  [E("i2") - 20, "rise", 0.25], [Q("i3", "16%"), "thump", 0.5], ...many(Q("i3", "Thieves"), 4, 4, "step", 0.2), [A("i4") - 6, "whoosh", 0.3], [A("i5"), "count", 0.22], [A("i7"), "count", 0.22], [Q("i7", "same!"), "tada", 0.35], [A("i8"), "rain", 0.2], [A("i8") + 24, "slide", 0.3], [A("i8") + 60, "snore", 0.25], [Q("i9", "483,000."), "pop", 0.3], [Q("i9", "2,000."), "pop", 0.3], [Q("i10", "count"), "ding", 0.25],
+  [A("j1") - 4, "thump", 0.6], [A("j2") - 4, "boing", 0.25], [Q("j2", "flag"), "stamp", 0.35], [A("j3") + 9, "count", 0.25], [Q("j3", "16."), "thump", 0.7], [A("j4") + 10, "wahwah", 0.35], [A("j5"), "pop", 0.25], ...many(A("j6") + 18, 6, 6, "stamp", 0.16), [A("j7"), "count", 0.22], [A("j8"), "count", 0.22], [Q("j8", "148") - 4, "rain", 0.35], [A("j9") - 4, "ring", 0.3], [A("j9") + 20, "ring", 0.25], [A("j10") - 4, "slide", 0.25], ...many(A("j11"), 8, 9, "step", 0.22),
+  [A("k1") - 8, "tada", 0.45], [Q("k1", "99.87%"), "shimmer", 0.35], [A("k3") - 5, "boing", 0.2], [Q("k4", "zero."), "wahwah", 0.45], [Q("k4", "zero.") - 2, "thump", 0.5], ...many(A("k5") + 14, 7, 15, "stamp", 0.13), [A("k6"), "thump", 0.5], [A("k7"), "tada", 0.2], [A("k8"), "tada", 0.2], [Q("k9", "zero."), "stamp", 0.35], [Q("k9", "0.2%."), "stamp", 0.35], [A("k10") - 5, "rise", 0.25], ...many(E("k10") + 4, 5, 27, "tock", 0.4), [A("k11") - 4, "tada", 0.5], [A("k11") - 3, "shimmer", 0.3],
+  [Q("l1", "Beat"), "tada", 0.4], [Q("l1", "Beat"), "thump", 0.6], ...["l2", "l3", "l4", "l5"].map((q): H => [A(q) - 5, "stamp", 0.3]), [A("l6"), "pop", 0.3], [A("l7") - 5, "whoosh", 0.35], [Q("l7", "98%"), "thump", 0.6], [A("l8"), "ding", 0.3], [A("l9"), "boing", 0.35], [A("l10") - 5, "tada", 0.3], [Q("l10", "Subscribe"), "stamp", 0.4], [Q("l10", "Subscribe") + 3, "shimmer", 0.35],
+];
+const duck = (f: number) => { let d = 99; for (const g of SEGS) d = Math.min(d, f < g.a ? g.a - f : f > g.b ? f - g.b : 0); return interpolate(d, [0, 14], [0.17, 0.36], { extrapolateRight: "clamp" }); };
+export const SoundTrack: React.FC<{ heads: number[] }> = ({ heads }) => (<>
+  <Audio src={staticFile("audio/score.wav")} volume={duck} />
+  {TL.scenes.map((s) => <Sequence key={s.id} from={Math.round(s.vo.at * FPS)} layout="none"><Audio src={staticFile(`vo/${s.id}.wav`)} volume={1} /></Sequence>)}
+  {hits(heads).map(([at, f, v], i) => <Sequence key={i} from={Math.max(0, Math.round(at))} durationInFrames={60} layout="none"><Audio src={staticFile(`audio/${f}.wav`)} volume={v} /></Sequence>)}
+</>);

@@ -83,7 +83,7 @@ def pages(tokens, times, seg_end, max_chars=46):
     for j in range(1, m + 1):
         for i in range(j - 1, -1, -1):
             chunk = tokens[i:j]
-            if any(t[-1] in ".!?…" for t in chunk[:-1]):
+            if any(t[-1] in ".!?…" and t not in ("Mr.", "A.M.") for t in chunk[:-1]):
                 break  # never run a page across a sentence end
             L = len(" ".join(chunk))
             if L > max_chars + 8 and len(chunk) > 1:
@@ -116,68 +116,66 @@ def pages(tokens, times, seg_end, max_chars=46):
     return res
 
 
+def pitch(x, k):
+    """Shift pitch by factor k (the clip is synthesized at speed / k first, so the pace is unchanged)."""
+    return x if k == 1 else np.interp(np.arange(0, len(x) - 1, k), np.arange(len(x)), x).astype(np.float32)
+
+
+def robot(x, sr):
+    t = np.arange(len(x)) / sr
+    d = int(0.011 * sr)
+    y = x * (0.72 + 0.28 * np.sign(np.sin(2 * np.pi * 52 * t)))
+    y[d:] += 0.45 * y[:-d]
+    return (y * 0.8).astype(np.float32)
+
+
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--model", default=None)
-    ap.add_argument("--clips", default=None, help="dir of pre-rendered clips named sha1(text)[:16].wav (Chatterbox), used instead of Kokoro")
-    ap.add_argument("--whisper", required=True)
-    args = ap.parse_args()
-    script = json.loads((ROOT / "scripts" / "voiceover.json").read_text())
-    tts = None if args.clips else Kokoro(str(pathlib.Path(args.model) / "model.onnx"), str(pathlib.Path(args.model) / "voices.npz"))
+    from concurrent.futures import ThreadPoolExecutor
     from faster_whisper import WhisperModel
+    ap = argparse.ArgumentParser(); ap.add_argument("--model", required=True); ap.add_argument("--whisper", required=True); args = ap.parse_args()
+    script = json.loads((ROOT / "scripts" / "voiceover.json").read_text())
+    tts = Kokoro(str(pathlib.Path(args.model) / "model.onnx"), str(pathlib.Path(args.model) / "voices.npz"))
+    asr = WhisperModel(args.whisper, device="cpu", compute_type="int8", cpu_threads=2, num_workers=2)
+    out = ROOT / "public" / "vo"; sr = 24000
 
-    asr = WhisperModel(args.whisper, device="cpu", compute_type="int8")
-    out = ROOT / "public" / "vo"
-    out.mkdir(parents=True, exist_ok=True)
+    def line(g):
+        v, sp, k = script["voices"][g["who"]]
+        a, _ = tts.create(g["text"], voice=v, speed=sp / k, lang=script["lang"])
+        c = pitch(trim(np.asarray(a, dtype=np.float32), sr), k)
+        c = c * (0.09 / max(1e-6, np.sqrt(np.mean(c[np.abs(c) > 0.02] ** 2))))  # every line equally loud
+        n = int(len(c) * 16000 / sr)
+        a16 = np.interp(np.linspace(0, len(c) - 1, n), np.arange(len(c)), c).astype(np.float32)
+        segs, _ = asr.transcribe(np.concatenate([a16, np.zeros(4800, np.float32)]), language="en", word_timestamps=True, beam_size=5, initial_prompt=g["caption"])
+        ws = [(w.word.strip(), w.start, w.end) for x in segs for w in x.words]
+        return (robot(c, sr) if g["who"] == "rulebot" else c), ws
 
-    cursor = 0.0
-    scenes = []
+    todo = [g for sc in script["scenes"] for g in sc["segments"]]
+    with ThreadPoolExecutor(2) as ex:
+        res = dict(zip([g["key"] for g in todo], ex.map(line, todo)))
+    cursor, scenes, env = 0.0, [], []
     for sc in script["scenes"]:
-        parts, seg_times = [], []
-        t = 0.0
-        speed = sc.get("speed", script["speed"])
-        sr = 24000
-        for seg in sc["segments"]:
-            if args.clips:
-                import hashlib
-                audio, sr = sf.read(str(pathlib.Path(args.clips) / (hashlib.sha1(seg["text"].encode()).hexdigest()[:16] + ".wav")), dtype="float32")
-                if audio.ndim > 1: audio = audio.mean(axis=1)
-            elif "fix" in seg:  # patch a word's pronunciation inside the phonemized sentence
-                ph = tts.tokenizer.phonemize(seg["text"], script["lang"])
-                for a, b in seg["fix"]:
-                    if a not in ph:
-                        raise SystemExit(f"fix '{a}' not found in: {ph}")
-                    ph = ph.replace(a, b)
-                audio, sr = tts.create(ph, voice=script["voice"], speed=speed, is_phonemes=True)
-            else:
-                audio, sr = tts.create(seg["text"], voice=script["voice"], speed=speed, lang=script["lang"])
-            clip = trim(np.asarray(audio, dtype=np.float32), sr)
-            seg_times.append({"caption": seg["caption"], "s": round(t, 3), "e": round(t + len(clip) / sr, 3)})
-            pause = seg.get("pause", 0.35)
-            parts += [clip, np.zeros(int(pause * sr), dtype=np.float32)]
-            t += len(clip) / sr + int(pause * sr) / sr
-        audio = np.concatenate(parts[:-1])
-        audio = audio * (0.9 / max(1e-6, np.abs(audio).max()))
-        sf.write(out / f"{sc['id']}.wav", audio, sr, subtype="PCM_16")
-        dur = len(audio) / sr
-        n = int(len(audio) * 16000 / sr)
-        a16 = np.interp(np.linspace(0, len(audio) - 1, n), np.arange(len(audio)), audio).astype(np.float32)
-        segs, _ = asr.transcribe(a16, language="en", word_timestamps=True, beam_size=5, initial_prompt=" ".join(s["caption"] for s in sc["segments"]))
-        words = [{"w": w.word.strip(), "s": round(w.start, 3), "e": round(w.end, 3)} for s in segs for w in s.words]
-
-        captions = []
-        for g in seg_times:
-            inside = [w for w in words if w["s"] >= g["s"] - 0.2 and w["e"] <= g["e"] + 0.25]
-            toks = g["caption"].split()
-            captions += pages(toks, align(toks, inside, g["s"], g["e"]), g["e"])
-
-        length = sc["lead"] + dur + sc["hold"]
-        scenes.append({"id": sc["id"], "title": sc["title"], "start": round(cursor, 3), "duration": round(length, 3),
-                       "vo": {"at": round(cursor + sc["lead"], 3), "duration": round(dur, 3), "words": words,
-                              "segments": seg_times, "captions": captions}})
-        print(f"{sc['id']} @ {cursor:6.2f}s: {dur:5.2f}s speech, scene {length:5.2f}s | {' '.join(w['w'] for w in words)}")
-        cursor += length
-    (ROOT / "src" / "timeline.json").write_text(json.dumps({"total": round(cursor, 3), "scenes": scenes}, indent=1))
+        parts, segs, words, t = [], [], [], 0.0
+        for g in sc["segments"]:
+            c, ws = res[g["key"]]
+            segs.append({"key": g["key"], "who": g["who"], "caption": g["caption"], "s": round(t, 3), "e": round(t + len(c) / sr, 3)})
+            w2 = [{"w": w, "s": round(t + a, 3), "e": round(t + b, 3)} for w, a, b in ws]; words += w2
+            heard = " ".join(w["w"] for w in w2)
+            if difflib.SequenceMatcher(a=[norm(x) for x in g["caption"].split()], b=[norm(x) for x in heard.split()]).ratio() < 0.75: print("CHECK", g["key"], "|", heard, "|", g["caption"])
+            p = np.zeros(int(g["pause"] * sr), np.float32); parts += [c, p]; t += (len(c) + len(p)) / sr
+        audio = np.concatenate(parts); audio = np.clip(audio, -0.98, 0.98); sf.write(out / f"{sc['id']}.wav", audio, sr, subtype="PCM_16")
+        caps = []
+        for g in segs:
+            toks = g["caption"].split(); inside = [w for w in words if w["s"] >= g["s"] - 0.02 and w["e"] <= g["e"] + 0.4]
+            caps += [{**c, "who": g["who"]} for c in pages(toks, align(toks, inside, g["s"], g["e"]), g["e"])]
+        dur = len(audio) / sr; L = sc["lead"] + dur + sc["hold"]
+        scenes.append({"id": sc["id"], "title": sc["title"], "start": round(cursor, 3), "duration": round(L, 3), "vo": {"at": round(cursor + sc["lead"], 3), "duration": round(dur, 3), "segments": segs, "captions": caps}})
+        for i in range(int(dur * 30)):  # loudness per video frame, drives the mouths
+            f = round((cursor + sc["lead"]) * 30) + i
+            while len(env) <= f: env.append(0)
+            x = audio[i * 800:(i + 1) * 800]; env[f] = int(min(9, np.sqrt(np.mean(x ** 2)) * 60))
+        print(f"{sc['id']} @ {cursor:6.1f}s {L:5.1f}s  {sc['title']}")
+        cursor += L
+    (ROOT / "src" / "timeline.json").write_text(json.dumps({"total": round(cursor, 3), "scenes": scenes, "env": "".join(map(str, env))}))
     print(f"total {cursor:.1f}s")
 
 
