@@ -1,5 +1,14 @@
 # Build a Fraud Detector: locked series rules (Eps 1–12)
 
+> **NEW LOCKED LOOK (user approved, Dec 2026: "This is super"): realistic true-crime case file. It replaces the toy cartoon, cast, voices and sound described further down.** Reference and engine: `../fraud-project-film-test/`.
+>
+> - **Pictures:** cinematic AI photos made by the user (teal + amber, 16:9, all screens blank), animated by us with depth camera moves, rain and light. Real rows, code and charts from `../fraud-project-data` go on the monitors (`src/Plate.tsx`). People never lip-sync.
+> - **Cast:** Amy (bank's Head of Fraud, stakeholder), Sam (team lead, guides with questions), Mia (junior data scientist), Ben (senior data engineer), Tim (junior data engineer), Joe (customer), Robo (old system, short joke only). Keep faces and clothes the same in every photo.
+> - **Voice:** `af_heart` narrator and women, `am_puck` men; about 0.95x; no pitch or robot effects; numbers spoken as words, exact figure on screen.
+> - **Sound:** dark drone about 22 dB under the voice, soft hits in the gaps, no music while teaching.
+> - **Story:** each data problem is a clue: spot, Mia's quick fix, what goes wrong, Sam's question, decision, code, check. Say "One file. Three different answers." ("Same file" sounds like "Sam file").
+> - **Order:** YouTube video first (code and detail), then cut the reel (no code). Label the story and data as made up.
+
 **Two videos per episode.** Reel (1080×1920, ~70–90 s): the story only, no code. YouTube (1920×1080): the same story with the code and full detail.
 
 ## The cast (never change what they mean)
