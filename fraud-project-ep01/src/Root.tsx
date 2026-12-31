@@ -11,6 +11,6 @@ export const RemotionRoot: React.FC = () => (
   <>
     {/* Instagram Reel, 1080×1920 (9:16), 30 fps */}
     <Composition id="FraudEp01" component={FraudEp01} durationInFrames={totalFrames(FPS)} fps={FPS} width={1080} height={1920} />
-    <Composition id="Cover" component={Cover} durationInFrames={totalFrames(FPS)} fps={FPS} width={1080} height={1920} />
+    <Composition id="Cover" component={Cover} durationInFrames={1} fps={FPS} width={1080} height={1920} />
   </>
 );

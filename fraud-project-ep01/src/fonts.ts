@@ -9,6 +9,7 @@ const faces: { family: string; file: string; weight: string; range?: string }[] 
     { family: "Plex Mono", file: `ibm-plex-mono-latin-${weight}-normal.woff2`, weight },
     { family: "Plex Mono", file: `ibm-plex-mono-latin-ext-${weight}-normal.woff2`, weight, range: EXT },
   ]),
+  ...["500", "600", "700"].map((weight) => ({ family: "Fredoka", file: `fredoka-latin-${weight}-normal.woff2`, weight })),
   { family: "Special Elite", file: "special-elite-latin-400-normal.woff2", weight: "400" },
   ...["600", "800"].map((weight) => ({ family: "Inter", file: `inter-latin-${weight}-normal.woff2`, weight })),
 ];

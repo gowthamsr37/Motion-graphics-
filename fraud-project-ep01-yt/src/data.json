@@ -1,0 +1,193 @@
+{
+ "title": "Which SQL window function? (ML Interview Series, cheat sheet)",
+ "series": "interview",
+ "items": [
+  {
+   "k": "ROW_NUMBER",
+   "e": "\ud83d\udd22",
+   "use": "1, 2, 3, 4 \u00b7 no ties",
+   "c": "cyan"
+  },
+  {
+   "k": "RANK",
+   "e": "\ud83e\udd47",
+   "use": "1, 2, 2, 4 \u00b7 skips",
+   "c": "orange"
+  },
+  {
+   "k": "DENSE_RANK",
+   "e": "\ud83c\udfc5",
+   "use": "1, 2, 2, 3 \u00b7 no gaps",
+   "c": "green"
+  },
+  {
+   "k": "LAG / LEAD",
+   "e": "\u23ea",
+   "use": "previous or next row",
+   "c": "violet"
+  },
+  {
+   "k": "SUM() OVER",
+   "e": "\u2795",
+   "use": "running totals",
+   "c": "yellow"
+  }
+ ],
+ "cover": {
+  "kicker": "THE CHEAT SHEET",
+  "lines": [
+   "WHICH",
+   "SQL WINDOW",
+   "FUNCTION?"
+  ],
+  "sizes": [
+   130,
+   120,
+   120
+  ],
+  "sub": "The most asked **SQL interview topic**.",
+  "benefits": [
+   {
+    "a": "5 Functions",
+    "b": "1 Screen",
+    "i": "check"
+   },
+   {
+    "a": "When to",
+    "b": "Use Each",
+    "i": "target"
+   },
+   {
+    "a": "Ace the",
+    "b": "Interview",
+    "i": "shield"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hookGrid",
+   "tag": "\u2764\ufe0f MOST LOVED INTERVIEW QUESTION",
+   "q": "\u201cWhich **window function**\nwould you use?\u201d",
+   "warn": "MOST MIX UP RANK AND DENSE_RANK \ud83d\ude2c"
+  },
+  {
+   "type": "item",
+   "i": 0,
+   "ex": {
+    "e": "\ud83d\udd22",
+    "t": "marks 95, 90, 90, 80 \u2192 **1, 2, 3, 4**"
+   },
+   "good": "unique numbers",
+   "bad": "ties get random order"
+  },
+  {
+   "type": "item",
+   "i": 1,
+   "ex": {
+    "e": "\ud83e\udd47",
+    "t": "marks 95, 90, 90, 80 \u2192 **1, 2, 2, 4**"
+   },
+   "good": "fair to ties",
+   "bad": "skips numbers"
+  },
+  {
+   "type": "item",
+   "i": 2,
+   "ex": {
+    "e": "\ud83c\udfc5",
+    "t": "marks 95, 90, 90, 80 \u2192 **1, 2, 2, 3**"
+   },
+   "good": "no gaps",
+   "bad": "not unique"
+  },
+  {
+   "type": "item",
+   "i": 3,
+   "ex": {
+    "e": "\u23ea",
+    "t": "today's sales vs **yesterday's** \u2192 growth"
+   },
+   "good": "compare rows",
+   "bad": "needs ORDER BY"
+  },
+  {
+   "type": "item",
+   "i": 4,
+   "ex": {
+    "e": "\u2795",
+    "t": "total sales **so far**, day by day"
+   },
+   "good": "running totals",
+   "bad": "frame rules confuse"
+  },
+  {
+   "type": "rule",
+   "title": "ask: **what's the question?**",
+   "rows": [
+    {
+     "q": "remove duplicates, latest row",
+     "i": 0,
+     "w": "duplicates"
+    },
+    {
+     "q": "ranking with gaps",
+     "i": 1,
+     "w": "gaps"
+    },
+    {
+     "q": "nth highest salary",
+     "i": 2,
+     "w": "salary"
+    },
+    {
+     "q": "compare with previous row",
+     "i": 3,
+     "w": "previous"
+    },
+    {
+     "q": "running total",
+     "i": 4,
+     "w": "running"
+    }
+   ]
+  },
+  {
+   "type": "answer",
+   "rows": [
+    {
+     "k": "TIES",
+     "t": "ROW_NUMBER unique \u00b7 RANK skips \u00b7 DENSE_RANK no gaps",
+     "c": "orange",
+     "w": "ties"
+    },
+    {
+     "k": "ROWS",
+     "t": "LAG / LEAD compare neighbouring rows",
+     "c": "violet",
+     "w": "lag"
+    },
+    {
+     "k": "TOTALS",
+     "t": "SUM() OVER (PARTITION BY \u2026 ORDER BY \u2026)",
+     "c": "yellow",
+     "w": "partition"
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "chips": [
+    {
+     "l": "2nd highest \u2192 DENSE_RANK",
+     "c": "green"
+    },
+    {
+     "l": "duplicates \u2192 ROW_NUMBER",
+     "c": "cyan"
+    }
+   ]
+  }
+ ],
+ "notes": "- RANK leaves gaps after ties; DENSE_RANK does not; ROW_NUMBER breaks ties arbitrarily unless ORDER BY makes them unique.\n- With ORDER BY, SUM() OVER defaults to RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW.\n- LAG(col, 1) returns NULL for the first row unless a default is given."
+}

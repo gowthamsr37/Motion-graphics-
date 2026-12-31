@@ -5,7 +5,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 mkdir -p out
 B=${BROWSER:+--browser-executable=$BROWSER}
-node scripts/gen-ep-audio.mjs > /dev/null
+node scripts/gen-toy-audio.mjs > /dev/null
 rm -rf out/bundle && npx remotion bundle src/index.ts --out-dir out/bundle | tail -1
 npx remotion render out/bundle FraudEp01 out/raw.mp4 --codec h264 --crf 16 --concurrency 4 --overwrite $B > out/render.log 2>&1
 npx remotion still out/bundle Cover out/Fraud_Detector_Ep01_Cover.png --overwrite $B | tail -1

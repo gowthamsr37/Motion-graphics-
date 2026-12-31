@@ -1,33 +1,20 @@
-// Cover: "BUILD A FRAUD DETECTOR · EP 01 / 12": case-file poster with the 8,213 vs 16 hook and a code cell.
+// SERIES COVER (locked for all 12 episodes): two-line question, a crowd of coins with the thief front and centre.
+// Everything important sits inside the middle 1080×1440 grid crop.
 import React from "react";
 import { AbsoluteFill } from "remotion";
-import { F, Grain, K, Room } from "./Heist";
-
-export const Cover: React.FC = () => (
-  <AbsoluteFill style={{ background: K.bg }}>
-    <Room glow={K.red} heat={0.35} />
-    <div style={{ position: "absolute", left: 0, right: 0, top: 250, textAlign: "center" }}>
-      <div style={{ display: "inline-block", background: K.red, color: "#000", fontFamily: F.mono, fontWeight: 700, fontSize: 40, letterSpacing: "0.14em", padding: "12px 30px" }}>BUILD WITH ME · EP 01 / 12</div>
+import { Backdrop, big, C, FONT, pill, Stage, toy } from "./series/Toy";
+export const Cover: React.FC<{ ep?: number; l1?: string; l2?: string; topic?: string }> = ({ ep = 1, l1 = "Can you spot", l2 = "the thief?", topic = "MEET THE DATA" }) => (
+  <AbsoluteFill style={{ background: C.bg2 }}>
+    <Backdrop />
+    <Stage draw={(c) => {
+      for (let i = 0; i < 77; i++) { const col = i % 7, r = Math.floor(i / 7); toy(c, (i * 7) % 5 === 0 ? "coin_shock" : "coin", 78 + col * 154 + (r % 2 ? 0 : 0), 820 + r * 118, 215, { rot: ((i * 37) % 11 - 5) * 0.03 }); }
+      const g = c.createRadialGradient(540, 1100, 200, 540, 1100, 760); g.addColorStop(0, "rgba(18,6,31,.75)"); g.addColorStop(0.6, "rgba(18,6,31,.35)"); g.addColorStop(1, "rgba(18,6,31,.1)"); c.fillStyle = g; c.fillRect(0, 700, 1080, 1220);
+      toy(c, "bad", 540, 1090, 780, { rot: -0.06, shadow: true }); big(c, "1 in 775", 540, 1510, 150, C.gold, 1, 1, -0.03); pill(c, "@curious_datascientist", 540, 1635, 42, C.ink, "#fff");
+    }} />
+    <div style={{ position: "absolute", left: 0, right: 0, top: 262, textAlign: "center", fontFamily: FONT, fontWeight: 700, color: "#fff" }}>
+      <div style={{ display: "inline-flex", gap: 16, alignItems: "center", fontSize: 44, letterSpacing: "0.04em" }}><span>BUILD A FRAUD DETECTOR</span><span style={{ background: C.gold, color: C.ink, borderRadius: 99, padding: "2px 26px" }}>EP {ep}</span></div>
+      <div style={{ fontSize: 158, lineHeight: 1.0, marginTop: 14, whiteSpace: "nowrap", textShadow: "0 12px 0 #0A0218, 0 20px 50px rgba(0,0,0,.6)" }}>{l1}<br /><span style={{ color: C.red }}>{l2}</span></div>
+      <div style={{ fontSize: 38, fontWeight: 600, letterSpacing: "0.16em", color: C.gold, marginTop: 10 }}>EPISODE {ep} · {topic}</div>
     </div>
-    <div style={{ position: "absolute", left: 0, right: 0, top: 350, textAlign: "center", fontFamily: F.title, fontWeight: 700, fontSize: 150, lineHeight: 0.98, color: K.white, textTransform: "uppercase", textShadow: "0 8px 40px #000" }}>
-      Build a<br /><span style={{ color: K.red }}>fraud</span><br />detector
-    </div>
-    <div style={{ position: "absolute", left: 90, right: 90, top: 860, display: "flex", gap: 6 }}>
-      {Array.from({ length: 12 }, (_, i) => <div key={i} style={{ flex: 1, height: 18, background: i === 0 ? K.red : "#2A2622" }} />)}
-    </div>
-    <div style={{ position: "absolute", left: 0, right: 0, top: 920, textAlign: "center", fontFamily: F.mono, fontWeight: 700, fontSize: 34, color: K.dim, letterSpacing: "0.1em" }}>EPISODE 1 · MEET THE DATA</div>
-    <div style={{ position: "absolute", left: 100, right: 100, top: 1010, background: "#0B0D12", border: "2px solid #262A33", borderRadius: 18, overflow: "hidden" }}>
-      <div style={{ height: 40, background: "#151821", display: "flex", alignItems: "center", gap: 10, padding: "0 18px" }}>{["#FF5F57", "#FEBC2E", "#28C840"].map((c) => <div key={c} style={{ width: 14, height: 14, borderRadius: 7, background: c }} />)}</div>
-      <div style={{ padding: "20px 28px", fontFamily: F.mono, fontWeight: 500, fontSize: 36, color: K.white, lineHeight: 1.6 }}>
-        <div><span style={{ color: "#5C8DFF" }}>In:</span> df.isFraud.<span style={{ color: K.cool }}>sum</span>()</div>
-        <div><span style={{ color: K.red }}>Out:</span> <b style={{ color: K.red }}>8,213 frauds</b></div>
-        <div><span style={{ color: K.red }}>Out:</span> <b style={{ color: K.amber }}>old system caught 16</b></div>
-      </div>
-    </div>
-    <div style={{ position: "absolute", left: 0, right: 0, top: 1340, textAlign: "center", fontFamily: F.title, fontWeight: 700, fontSize: 64, color: K.white, textTransform: "uppercase" }}>Can we beat <span style={{ color: K.amber }}>16</span>?</div>
-    <div style={{ position: "absolute", left: 0, right: 0, top: 1460, textAlign: "center", fontFamily: F.mono, fontWeight: 700, fontSize: 36, color: K.white }}>@curious_datascientist</div>
-    <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: 118, background: "#000" }} />
-    <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 118, background: "#000" }} />
-    <Grain amt={0.08} />
   </AbsoluteFill>
 );

@@ -1,26 +1,30 @@
 # Caption
 
-6.3 million transactions. 8,213 frauds. The bank's system caught… 16. 😳
+One of these 775 payments is a thief. Did you spot him before the reveal? 👀
 
-Episode 1 of BUILD A FRAUD DETECTOR WITH ME 🕵️‍♀️ (12 episodes, real Python, real data)
+6.3 million payments. 8,213 thieves. The old system caught 16.
 
-Today we meet the data (PaySim):
-1️⃣ df.shape → 6,362,620 rows × 11 columns
-2️⃣ df.head() → what every column means (isFraud = our label)
-3️⃣ df.isnull().sum() → 0 missing values
-4️⃣ value_counts() → only 0.13% fraud = CLASS IMBALANCE
-5️⃣ groupby("type") → every fraud is a TRANSFER or CASH_OUT
+🔎 Clue 1: they only hide in transfers and cash outs
+🌙 Clue 2: at 3 A.M., 1 payment in 6 is fraud (at noon it's 1 in 1,400)
+⚠️ The trap: call everyone honest and you're 99.87% accurate, and you catch nobody
 
-Our goal for the series: beat 16 🎯
+We're building a fraud detector from scratch in 12 episodes. The number to beat: 16.
 
-💬 Comment "CODE" and I'll send you the notebook
-🔔 Follow for Ep 2: follow the thief (98% of frauds do one strange thing…)
+💻 Full code on YouTube: Curious Data Scientist
+📌 Save this and follow @curious_datascientist for Ep 2
 
-#datascience #machinelearning #python #pandas #frauddetection #dataanalytics #mlprojects #curious_datascientist
+(Data: PaySim, a public simulated mobile-money dataset.)
 
-# Poll (story / caption poll)
-A model that always says "not fraud". What's its accuracy?
-A) 50%  B) 87%  C) 99.87%  D) 0%
+#datascience #machinelearning #frauddetection #python #datasciencestudent #learndatascience
 
-# Pinned comment
-Answer: C) 99.87%! It never catches a single fraud, yet looks 99.87% accurate. That's why accuracy is the wrong metric here. We fix it in Ep 5 👀 Comment CODE for the notebook.
+## Poll
+Did you spot the thief before the reveal?
+A) Yes, instantly · B) Just in time · C) No chance · D) I'm watching again
+
+## Pinned comment
+Comment the row and column where he was hiding 👇 First correct answer gets pinned. (Row 1 is the top, column 1 is the left.)
+
+(Answer for you: row 17, column 22.)
+
+## Before posting
+The reel sends people to YouTube for the code, so publish the YouTube video first, or on the same day.

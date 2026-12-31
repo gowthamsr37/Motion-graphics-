@@ -1,0 +1,465 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 1.0,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "The case",
+   "lead": 0.5,
+   "hold": 0.4,
+   "segments": [
+    {
+     "text": "Six point three million transactions. One month. And hidden inside them, eight thousand, two hundred and thirteen frauds.",
+     "caption": "6.3 million transactions. One month. And hidden inside them, 8,213 frauds.",
+     "pause": 0.45
+    },
+    {
+     "text": "The system that was supposed to stop them flagged just sixteen.",
+     "caption": "The system that was supposed to stop them flagged just 16.",
+     "pause": 0.6
+    },
+    {
+     "text": "In this project, we'll build something better. A real fraud detector, from the raw data all the way to a working app.",
+     "caption": "In this project, we'll build something better. A real fraud detector, from the raw data all the way to a working app.",
+     "pause": 0.45
+    },
+    {
+     "text": "And in this first episode, the data will give up three clues. Including a strange pattern at three A.M., and a rule that doesn't do what it says.",
+     "caption": "And in this first episode, the data will give up three clues. Including a strange pattern at 3 A.M., and a rule that doesn't do what it says.",
+     "pause": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "The plan",
+   "lead": 0.5,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "This is Curious Data Scientist, and you're watching episode one of twelve. Here's the full case plan.",
+     "caption": "This is Curious Data Scientist, and you're watching episode 1 of 12. Here's the full case plan.",
+     "pause": 0.45
+    },
+    {
+     "text": "First, we explore. We meet the data, follow the thief, and find out where frauds hide.",
+     "caption": "First, we explore. We meet the data, follow the thief, and find out where frauds hide.",
+     "pause": 0.45
+    },
+    {
+     "text": "Then, we prepare. We build features, avoid the accuracy trap, and fix the imbalance.",
+     "caption": "Then, we prepare. We build features, avoid the accuracy trap, and fix the imbalance.",
+     "pause": 0.45
+    },
+    {
+     "text": "After that, we model. Three models face off, we choose the right metrics, and decide where to draw the line.",
+     "caption": "After that, we model. Three models face off, we choose the right metrics, and decide where to draw the line.",
+     "pause": 0.45
+    },
+    {
+     "text": "And finally, we ship. We explain each decision, try detection without labels, and turn it all into an app.",
+     "caption": "And finally, we ship. We explain each decision, try detection without labels, and turn it all into an app.",
+     "pause": 0.6
+    },
+    {
+     "text": "To follow along, you need three things. Python. A notebook, like Jupyter or Google Colab. And pandas, which you install with one line. pip install pandas.",
+     "caption": "To follow along, you need three things. Python. A notebook, like Jupyter or Google Colab. And pandas, which you install with one line: pip install pandas.",
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "The evidence",
+   "lead": 0.5,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "Let's look at the evidence. Our dataset is called PaySim.",
+     "caption": "Let's look at the evidence. Our dataset is called PaySim.",
+     "pause": 0.45
+    },
+    {
+     "text": "Why not use real bank data? Because transactions are private, and banks almost never publish them.",
+     "caption": "Why not use real bank data? Because transactions are private, and banks almost never publish them.",
+     "pause": 0.45
+    },
+    {
+     "text": "So researchers took one month of logs, from a real mobile money service in Africa, and built a simulator that behaves like it.",
+     "caption": "So researchers took one month of logs, from a real mobile money service in Africa, and built a simulator that behaves like it.",
+     "pause": 0.45
+    },
+    {
+     "text": "Then, they added thieves. Fake customers who take over an account, move the money out, and cash it.",
+     "caption": "Then, they added thieves. Fake customers who take over an account, move the money out, and cash it.",
+     "pause": 0.45
+    },
+    {
+     "text": "That gives us something very valuable. A complete answer key. We know exactly which transactions are fraud.",
+     "caption": "That gives us something very valuable. A complete answer key. We know exactly which transactions are fraud.",
+     "pause": 0.45
+    },
+    {
+     "text": "But keep one thing in mind. Simulated thieves are more predictable than real ones. So this is excellent practice, not proof that a model would work in a real bank.",
+     "caption": "But keep one thing in mind. Simulated thieves are more predictable than real ones. So this is excellent practice, not proof that a model would work in a real bank.",
+     "pause": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Loading the data",
+   "lead": 0.5,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "Open a notebook, and let's write the first line. Import pandas as p d. Pandas is the Python library for working with tables, and p d is just its nickname.",
+     "caption": "Open a notebook, and let's write the first line: import pandas as pd. Pandas is the Python library for working with tables, and pd is just its nickname.",
+     "pause": 0.45
+    },
+    {
+     "text": "Next, read csv opens the file, and stores it in a variable called d f. That's short for DataFrame.",
+     "caption": "Next, read_csv opens the file, and stores it in a variable called df. That's short for DataFrame.",
+     "pause": 0.45
+    },
+    {
+     "text": "Think of it as a giant spreadsheet that you control with code.",
+     "caption": "Think of it as a giant spreadsheet that you control with code.",
+     "pause": 0.45
+    },
+    {
+     "text": "How giant? d f dot shape tells us. Six million, three hundred and sixty two thousand, six hundred and twenty rows, and eleven columns.",
+     "caption": "How giant? df.shape tells us: 6,362,620 rows, and 11 columns.",
+     "pause": 0.45
+    },
+    {
+     "text": "An Excel sheet stops at about one million rows. This is six times bigger, and pandas handles it in one line.",
+     "caption": "An Excel sheet stops at about one million rows. This is six times bigger, and pandas handles it in one line.",
+     "pause": 0.45
+    },
+    {
+     "text": "Now, d f dot info. It lists every column and its type. Eight columns hold numbers, and three hold text. Together, they take about seven hundred megabytes of memory here.",
+     "caption": "Now, df.info(). It lists every column and its type. Eight columns hold numbers, and three hold text. Together, they take about 700 megabytes of memory here.",
+     "pause": 0.45
+    },
+    {
+     "text": "If that's too heavy for your laptop, add n rows equals five hundred thousand. Your numbers will be different, but every step stays the same.",
+     "caption": "If that's too heavy for your laptop, add nrows=500000. Your numbers will be different, but every step stays the same.",
+     "pause": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Reading the columns",
+   "lead": 0.5,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "d f dot head shows the first five rows. Eleven columns can feel like a lot, so let's follow just one transaction. The row with index two.",
+     "caption": "df.head() shows the first five rows. Eleven columns can feel like a lot, so let's follow just one transaction. The row with index 2.",
+     "pause": 0.45
+    },
+    {
+     "text": "Step is time. One step is one hour, and the data covers seven hundred and forty three of them.",
+     "caption": "step is time. One step is one hour, and the data covers 743 of them.",
+     "pause": 0.45
+    },
+    {
+     "text": "Type is the kind of transaction. A payment, a transfer, a cash out, a cash in, or a debit. This one is a transfer.",
+     "caption": "type is the kind of transaction. A payment, a transfer, a cash out, a cash in, or a debit. This one is a transfer.",
+     "pause": 0.45
+    },
+    {
+     "text": "Amount is how much money moved. Here, one hundred and eighty one.",
+     "caption": "amount is how much money moved. Here, 181.",
+     "pause": 0.45
+    },
+    {
+     "text": "Name orig is the sender. The two balances next to it show their money before, and after. One hundred and eighty one, and then, zero.",
+     "caption": "nameOrig is the sender. The two balances next to it show their money before, and after. 181, and then, 0.",
+     "pause": 0.45
+    },
+    {
+     "text": "Name dest is the receiver, with the same two balances. But look closely. They just received one hundred and eighty one, and their balance still says zero.",
+     "caption": "nameDest is the receiver, with the same two balances. But look closely. They just received 181, and their balance still says 0.",
+     "pause": 0.45
+    },
+    {
+     "text": "Strange, right? Write that down. We'll turn it into a feature in episode four.",
+     "caption": "Strange, right? Write that down. We'll turn it into a feature in episode 4.",
+     "pause": 0.45
+    },
+    {
+     "text": "Now, the two most important columns. Is fraud is the truth. One means fraud, zero means genuine. This is our label. The answer our model will learn to predict.",
+     "caption": "Now, the two most important columns. isFraud is the truth. 1 means fraud, 0 means genuine. This is our label. The answer our model will learn to predict.",
+     "pause": 0.45
+    },
+    {
+     "text": "Is flagged fraud is only what the old system said. One is the truth, the other is an alarm. And here, the alarm stayed silent.",
+     "caption": "isFlaggedFraud is only what the old system said. One is the truth, the other is an alarm. And here, the alarm stayed silent.",
+     "pause": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Checking the evidence",
+   "lead": 0.5,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "Before any analysis, question the evidence. I run three quick checks on every new dataset.",
+     "caption": "Before any analysis, question the evidence. I run three quick checks on every new dataset.",
+     "pause": 0.45
+    },
+    {
+     "text": "Check one. Missing values. is null, dot sum, counts the empty cells in each column. Zero, everywhere.",
+     "caption": "Check one. Missing values. isnull().sum() counts the empty cells in each column. Zero, everywhere.",
+     "pause": 0.45
+    },
+    {
+     "text": "Check two. Duplicates. The same row recorded twice would be counted twice. Again, zero.",
+     "caption": "Check two. Duplicates. The same row recorded twice would be counted twice. Again, zero.",
+     "pause": 0.45
+    },
+    {
+     "text": "Check three. Impossible values. A transaction with an amount of zero makes no sense. So let's search for them.",
+     "caption": "Check three. Impossible values. A transaction with an amount of zero makes no sense. So let's search for them.",
+     "pause": 0.45
+    },
+    {
+     "text": "We find sixteen. And here's the surprise. Every single one is a cash out, and every single one is fraud.",
+     "caption": "We find 16. And here's the surprise. Every single one is a cash out, and every single one is fraud.",
+     "pause": 0.45
+    },
+    {
+     "text": "By the way, these aren't the sixteen that the old system flagged. Those were all transfers. It's a pure coincidence.",
+     "caption": "By the way, these aren't the 16 that the old system flagged. Those were all transfers. It's a pure coincidence.",
+     "pause": 0.45
+    },
+    {
+     "text": "A careless analyst would delete these rows as errors, and throw away sixteen real frauds. So always look, before you clean.",
+     "caption": "A careless analyst would delete these rows as errors, and throw away 16 real frauds. So always look, before you clean.",
+     "pause": 0.6
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "Class imbalance",
+   "lead": 0.5,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "Now, the big question. How many frauds are there? We take the is fraud column, and call value counts.",
+     "caption": "Now, the big question. How many frauds are there? We take the isFraud column, and call value_counts().",
+     "pause": 0.45
+    },
+    {
+     "text": "Over six point three million genuine transactions. And eight thousand, two hundred and thirteen frauds. That's zero point one three percent.",
+     "caption": "Over 6.3 million genuine transactions. And 8,213 frauds. That's 0.13%.",
+     "pause": 0.45
+    },
+    {
+     "text": "In other words, one in every seven hundred and seventy five. Here are seven hundred and seventy five dots. Can you spot the fraud?",
+     "caption": "In other words, one in every 775. Here are 775 dots. Can you spot the fraud?",
+     "pause": 1.6
+    },
+    {
+     "text": "There it is. This is called class imbalance. One class is enormous, and the other is tiny.",
+     "caption": "There it is. This is called class imbalance. One class is enormous, and the other is tiny.",
+     "pause": 0.45
+    },
+    {
+     "text": "Why does it matter? Imagine a lazy model that says genuine, every single time. It would be right ninety nine point eight seven percent of the time.",
+     "caption": "Why does it matter? Imagine a lazy model that says \"genuine\", every single time. It would be right 99.87% of the time.",
+     "pause": 0.45
+    },
+    {
+     "text": "And it would catch zero thieves. So in this project, we never trust accuracy alone. We'll deal with that properly in episode five.",
+     "caption": "And it would catch zero thieves. So in this project, we never trust accuracy alone. We'll deal with that properly in episode 5.",
+     "pause": 0.6
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "Clue 1: where",
+   "lead": 0.5,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "Clue number one. Where do frauds happen? We group the rows by type, and add up the is fraud column.",
+     "caption": "Clue number one. Where do frauds happen? We group the rows by type, and add up the isFraud column.",
+     "pause": 0.45
+    },
+    {
+     "text": "Payments, zero. Cash in, zero. Debit, zero.",
+     "caption": "Payments, zero. Cash in, zero. Debit, zero.",
+     "pause": 0.45
+    },
+    {
+     "text": "Transfers, four thousand and ninety seven. And cash outs, four thousand, one hundred and sixteen.",
+     "caption": "Transfers, 4,097. And cash outs, 4,116.",
+     "pause": 0.45
+    },
+    {
+     "text": "They look equally dangerous. But counts can mislead you, because there are four times as many cash outs as transfers.",
+     "caption": "They look equally dangerous. But counts can mislead you, because there are four times as many cash outs as transfers.",
+     "pause": 0.45
+    },
+    {
+     "text": "So let's change one word. Sum becomes mean, and now we get the fraud rate. Transfers, zero point seven seven percent. Cash outs, zero point one eight. So a transfer is about four times riskier.",
+     "caption": "So let's change one word. sum becomes mean, and now we get the fraud rate. Transfers, 0.77%. Cash outs, 0.18%. So a transfer is about four times riskier.",
+     "pause": 0.45
+    },
+    {
+     "text": "And it tells a story. The thief transfers the victim's money to another account. Then, a matching cash out takes it away.",
+     "caption": "And it tells a story. The thief transfers the victim's money to another account. Then, a matching cash out takes it away.",
+     "pause": 0.45
+    },
+    {
+     "text": "This is great news for our model. We can drop three of the five types, lose more than half of the rows, and not lose a single fraud.",
+     "caption": "This is great news for our model. We can drop three of the five types, lose more than half of the rows, and not lose a single fraud.",
+     "pause": 0.6
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "Clue 2: when",
+   "lead": 0.5,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "Clue number two. When do frauds happen? Step counts the hours from the start. So how do we get the hour of the day?",
+     "caption": "Clue number two. When do frauds happen? step counts the hours from the start. So how do we get the hour of the day?",
+     "pause": 0.45
+    },
+    {
+     "text": "With the modulo operator, the percent sign. It gives the remainder of a division. Take step twenty seven. Divide by twenty four, and three is left over. So, three A.M., if we assume the clock starts at midnight.",
+     "caption": "With the modulo operator, the percent sign. It gives the remainder of a division. Take step 27. Divide by 24, and 3 is left over. So, 3 A.M., if we assume the clock starts at midnight.",
+     "pause": 0.45
+    },
+    {
+     "text": "Now, let's draw the fraud rate for every hour. During the day, it's almost flat. Less than zero point one percent.",
+     "caption": "Now, let's draw the fraud rate for every hour. During the day, it's almost flat. Around 0.1% or less.",
+     "pause": 0.45
+    },
+    {
+     "text": "But look at the night. At three A.M., sixteen percent of all transactions are fraud. By five A.M., it's twenty two percent.",
+     "caption": "But look at the night. At 3 A.M., 16% of all transactions are fraud. By 5 A.M., it's 22%.",
+     "pause": 0.45
+    },
+    {
+     "text": "So, do thieves only work at night? No. And this is a trap that catches many beginners. Let's count the frauds instead. It's roughly the same number, every hour, day and night.",
+     "caption": "So, do thieves only work at night? No. And this is a trap that catches many beginners. Let's count the frauds instead. It's roughly the same number, every hour, day and night.",
+     "pause": 0.45
+    },
+    {
+     "text": "What changes is everyone else. Genuine customers are asleep. Same number of thieves, but a much smaller crowd to hide in.",
+     "caption": "What changes is everyone else. Genuine customers are asleep. Same number of thieves, but a much smaller crowd to hide in.",
+     "pause": 0.45
+    },
+    {
+     "text": "So the hour will be a useful feature. But remember the lesson. Always look at the count, and the rate, together.",
+     "caption": "So the hour will be a useful feature. But remember the lesson. Always look at the count, and the rate, together.",
+     "pause": 0.6
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "title": "Clue 3: the broken rule",
+   "lead": 0.5,
+   "hold": 0.5,
+   "segments": [
+    {
+     "text": "Clue number three. The old system. The documentation says it flags every transfer above two hundred thousand.",
+     "caption": "Clue number three. The old system. The documentation says it flags every transfer above 200,000.",
+     "pause": 0.45
+    },
+    {
+     "text": "But a good detective doesn't trust the paperwork. So let's test it. How many transfers are above two hundred thousand?",
+     "caption": "But a good detective doesn't trust the paperwork. So let's test it. How many transfers are above 200,000?",
+     "pause": 0.45
+    },
+    {
+     "text": "Four hundred and nine thousand, one hundred and ten. And how many were flagged? Sixteen.",
+     "caption": "409,110. And how many were flagged? 16.",
+     "pause": 0.6
+    },
+    {
+     "text": "So the rule on paper is not the rule in the data. If you had trusted the documentation, you would have been wrong.",
+     "caption": "So the rule on paper is not the rule in the data. If you had trusted the documentation, you would have been wrong.",
+     "pause": 0.45
+    },
+    {
+     "text": "But what if the rule had worked as written? It would have caught two thousand, seven hundred and forty frauds. A third of them. But with more than four hundred thousand false alarms.",
+     "caption": "But what if the rule had worked as written? It would have caught 2,740 frauds. A third of them. But with more than 400,000 false alarms.",
+     "pause": 0.45
+    },
+    {
+     "text": "That's about one hundred and forty eight innocent customers blocked, for every thief caught.",
+     "caption": "That's about 148 innocent customers blocked, for every thief caught.",
+     "pause": 0.45
+    },
+    {
+     "text": "One simple rule can't solve this. We need a model that looks at many clues together. So here's our goal. Beat sixteen, without blaming everyone else.",
+     "caption": "One simple rule can't solve this. We need a model that looks at many clues together. So here's our goal: beat 16, without blaming everyone else.",
+     "pause": 0.6
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "title": "Case notes",
+   "lead": 0.5,
+   "hold": 9.0,
+   "segments": [
+    {
+     "text": "Let's close today's case file. Four things to remember.",
+     "caption": "Let's close today's case file. Four things to remember.",
+     "pause": 0.45
+    },
+    {
+     "text": "One. Only zero point one three percent is fraud, so accuracy alone will fool you.",
+     "caption": "One. Only 0.13% is fraud, so accuracy alone will fool you.",
+     "pause": 0.45
+    },
+    {
+     "text": "Two. Fraud lives only in transfers and cash outs.",
+     "caption": "Two. Fraud lives only in transfers and cash outs.",
+     "pause": 0.45
+    },
+    {
+     "text": "Three. Fraud stands out at night, because the crowd is gone.",
+     "caption": "Three. Fraud stands out at night, because the crowd is gone.",
+     "pause": 0.45
+    },
+    {
+     "text": "And four. The old rule doesn't do what it says. So test everything.",
+     "caption": "And four. The old rule doesn't do what it says. So test everything.",
+     "pause": 0.6
+    },
+    {
+     "text": "Now, your homework. Is the average fraud bigger than the average genuine transaction? And by how much? You can answer it with one line, using group by. Post your answer in the comments.",
+     "caption": "Now, your homework. Is the average fraud bigger than the average genuine transaction? And by how much? You can answer it with one line, using group by. Post your answer in the comments.",
+     "pause": 0.45
+    },
+    {
+     "text": "Next episode, we follow the thief. In almost ninety eight percent of frauds, the amount taken is exactly the victim's entire balance. Among six million genuine transactions, that happens zero times.",
+     "caption": "Next episode, we follow the thief. In almost 98% of frauds, the amount taken is exactly the victim's entire balance. Among 6 million genuine transactions, that happens zero times.",
+     "pause": 0.45
+    },
+    {
+     "text": "It's the strongest clue in this dataset. Subscribe, so you don't miss it. I'll see you at the next crime scene.",
+     "caption": "It's the strongest clue in this dataset. Subscribe, so you don't miss it. I'll see you at the next crime scene.",
+     "pause": 0.45
+    }
+   ]
+  }
+ ]
+}

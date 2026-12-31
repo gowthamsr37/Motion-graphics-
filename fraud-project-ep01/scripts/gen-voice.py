@@ -160,10 +160,16 @@ def main():
         audio = audio * (0.9 / max(1e-6, np.abs(audio).max()))
         sf.write(out / f"{sc['id']}.wav", audio, sr, subtype="PCM_16")
         dur = len(audio) / sr
-        n = int(len(audio) * 16000 / sr)
-        a16 = np.interp(np.linspace(0, len(audio) - 1, n), np.arange(len(audio)), audio).astype(np.float32)
-        segs, _ = asr.transcribe(a16, language="en", word_timestamps=True, beam_size=5, initial_prompt=" ".join(s["caption"] for s in sc["segments"]))
-        words = [{"w": w.word.strip(), "s": round(w.start, 3), "e": round(w.end, 3)} for s in segs for w in s.words]
+        words = []  # aligned sentence by sentence, so Whisper cannot skip a line in a long scene
+        for g in seg_times:
+            c = audio[int(g["s"] * sr):int(g["e"] * sr)]
+            n = int(len(c) * 16000 / sr)
+            a16 = np.interp(np.linspace(0, len(c) - 1, n), np.arange(len(c)), c).astype(np.float32)
+            segs, _ = asr.transcribe(a16, language="en", word_timestamps=True, beam_size=5, initial_prompt=g["caption"])
+            ws = [{"w": w.word.strip(), "s": round(g["s"] + w.start, 3), "e": round(g["s"] + w.end, 3)} for x in segs for w in x.words]
+            if len(ws) < 0.6 * len(g["caption"].split()):
+                print("CHECK", sc["id"], "heard:", " ".join(w["w"] for w in ws), "| expected:", g["caption"])
+            words += ws
 
         captions = []
         for g in seg_times:
