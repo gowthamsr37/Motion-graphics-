@@ -14,7 +14,7 @@ b = c.groupby("payment_id", as_index=False).first(); print("clean rows", len(b),
 print("CLEAN fraud known", round(fr(b).amount.sum(), 2), "| unknown amounts worth", round(true - fr(b).amount.sum(), 2)); j = b.merge(T, on="payment_id", suffixes=("", "_t")); ok = j.amount.notna(); print("amount mismatches", (j.amount[ok] - j.amount_t[ok]).abs().gt(.001).sum(), "time off >1min", (j.time - pd.to_datetime(j.time_t)).abs().gt("60s").sum())
 print("mean/median amount", b.amount.mean().round(2), b.amount.median(), "| known fraud median", fr(b).amount.median()); print("mean-filled fraud total", round(fr(b).amount.fillna(b.amount.mean()).sum()))
 print("fraud rate device missing / present", b.groupby(b.device_id.isna()).is_fraud.agg(["size", "sum", "mean"]).round(4).to_dict("index"), "overall", b.is_fraud.mean())
-print("states", d.state.nunique(dropna=False)); st = b.state.str.strip().str.upper().replace(dict(OHIO="OH", PENNSYLVANIA="PA", MICHIGAN="MI", INDIANA="IN", KENTUCKY="KY")); print(st.value_counts(dropna=False).to_dict())
+print("states", d.state.nunique(dropna=False)); st = b.state.str.strip().str.upper().replace({"NEW YORK": "NY", "TEXAS": "TX", "FLORIDA": "FL", "CALIFORNIA": "CA", "NEW JERSEY": "NJ"}); print(st.value_counts(dropna=False).to_dict())
 ag = b.drop_duplicates("customer_id").age; print("age mean raw", b.age.mean().round(1), "clean", b.age.where(b.age.between(18, 110)).mean().round(1), "-999 rows", (b.age == -999).sum(), "212 rows", (b.age == 212).sum(), "nan", b.age.isna().sum()); print("refunds", (b.amount < 0).sum(), "robo", b.robo_flag.sum(), "caught", fr(b).robo_flag.sum())
 try:
     from sklearn.ensemble import HistGradientBoostingClassifier as H; from sklearn.metrics import average_precision_score as ap

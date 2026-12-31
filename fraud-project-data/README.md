@@ -16,7 +16,7 @@ A made-up US bank, October 2025. No real people or payments. `python make_data.p
 ## Planted problems
 - 1,197 exact duplicates (the October 14 file was loaded twice); 1,752 app retries with the same `payment_id` seconds later, which often carry the amount the first try lost (missing amounts 656 -> 174).
 - 202 look-alikes that are real (two coffees, same price, same day): keep them.
-- Amounts as "$1,200.00" text (app), US dates (branch), 20 spellings of 5 states.
+- Amounts as "$1,200.00" text (app), US dates (branch), 20 spellings of 5 states (NY, TX, FL, CA, NJ; easy names, user request).
 - Missing age, state, amount, device. A missing device is a clue: fraud rate 9.8% vs 0.7%.
 - Hidden missing code age -999 (drags the average age from 41 to 18), one customer aged 212.
 - Homework: 236 negative amounts. They are refunds, not errors.

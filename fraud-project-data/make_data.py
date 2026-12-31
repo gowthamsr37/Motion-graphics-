@@ -2,7 +2,7 @@
 A made-up US bank, October 2025. Nothing here is real. Usage: python make_data.py"""
 import numpy as np, pandas as pd
 R = np.random.default_rng(16); N, C, F = 50_000, 4_000, 520
-STATES = ["OH", "PA", "MI", "IN", "KY"]; FULL = dict(OH="Ohio", PA="Pennsylvania", MI="Michigan", IN="Indiana", KY="Kentucky")
+STATES = ["NY", "TX", "FL", "CA", "NJ"]; FULL = dict(NY="New York", TX="Texas", FL="Florida", CA="California", NJ="New Jersey")
 SHOPS = {"card": ["Corner Coffee", "Fresh Market", "City Gas", "Burger Barn", "Main St Pharmacy"], "online": ["ShopFast", "StreamBox", "GadgetHub", "TicketTown"], "transfer": ["Person to person"], "atm": ["Cash withdrawal"]}
 MED = dict(card=24, online=52, transfer=210, atm=90); START = pd.Timestamp("2025-10-01")
 cust = pd.DataFrame({"customer_id": [f"C{10001+i}" for i in range(C)], "age": np.clip(R.gamma(4, 6, C) + 18, 18, 91).astype(int), "home": R.choice(STATES, C, p=[.62, .12, .11, .09, .06]),
